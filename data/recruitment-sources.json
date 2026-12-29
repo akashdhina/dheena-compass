@@ -1,6 +1,6 @@
 {
-  "version": 5,
-  "policy": "Official recruitment websites are monitored where permitted. Aggregators, including Tamil Nadu district-job portals, are discovery-only. Verify every vacancy against its issuing organisation before publication.",
+  "version": 6,
+  "policy": "Official recruitment websites are monitored where permitted. Aggregators, including Tamil Nadu district-job portals and public Telegram channels, are discovery-only. Verify every vacancy against its issuing organisation before publication.",
   "sources": [
     {
       "id": "tnpsc-notifications",
@@ -162,7 +162,8 @@
       "region": "All India",
       "url": "https://rojgarwithankit.com/sitemap/",
       "source_type": "aggregator",
-      "enabled": true
+      "enabled": false,
+      "access_note": "Disabled: sitemap produced large volumes of historical and unrelated pages in the first scan; not suitable as a latest-jobs source."
     },
     {
       "id": "agg-tamilanjobs-latest",
@@ -187,13 +188,23 @@
       "region": "Tamil Nadu",
       "url": "https://tamilanguide.in/tn-gov-jobs-2019-2020/",
       "source_type": "aggregator",
-      "enabled": true
+      "enabled": false,
+      "access_note": "Website returned HTTP 403 from the scheduled GitHub runner; retained as a human reference only."
     },
     {
       "id": "agg-tamilanguide-latest",
       "name": "TamilanGuide — Latest Government Jobs",
       "region": "Tamil Nadu",
       "url": "https://tamilanguide.in/",
+      "source_type": "aggregator",
+      "enabled": false,
+      "access_note": "Website returned HTTP 403 from the scheduled GitHub runner; retained as a human reference only."
+    },
+    {
+      "id": "agg-tamilanguide-telegram",
+      "name": "TamilanGuide — Public Telegram Jobs Alert",
+      "region": "Tamil Nadu",
+      "url": "https://t.me/s/ta453",
       "source_type": "aggregator",
       "enabled": true
     }
