@@ -210,6 +210,62 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(results[0]["notice_date"], "2026-10-18")
         self.assertEqual(results[0]["source_last_date"], "2026-11-14")
 
+    def test_job_aggregator_links_are_discovery_only_not_official_notice_links(self):
+        html = """
+        <section>
+          <h2>Latest Government Jobs</h2>
+          <ul>
+            <li><a href="/articles/rrb-group-d-recruitment-2027">RRB Group D Recruitment 2027 Notification, 35600 Posts</a><span>Today</span></li>
+            <li><a href="/articles/tn-teacher-recruitment">Tamil Nadu Teacher Recruitment 2027 Notification</a><span>Yesterday</span></li>
+            <li><a href="/articles/answer-key">SSC CGL Answer Key 2026 Released</a><span>Today</span></li>
+          </ul>
+        </section>
+        """
+        source = {
+            "id": "agg-jagran-government-jobs",
+            "name": "Jagran Josh — Government Jobs",
+            "region": "All India",
+            "url": "https://www.jagranjosh.com/government-jobs",
+            "source_type": "aggregator",
+        }
+        results = extract_notices(html, source, source["url"], "2026-12-29T00:00:00Z")
+        self.assertEqual(len(results), 3)
+        recruitment = next(item for item in results if "RRB Group D" in item["title"])
+        self.assertEqual(recruitment["source_type"], "aggregator")
+        self.assertIsNone(recruitment["official_url"])
+        self.assertEqual(
+            recruitment["source_article_url"],
+            "https://www.jagranjosh.com/articles/rrb-group-d-recruitment-2027",
+        )
+        self.assertEqual(recruitment["verification_status"], "unverified")
+        answer = next(item for item in results if "Answer Key" in item["title"])
+        self.assertEqual(answer["notice_type"], "Exam-stage update")
+
+    def test_adda_style_table_card_is_collected_from_aggregator(self):
+        html = """
+        <table>
+          <tr><th>Job Post Name</th><th>Vacancy</th><th>Qualification</th><th>Age Limit</th><th>Last Date</th></tr>
+          <tr>
+            <td><a href="/jobs/oicl-ao-recruitment">OICL AO Recruitment 2026</a></td>
+            <td>596</td><td>Graduation</td><td>21 to 30 years</td><td>12/01/2027</td>
+          </tr>
+        </table>
+        """
+        source = {
+            "id": "agg-adda-latest-government-jobs",
+            "name": "Adda247 — Latest Government Jobs",
+            "region": "All India",
+            "url": "https://www.adda247.com/exams/government-jobs/",
+            "source_type": "aggregator",
+        }
+        results = extract_notices(html, source, source["url"], "2026-12-29T00:00:00Z")
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0]["title"], "OICL AO Recruitment 2026")
+        self.assertEqual(results[0]["source_type"], "aggregator")
+        self.assertEqual(results[0]["official_url"], None)
+        self.assertEqual(results[0]["source_article_url"], "https://www.adda247.com/jobs/oicl-ao-recruitment")
+        self.assertIn("596", results[0]["source_context"])
+
     def test_parses_date_from_ibps_notice_title(self):
         self.assertEqual(notice_date_from_title("24 Dec 26 Corrigendum"), "2026-12-24")
         self.assertIsNone(notice_date_from_title("Corrigendum without a date"))
