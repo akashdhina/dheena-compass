@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7f3">
+  <meta name="description" content="Track newly detected government recruitment and examination notices from official Tamil Nadu and India sources.">
+  <link rel="canonical" href="https://dheena.in/notices.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Official Notice Tracker — Dheena’s Compass</title>
+  <script defer src="/notices.js"></script>
+</head>
+<body>
+  <div class="notice"><span class="notice-dot"></span> Official source monitor</div>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Dheena’s Compass home"><span class="brand-mark">✳</span><span>DHEENA’S <b>COMPASS</b><small>INFORMATION THAT MOVES YOU FORWARD</small></span></a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="/">Home</a><a class="active" href="/notices.html">Official notices</a><a href="/#opportunities">Jobs</a><a href="/editorial-policy.html">Verification policy</a>
+    </nav>
+  </header>
+  <main class="notice-tracker">
+    <section class="tracker-hero">
+      <p class="eyebrow">AUTOMATIC DISCOVERY · OFFICIAL SOURCES</p>
+      <h1>Notice tracker.<br><em>See what changed.</em></h1>
+      <p>New links detected on selected government recruitment and examination websites. Open the original source and verify the complete notification before acting.</p>
+      <div class="tracker-disclaimer"><b>Important:</b> A detected notice is not automatically an open vacancy. This feed may include recruitment notifications, examination notices, corrigenda, results and exam-stage updates. Application status is not inferred from detection date.</div>
+    </section>
+    <section class="tracker-board" aria-label="Official notices">
+      <div class="tracker-controls">
+        <label class="search-box"><span>⌕</span><input id="notice-search" type="search" placeholder="Search notice, organisation or source…" autocomplete="off"></label>
+        <div class="filters tracker-filters">
+          <label>Notice type<select id="notice-type"><option value="">All notice types</option><option>Recruitment notice</option><option>Examination notice</option><option>Correction / addendum</option><option>Result / selection update</option><option>Exam-stage update</option><option>Official notice</option></select></label>
+          <label>Region<select id="notice-region"><option value="">All regions</option><option>Tamil Nadu</option><option>All India</option></select></label>
+          <label>Sort<select id="notice-sort"><option value="newest">Recently detected</option><option value="oldest">Oldest detected</option><option value="title">Notice title</option></select></label>
+        </div>
+      </div>
+      <div class="tracker-summary"><span id="notice-count">Loading official source discoveries…</span><span id="notice-updated"></span></div>
+      <div id="notice-list" class="notice-list" aria-live="polite"></div>
+      <div id="notice-empty" class="empty-state" hidden><b>No matching notices found.</b><p>Try another search or remove a filter.</p></div>
+      <div id="notice-loading" class="empty-state"><b>Loading notice feed</b><p>The page is reading the latest generated discovery file.</p></div>
+      <div id="notice-error" class="empty-state" hidden><b>Notice feed is not available right now.</b><p>You can still visit the official recruitment websites directly. The scanner will retry on its next run.</p></div>
+    </section>
+    <section class="tracker-sources">
+      <p class="eyebrow">SOURCES MONITORED IN THE FIRST RELEASE</p>
+      <h2>Official websites only.</h2>
+      <p><a href="https://www.tnpsc.gov.in/English/Notification1.aspx" target="_blank" rel="noopener">TNPSC</a> · <a href="https://www.trb.tn.gov.in/notification.php?language=LG-1&status=Active" target="_blank" rel="noopener">Tamil Nadu TRB</a> · <a href="https://www.upsc.gov.in/active-examinations/" target="_blank" rel="noopener">UPSC examinations</a> · <a href="https://www.upsc.gov.in/advertisements/" target="_blank" rel="noopener">UPSC recruitment</a> · <a href="https://ssc.gov.in/home/notice-board" target="_blank" rel="noopener">SSC</a> · <a href="https://www.ibps.in/index.php/crp-updates/" target="_blank" rel="noopener">IBPS</a></p>
+    </section>
+  </main>
+  <footer><a class="footer-brand" href="/">DHEENA’S COMPASS</a><span>Information That Moves You Forward.</span><span>© <span id="year"></span> Dheena’s Compass</span><a href="/editorial-policy.html">Editorial & verification policy</a></footer>
+</body>
+</html>
