@@ -1,6 +1,6 @@
 {
-  "version": 4,
-  "policy": "Official recruitment websites are monitored where permitted. Aggregators, including Tamil Nadu-focused local job sites, are discovery-only. Verify every vacancy against its issuing organisation before publication.",
+  "version": 5,
+  "policy": "Official recruitment websites are monitored where permitted. Aggregators, including Tamil Nadu district-job portals, are discovery-only. Verify every vacancy against its issuing organisation before publication.",
   "sources": [
     {
       "id": "tnpsc-notifications",
@@ -180,6 +180,22 @@
       "source_type": "aggregator",
       "enabled": true,
       "pagination": "same-path"
+    },
+    {
+      "id": "agg-tamilanguide-tn-jobs",
+      "name": "TamilanGuide — Tamil Nadu Government Jobs",
+      "region": "Tamil Nadu",
+      "url": "https://tamilanguide.in/tn-gov-jobs-2019-2020/",
+      "source_type": "aggregator",
+      "enabled": true
+    },
+    {
+      "id": "agg-tamilanguide-latest",
+      "name": "TamilanGuide — Latest Government Jobs",
+      "region": "Tamil Nadu",
+      "url": "https://tamilanguide.in/",
+      "source_type": "aggregator",
+      "enabled": true
     }
   ]
 }
