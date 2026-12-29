@@ -30,21 +30,21 @@ MAX_NOTICES = 1200
 REQUEST_DELAY_SECONDS = 0.6
 
 MATCH_RE = re.compile(
-    r"\\b(recruitment|notification|advertisement|vacanc(?:y|ies)|direct recruitment|"
+    r"\b(recruitment|notification|advertisement|vacanc(?:y|ies)|direct recruitment|"
     r"exam(?:ination)?|tntet|posts? of|engagement|selection|admit card|hall ticket|"
     r"answer key|result|corrigendum|addendum|allotment|application|notice|"
-    r"updated vacancies|scores? of|window notification)\\b",
+    r"updated vacancies|scores? of|window notification)\b",
     re.IGNORECASE,
 )
 IBPS_NOTICE_RE = re.compile(
-    r"\\b(corrigendum|updated vacancies|scores? of|provisional allotment|"
-    r"notification for common recruitment process|window notification|notice dated)\\b",
+    r"\b(corrigendum|updated vacancies|scores? of|provisional allotment|"
+    r"notification for common recruitment process|window notification|notice dated)\b",
     re.IGNORECASE,
 )
 EXCLUDE_RE = re.compile(
-    r"\\b(tender|procurement|quotation|auction|sitemap|privacy policy|"
+    r"\b(tender|procurement|quotation|auction|sitemap|privacy policy|"
     r"fraudulent websites|iso 9001|trade mark|trademark|caution notice|"
-    r"non-genuine scores|standard operating procedure|normated standards)\\b",
+    r"non-genuine scores|standard operating procedure|normated standards)\b",
     re.IGNORECASE,
 )
 NOISE_TITLES = {
@@ -52,25 +52,25 @@ NOISE_TITLES = {
     "apply online", "home", "recruitment", "examination", "results", "result",
     "archives", "view all", "download", "more",
 }
-CORRECTION_RE = re.compile(r"\\b(corrigendum|addendum|amendment|revised|revision)\\b", re.I)
+CORRECTION_RE = re.compile(r"\b(corrigendum|addendum|amendment|revised|revision)\b", re.I)
 RESULT_RE = re.compile(
-    r"\\b(result|merit list|selection list|provisional allotment|allotment)\\b", re.I
+    r"\b(result|merit list|selection list|provisional allotment|allotment)\b", re.I
 )
 EXAM_UPDATE_RE = re.compile(
-    r"\\b(admit card|hall ticket|answer key|response sheet|scores? of|"
+    r"\b(admit card|hall ticket|answer key|response sheet|scores? of|"
     r"exam(?:ination)? date|exam schedule|city intimation|skill test|"
-    r"document verification|certificate verification)\\b",
+    r"document verification|certificate verification)\b",
     re.I,
 )
 RECRUITMENT_RE = re.compile(
-    r"\\b(recruitment|vacanc(?:y|ies)|direct recruitment|posts? of|engagement to|"
-    r"common recruitment process|updated vacancies|window notification)\\b",
+    r"\b(recruitment|vacanc(?:y|ies)|direct recruitment|posts? of|engagement to|"
+    r"common recruitment process|updated vacancies|window notification)\b",
     re.I,
 )
-EXAM_RE = re.compile(r"\\b(exam(?:ination)?|tntet|eligibility test|annual planner)\\b", re.I)
+EXAM_RE = re.compile(r"\b(exam(?:ination)?|tntet|eligibility test|annual planner)\b", re.I)
 DATE_PREFIX_RE = re.compile(
-    r"^(?P<day>\\d{1,2})\\s+(?P<month>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
-    r"\\s+(?P<year>\\d{2,4})\\b",
+    r"^(?P<day>\d{1,2})\s+(?P<month>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
+    r"\s+(?P<year>\d{2,4})\b",
     re.IGNORECASE,
 )
 MONTHS = {name.lower(): number for number, name in enumerate(
@@ -90,7 +90,7 @@ def utc_now() -> str:
 
 
 def clean_text(value: str) -> str:
-    return re.sub(r"\\s+", " ", value or "").strip()
+    return re.sub(r"\s+", " ", value or "").strip()
 
 
 def same_official_host(url: str, source_url: str) -> bool:
@@ -331,7 +331,7 @@ def main() -> int:
         "notices": notices,
     }
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_FILE.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUTPUT_FILE.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     lines = [
@@ -345,14 +345,14 @@ def main() -> int:
         "|---|---:|---:|---:|---|",
     ]
     for name, status, found_count, new_count, note in source_results:
-        safe_name = name.replace("|", "\\|")
-        safe_note = note.replace("|", "\\|")
+        safe_name = name.replace("|", "\|")
+        safe_note = note.replace("|", "\|")
         lines.append(f"| {safe_name} | {status} | {found_count} | {new_count} | {safe_note} |")
     if summary_path:
         with open(summary_path, "a", encoding="utf-8") as handle:
-            handle.write("\\n".join(lines) + "\\n")
+            handle.write("\n".join(lines) + "\n")
 
-    print("\\n".join(lines))
+    print("\n".join(lines))
     if failures == len(source_results) and failures:
         print("All configured sources failed; retained the previous notice records.", file=sys.stderr)
         return 1
