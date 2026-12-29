@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generated_at": "2026-12-29T15:41:07Z",
-  "last_attempt_at": "2026-12-29T15:41:07Z",
-  "last_successful_scan_at": "2026-12-29T15:41:07Z",
+  "generated_at": "2026-12-29T15:55:17Z",
+  "last_attempt_at": "2026-12-29T15:55:17Z",
+  "last_successful_scan_at": "2026-12-29T15:55:17Z",
   "scan_status": "partial",
   "source_status": [
     {
@@ -63,10 +63,10 @@
       "id": "ibps-recent-updates",
       "name": "Institute of Banking Personnel Selection — Recent Updates",
       "source_type": "official",
-      "status": "warning",
-      "found": 0,
+      "status": "ok",
+      "found": 16,
       "new": 0,
-      "note": "robots.txt check failed: SSLError"
+      "note": "Source page scanned successfully."
     },
     {
       "id": "isro-current-opportunities",
@@ -135,19 +135,19 @@
       "id": "agg-sarkarijobs-all-india",
       "name": "SarkariJobs — Recruitment Alerts",
       "source_type": "aggregator",
-      "status": "ok",
-      "found": 30,
+      "status": "warning",
+      "found": 0,
       "new": 0,
-      "note": "Source page scanned successfully. Checked 3 article pages for candidate issuing-organisation links."
+      "note": "robots.txt returned HTTP 406"
     },
     {
       "id": "agg-sarkarijobs-tamil-nadu",
       "name": "SarkariJobs — Tamil Nadu",
       "source_type": "aggregator",
-      "status": "ok",
-      "found": 16,
+      "status": "warning",
+      "found": 0,
       "new": 0,
-      "note": "Source page scanned successfully. Checked 3 article pages for candidate issuing-organisation links."
+      "note": "406 Client Error: Not Acceptable for url: https://tn.sarkarijobs.com/"
     },
     {
       "id": "agg-freejobalert-home",
@@ -270,7 +270,7 @@
       "aggregator_qualification": "10th, 12th, GNM, Diploma in Paramedical Course, Diploma in Engg,",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T15:41:07Z",
+      "detected_at": "2026-12-29T15:55:17Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -292,7 +292,7 @@
       "aggregator_qualification": "Any Degree, B.E/",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T15:41:07Z",
+      "detected_at": "2026-12-29T15:55:17Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -314,7 +314,7 @@
       "aggregator_qualification": "ANM, DGNM/",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T15:41:07Z",
+      "detected_at": "2026-12-29T15:55:17Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -336,7 +336,7 @@
       "aggregator_qualification": "8th, 12th, DGNM/",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:45:53+00:00",
-      "detected_at": "2026-12-29T15:41:07Z",
+      "detected_at": "2026-12-29T15:55:17Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -358,7 +358,7 @@
       "aggregator_qualification": "B.E/",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:45:53+00:00",
-      "detected_at": "2026-12-29T15:41:07Z",
+      "detected_at": "2026-12-29T15:55:17Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -380,7 +380,7 @@
       "aggregator_qualification": "B.E/",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:45:53+00:00",
-      "detected_at": "2026-12-29T15:41:07Z",
+      "detected_at": "2026-12-29T15:55:17Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -402,7 +402,7 @@
       "aggregator_qualification": "12th, D.Pharm/B.Pharm, DMLT/",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T06:55:18+00:00",
-      "detected_at": "2026-12-29T15:41:07Z",
+      "detected_at": "2026-12-29T15:55:17Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -424,7 +424,7 @@
       "aggregator_qualification": "10th, ITI, Diploma, Any Degree, B.E//",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T15:41:07Z",
+      "detected_at": "2026-12-29T15:55:17Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -446,7 +446,7 @@
       "aggregator_qualification": "12th, ITI, Diploma,",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T02:26:50+00:00",
-      "detected_at": "2026-12-29T15:41:07Z",
+      "detected_at": "2026-12-29T15:55:17Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -468,7 +468,7 @@
       "aggregator_qualification": "Any Degree, B.E/",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T15:41:07Z",
+      "detected_at": "2026-12-29T15:55:17Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -490,7 +490,7 @@
       "aggregator_qualification": "Diploma in Engineering",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T15:41:07Z",
+      "detected_at": "2026-12-29T15:55:17Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -512,7 +512,7 @@
       "aggregator_qualification": "10th, ITI",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-28T16:03:34+00:00",
-      "detected_at": "2026-12-29T15:41:07Z",
+      "detected_at": "2026-12-29T15:55:17Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -534,7 +534,7 @@
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-28T08:51:58+00:00",
-      "detected_at": "2026-12-29T15:41:07Z",
+      "detected_at": "2026-12-29T15:55:17Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -556,7 +556,7 @@
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-28T09:40:23+00:00",
-      "detected_at": "2026-12-29T15:41:07Z",
+      "detected_at": "2026-12-29T15:55:17Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -578,7 +578,7 @@
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T13:47:26+00:00",
-      "detected_at": "2026-12-29T15:41:07Z",
+      "detected_at": "2026-12-29T15:55:17Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -600,7 +600,7 @@
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T13:58:25+00:00",
-      "detected_at": "2026-12-29T15:41:07Z",
+      "detected_at": "2026-12-29T15:55:17Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -681,12 +681,12 @@
         }
       ],
       "article_published_at": "2026-10-07T06:21:24.875Z",
-      "detail_checked_at": "2026-12-29T15:41:07Z",
+      "detail_checked_at": "2026-12-29T15:55:17Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
       "aggregator_vacancy_count": null,
       "aggregator_qualification": null,
-      "last_changed_at": "2026-12-29T15:41:07Z",
+      "last_changed_at": "2026-12-29T15:55:17Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -726,7 +726,7 @@
       "discovery_status": "recent",
       "aggregator_vacancy_count": null,
       "aggregator_qualification": null,
-      "last_changed_at": "2026-12-29T15:41:07Z"
+      "last_changed_at": "2026-12-29T15:55:17Z"
     },
     {
       "id": "agg-tamilanjobs-latest-90fa8d55cbaee8dd",
@@ -1306,10 +1306,10 @@
         }
       ],
       "article_published_at": "2026-10-05T04:52:19.805Z",
-      "detail_checked_at": "2026-12-29T15:41:07Z",
+      "detail_checked_at": "2026-12-29T15:55:17Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:41:07Z",
+      "last_changed_at": "2026-12-29T15:55:17Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -1414,10 +1414,10 @@
         }
       ],
       "article_published_at": "2026-10-08T05:55:19.231Z",
-      "detail_checked_at": "2026-12-29T15:41:07Z",
+      "detail_checked_at": "2026-12-29T15:55:17Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:41:07Z",
+      "last_changed_at": "2026-12-29T15:55:17Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -1471,10 +1471,10 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": "2026-10-05T05:07:35.693Z",
-      "detail_checked_at": "2026-12-29T15:41:07Z",
+      "detail_checked_at": "2026-12-29T15:55:17Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:41:07Z",
+      "last_changed_at": "2026-12-29T15:55:17Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -1519,10 +1519,10 @@
           "verification_status": "unverified"
         }
       ],
-      "detail_checked_at": "2026-12-29T15:41:07Z",
+      "detail_checked_at": "2026-12-29T15:55:17Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:41:07Z"
+      "last_changed_at": "2026-12-29T15:55:17Z"
     },
     {
       "id": "agg-freejobalert-home-913bdd24329cbcb1",
@@ -1608,10 +1608,10 @@
           "verification_status": "unverified"
         }
       ],
-      "detail_checked_at": "2026-12-29T15:41:07Z",
+      "detail_checked_at": "2026-12-29T15:55:17Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:41:07Z"
+      "last_changed_at": "2026-12-29T15:55:17Z"
     },
     {
       "id": "agg-freejobalert-home-82a7594fdfa59bd4",
@@ -1688,10 +1688,10 @@
         }
       ],
       "article_published_at": "2026-07-22T04:48:05.309Z",
-      "detail_checked_at": "2026-12-29T15:41:07Z",
+      "detail_checked_at": "2026-12-29T15:55:17Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:41:07Z",
+      "last_changed_at": "2026-12-29T15:55:17Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -1736,10 +1736,10 @@
           "verification_status": "unverified"
         }
       ],
-      "detail_checked_at": "2026-12-29T15:41:07Z",
+      "detail_checked_at": "2026-12-29T15:55:17Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:41:07Z"
+      "last_changed_at": "2026-12-29T15:55:17Z"
     },
     {
       "id": "agg-sarkarijobs-tamil-nadu-3e209268f516ba1b",
@@ -2614,9 +2614,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-29T15:41:07Z",
+      "detail_checked_at": "2026-12-29T15:55:17Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T15:41:07Z",
+      "last_changed_at": "2026-12-29T15:55:17Z",
       "discovery_status": "recent"
     },
     {
@@ -2659,9 +2659,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-29T15:41:07Z",
+      "detail_checked_at": "2026-12-29T15:55:17Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T15:41:07Z",
+      "last_changed_at": "2026-12-29T15:55:17Z",
       "discovery_status": "recent"
     },
     {
@@ -5252,9 +5252,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-22T09:29:12+05:30",
-      "detail_checked_at": "2026-12-29T15:41:07Z",
+      "detail_checked_at": "2026-12-29T15:55:17Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T15:41:07Z",
+      "last_changed_at": "2026-12-29T15:55:17Z",
       "discovery_status": "recent"
     },
     {
@@ -5561,9 +5561,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-29T15:41:07Z",
+      "detail_checked_at": "2026-12-29T15:55:17Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T15:41:07Z",
+      "last_changed_at": "2026-12-29T15:55:17Z",
       "discovery_status": "recent"
     },
     {
@@ -5631,9 +5631,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-29T15:41:07Z",
+      "detail_checked_at": "2026-12-29T15:55:17Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T15:41:07Z",
+      "last_changed_at": "2026-12-29T15:55:17Z",
       "discovery_status": "recent"
     },
     {
@@ -7270,9 +7270,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T19:07:11+05:30",
-      "detail_checked_at": "2026-12-29T15:41:07Z",
+      "detail_checked_at": "2026-12-29T15:55:17Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T15:41:07Z",
+      "last_changed_at": "2026-12-29T15:55:17Z",
       "discovery_status": "recent"
     },
     {

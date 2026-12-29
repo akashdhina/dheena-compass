@@ -1,0 +1,435 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-29T15:58:05Z",
+  "summary": {
+    "checked_at": "2026-12-29T15:58:05Z",
+    "leads_checked": 30,
+    "newly_verified": 0,
+    "pending_review": 30,
+    "rejected": 0
+  },
+  "entries": [
+    {
+      "id": "agg-tamilanjobs-latest-d6af9ddb743b3a5e",
+      "title": "TNPSC Group 4 Recruitment 2026 - 6574 Vacancies | Apply Online Now 2 months ago",
+      "sourceName": "TamilanJobs — Latest Updates",
+      "status": "pending_review",
+      "reason": "No candidate passed the automatic verification threshold.",
+      "checkedAt": "2026-12-29T15:57:00Z",
+      "candidateChecks": [
+        {
+          "url": "https://tnpsc.gov.in",
+          "status": "skipped",
+          "reason": "Generic homepage is not a recruitment notification."
+        },
+        {
+          "url": "https://tnpsc.gov.in/web/examdashboard/index.aspx?notid=b152731b-9a03-4a94-8737-b49d4cc2336a",
+          "status": "pending_review",
+          "reason": "robots.txt check failed: ConnectTimeout"
+        },
+        {
+          "url": "https://tnpsc.gov.in/web/examdashboard/index.aspx?notid=7a880763-80dc-4c3a-bbbe-81b6a3a75a87",
+          "status": "pending_review",
+          "reason": "robots.txt check failed: ConnectTimeout"
+        }
+      ]
+    },
+    {
+      "id": "agg-tamilanjobs-government-jobs-f1922df4eaaca42c",
+      "title": "RRB NTPC Recruitment 2026: 3477 Vacancies | Apply Online Now",
+      "sourceName": "TamilanJobs — Government Jobs",
+      "status": "pending_review",
+      "reason": "No candidate passed the automatic verification threshold.",
+      "checkedAt": "2026-12-29T15:57:12Z",
+      "candidateChecks": [
+        {
+          "url": "https://www.rrbapply.gov.in/",
+          "status": "skipped",
+          "reason": "Generic homepage is not a recruitment notification."
+        },
+        {
+          "url": "https://indianrailways.gov.in/railwayboard/view_section.jsp?lang=0&id=0,7,1281",
+          "status": "pending_review",
+          "reason": "robots.txt check failed: ConnectTimeout"
+        }
+      ]
+    },
+    {
+      "id": "agg-tamilanjobs-latest-f29bf05e05250cfb",
+      "title": "HAL India Junior Executive Recruitment 2026 - 150 Vacancies 2 months ago",
+      "sourceName": "TamilanJobs — Latest Updates",
+      "status": "pending_review",
+      "reason": "No candidate passed the automatic verification threshold.",
+      "checkedAt": "2026-12-29T15:57:14Z",
+      "candidateChecks": [
+        {
+          "url": "https://hal-india.co.in/home",
+          "status": "pending_review",
+          "reason": "ValueError: Official page is not a readable, specific recruitment notification."
+        },
+        {
+          "url": "https://hal-india.co.in/career",
+          "status": "pending_review",
+          "reason": "ValueError: Official page is not a readable, specific recruitment notification."
+        }
+      ]
+    },
+    {
+      "id": "agg-freejobalert-home-b90c9b585d0ac6d8",
+      "title": "SJHIFM Recruitment 2026 – Apply Online for 26 Interns, Research Assistant and More Posts",
+      "sourceName": "FreeJobAlert — RSS Feed",
+      "status": "pending_review",
+      "reason": "No candidate passed the automatic verification threshold.",
+      "checkedAt": "2026-12-29T15:57:20Z",
+      "candidateChecks": [
+        {
+          "url": "https://sjhifm.finhry.gov.in",
+          "status": "skipped",
+          "reason": "Generic homepage is not a recruitment notification."
+        },
+        {
+          "url": "https://cdnbbsr.s3waas.gov.in/s38b4224068a41c5d37f5e2d54f3995089/uploads/2026/12/20261229621054029.pdf",
+          "status": "pending_review",
+          "reason": "Official notification does not expose both application opening and closing dates."
+        }
+      ]
+    },
+    {
+      "id": "agg-freejobalert-home-03c5aa841f639628",
+      "title": "IISER Bhopal Institute Post-Doctoral Fellow (Electrical Engineering and Computer Science) Recruitment 2026 – Apply Online",
+      "sourceName": "FreeJobAlert — RSS Feed",
+      "status": "pending_review",
+      "reason": "No candidate passed the automatic verification threshold.",
+      "checkedAt": "2026-12-29T15:57:23Z",
+      "candidateChecks": [
+        {
+          "url": "https://www.iiserb.ac.in/assets_external/dofa/29_Dec_2026_17_16_41_Advertisement_for_the_post_of_Institute_Post-Doctoral_Fellow_ASM_EECS.pdf",
+          "status": "pending_review",
+          "reason": "Official notification does not expose both application opening and closing dates."
+        },
+        {
+          "url": "https://www.iiserb.ac.in",
+          "status": "skipped",
+          "reason": "Generic homepage is not a recruitment notification."
+        }
+      ]
+    },
+    {
+      "id": "agg-tamilanjobs-government-jobs-3972c6f09ab89c8f",
+      "title": "IBPS Recruitment 2026 - 7365 Probationary Officers Vacancies | Apply Online",
+      "sourceName": "TamilanJobs — Government Jobs",
+      "status": "pending_review",
+      "reason": "No candidate passed the automatic verification threshold.",
+      "checkedAt": "2026-12-29T15:57:29Z",
+      "candidateChecks": [
+        {
+          "url": "https://www.ibps.in/",
+          "status": "skipped",
+          "reason": "Generic homepage is not a recruitment notification."
+        },
+        {
+          "url": "https://www.ibps.in/index.php/careers/",
+          "status": "pending_review",
+          "reason": "ValueError: Official page is not a readable, specific recruitment notification."
+        },
+        {
+          "url": "https://ibpsreg.ibps.in/crppoxvijun26/",
+          "status": "pending_review",
+          "reason": "Official notification does not expose both application opening and closing dates."
+        }
+      ]
+    },
+    {
+      "id": "agg-freejobalert-home-175f4b8c4f7ad836",
+      "title": "CMO Ghazipur Recruitment 2026 – Apply Offline for 57 ASHA and Urban ASHA Posts",
+      "sourceName": "FreeJobAlert — RSS Feed",
+      "status": "pending_review",
+      "reason": "No candidate passed the automatic verification threshold.",
+      "checkedAt": "2026-12-29T15:57:31Z",
+      "candidateChecks": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s3f2fc990265c712c49d51a18a32b39f0c/uploads/2026/12/17985518537285.pdf",
+          "status": "pending_review",
+          "reason": "ValueError: PDF has insufficient machine-readable text; manual review required."
+        },
+        {
+          "url": "https://ghazipur.nic.in",
+          "status": "skipped",
+          "reason": "Generic homepage is not a recruitment notification."
+        }
+      ]
+    },
+    {
+      "id": "agg-sarkarijobs-tamil-nadu-3e209268f516ba1b",
+      "title": "TNPSC Recruitment",
+      "sourceName": "SarkariJobs — Tamil Nadu",
+      "status": "pending_review",
+      "reason": "No candidate passed the automatic verification threshold.",
+      "checkedAt": "2026-12-29T15:57:45Z",
+      "candidateChecks": [
+        {
+          "url": "https://www.tnpsc.gov.in/Document/english/CTS%20-Non%20Interview-II%20English.pdf",
+          "status": "pending_review",
+          "reason": "robots.txt check failed: ConnectTimeout"
+        },
+        {
+          "url": "https://www.tnpsc.gov.in/",
+          "status": "skipped",
+          "reason": "Generic homepage is not a recruitment notification."
+        },
+        {
+          "url": "https://tnpsc.gov.in/document/english/CTSE%20(Interview%20Posts)%20%20English.pdf",
+          "status": "pending_review",
+          "reason": "robots.txt check failed: ConnectTimeout"
+        },
+        {
+          "url": "https://tnpsc.gov.in/document/english/07_2026%20Dated_11.08.2026%20English%20version.pdf",
+          "status": "pending_review",
+          "reason": "robots.txt check failed: ConnectTimeout"
+        },
+        {
+          "url": "https://tnpsc.gov.in/document/english/CTS%20-%20Diploma-(English).pdf",
+          "status": "pending_review",
+          "reason": "robots.txt check failed: ConnectTimeout"
+        },
+        {
+          "url": "https://tnpsc.gov.in/document/english/CTS(Non%20Interview)%20English%20Final_.pdf",
+          "status": "pending_review",
+          "reason": "robots.txt check failed: ConnectTimeout"
+        }
+      ]
+    },
+    {
+      "id": "agg-sarkarijobs-tamil-nadu-0c72f2d2152a4e17",
+      "title": "TNJFU Recruitment 2027 for 2 Assistant Professor Posts in Fisheries",
+      "sourceName": "SarkariJobs — Tamil Nadu",
+      "status": "pending_review",
+      "reason": "No candidate passed the automatic verification threshold.",
+      "checkedAt": "2026-12-29T15:57:46Z",
+      "candidateChecks": [
+        {
+          "url": "https://tnjfu.ac.in/assets/tnjfu/documents/careers/fc-and-ri-thoothukudi-assistant-professor-contractual-ftfe-civf-2026.pdf",
+          "status": "pending_review",
+          "reason": "ValueError: PDF has insufficient machine-readable text; manual review required."
+        }
+      ]
+    },
+    {
+      "id": "agg-sarkarijobs-tamil-nadu-ffeea016b949b896",
+      "title": "DGE NCS Recruitment 2027 for 7 Young Professional Posts in Tamil Nadu",
+      "sourceName": "SarkariJobs — Tamil Nadu",
+      "status": "pending_review",
+      "reason": "No candidate passed the automatic verification threshold.",
+      "checkedAt": "2026-12-29T15:57:53Z",
+      "candidateChecks": [
+        {
+          "url": "https://ncs.gov.in/yp-registration",
+          "status": "pending_review",
+          "reason": "Official document does not sufficiently match the discovered post/organisation."
+        },
+        {
+          "url": "https://ncs.gov.in/assets/pdf/yp-annexure-i-state-wise-vacancies.pdf",
+          "status": "pending_review",
+          "reason": "Official document does not contain recruitment/advertisement wording."
+        }
+      ]
+    },
+    {
+      "id": "agg-freejobalert-home-8ec977e73f10e530",
+      "title": "SJU Recruitment 2026 – Apply Online for 3 Office Assistant, Physics Lab Assistant and More Posts",
+      "sourceName": "FreeJobAlert — RSS Feed",
+      "status": "pending_review",
+      "reason": "No candidate passed the automatic verification threshold.",
+      "checkedAt": "2026-12-29T15:57:53Z",
+      "candidateChecks": [
+        {
+          "url": "https://www.sju.edu.in",
+          "status": "skipped",
+          "reason": "Generic homepage is not a recruitment notification."
+        }
+      ]
+    },
+    {
+      "id": "agg-freejobalert-home-c12ea696b68969f9",
+      "title": "GUDM Water Supply and Sewerage Expert Recruitment 2026 – Apply Offline",
+      "sourceName": "FreeJobAlert — RSS Feed",
+      "status": "pending_review",
+      "reason": "No candidate passed the automatic verification threshold.",
+      "checkedAt": "2026-12-29T15:58:05Z",
+      "candidateChecks": [
+        {
+          "url": "https://gudm.gujarat.gov.in/",
+          "status": "skipped",
+          "reason": "Generic homepage is not a recruitment notification."
+        },
+        {
+          "url": "https://gudm.gujarat.gov.in/writereaddata/Portal/images/pdf/EoI_Appointment_of_Water_Supply_and_Sewerage_Expert_Final.pdf",
+          "status": "pending_review",
+          "reason": "robots.txt check failed: ConnectionError"
+        }
+      ]
+    },
+    {
+      "id": "agg-tamilanguide-telegram-1ac56cbd68568891",
+      "title": "மத்திய ரிசர்வ் காவல் படையில் வேலை!",
+      "sourceName": "TamilanGuide — Public Telegram Jobs Alert",
+      "status": "pending_review",
+      "reason": "No candidate issuing-organisation link was extracted.",
+      "checkedAt": "2026-12-29T15:58:05Z",
+      "candidateChecks": []
+    },
+    {
+      "id": "agg-tamilanguide-telegram-b1a7b1283972aad4",
+      "title": "மத்திய அரசு வேலை வாய்ப்புகள் இந்த வாரத்தில் (List 3)",
+      "sourceName": "TamilanGuide — Public Telegram Jobs Alert",
+      "status": "pending_review",
+      "reason": "No candidate issuing-organisation link was extracted.",
+      "checkedAt": "2026-12-29T15:58:05Z",
+      "candidateChecks": []
+    },
+    {
+      "id": "agg-tamilanguide-telegram-02c67a39c5119296",
+      "title": "நெய்வேலி பழுப்பு நிலக்கரி நிறுவனத்தில் வேலை",
+      "sourceName": "TamilanGuide — Public Telegram Jobs Alert",
+      "status": "pending_review",
+      "reason": "No candidate issuing-organisation link was extracted.",
+      "checkedAt": "2026-12-29T15:58:05Z",
+      "candidateChecks": []
+    },
+    {
+      "id": "agg-tamilanguide-telegram-2ded538f5590441c",
+      "title": "தூத்துக்குடி மாவட்ட சுகாதாரத்துறையில் வேலை;",
+      "sourceName": "TamilanGuide — Public Telegram Jobs Alert",
+      "status": "pending_review",
+      "reason": "No candidate issuing-organisation link was extracted.",
+      "checkedAt": "2026-12-29T15:58:05Z",
+      "candidateChecks": []
+    },
+    {
+      "id": "agg-tamilanguide-telegram-b10721ac6e44c1d6",
+      "title": "தமிழ்நாடு வனத்துறையில் வேலை!",
+      "sourceName": "TamilanGuide — Public Telegram Jobs Alert",
+      "status": "pending_review",
+      "reason": "No candidate issuing-organisation link was extracted.",
+      "checkedAt": "2026-12-29T15:58:05Z",
+      "candidateChecks": []
+    },
+    {
+      "id": "agg-tamilanguide-telegram-10c37d5ac35c6997",
+      "title": "தமிழக அரசு வேலை வாய்ப்புகள் இந்த வாரத்தில்",
+      "sourceName": "TamilanGuide — Public Telegram Jobs Alert",
+      "status": "pending_review",
+      "reason": "No candidate issuing-organisation link was extracted.",
+      "checkedAt": "2026-12-29T15:58:05Z",
+      "candidateChecks": []
+    },
+    {
+      "id": "agg-tamilanguide-telegram-7779ee8eac363de5",
+      "title": "டாடா நினைவு மையத்தில் வேலை!",
+      "sourceName": "TamilanGuide — Public Telegram Jobs Alert",
+      "status": "pending_review",
+      "reason": "No candidate issuing-organisation link was extracted.",
+      "checkedAt": "2026-12-29T15:58:05Z",
+      "candidateChecks": []
+    },
+    {
+      "id": "agg-tamilanguide-telegram-3396e3b85ae3d3c9",
+      "title": "டாடா அடிப்படை ஆராய்ச்சி நிறுவனத்தில் வேலை",
+      "sourceName": "TamilanGuide — Public Telegram Jobs Alert",
+      "status": "pending_review",
+      "reason": "No candidate issuing-organisation link was extracted.",
+      "checkedAt": "2026-12-29T15:58:05Z",
+      "candidateChecks": []
+    },
+    {
+      "id": "agg-tamilanguide-telegram-315f0747804a0cf2",
+      "title": "கல்பாக்கம் அணுமின் நிலையத்தில்த்தில் வேலை;",
+      "sourceName": "TamilanGuide — Public Telegram Jobs Alert",
+      "status": "pending_review",
+      "reason": "No candidate issuing-organisation link was extracted.",
+      "checkedAt": "2026-12-29T15:58:05Z",
+      "candidateChecks": []
+    },
+    {
+      "id": "agg-tamilanguide-telegram-989e3c82246113e2",
+      "title": "இந்தியப் பங்க மற்றும் பரிவர்த்தனை வாரியம் (SEBI) யில் வேலை!",
+      "sourceName": "TamilanGuide — Public Telegram Jobs Alert",
+      "status": "pending_review",
+      "reason": "No candidate issuing-organisation link was extracted.",
+      "checkedAt": "2026-12-29T15:58:05Z",
+      "candidateChecks": []
+    },
+    {
+      "id": "agg-tamilanguide-telegram-5d3f41fc23eddf05",
+      "title": "இந்தியத் துறைமுகங்கள் சங்கம் வேலை!",
+      "sourceName": "TamilanGuide — Public Telegram Jobs Alert",
+      "status": "pending_review",
+      "reason": "No candidate issuing-organisation link was extracted.",
+      "checkedAt": "2026-12-29T15:58:05Z",
+      "candidateChecks": []
+    },
+    {
+      "id": "agg-tamilanguide-telegram-6fa50893a394ccdf",
+      "title": "Today Govt Jobs 2026 (28.12.2026)",
+      "sourceName": "TamilanGuide — Public Telegram Jobs Alert",
+      "status": "pending_review",
+      "reason": "No candidate issuing-organisation link was extracted.",
+      "checkedAt": "2026-12-29T15:58:05Z",
+      "candidateChecks": []
+    },
+    {
+      "id": "agg-tamilanjobs-latest-a69552a5f5913326",
+      "title": "Tiruvallur GMC Recruitment 2026 - 4 Lab Technician & Van Driver Vacancies 3 months ago",
+      "sourceName": "TamilanJobs — Latest Updates",
+      "status": "pending_review",
+      "reason": "No candidate issuing-organisation link was extracted.",
+      "checkedAt": "2026-12-29T15:58:05Z",
+      "candidateChecks": []
+    },
+    {
+      "id": "agg-tamilanjobs-government-jobs-9fc4a1636a5cfbbe",
+      "title": "TNPSC Group 2 Recruitment 2026: 800+ Vacancies | Apply Online Today",
+      "sourceName": "TamilanJobs — Government Jobs",
+      "status": "pending_review",
+      "reason": "No candidate issuing-organisation link was extracted.",
+      "checkedAt": "2026-12-29T15:58:05Z",
+      "candidateChecks": []
+    },
+    {
+      "id": "agg-tamilanjobs-latest-90fa8d55cbaee8dd",
+      "title": "TN Health Staff Nurse Recruitment 2026 - 4724 Vacancies | Apply Online 3 months ago",
+      "sourceName": "TamilanJobs — Latest Updates",
+      "status": "pending_review",
+      "reason": "No candidate issuing-organisation link was extracted.",
+      "checkedAt": "2026-12-29T15:58:05Z",
+      "candidateChecks": []
+    },
+    {
+      "id": "agg-tamilanjobs-latest-5fcc6238ba3e5acc",
+      "title": "TMB Recruitment 2026 - Relationship Manager Multiple Vacancies 3 months ago",
+      "sourceName": "TamilanJobs — Latest Updates",
+      "status": "pending_review",
+      "reason": "No candidate issuing-organisation link was extracted.",
+      "checkedAt": "2026-12-29T15:58:05Z",
+      "candidateChecks": []
+    },
+    {
+      "id": "agg-tamilanjobs-latest-1f6034a42b44dd40",
+      "title": "Sivaganga DCPU Recruitment 2026 - 2 Office Assistant Vacancies 3 months ago",
+      "sourceName": "TamilanJobs — Latest Updates",
+      "status": "pending_review",
+      "reason": "No candidate issuing-organisation link was extracted.",
+      "checkedAt": "2026-12-29T15:58:05Z",
+      "candidateChecks": []
+    },
+    {
+      "id": "agg-tamilanjobs-latest-1e09a412d18eae14",
+      "title": "SSC CGL Recruitment 2026 - 12256 Vacancies | Apply Online Now 3 months ago",
+      "sourceName": "TamilanJobs — Latest Updates",
+      "status": "pending_review",
+      "reason": "No candidate issuing-organisation link was extracted.",
+      "checkedAt": "2026-12-29T15:58:05Z",
+      "candidateChecks": []
+    }
+  ]
+}
