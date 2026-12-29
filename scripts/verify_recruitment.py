@@ -161,7 +161,7 @@ def match_identity(item: dict, official_text: str) -> tuple[bool, list[str], str
     if group_match:
         phrase = f"{group_match.group(1)} {group_match.group(2)}"
         if phrase not in text and f"{group_match.group(1)}-{group_match.group(2)}" not in text:
-            return False, matched, f"Official notice does not confirm the identifier {phrase}."
+            return False, matched, f"Official notice does not confirm the identifier {phrase.title()}."
     if len(matched) < required:
         return False, matched, "Official document does not sufficiently match the discovered post/organisation."
     return True, matched, "Official document identity matched."
