@@ -45,9 +45,10 @@ IBPS_NOTICE_RE = re.compile(
 EXCLUDE_RE = re.compile(
     r"\b(tender|procurement|quotation|auction|sitemap|privacy policy|"
     r"fraudulent websites|iso 9001|trade mark|trademark|caution notice|"
-    r"non-genuine scores|standard operating procedure|normated standards)\b",
+    r"non-genuine scores|standard operating procedure|normated standards|hindi version)\b",
     re.IGNORECASE,
 )
+
 NOISE_TITLES = {
     "notifications", "notification", "view", "read more", "click here",
     "apply online", "home", "recruitment", "examination", "results", "result",
@@ -223,8 +224,8 @@ def row_context(anchor, source_id: str) -> tuple[str, str]:
                 return candidate or linked_title, context
             return linked_title, context
 
-    # India Post and MHA put the title and date fields in a card, while the
-    # clickable control is often only "View" or "Download".
+    # India Post, MHA and DRDO put the title and date fields in cards,
+    # while the clickable control may be only "View" or "Download".
     if source_id in {"indiapost-recruitments", "mha-vacancies", "drdo-vacancies"}:
         for node in anchor.parents:
             if getattr(node, "name", None) not in {"div", "li", "article", "section"}:
@@ -232,7 +233,7 @@ def row_context(anchor, source_id: str) -> tuple[str, str]:
             context = clean_text(node.get_text(" ", strip=True))
             if not (25 <= len(context) <= 1200):
                 continue
-            if not re.search(r"\b(Published|Publish Date|Last Date|Opening Date)\b", context, re.I):
+            if not re.search(r"\b(Published Date|Published|Publish Date|Last Date|Opening Date|Start Date|End Date)\b", context, re.I):
                 continue
 
             title = ""
@@ -243,7 +244,7 @@ def row_context(anchor, source_id: str) -> tuple[str, str]:
                     break
             if not title:
                 prefix = re.split(
-                    r"\b(?:Published|Publish Date|Last Date|Opening Date|Type/Size|View|Download)\b",
+                    r"\b(?:Published Date|Published|Publish Date|Last Date|Opening Date|Start Date|End Date|Type/Size|View|Download)\b",
                     context,
                     maxsplit=1,
                     flags=re.IGNORECASE,
