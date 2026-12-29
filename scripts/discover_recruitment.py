@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Discover links from configured official recruitment/exam notice pages.
+"""Discover official recruitment/examination notice links.
 
-This collector is intentionally a discovery tool, not an auto-publisher.
-It stores source links and surrounding context; it does not infer eligibility,
-vacancy counts, salary, or application status.
+Discovery is not verification. This collector never invents vacancy details or
+application status, never logs in, and never bypasses robots.txt or access controls.
 """
 from __future__ import annotations
 
@@ -13,7 +12,7 @@ import os
 import re
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urldefrag, urljoin, urlparse
 from urllib.robotparser import RobotFileParser
@@ -25,42 +24,65 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCES_FILE = ROOT / "data" / "recruitment-sources.json"
 OUTPUT_FILE = ROOT / "data" / "discovered-notices.json"
 USER_AGENT = "DheenasCompassBot/1.0 (+https://dheena.in; public recruitment notice discovery)"
-TIMEOUT = 25
+TIMEOUT = 12
 MAX_RESPONSE_BYTES = 8 * 1024 * 1024
 MAX_NOTICES = 1200
+REQUEST_DELAY_SECONDS = 0.6
 
 MATCH_RE = re.compile(
-    r"\b(recruitment|notification|advertisement|vacanc(?:y|ies)|direct recruitment|"
-    r"exam(?:ination)?|tntet|crp(?:[-/ ]|\b)|cen(?:[-/ ]|\b)|posts? of|"
-    r"engagement|selection|admit card|hall ticket|answer key|result|corrigendum|"
-    r"addendum|allotment|application|notice)\b",
+    r"\\b(recruitment|notification|advertisement|vacanc(?:y|ies)|direct recruitment|"
+    r"exam(?:ination)?|tntet|posts? of|engagement|selection|admit card|hall ticket|"
+    r"answer key|result|corrigendum|addendum|allotment|application|notice|"
+    r"updated vacancies|scores? of|window notification)\\b",
     re.IGNORECASE,
 )
-EXCLUDE_RE = re.compile(r"\b(tender|procurement|quotation|auction|sitemap|privacy policy)\b", re.I)
+IBPS_NOTICE_RE = re.compile(
+    r"\\b(corrigendum|updated vacancies|scores? of|provisional allotment|"
+    r"notification for common recruitment process|window notification|notice dated)\\b",
+    re.IGNORECASE,
+)
+EXCLUDE_RE = re.compile(
+    r"\\b(tender|procurement|quotation|auction|sitemap|privacy policy|"
+    r"fraudulent websites|iso 9001|trade mark|trademark|caution notice|"
+    r"non-genuine scores|standard operating procedure|normated standards)\\b",
+    re.IGNORECASE,
+)
 NOISE_TITLES = {
     "notifications", "notification", "view", "read more", "click here",
     "apply online", "home", "recruitment", "examination", "results", "result",
     "archives", "view all", "download", "more",
 }
-CORRECTION_RE = re.compile(r"\b(corrigendum|addendum|amendment|revised|revision)\b", re.I)
-RESULT_RE = re.compile(r"\b(result|merit list|selection list|provisional allotment|allotment)\b", re.I)
+CORRECTION_RE = re.compile(r"\\b(corrigendum|addendum|amendment|revised|revision)\\b", re.I)
+RESULT_RE = re.compile(
+    r"\\b(result|merit list|selection list|provisional allotment|allotment)\\b", re.I
+)
 EXAM_UPDATE_RE = re.compile(
-    r"\b(admit card|hall ticket|answer key|response sheet|exam(?:ination)? date|"
-    r"exam schedule|city intimation|skill test|document verification|certificate verification)\b",
+    r"\\b(admit card|hall ticket|answer key|response sheet|scores? of|"
+    r"exam(?:ination)? date|exam schedule|city intimation|skill test|"
+    r"document verification|certificate verification)\\b",
     re.I,
 )
 RECRUITMENT_RE = re.compile(
-    r"\b(recruitment|vacanc(?:y|ies)|direct recruitment|posts? of|engagement to|"
-    r"common recruitment process|crp[-/ ]|cen[-/ ])\b",
+    r"\\b(recruitment|vacanc(?:y|ies)|direct recruitment|posts? of|engagement to|"
+    r"common recruitment process|updated vacancies|window notification)\\b",
     re.I,
 )
-EXAM_RE = re.compile(r"\b(exam(?:ination)?|tntet|eligibility test|annual planner)\b", re.I)
+EXAM_RE = re.compile(r"\\b(exam(?:ination)?|tntet|eligibility test|annual planner)\\b", re.I)
+DATE_PREFIX_RE = re.compile(
+    r"^(?P<day>\\d{1,2})\\s+(?P<month>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
+    r"\\s+(?P<year>\\d{2,4})\\b",
+    re.IGNORECASE,
+)
+MONTHS = {name.lower(): number for number, name in enumerate(
+    ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"), 1
+)}
 
 SESSION = requests.Session()
 SESSION.headers.update({
     "User-Agent": USER_AGENT,
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
 })
+_robots_cache: dict[str, tuple[bool, str]] = {}
 
 
 def utc_now() -> str:
@@ -68,7 +90,7 @@ def utc_now() -> str:
 
 
 def clean_text(value: str) -> str:
-    return re.sub(r"\s+", " ", value or "").strip()
+    return re.sub(r"\\s+", " ", value or "").strip()
 
 
 def same_official_host(url: str, source_url: str) -> bool:
@@ -77,10 +99,7 @@ def same_official_host(url: str, source_url: str) -> bool:
     return bool(host and source_host and (host == source_host or host.endswith("." + source_host)))
 
 
-_robots_cache: dict[str, RobotFileParser | None] = {}
-
-
-def robots_allow(url: str) -> bool:
+def robots_check(url: str) -> tuple[bool, str]:
     parsed = urlparse(url)
     root = f"{parsed.scheme}://{parsed.netloc}"
     if root not in _robots_cache:
@@ -89,24 +108,21 @@ def robots_allow(url: str) -> bool:
         try:
             response = SESSION.get(robots_url, timeout=TIMEOUT)
             if response.status_code in (401, 403):
-                _robots_cache[root] = None
-                return False
-            if response.status_code == 404:
-                _robots_cache[root] = parser
+                _robots_cache[root] = (False, f"robots.txt returned HTTP {response.status_code}")
+            elif response.status_code == 404:
                 parser.parse([])
+                _robots_cache[root] = (True, "robots.txt not found (404)")
             elif response.ok:
-                parser.set_url(robots_url)
                 parser.parse(response.text.splitlines())
-                _robots_cache[root] = parser
+                _robots_cache[root] = (
+                    parser.can_fetch(USER_AGENT, url),
+                    "allowed by robots.txt" if parser.can_fetch(USER_AGENT, url) else "disallowed by robots.txt",
+                )
             else:
-                _robots_cache[root] = None
-                return False
-        except requests.RequestException:
-            # Fail closed when access rules cannot be checked.
-            _robots_cache[root] = None
-            return False
-    parser = _robots_cache[root]
-    return bool(parser and parser.can_fetch(USER_AGENT, url))
+                _robots_cache[root] = (False, f"robots.txt returned HTTP {response.status_code}")
+        except requests.RequestException as exc:
+            _robots_cache[root] = (False, f"robots.txt check failed: {type(exc).__name__}")
+    return _robots_cache[root]
 
 
 def fetch_page(url: str) -> tuple[str, str]:
@@ -129,8 +145,7 @@ def fetch_page(url: str) -> tuple[str, str]:
 
 
 def row_context(anchor) -> tuple[str, str]:
-    # Always keep the clickable anchor text as the title. Some official CMS pages
-    # place many notices in one large table cell; using that parent text mixes rows.
+    # The linked text is the notice title. Do not substitute page-wide or table-wide text.
     title = clean_text(anchor.get_text(" ", strip=True))
     row = anchor.find_parent("tr")
     if row:
@@ -161,29 +176,31 @@ def notice_date_from_title(title: str) -> str | None:
     if year < 100:
         year += 2000
     try:
-        return f"{year:04d}-{month:02d}-{day:02d}"
+        return date(year, month, day).isoformat()
     except ValueError:
         return None
 
 
 def is_relevant_notice(source_id: str, title: str) -> bool:
-    if not MATCH_RE.search(title) or EXCLUDE_RE.search(title):
+    if not title or not MATCH_RE.search(title) or EXCLUDE_RE.search(title):
         return False
+    # IBPS has a large static navigation tree on the Recent Updates page.
+    # Only retain links whose own label describes a dated recruitment/exam update.
     if source_id.startswith("ibps-"):
         return bool(IBPS_NOTICE_RE.search(title))
     return True
 
 
-def classify_notice(text: str) -> str:
-    if CORRECTION_RE.search(text):
+def classify_notice(title: str) -> str:
+    if CORRECTION_RE.search(title):
         return "Correction / addendum"
-    if RESULT_RE.search(text):
+    if RESULT_RE.search(title):
         return "Result / selection update"
-    if EXAM_UPDATE_RE.search(text):
+    if EXAM_UPDATE_RE.search(title):
         return "Exam-stage update"
-    if RECRUITMENT_RE.search(text):
+    if RECRUITMENT_RE.search(title):
         return "Recruitment notice"
-    if EXAM_RE.search(text):
+    if EXAM_RE.search(title):
         return "Examination notice"
     return "Official notice"
 
@@ -198,7 +215,6 @@ def extract_notices(html: str, source: dict, page_url: str, detected_at: str) ->
     notices: dict[str, dict] = {}
 
     for anchor in soup.select("a[href]"):
-        label = clean_text(anchor.get_text(" ", strip=True))
         raw_href = anchor.get("href", "").strip()
         if not raw_href or raw_href.startswith(("#", "javascript:", "mailto:", "tel:")):
             continue
@@ -210,8 +226,6 @@ def extract_notices(html: str, source: dict, page_url: str, detected_at: str) ->
 
         title, context = row_context(anchor)
         title = clean_text(title)
-        # The source anchor must itself name a notice. Do not classify an item
-        # from unrelated keywords elsewhere on the same page.
         if len(title) < 10 or title.lower() in NOISE_TITLES:
             continue
         if not is_relevant_notice(source["id"], title):
@@ -223,7 +237,7 @@ def extract_notices(html: str, source: dict, page_url: str, detected_at: str) ->
         notices[notice_id] = {
             "id": notice_id,
             "title": title[:240],
-            "notice_type": classify_notice(evidence),
+            "notice_type": classify_notice(title),
             "source_id": source["id"],
             "source_name": source["name"],
             "region": source.get("region", "India"),
@@ -248,7 +262,8 @@ def load_json(path: Path, fallback):
 def main() -> int:
     config = load_json(SOURCES_FILE, {"sources": []})
     previous = load_json(OUTPUT_FILE, {"version": 1, "notices": []})
-    # Clean previously stored false positives and duplicate cross-page links.
+
+    # Remove navigation false positives and duplicate links already present.
     existing = {}
     seen_urls = set()
     for item in previous.get("notices", []):
@@ -261,6 +276,7 @@ def main() -> int:
         item["notice_type"] = classify_notice(item.get("title", ""))
         item.setdefault("notice_date", notice_date_from_title(item.get("title", "")))
         existing[item["id"]] = item
+
     detected_at = utc_now()
     source_results = []
     added = 0
@@ -271,8 +287,9 @@ def main() -> int:
             continue
         url = source["url"]
         try:
-            if not robots_allow(url):
-                raise PermissionError("robots.txt denied the automated access check; source skipped")
+            allowed, robots_note = robots_check(url)
+            if not allowed:
+                raise PermissionError(robots_note)
             html, final_url = fetch_page(url)
             found = extract_notices(html, source, final_url, detected_at)
             source_added = 0
@@ -282,9 +299,11 @@ def main() -> int:
                     existing[item["id"]] = item
                     source_added += 1
                 else:
-                    # Refresh mutable source wording/context without changing first detection date.
                     changed = False
-                    for key in ("title", "notice_type", "source_context", "official_url", "source_page"):
+                    for key in (
+                        "title", "notice_type", "source_context", "official_url",
+                        "source_page", "notice_date",
+                    ):
                         if old.get(key) != item.get(key):
                             old[key] = item[key]
                             changed = True
@@ -292,14 +311,14 @@ def main() -> int:
                         old["last_changed_at"] = detected_at
             added += source_added
             source_results.append((source["name"], "OK", len(found), source_added, ""))
-        except Exception as exc:  # A single source failure must not erase other results.
+        except Exception as exc:
             failures += 1
             source_results.append((source["name"], "WARN", 0, 0, str(exc)[:220]))
-        time.sleep(1.2)
+        time.sleep(REQUEST_DELAY_SECONDS)
 
     notices = sorted(
         existing.values(),
-        key=lambda item: (item.get("detected_at", ""), item.get("title", "")),
+        key=lambda item: (item.get("notice_date") or item.get("detected_at", ""), item.get("title", "")),
         reverse=True,
     )[:MAX_NOTICES]
 
@@ -312,7 +331,7 @@ def main() -> int:
         "notices": notices,
     }
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_FILE.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    OUTPUT_FILE.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
 
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     lines = [
@@ -331,9 +350,9 @@ def main() -> int:
         lines.append(f"| {safe_name} | {status} | {found_count} | {new_count} | {safe_note} |")
     if summary_path:
         with open(summary_path, "a", encoding="utf-8") as handle:
-            handle.write("\n".join(lines) + "\n")
+            handle.write("\\n".join(lines) + "\\n")
 
-    print("\n".join(lines))
+    print("\\n".join(lines))
     if failures == len(source_results) and failures:
         print("All configured sources failed; retained the previous notice records.", file=sys.stderr)
         return 1
