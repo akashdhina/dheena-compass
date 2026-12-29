@@ -67,52 +67,6 @@ function element(tag, className, text) {
   return node;
 }
 
-function renderSourceStatus(data) {
-  const panel = $("scan-status");
-  const details = $("source-status");
-  const status = data.scan_status || "unknown";
-  const lastSuccess = data.last_successful_scan_at
-    ? dateTime(data.last_successful_scan_at)
-    : "No successful scan recorded yet";
-
-  panel.hidden = false;
-  panel.className = "scan-status " + status;
-
-  if (status === "success") {
-    panel.textContent = `Automatic scan completed. Last successful source check: ${lastSuccess}.`;
-  } else if (status === "partial") {
-    panel.textContent = `Some official and aggregator sources were unavailable. Successful sources were checked at ${lastSuccess}; see source availability details.`;
-  } else if (status === "unavailable") {
-    panel.textContent = `The latest automatic scan could not access any configured source. The previous notice feed has been retained. Last successful source check: ${lastSuccess}.`;
-  } else {
-    panel.textContent = "Source scan status is not available. Check the original recruitment websites directly.";
-  }
-
-  details.replaceChildren();
-  for (const source of (Array.isArray(data.source_status) ? data.source_status : [])) {
-    const row = element("div", "source-status-row");
-    const heading = element("div", "source-status-heading");
-    heading.append(element("b", "", source.name || source.id || "Recruitment source"));
-    const statusGroup = element("div", "source-status-tags");
-    statusGroup.append(element("span", "source-layer-badge", source.source_type === "aggregator" ? "Aggregator" : "Official"));
-    statusGroup.append(element("span", "source-status-badge " + (source.status || "warning"), source.status === "ok" ? "Scanned" : "Unavailable"));
-    heading.append(statusGroup);
-    row.append(heading);
-    row.append(element("p", "", source.note || (source.status === "ok" ? `${source.found || 0} links found` : "No source details supplied.")));
-    details.append(row);
-  }
-}
-
-
-function renderVerificationStatus(data) {
-  const node = $("verification-status");
-  if (!node || !data || !data.summary) return;
-  const summary = data.summary;
-  node.hidden = false;
-  node.textContent =
-    `Verification bot: ${summary.leads_checked || 0} candidate notices checked · ${summary.newly_verified || 0} published to the Opportunity Board · ${summary.pending_review || 0} awaiting review · ${summary.leads_without_candidates || 0} without an official link · ${summary.rejected || 0} rejected.`;
-}
-
 function renderNotices() {
   const query = $("notice-search").value.trim().toLowerCase();
   const type = $("notice-type").value;
@@ -138,7 +92,7 @@ function renderNotices() {
     return sort === "oldest" ? comparison : -comparison;
   });
 
-  $("notice-count").textContent = `Showing ${items.length} of ${state.notices.length} detected entries`;
+  $("notice-count").textContent = `Showing ${items.length} of ${state.notices.length} updates`;
   $("notice-list").replaceChildren();
   $("notice-empty").hidden = items.length > 0;
 
@@ -157,7 +111,7 @@ function renderNotices() {
     card.append(element(
       "p",
       "notice-source",
-      `${item.source_name || "Unknown source"} · ${isAggregator ? "Aggregator lead · Unverified" : "Issuing-organisation source"}${item.listing_count > 1 ? ` · ${item.listing_count} listings combined` : ""}`
+      `${item.source_name || "Source not specified"}${isAggregator ? " · Third-party listing" : " · Official source"}${item.listing_count > 1 ? ` · ${item.listing_count} related listings` : ""}`
     ));
 
     const details = [];
@@ -198,11 +152,8 @@ function renderNotices() {
 
     const bottom = element("div", "notice-card-bottom");
     const sourceDate = item.article_published_at || item.source_published_date;
-    const dateParts = [];
-    if (sourceDate) dateParts.push(`Source posted ${dateTime(sourceDate)}`);
-    else if (item.notice_date) dateParts.push(`Notice date ${dateOnly(item.notice_date)}`);
-    dateParts.push(`Detected ${dateTime(item.detected_at)}`);
-    bottom.append(element("span", "", dateParts.join(" · ")));
+    const dateLabel = sourceDate ? `Source date ${dateTime(sourceDate)}` : item.notice_date ? `Notice date ${dateOnly(item.notice_date)}` : "";
+    if (dateLabel) bottom.append(element("span", "", dateLabel));
     const link = element("a", "notice-open", "View source ↗");
     link.href = safeOfficialUrl(isAggregator ? item.source_article_url : item.official_url);
     link.target = "_blank";
@@ -227,15 +178,10 @@ async function loadNotices() {
     if (!response.ok) throw new Error(`Feed request failed with HTTP ${response.status}`);
     const data = await response.json();
     state.notices = Array.isArray(data.notices) ? data.notices : [];
-    const verificationResponse = await fetch("/data/verification-review.json", { cache: "no-store" }).catch(() => null);
-    if (verificationResponse && verificationResponse.ok) {
-      renderVerificationStatus(await verificationResponse.json());
-    }
     $("notice-loading").hidden = true;
     if (data.generated_at) {
       $("notice-updated").textContent = `Feed last changed ${dateTime(data.generated_at)}`;
     }
-    renderSourceStatus(data);
     renderNotices();
   } catch (error) {
     console.error("Unable to load notice feed:", error);
