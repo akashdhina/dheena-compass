@@ -1,0 +1,55 @@
+name: Official recruitment notice discovery
+
+on:
+  schedule:
+    - cron: "30 1 * * *" # Daily at 07:00 IST (01:30 UTC)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/discover_recruitment.py"
+      - "data/recruitment-sources.json"
+      - "tests/**"
+      - ".github/workflows/recruitment-discovery.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: recruitment-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install collector dependencies
+        run: python -m pip install --upgrade pip requests beautifulsoup4
+
+      - name: Run parser tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Scan official source pages
+        run: python scripts/discover_recruitment.py
+
+      - name: Commit new or changed discoveries
+        run: |
+          if git diff --quiet -- data/discovered-notices.json; then
+            echo "No notice-feed changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/discovered-notices.json
+          git commit -m "chore: refresh official notice discovery feed"
+          git push
