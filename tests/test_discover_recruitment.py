@@ -285,9 +285,10 @@ class DiscoveryTests(unittest.TestCase):
             html,
             "https://www.jagranjosh.com/articles/sample-recruitment",
         )
-        self.assertEqual(len(links), 1)
-        self.assertEqual(links[0]["host"], "jkssb.nic.in")
-        self.assertEqual(links[0]["verification_status"], "unverified")
+        self.assertEqual(len(links), 2)
+        pdf_link = next(item for item in links if item["url"].endswith(".pdf"))
+        self.assertEqual(pdf_link["host"], "jkssb.nic.in")
+        self.assertEqual(pdf_link["verification_status"], "unverified")
         self.assertEqual(published, "2026-12-29T10:15:00+05:30")
 
     def test_aggregator_article_can_find_known_public_sector_domains(self):
