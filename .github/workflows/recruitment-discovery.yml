@@ -45,12 +45,35 @@ jobs:
 
       - name: Commit new or changed discoveries
         run: |
-          if git diff --quiet -- data/discovered-notices.json; then
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add data/discovered-notices.json
+          if git diff --cached --quiet; then
             echo "No notice-feed changes to commit."
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/discovered-notices.json
           git commit -m "chore: refresh official notice discovery feed"
-          git push
+
+          # A human or another workflow may update main while a scan is running.
+          # Rebase before pushing; on a JSON conflict, start from the latest feed
+          # and rerun the collector so neither set of notices is silently lost.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              git reset --hard origin/main
+              python scripts/discover_recruitment.py
+              git add data/discovered-notices.json
+              if ! git diff --cached --quiet; then
+                git commit -m "chore: refresh official notice discovery feed"
+              fi
+            fi
+            if git push origin HEAD:main; then
+              echo "Notice feed pushed successfully."
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; fetching latest main and retrying."
+            sleep 3
+          done
+          echo "Could not publish the notice feed after three attempts." >&2
+          exit 1
