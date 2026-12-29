@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "policy": "Official recruitment websites are monitored directly where permitted. Job aggregators are discovery-only sources. Their entries must be checked against the issuing organisation's own notification before publication. Discovery never means an application is open.",
+  "version": 4,
+  "policy": "Official recruitment websites are monitored where permitted. Aggregators, including Tamil Nadu-focused local job sites, are discovery-only. Verify every vacancy against its issuing organisation before publication.",
   "sources": [
     {
       "id": "tnpsc-notifications",
@@ -163,6 +163,23 @@
       "url": "https://rojgarwithankit.com/sitemap/",
       "source_type": "aggregator",
       "enabled": true
+    },
+    {
+      "id": "agg-tamilanjobs-latest",
+      "name": "TamilanJobs — Latest Updates",
+      "region": "Tamil Nadu",
+      "url": "https://www.tamilanjobs.com/",
+      "source_type": "aggregator",
+      "enabled": true
+    },
+    {
+      "id": "agg-tamilanjobs-government-jobs",
+      "name": "TamilanJobs — Government Jobs",
+      "region": "Tamil Nadu",
+      "url": "https://www.tamilanjobs.com/jobs",
+      "source_type": "aggregator",
+      "enabled": true,
+      "pagination": "same-path"
     }
   ]
 }
