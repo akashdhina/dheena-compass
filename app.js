@@ -31,10 +31,18 @@ const statusOf = vacancy => {
   return "closed";
 };
 
+const statusLabel = status => ({
+  open: "Applications open",
+  upcoming: "Upcoming",
+  closed: "Applications closed",
+  unavailable: "Dates unavailable"
+}[status] || "Status unavailable");
+
 const dateFmt = value => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value || ""))) return "Date not stated";
   const date = new Date(value + "T00:00:00");
   return Number.isNaN(date.getTime())
-    ? "Date not published"
+    ? "Date not stated"
     : date.toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric" });
 };
 
@@ -53,9 +61,9 @@ function filtered() {
 
   const sort = $("sort").value;
   list.sort((a, b) => {
-    if (sort === "title") return a.title.localeCompare(b.title);
-    if (sort === "closing") return a.applicationEnd.localeCompare(b.applicationEnd);
-    return (b.publishedDate || "").localeCompare(a.publishedDate || "");
+    if (sort === "title") return String(a.title || "").localeCompare(String(b.title || ""));
+    if (sort === "closing") return String(a.applicationEnd || "").localeCompare(String(b.applicationEnd || ""));
+    return String(b.publishedDate || "").localeCompare(String(a.publishedDate || ""));
   });
   return list;
 }
@@ -72,39 +80,48 @@ function render() {
   });
 
   const list = filtered();
-  $("results-label").textContent = `Showing ${list.length} of ${vacancies.length} verified vacancy listings`;
+  $("results-label").textContent = "Showing " + list.length + " of " + vacancies.length + " verified vacancies";
   $("job-list").innerHTML = list.map(vacancy => {
     const status = statusOf(vacancy);
-    const officialUrl = safeHttpUrl(vacancy.officialNotificationUrl);
-    const applyUrl = safeHttpUrl(vacancy.applicationUrl);
-    const details = [
-      vacancy.qualification ? `Qualification: <b>${escapeHtml(vacancy.qualification)}</b>` : "",
-      vacancy.vacancyCount ? `Posts: <b>${escapeHtml(vacancy.vacancyCount)}</b>` : "",
-      vacancy.salary ? `Pay: <b>${escapeHtml(vacancy.salary)}</b>` : ""
-    ].filter(Boolean).map(value => `<span>${value}</span>`).join("");
+    const detailUrl = vacancy.id ? "/vacancy.html?id=" + encodeURIComponent(vacancy.id) : "";
+    const qualification = vacancy.qualification
+      ? '<span><small>Qualification</small><b>' + escapeHtml(vacancy.qualification) + '</b></span>'
+      : "";
+    const posts = vacancy.vacancyCount
+      ? '<span><small>Vacancies</small><b>' + escapeHtml(vacancy.vacancyCount) + '</b></span>'
+      : "";
+    const salary = vacancy.salary
+      ? '<span><small>Pay</small><b>' + escapeHtml(vacancy.salary) + '</b></span>'
+      : "";
+    const facts = [qualification, posts, salary].filter(Boolean).join("");
+    const heading = escapeHtml(vacancy.title || "Government recruitment");
+    const organisation = escapeHtml(vacancy.organisation || "Recruiting organisation not stated");
+    const sector = escapeHtml(vacancy.sector || "Government recruitment");
+    const location = escapeHtml(vacancy.location || "India");
+    const closingDate = dateFmt(vacancy.applicationEnd);
 
-    return `
-      <article class="job-card">
-        <div class="job-top">
-          <span class="job-sector">${escapeHtml(vacancy.sector || "Government recruitment")} · ${escapeHtml(vacancy.location || "India")}</span>
-          <span class="status ${status}">${status === "open" ? "Open now" : status}</span>
-        </div>
-        <h3>${escapeHtml(vacancy.title)}</h3>
-        <div class="job-org">${escapeHtml(vacancy.organisation)}</div>
-        <div class="job-details">${details}</div>
-        <div class="job-bottom">
-          <span>Closes <b>${dateFmt(vacancy.applicationEnd)}</b></span>
-          <span>${officialUrl ? `<a href="${officialUrl}" target="_blank" rel="noopener noreferrer">Official notice ↗</a>` : ""}</span>
-        </div>
-        ${applyUrl ? `<p class="job-apply"><a href="${applyUrl}" target="_blank" rel="noopener noreferrer">Apply on official portal ↗</a></p>` : ""}
-      </article>`;
+    return '<article class="job-card vacancy-card">' +
+      '<div class="job-top vacancy-card-top">' +
+        '<span class="job-sector">' + sector + ' · ' + location + '</span>' +
+        '<span class="status ' + status + '">' + statusLabel(status) + '</span>' +
+      '</div>' +
+      '<a class="vacancy-card-main" href="' + escapeHtml(detailUrl || "/") + '"' + (detailUrl ? "" : ' aria-disabled="true"') + '>' +
+        '<h3>' + heading + '</h3>' +
+        '<div class="job-org">' + organisation + '</div>' +
+        (facts ? '<div class="vacancy-facts">' + facts + '</div>' : '') +
+      '</a>' +
+      '<div class="vacancy-card-footer">' +
+        '<span class="vacancy-closing"><small>Last date to apply</small><b>' + escapeHtml(closingDate) + '</b></span>' +
+        (detailUrl ? '<a class="vacancy-details-link" href="' + escapeHtml(detailUrl) + '">View full details <span aria-hidden="true">↗</span></a>' : '<span class="vacancy-details-link muted-link">Details unavailable</span>') +
+      '</div>' +
+    '</article>';
   }).join("");
 
   const empty = $("empty");
   empty.hidden = list.length > 0;
   if (vacancies.length === 0) {
-    $("empty-title").textContent = "No verified vacancy listings have been published yet.";
-    $("empty-description").textContent = "New listings will appear here when the relevant details are available. You can also check the recruitment updates page for source notices.";
+    $("empty-title").textContent = "No verified vacancies are listed at present.";
+    $("empty-description").textContent = "Please check the recruitment updates page and the original websites of recruiting organisations for current notices.";
   } else {
     $("empty-title").textContent = "No matching opportunities.";
     $("empty-description").textContent = "Try removing a filter or changing your search.";
@@ -114,12 +131,12 @@ function render() {
 async function loadVerifiedVacancies() {
   try {
     const response = await fetch("/data/verified-vacancies.json", { cache: "no-store" });
-    if (!response.ok) throw new Error(`Vacancy feed returned HTTP ${response.status}`);
+    if (!response.ok) throw new Error("Vacancy feed returned HTTP " + response.status);
     const data = await response.json();
     vacancies = Array.isArray(data.vacancies)
       ? data.vacancies.filter(item =>
           item && item.verificationStatus === "verified"
-          && item.title && item.organisation
+          && item.id && item.title && item.organisation
           && /^\d{4}-\d{2}-\d{2}$/.test(item.applicationStart || "")
           && /^\d{4}-\d{2}-\d{2}$/.test(item.applicationEnd || "")
         )
