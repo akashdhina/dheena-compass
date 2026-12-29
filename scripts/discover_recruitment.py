@@ -655,6 +655,13 @@ def extract_tamilanjobs_pagination(html: str, page_url: str) -> list[str]:
     return [url for _, url in sorted(candidates)[:3]]
 
 
+TAMILANGUIDE_NON_JOB_ROW_RE = re.compile(
+    r"\\b(quiz|answer key|result|admit card|hall ticket|exam date|"
+    r"syllabus|scholarship|admission|merit list|cut.?off)\\b",
+    re.IGNORECASE,
+)
+
+
 def extract_tamilanguide_tables(html: str, source: dict, page_url: str, detected_at: str) -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
     notices = {}
@@ -719,6 +726,10 @@ def extract_tamilanguide_tables(html: str, source: dict, page_url: str, detected
                     article_url = candidate
                     break
             if not article_url or article_url.rstrip("/") == page_url.rstrip("/"):
+                continue
+            if TAMILANGUIDE_NON_JOB_ROW_RE.search(
+                " ".join((organisation, vacancy_count, qualification, article_url))
+            ):
                 continue
 
             context_parts = [
