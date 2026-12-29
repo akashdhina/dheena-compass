@@ -411,8 +411,49 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(item["source_type"], "aggregator")
         self.assertEqual(item["region"], "Tamil Nadu")
         self.assertEqual(item["notice_type"], "Recruitment notice")
-        self.assertEqual(item["candidate_issuing_links"], [])
+        self.assertEqual(len(item["candidate_issuing_links"]), 1)
+        self.assertEqual(item["candidate_issuing_links"][0]["host"], "coimbatore.nic.in")
         self.assertEqual(item["article_published_at"], "2026-12-29T09:30:00+05:30")
+
+
+    def test_tamilanguide_telegram_candidate_links_stay_with_their_own_job_segment(self):
+        html = """
+        <div class="tgme_widget_message">
+          <div class="tgme_widget_message_text">
+            ✅Coimbatore DHS Recruitment 2027
+            <br/>✅காலி இடங்கள்: 99
+            <br/><a href="https://tamilanguide.in/coimbatore-dhs-recruitment-2027/">Coimbatore DHS Recruitment</a>
+            <br/><a href="https://coimbatore.nic.in/">Official district website</a>
+            <br/>---
+            <br/>✅Virudhunagar DHS Recruitment 2027
+            <br/>✅Vacancies: 15
+            <br/><a href="https://tamilanguide.in/virudhunagar-dhs-recruitment-2027/">Virudhunagar DHS Recruitment</a>
+            <br/><a href="https://virudhunagar.nic.in/">Official district website</a>
+          </div>
+        </div>
+        """
+        source = {
+            "id": "agg-tamilanguide-telegram",
+            "name": "TamilanGuide — Public Telegram Jobs Alert",
+            "region": "Tamil Nadu",
+            "url": "https://t.me/s/ta453",
+            "source_type": "aggregator",
+        }
+        results = extract_tamilanguide_telegram(
+            html, source, source["url"], "2026-12-29T00:00:00Z"
+        )
+        self.assertEqual(len(results), 2)
+        coimbatore = next(x for x in results if "coimbatore" in x["source_article_url"])
+        virudhunagar = next(x for x in results if "virudhunagar" in x["source_article_url"])
+        self.assertEqual(
+            [x["host"] for x in coimbatore["candidate_issuing_links"]],
+            ["coimbatore.nic.in"],
+        )
+        self.assertEqual(
+            [x["host"] for x in virudhunagar["candidate_issuing_links"]],
+            ["virudhunagar.nic.in"],
+        )
+
 
     def test_tamilanguide_tamil_nadu_table_extracts_district_job_fields(self):
         html = """
