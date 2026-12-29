@@ -655,7 +655,112 @@ def extract_tamilanjobs_pagination(html: str, page_url: str) -> list[str]:
     return [url for _, url in sorted(candidates)[:3]]
 
 
+def extract_tamilanguide_tables(html: str, source: dict, page_url: str, detected_at: str) -> list[dict]:
+    soup = BeautifulSoup(html, "html.parser")
+    notices = {}
+
+    for table in soup.find_all("table"):
+        rows = table.find_all("tr")
+        if len(rows) < 2:
+            continue
+
+        header_index = None
+        headers = []
+        indexes = {}
+        for row_index, row in enumerate(rows):
+            candidate_headers = [
+                clean_text(cell.get_text(" ", strip=True)).lower()
+                for cell in row.find_all(["th", "td"], recursive=False)
+            ]
+            if not candidate_headers:
+                continue
+            joined = " | ".join(candidate_headers)
+            if "qualification" in joined and "last date" in joined and (
+                "post" in joined or "exam" in joined
+            ):
+                header_index = row_index
+                headers = candidate_headers
+                indexes = {
+                    "organisation": next((i for i, value in enumerate(headers) if value in {"exam", "organisation", "organization", "employer"}), 0),
+                    "vacancies": next((i for i, value in enumerate(headers) if value in {"post", "posts", "vacancy", "vacancies", "no. of posts"}), None),
+                    "qualification": next((i for i, value in enumerate(headers) if "qualification" in value), None),
+                    "last_date": next((i for i, value in enumerate(headers) if "last date" in value), None),
+                    "link": next((i for i, value in enumerate(headers) if value == "link"), None),
+                }
+                break
+        if header_index is None:
+            continue
+
+        for row in rows[header_index + 1:]:
+            cells = [
+                clean_text(cell.get_text(" ", strip=True))
+                for cell in row.find_all(["td", "th"], recursive=False)
+            ]
+            if not cells or indexes["organisation"] >= len(cells):
+                continue
+
+            organisation = cells[indexes["organisation"]]
+            if not organisation or organisation.lower() in {"exam", "post", "qualification", "last date"}:
+                continue
+
+            vacancy_count = cells[indexes["vacancies"]] if indexes["vacancies"] is not None and indexes["vacancies"] < len(cells) else ""
+            qualification = cells[indexes["qualification"]] if indexes["qualification"] is not None and indexes["qualification"] < len(cells) else ""
+            last_date_text = cells[indexes["last_date"]] if indexes["last_date"] is not None and indexes["last_date"] < len(cells) else ""
+            last_date = parse_date_value(last_date_text)
+
+            row_node = row
+            anchors = row_node.select("a[href]")
+            if not anchors:
+                continue
+            article_url = ""
+            for anchor in anchors:
+                candidate = urldefrag(urljoin(page_url, anchor.get("href", "").strip()))[0]
+                if urlparse(candidate).scheme == "https" and same_official_host(candidate, source["url"]):
+                    article_url = candidate
+                    break
+            if not article_url or article_url.rstrip("/") == page_url.rstrip("/"):
+                continue
+
+            context_parts = [
+                f"Organisation: {organisation}",
+            ]
+            if vacancy_count:
+                context_parts.append(f"Vacancies: {vacancy_count}")
+            if qualification:
+                context_parts.append(f"Qualification: {qualification}")
+            if last_date_text:
+                context_parts.append(f"Last Date: {last_date_text}")
+            context = " | ".join(context_parts)
+
+            vacancy_label = f"{vacancy_count} vacancies" if vacancy_count else "recruitment"
+            title = f"{organisation} — {vacancy_label}"
+            notice_id = stable_id(source["id"], article_url)
+            notices[notice_id] = {
+                "id": notice_id,
+                "title": title[:240],
+                "notice_type": "Recruitment notice",
+                "source_id": source["id"],
+                "source_name": source["name"],
+                "source_type": "aggregator",
+                "region": source.get("region", "Tamil Nadu"),
+                "official_url": None,
+                "source_article_url": article_url,
+                "source_page": page_url,
+                "source_context": context[:500],
+                "notice_date": None,
+                "source_last_date": last_date,
+                "aggregator_vacancy_count": vacancy_count or None,
+                "aggregator_qualification": qualification or None,
+                "detected_at": detected_at,
+                "verification_status": "unverified",
+            }
+
+    return list(notices.values())
+
+
 def extract_notices(html: str, source: dict, page_url: str, detected_at: str) -> list[dict]:
+    if source["id"] in {"agg-tamilanguide-tn-jobs", "agg-tamilanguide-latest"}:
+        return extract_tamilanguide_tables(html, source, page_url, detected_at)
     if source["id"] == "isro-current-opportunities":
         return extract_isro_table_rows(html, source, page_url, detected_at)
     if source["id"] == "indiapost-recruitments":
@@ -716,7 +821,7 @@ def extract_notices(html: str, source: dict, page_url: str, detected_at: str) ->
 
 
 AGGREGATOR_HOSTS = (
-    "jagranjosh.com", "adda247.com", "sarkarijobs.com", "freejobalert.com", "tamilanjobs.com",
+    "jagranjosh.com", "adda247.com", "sarkarijobs.com", "freejobalert.com", "tamilanjobs.com", "tamilanguide.in",
 )
 KNOWN_PUBLIC_RECRUITER_HOSTS = (
     "ibps.in", "sbi.co.in", "sbi.bank.in", "orientalinsurance.org.in",
