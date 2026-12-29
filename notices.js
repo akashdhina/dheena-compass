@@ -34,6 +34,15 @@ function safeOfficialUrl(value) {
   }
 }
 
+function safeExternalHttpsUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
 function element(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -125,6 +134,22 @@ function renderNotices() {
     if (item.source_last_date) sourceDates.push(`Source last date: ${dateOnly(item.source_last_date)}`);
     if (sourceDates.length) {
       card.append(element("p", "notice-context", sourceDates.join(" · ") + " (as displayed by the source page; verify in the original notice)"));
+    }
+    if (item.article_published_at) {
+      card.append(element("p", "notice-context", "Aggregator article date: " + item.article_published_at));
+    }
+    const candidateLinks = Array.isArray(item.candidate_issuing_links) ? item.candidate_issuing_links : [];
+    if (candidateLinks.length) {
+      const section = element("div", "candidate-link-section");
+      section.append(element("p", "candidate-link-heading", "Possible issuing-organisation links · verify before use"));
+      for (const candidate of candidateLinks.slice(0, 4)) {
+        const candidateLink = element("a", "candidate-link", candidate.label || candidate.host || "Open linked source");
+        candidateLink.href = safeExternalHttpsUrl(candidate.url);
+        candidateLink.target = "_blank";
+        candidateLink.rel = "noopener noreferrer";
+        if (candidateLink.href) section.append(candidateLink);
+      }
+      card.append(section);
     }
     const isAggregator = item.source_type === "aggregator";
     if (isAggregator) {
