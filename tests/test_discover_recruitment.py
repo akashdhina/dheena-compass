@@ -5,6 +5,7 @@ from scripts.discover_recruitment import (
     classify_notice,
     discovery_archive_state,
     infer_region,
+    merge_notice_item,
     extract_notices,
     notice_date_from_title,
     same_official_host,
@@ -507,6 +508,28 @@ class DiscoveryTests(unittest.TestCase):
             infer_region("Recruitment Notification 2027", "", "aggregator", "Tamil Nadu"),
             "Not specified",
         )
+
+    def test_optional_enrichment_fields_merge_without_keyerror_and_clear_stale_note(self):
+        old = {
+            "title": "SarkariJobs Recruitment 2027",
+            "detail_fetch_status": "warning",
+            "detail_fetch_note": "Previous timeout",
+            "candidate_issuing_links": [{"url": "https://example.gov.in/notice"}],
+        }
+        new = {
+            "title": "SarkariJobs Recruitment 2027",
+            "detail_fetch_status": "checked",
+            "candidate_issuing_links": [{"url": "https://example.gov.in/notice"}],
+        }
+        self.assertTrue(merge_notice_item(old, new))
+        self.assertEqual(old["detail_fetch_status"], "checked")
+        self.assertNotIn("detail_fetch_note", old)
+
+        # When a limited scrape omits a field, preserve the previous known value.
+        old["candidate_issuing_links"] = [{"url": "https://example.gov.in/notice"}]
+        new = {"detail_fetch_status": "not_allowed"}
+        self.assertTrue(merge_notice_item(old, new))
+        self.assertEqual(len(old["candidate_issuing_links"]), 1)
 
     def test_stale_aggregator_notices_are_archived_not_deleted(self):
         as_of = date(2026, 12, 29)
