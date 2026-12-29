@@ -55,7 +55,7 @@ function renderSourceStatus(data) {
   if (status === "success") {
     panel.textContent = `Automatic scan completed. Last successful source check: ${lastSuccess}.`;
   } else if (status === "partial") {
-    panel.textContent = `Some official sources were unavailable. Successful sources were checked at ${lastSuccess}; see source availability details.`;
+    panel.textContent = `Some official and aggregator sources were unavailable. Successful sources were checked at ${lastSuccess}; see source availability details.`;
   } else if (status === "unavailable") {
     panel.textContent = `The latest automatic scan could not access any configured source. The previous notice feed has been retained. Last successful source check: ${lastSuccess}.`;
   } else {
@@ -66,8 +66,11 @@ function renderSourceStatus(data) {
   for (const source of (Array.isArray(data.source_status) ? data.source_status : [])) {
     const row = element("div", "source-status-row");
     const heading = element("div", "source-status-heading");
-    heading.append(element("b", "", source.name || source.id || "Official source"));
-    heading.append(element("span", "source-status-badge " + (source.status || "warning"), source.status === "ok" ? "Scanned" : "Unavailable"));
+    heading.append(element("b", "", source.name || source.id || "Recruitment source"));
+    const statusGroup = element("div", "source-status-tags");
+    statusGroup.append(element("span", "source-layer-badge", source.source_type === "aggregator" ? "Aggregator" : "Official"));
+    statusGroup.append(element("span", "source-status-badge " + (source.status || "warning"), source.status === "ok" ? "Scanned" : "Unavailable"));
+    heading.append(statusGroup);
     row.append(heading);
     row.append(element("p", "", source.note || (source.status === "ok" ? `${source.found || 0} links found` : "No source details supplied.")));
     details.append(row);
