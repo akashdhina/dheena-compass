@@ -749,6 +749,12 @@ def load_json(path: Path, fallback):
 def main() -> int:
     discovered = load_json(DISCOVERED_FILE, {"notices": []})
     previous_verified = load_json(VERIFIED_FILE, {"version": 1, "vacancies": []})
+    previous_review = load_json(REVIEW_FILE, {"entries": []})
+    last_checked = {
+        entry.get("id"): entry.get("checkedAt", "")
+        for entry in previous_review.get("entries", [])
+        if entry.get("id")
+    }
     all_leads = [
         item for item in discovered.get("notices", [])
         if item.get("notice_type") == "Recruitment notice"
@@ -761,7 +767,14 @@ def main() -> int:
     # verifier attempts safe article-level link recovery before leaving it pending.
     candidate_leads = [item for item in all_leads if verification_candidates(item)]
     no_candidate_leads = [item for item in all_leads if not verification_candidates(item)]
-    all_leads.sort(key=lambda item: item.get("detected_at", ""), reverse=True)
+    # Rotate through the backlog: entries checked most recently go to the
+    # back, while never-checked and oldest-checked records get the next turn.
+    # Without this persisted ordering, the same first 30 records would be
+    # retried forever and the remaining queue would never be reached.
+    all_leads.sort(key=lambda item: (
+        last_checked.get(item.get("id"), ""),
+        item.get("detected_at", ""),
+    ))
     leads_to_check = all_leads[:MAX_LEADS_PER_RUN]
     queued_leads = all_leads[MAX_LEADS_PER_RUN:]
 
