@@ -7,6 +7,8 @@ from scripts.discover_recruitment import (
     same_official_host,
     extract_article_candidates,
     extract_rss_notices,
+    extract_tamilanguide_tables,
+    extract_tamilanjobs_pagination,
 )
 
 
@@ -356,6 +358,77 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(len(results), 1)
         self.assertIn("Madras High Court", results[0]["title"])
         self.assertEqual(results[0]["article_published_at"], "2026-12-29T09:00:00+05:30")
+
+    def test_tamilanguide_tamil_nadu_table_extracts_district_job_fields(self):
+        html = """
+        <table>
+          <tr><th>Exam</th><th>Post</th><th>Qualification</th><th>Last Date</th><th>Link</th></tr>
+          <tr>
+            <td>Coimbatore DCPU</td><td>1</td><td>12th</td><td>09.01.2027</td>
+            <td><a href="/coimbatore-dcpu-recruitment-2027/">Link</a></td>
+          </tr>
+          <tr>
+            <td>Tiruppur DHS</td><td>12</td><td>GNM / B.Sc Nursing, DMLT, B.Sc, BCA</td><td>30.12.2026</td>
+            <td><a href="/tiruppur-dhs-recruitment-2027/">Link</a></td>
+          </tr>
+        </table>
+        """
+        source = {
+            "id": "agg-tamilanguide-tn-jobs",
+            "name": "TamilanGuide — Tamil Nadu Government Jobs",
+            "region": "Tamil Nadu",
+            "url": "https://tamilanguide.in/tn-gov-jobs-2019-2020/",
+            "source_type": "aggregator",
+        }
+        results = extract_tamilanguide_tables(
+            html, source, source["url"], "2026-12-29T00:00:00Z"
+        )
+        self.assertEqual(len(results), 2)
+        coimbatore = next(item for item in results if "Coimbatore DCPU" in item["title"])
+        self.assertEqual(coimbatore["title"], "Coimbatore DCPU — 1 vacancies")
+        self.assertEqual(coimbatore["source_last_date"], "2027-01-09")
+        self.assertEqual(coimbatore["aggregator_qualification"], "12th")
+        self.assertIsNone(coimbatore["official_url"])
+        self.assertEqual(coimbatore["source_type"], "aggregator")
+        tiruppur = next(item for item in results if "Tiruppur DHS" in item["title"])
+        self.assertEqual(tiruppur["aggregator_vacancy_count"], "12")
+        self.assertEqual(tiruppur["source_last_date"], "2026-12-30")
+        self.assertIn("GNM", tiruppur["source_context"])
+
+    def test_tamilanguide_ignores_non_recruitment_and_result_tables(self):
+        html = """
+        <table>
+          <tr><th>Exam</th><th>Post Name</th><th>Status</th><th>Link</th></tr>
+          <tr><td>TNPSC Group 4</td><td>Various</td><td>Answer Key</td><td><a href="/answer-key/">Link</a></td></tr>
+        </table>
+        <table>
+          <tr><th>Exam</th><th>Post</th><th>Qualification</th><th>Last Date</th><th>Link</th></tr>
+          <tr><td>General Knowledge Quiz</td><td>1</td><td>Any</td><td>30.12.2026</td><td><a href="/quiz/">Link</a></td></tr>
+        </table>
+        """
+        source = {
+            "id": "agg-tamilanguide-latest", "name": "TamilanGuide",
+            "region": "Tamil Nadu", "url": "https://tamilanguide.in/",
+            "source_type": "aggregator",
+        }
+        results = extract_tamilanguide_tables(html, source, source["url"], "2026-12-29T00:00:00Z")
+        self.assertEqual(results, [])
+
+    def test_tamilanjobs_pagination_collects_first_three_extra_pages(self):
+        html = """
+        <a href="/jobs?page=2&sortBy=createdAt&sortOrder=desc">2</a>
+        <a href="/jobs?page=3&sortBy=createdAt&sortOrder=desc">3</a>
+        <a href="/jobs?page=4&sortBy=createdAt&sortOrder=desc">4</a>
+        <a href="/jobs?page=5&sortBy=createdAt&sortOrder=desc">5</a>
+        <a href="/jobs?page=6&sortBy=createdAt&sortOrder=desc">6</a>
+        <a href="/news?page=2">News</a>
+        <a href="https://example.com/jobs?page=2">External</a>
+        """
+        pages = extract_tamilanjobs_pagination(html, "https://www.tamilanjobs.com/jobs")
+        self.assertEqual(len(pages), 3)
+        self.assertIn("page=2", pages[0])
+        self.assertIn("page=4", pages[-1])
+        self.assertFalse(any("page=5" in page or "page=6" in page for page in pages))
 
     def test_parses_date_from_ibps_notice_title(self):
         self.assertEqual(notice_date_from_title("24 Dec 26 Corrigendum"), "2026-12-24")
