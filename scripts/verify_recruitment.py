@@ -11,10 +11,14 @@ import hashlib
 import io
 import json
 import re
+import sys
 import time
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 import requests
 from bs4 import BeautifulSoup
@@ -29,7 +33,6 @@ from scripts.discover_recruitment import (
     same_official_host,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
 DISCOVERED_FILE = ROOT / "data" / "discovered-notices.json"
 VERIFIED_FILE = ROOT / "data" / "verified-vacancies.json"
 REVIEW_FILE = ROOT / "data" / "verification-review.json"
