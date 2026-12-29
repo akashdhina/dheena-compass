@@ -225,7 +225,7 @@ def row_context(anchor, source_id: str) -> tuple[str, str]:
 
     # India Post and MHA put the title and date fields in a card, while the
     # clickable control is often only "View" or "Download".
-    if source_id in {"indiapost-recruitments", "mha-vacancies"}:
+    if source_id in {"indiapost-recruitments", "mha-vacancies", "drdo-vacancies"}:
         for node in anchor.parents:
             if getattr(node, "name", None) not in {"div", "li", "article", "section"}:
                 continue
@@ -283,10 +283,89 @@ def notice_date_from_title(title: str) -> str | None:
 
 def extract_source_dates(context: str) -> dict:
     return {
-        "source_published_date": labeled_date(context, r"Published|Publish Date|Issued Date"),
-        "source_opening_date": labeled_date(context, r"Opening Date"),
-        "source_last_date": labeled_date(context, r"Last Date(?: of Submission)?"),
+        "source_published_date": labeled_date(context, r"Published Date|Published|Publish Date|Issued Date"),
+        "source_opening_date": labeled_date(context, r"Opening Date|Start Date"),
+        "source_last_date": labeled_date(context, r"Last Date of Submission|Last Date|End Date"),
     }
+
+
+def extract_isro_table_rows(html: str, source: dict, page_url: str, detected_at: str) -> list[dict]:
+    soup = BeautifulSoup(html, "html.parser")
+    found = {}
+
+    for table in soup.find_all("table"):
+        rows = table.find_all("tr")
+        if len(rows) < 2:
+            continue
+        headers = [
+            clean_text(cell.get_text(" ", strip=True)).lower()
+            for cell in rows[0].find_all(["th", "td"], recursive=False)
+        ]
+        post_index = next((i for i, value in enumerate(headers) if value == "post"), None)
+        if post_index is None:
+            continue
+        ad_index = next((i for i, value in enumerate(headers) if "advertisement number" in value), None)
+        opening_index = next((i for i, value in enumerate(headers) if "opening date" in value), None)
+        closing_index = next((i for i, value in enumerate(headers) if "last date" in value), None)
+        location_index = next((i for i, value in enumerate(headers) if value == "location"), None)
+
+        for row in rows[1:]:
+            cells = [
+                clean_text(cell.get_text(" ", strip=True))
+                for cell in row.find_all(["td", "th"], recursive=False)
+            ]
+            if post_index >= len(cells):
+                continue
+            title = cells[post_index]
+            if len(title) < 10:
+                continue
+
+            def value_at(index):
+                return cells[index] if index is not None and index < len(cells) else ""
+
+            advertisement = value_at(ad_index)
+            location = value_at(location_index)
+            opening = parse_date_value(value_at(opening_index))
+            closing = parse_date_value(value_at(closing_index))
+            context_parts = []
+            for index, value in enumerate(cells):
+                if not value:
+                    continue
+                label = headers[index].title() if index < len(headers) else f"Column {index + 1}"
+                context_parts.append(f"{label}: {value}")
+            if location:
+                context_parts.insert(0, f"Centre: {location}")
+            context = clean_text(" | ".join(context_parts))[:900]
+
+            detail_url = page_url
+            for anchor in row.select("a[href]"):
+                candidate = urldefrag(urljoin(page_url, anchor.get("href", "").strip()))[0]
+                if urlparse(candidate).scheme in ("http", "https") and same_official_host(candidate, source["url"]):
+                    detail_url = candidate
+                    break
+
+            identity = f"{advertisement}|{title}|{location}" if advertisement else f"{title}|{location}"
+            notice_id = stable_id(source["id"], page_url + "#" + identity)
+            item = {
+                "id": notice_id,
+                "title": title[:240],
+                "notice_type": "Recruitment notice",
+                "source_id": source["id"],
+                "source_name": source["name"],
+                "region": source.get("region", "All India"),
+                "official_url": detail_url,
+                "source_page": page_url,
+                "source_context": context,
+                "notice_date": opening,
+                "source_published_date": None,
+                "source_opening_date": opening,
+                "source_last_date": closing,
+                "detected_at": detected_at,
+                "verification_status": "unverified",
+            }
+            found[notice_id] = item
+
+    return list(found.values())
 
 
 def is_relevant_notice(source_id: str, title: str) -> bool:
@@ -294,7 +373,7 @@ def is_relevant_notice(source_id: str, title: str) -> bool:
         return False
     # ISRO's official current-opportunities table is already recruitment-specific;
     # some valid research/apprentice posts do not contain generic job keywords.
-    if source_id == "isro-current-opportunities":
+    if source_id in {"isro-current-opportunities", "drdo-vacancies"}:
         return len(title) > 10
     if not MATCH_RE.search(title):
         return False
@@ -313,7 +392,7 @@ def classify_notice(title: str, source_id: str = "") -> str:
     if EXAM_UPDATE_RE.search(title):
         return "Exam-stage update"
     if RECRUITMENT_RE.search(title) or source_id in {
-        "isro-current-opportunities", "indiapost-recruitments", "mha-vacancies"
+        "isro-current-opportunities", "indiapost-recruitments", "mha-vacancies", "drdo-vacancies"
     }:
         return "Recruitment notice"
     if EXAM_RE.search(title):
@@ -327,6 +406,9 @@ def stable_id(source_id: str, url: str) -> str:
 
 
 def extract_notices(html: str, source: dict, page_url: str, detected_at: str) -> list[dict]:
+    if source["id"] == "isro-current-opportunities":
+        return extract_isro_table_rows(html, source, page_url, detected_at)
+
     soup = BeautifulSoup(html, "html.parser")
     notices: dict[str, dict] = {}
 
@@ -352,11 +434,11 @@ def extract_notices(html: str, source: dict, page_url: str, detected_at: str) ->
         source_dates = extract_source_dates(context)
         # India Post's page contains a navigation menu and a dated notice list.
         # Only retain card entries with an explicit source publication date.
-        if source["id"] == "indiapost-recruitments":
+        if source["id"] in {"indiapost-recruitments", "drdo-vacancies"}:
             if not source_dates["source_published_date"]:
                 continue
-            if re.search(r"Hindi Version", title, re.I):
-                continue
+        if re.search(r"Hindi Version", title, re.I):
+            continue
         notice_id = stable_id(source["id"], absolute)
         notice_date = notice_date_from_title(title) or source_dates["source_published_date"] or source_dates["source_opening_date"]
         notices[notice_id] = {
