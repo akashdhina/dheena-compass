@@ -19,3 +19,5 @@
 .notice-card-meta{display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap}.notice-archive-tag{font-size:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#805b3b;background:#fff2e5;padding:4px 6px;border:1px solid #efddc9}.notice-key-data{color:#39453d}.notice-card-bottom>span{line-height:1.5}
 @media(max-width:950px){.tracker-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.tracker-filters{grid-template-columns:1fr}.notice-card-meta{justify-content:flex-start}}
+
+.tracker-archive-note{font-size:10px;color:var(--muted);line-height:1.5;margin:10px 0 0}
