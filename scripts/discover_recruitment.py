@@ -230,7 +230,28 @@ def row_context(anchor, source_id: str) -> tuple[str, str]:
 
         cells = [cell for cell in raw_cells if cell]
         context = clean_text(" | ".join(cells))
-        if 0 < len(context) <= 650:
+        if source_id.startswith("agg-") and raw_cells:
+            table = row.find_parent("table")
+            header_row = None
+            if table:
+                thead = table.find("thead")
+                if thead:
+                    header_row = thead.find("tr")
+                if header_row is None:
+                    for candidate_row in table.find_all("tr"):
+                        if candidate_row.find("th"):
+                            header_row = candidate_row
+                            break
+            headers = [
+                clean_text(cell.get_text(" ", strip=True))
+                for cell in header_row.find_all(["th", "td"], recursive=False)
+            ] if header_row else []
+            if headers and len(headers) == len(raw_cells):
+                context = clean_text(" | ".join(
+                    f"{headers[index] or 'Column ' + str(index + 1)}: {cell}"
+                    for index, cell in enumerate(raw_cells) if cell
+                ))
+        if 0 < len(context) <= 900:
             if len(linked_title) < 10 or linked_title.lower() in NOISE_TITLES:
                 candidate = next((cell for cell in cells if len(cell) > 12 and MATCH_RE.search(cell)), "")
                 return candidate or linked_title, context
