@@ -6,6 +6,7 @@ from scripts.discover_recruitment import (
     discovery_archive_state,
     infer_region,
     merge_notice_item,
+    deduplicate_discovery_notices,
     extract_notices,
     notice_date_from_title,
     same_official_host,
@@ -580,6 +581,85 @@ class DiscoveryTests(unittest.TestCase):
             )[0],
             "recent",
         )
+
+
+    def test_tamil_and_english_versions_of_same_recruitment_are_combined(self):
+        notices = [
+            {
+                "id": "tg-tamil",
+                "title": "விருதுநகர் மாவட்ட சுகாதாரத்துறையில் வேலை;",
+                "notice_type": "Recruitment notice",
+                "source_type": "aggregator",
+                "source_id": "agg-tamilanguide-telegram",
+                "source_name": "TamilanGuide Telegram",
+                "region": "Tamil Nadu",
+                "source_article_url": "https://tamilanguide.in/virudhunagar-dhs-recruitment-2026/",
+                "source_last_date": "2027-01-05",
+                "aggregator_vacancy_count": "29",
+                "aggregator_qualification": "8th, 12th + Health Inspector, BDS",
+                "article_published_at": "2026-12-27T14:45:53+00:00",
+            },
+            {
+                "id": "tg-english",
+                "title": "Virudhunagar DHS Recruitment 2027",
+                "notice_type": "Recruitment notice",
+                "source_type": "aggregator",
+                "source_id": "agg-tamilanguide-telegram",
+                "source_name": "TamilanGuide Telegram",
+                "region": "Tamil Nadu",
+                "source_article_url": "https://tamilanguide.in/virudhunagar-dhs-recruitment-2027/",
+                "source_last_date": "2027-01-05",
+                "aggregator_vacancy_count": "15",
+                "aggregator_qualification": "8th Std, Diploma in Nursing Therapy",
+                "article_published_at": "2026-12-28T16:03:34+00:00",
+            },
+        ]
+        result = deduplicate_discovery_notices(notices)
+        self.assertEqual(len(result), 1)
+        combined = result[0]
+        self.assertEqual(combined["listing_count"], 2)
+        self.assertEqual(set(combined["reported_vacancy_counts"]), {"29", "15"})
+        self.assertEqual(len(combined["duplicate_listings"]), 1)
+
+    def test_deduplication_does_not_merge_different_roles_or_deadlines(self):
+        base = {
+            "notice_type": "Recruitment notice",
+            "source_type": "aggregator",
+            "source_id": "agg-tamilanguide-telegram",
+            "source_name": "TamilanGuide Telegram",
+            "region": "Tamil Nadu",
+            "source_last_date": "2027-01-05",
+        }
+        notices = [
+            {
+                **base, "id": "health-inspector",
+                "title": "DHS Virudhunagar Health Inspector Recruitment 2027",
+                "source_article_url": "https://tamilanguide.in/dhs-virudhunagar-health-inspector-recruitment-2027/",
+            },
+            {
+                **base, "id": "hospital-assistant",
+                "title": "DHS Virudhunagar Hospital Assistant Recruitment 2027",
+                "source_article_url": "https://tamilanguide.in/dhs-virudhunagar-hospital-assistant-recruitment-2027/",
+            },
+            {
+                **base, "id": "health-inspector-different-deadline",
+                "title": "DHS Virudhunagar Health Inspector Recruitment 2027",
+                "source_article_url": "https://another.example/virudhunagar-dhs-health-inspector-recruitment-2027/",
+                "source_last_date": "2027-01-12",
+            },
+        ]
+        self.assertEqual(len(deduplicate_discovery_notices(notices)), 3)
+
+    def test_tamil_tnrd_correction_notice_is_not_classified_as_recruitment(self):
+        self.assertEqual(
+            classify_notice(
+                "Tnrd Panchayat Secretary 2026",
+                "agg-tamilanguide-telegram",
+                "விண்ணப்பத்தைத் திருத்துவதற்கான காலம்",
+            ),
+            "Correction / addendum",
+        )
+
 
     def test_parses_date_from_ibps_notice_title(self):
         self.assertEqual(notice_date_from_title("24 Dec 26 Corrigendum"), "2026-12-24")
