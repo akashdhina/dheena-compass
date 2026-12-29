@@ -23,7 +23,7 @@ function safeOfficialUrl(value) {
     const url = new URL(value);
     if (url.protocol !== "https:") return "";
     const host = url.hostname.toLowerCase();
-    const allowedHosts = ["ibps.in", "tnpsc.gov.in", "trb.tn.gov.in", "upsc.gov.in", "ssc.gov.in"];
+    const allowedHosts = ["ibps.in", "tnpsc.gov.in", "trb.tn.gov.in", "upsc.gov.in", "ssc.gov.in", "isro.gov.in", "indiapost.gov.in", "mha.gov.in", "rrbchennai.gov.in"];
     return allowedHosts.some(domain => host === domain || host.endsWith("." + domain)) ? url.href : "";
   } catch {
     return "";
@@ -111,6 +111,12 @@ function renderNotices() {
       ? `Notice dated ${dateOnly(item.notice_date)} · Detected ${dateTime(item.detected_at)}`
       : `Detected ${dateTime(item.detected_at)} · Source date not extracted`;
     bottom.append(element("span", "", dateLabel));
+    const sourceDates = [];
+    if (item.source_opening_date) sourceDates.push(`Source opening date: ${dateOnly(item.source_opening_date)}`);
+    if (item.source_last_date) sourceDates.push(`Source last date: ${dateOnly(item.source_last_date)}`);
+    if (sourceDates.length) {
+      card.append(element("p", "notice-context", sourceDates.join(" · ") + " (as displayed by the source page; verify in the original notice)"));
+    }
     const link = element("a", "notice-open", "Open official notice ↗");
     link.href = safeOfficialUrl(item.official_url);
     link.target = "_blank";
