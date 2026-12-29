@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generated_at": "2026-12-29T14:33:23Z",
-  "last_attempt_at": "2026-12-29T14:38:18Z",
-  "last_successful_scan_at": "2026-12-29T14:38:18Z",
+  "generated_at": "2026-12-29T14:41:18Z",
+  "last_attempt_at": "2026-12-29T14:41:18Z",
+  "last_successful_scan_at": "2026-12-29T14:41:18Z",
   "scan_status": "partial",
   "source_status": [
     {
@@ -73,8 +73,8 @@
       "id": "indiapost-recruitments",
       "name": "Department of Posts — Recruitments",
       "status": "ok",
-      "found": 0,
-      "new": 0,
+      "found": 5,
+      "new": 5,
       "note": "Source page scanned successfully."
     },
     {
@@ -102,7 +102,7 @@
       "note": "robots.txt check failed: ConnectionError"
     }
   ],
-  "notice_count": 16,
+  "notice_count": 21,
   "notices": [
     {
       "id": "ibps-recent-updates-8109cfa7e2fb5c6f",
@@ -131,6 +131,23 @@
       "detected_at": "2026-12-29T14:15:23Z",
       "verification_status": "unverified",
       "notice_date": "2026-12-24"
+    },
+    {
+      "id": "indiapost-recruitments-60cee3a6e0a1df92",
+      "title": "Calling for State-wise Preference (SWP) from candidates selected for appointment to the post of Lower Division Clerk (LDC), Group 'C', in Postal Accounts Offices through SSC CHSLE 2025",
+      "notice_type": "Recruitment notice",
+      "source_id": "indiapost-recruitments",
+      "source_name": "Department of Posts — Recruitments",
+      "region": "India",
+      "official_url": "https://www.indiapost.gov.in/vacancies/recruitments?hl=en-US",
+      "source_page": "https://www.indiapost.gov.in/vacancies/recruitments?hl=en-US",
+      "source_context": "Title: Calling for State-wise Preference (SWP) from candidates selected for appointment to the post of Lower Division Clerk (LDC), Group 'C', in Postal Accounts Offices through SSC CHSLE 2025 English Version Published: 23-12-2026 Type/Size: 1.6 MB View",
+      "notice_date": "2026-12-23",
+      "source_published_date": "2026-12-23",
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-29T14:41:18Z",
+      "verification_status": "unverified"
     },
     {
       "id": "ibps-recent-updates-f86bdb960e878543",
@@ -201,6 +218,74 @@
       "detected_at": "2026-12-29T14:15:23Z",
       "verification_status": "unverified",
       "notice_date": "2026-11-30"
+    },
+    {
+      "id": "indiapost-recruitments-cb94e6ce497a1520",
+      "title": "Recruitment of 24 post of Staff Car (Ordinary Grade) under Direct Recruitment in Tamilnadu Circle",
+      "notice_type": "Recruitment notice",
+      "source_id": "indiapost-recruitments",
+      "source_name": "Department of Posts — Recruitments",
+      "region": "India",
+      "official_url": "https://www.indiapost.gov.in/vacancies/recruitments?hl=en-US",
+      "source_page": "https://www.indiapost.gov.in/vacancies/recruitments?hl=en-US",
+      "source_context": "Title: Recruitment of 24 post of Staff Car (Ordinary Grade) under Direct Recruitment in Tamilnadu Circle English Version Published: 29-10-2026 Type/Size: 4.1 MB View",
+      "notice_date": "2026-10-29",
+      "source_published_date": "2026-10-29",
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-29T14:41:18Z",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "indiapost-recruitments-1da8d2d91c17a7ad",
+      "title": "Notification for Filling up of 19 vacant posts of Skilled Artisan of MMS Kolkata in West Bengal Circle through Direct Recruitment",
+      "notice_type": "Recruitment notice",
+      "source_id": "indiapost-recruitments",
+      "source_name": "Department of Posts — Recruitments",
+      "region": "India",
+      "official_url": "https://www.indiapost.gov.in/vacancies/recruitments?hl=en-US",
+      "source_page": "https://www.indiapost.gov.in/vacancies/recruitments?hl=en-US",
+      "source_context": "Title: Notification for Filling up of 19 vacant posts of Skilled Artisan of MMS Kolkata in West Bengal Circle through Direct Recruitment English Version Published: 29-10-2026 Type/Size: 906.5 KB View",
+      "notice_date": "2026-10-29",
+      "source_published_date": "2026-10-29",
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-29T14:41:18Z",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "indiapost-recruitments-41a9257cfee83335",
+      "title": "Notification for Filling up of 25 vacant posts of Staff Car Driver (Ordinary Grade) in West Bengal Circle on Deputation/Absorption basis",
+      "notice_type": "Recruitment notice",
+      "source_id": "indiapost-recruitments",
+      "source_name": "Department of Posts — Recruitments",
+      "region": "India",
+      "official_url": "https://www.indiapost.gov.in/vacancies/recruitments?hl=en-US",
+      "source_page": "https://www.indiapost.gov.in/vacancies/recruitments?hl=en-US",
+      "source_context": "Title: Notification for Filling up of 25 vacant posts of Staff Car Driver (Ordinary Grade) in West Bengal Circle on Deputation/Absorption basis English Version Published: 15-10-2026 Type/Size: 2 MB View",
+      "notice_date": "2026-10-15",
+      "source_published_date": "2026-10-15",
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-29T14:41:18Z",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "indiapost-recruitments-3cc8c90fd5aae727",
+      "title": "Notification for filling up of Drivers (Ordinary Grade) through deputation /absorption basis on 01.08.2026",
+      "notice_type": "Recruitment notice",
+      "source_id": "indiapost-recruitments",
+      "source_name": "Department of Posts — Recruitments",
+      "region": "India",
+      "official_url": "https://www.indiapost.gov.in/vacancies/recruitments?hl=en-US",
+      "source_page": "https://www.indiapost.gov.in/vacancies/recruitments?hl=en-US",
+      "source_context": "Title: Notification for filling up of Drivers (Ordinary Grade) through deputation /absorption basis on 01.08.2026 English Version Published: 01-08-2026 Type/Size: 375.5 KB View",
+      "notice_date": "2026-08-01",
+      "source_published_date": "2026-08-01",
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-29T14:41:18Z",
+      "verification_status": "unverified"
     },
     {
       "id": "ibps-recent-updates-6a4c0abf19b7fdd6",
