@@ -116,8 +116,8 @@ async function loadVerifiedVacancies() {
       ? data.vacancies.filter(item =>
           item && item.verificationStatus === "verified"
           && item.title && item.organisation
-          && /^\\d{4}-\\d{2}-\\d{2}$/.test(item.applicationStart || "")
-          && /^\\d{4}-\\d{2}-\\d{2}$/.test(item.applicationEnd || "")
+          && /^\d{4}-\d{2}-\d{2}$/.test(item.applicationStart || "")
+          && /^\d{4}-\d{2}-\d{2}$/.test(item.applicationEnd || "")
         )
       : [];
   } catch (error) {
