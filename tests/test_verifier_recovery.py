@@ -62,6 +62,7 @@ class VerificationRecoveryTests(unittest.TestCase):
             with patch.object(verifier, "load_json", side_effect=[
                 {"notices": leads},
                 {"vacancies": []},
+                {"entries": []},
             ]), patch.object(verifier, "evaluate_lead", side_effect=[
                 (None, {"id": lead["id"], "status": "pending_review", "candidateChecks": []})
                 for lead in leads[:2]
