@@ -737,20 +737,18 @@ def deduplicate_discovery_notices(notices: list[dict]) -> list[dict]:
 
     for item in notices:
         identity = canonical_notice_identity(item)
-        if item.get("source_type") != "aggregator" or item.get("notice_type") != "Recruitment notice" or not identity:
+        if item.get("source_type") != "aggregator" or not identity:
             groups.append([item])
-            group_keys.append(((), "", None))
+            group_keys.append(((), "", "", None))
             continue
 
         region = item.get("region") or "Not specified"
         deadline = item.get("source_last_date")
         match_index = None
-        for index, (known_identity, known_region, known_deadline) in enumerate(group_keys):
-            if known_identity != identity:
+        for index, (known_identity, known_type, known_region, known_deadline) in enumerate(group_keys):
+            if known_identity != identity or known_type != item.get("notice_type"):
                 continue
             if not groups[index] or groups[index][0].get("source_type") != "aggregator":
-                continue
-            if groups[index][0].get("notice_type") != "Recruitment notice":
                 continue
             if known_region != region and "Not specified" not in {known_region, region}:
                 continue
@@ -761,12 +759,13 @@ def deduplicate_discovery_notices(notices: list[dict]) -> list[dict]:
 
         if match_index is None:
             groups.append([item])
-            group_keys.append((identity, region, deadline))
+            group_keys.append((identity, item.get("notice_type", ""), region, deadline))
         else:
             groups[match_index].append(item)
-            old_identity, old_region, old_deadline = group_keys[match_index]
+            old_identity, old_type, old_region, old_deadline = group_keys[match_index]
             group_keys[match_index] = (
                 old_identity,
+                old_type,
                 region if old_region == "Not specified" else old_region,
                 old_deadline or deadline,
             )
