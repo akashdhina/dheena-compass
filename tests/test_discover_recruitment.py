@@ -266,7 +266,8 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(results[0]["source_type"], "aggregator")
         self.assertEqual(results[0]["official_url"], None)
         self.assertEqual(results[0]["source_article_url"], "https://www.adda247.com/jobs/oicl-ao-recruitment")
-        self.assertIn("596", results[0]["source_context"])
+        self.assertIn("Vacancy: 596", results[0]["source_context"])
+        self.assertEqual(results[0]["source_last_date"], "2027-01-12")
 
     def test_aggregator_article_extracts_candidate_issuing_organisation_links_only(self):
         html = """
