@@ -646,6 +646,7 @@ class DiscoveryTests(unittest.TestCase):
                 "source_last_date": "2027-01-05",
                 "aggregator_vacancy_count": "29",
                 "aggregator_qualification": "8th, 12th + Health Inspector, BDS",
+                "candidate_issuing_links": [{"url": "https://virudhunagar.nic.in/notice.pdf", "host": "virudhunagar.nic.in"}],
                 "article_published_at": "2026-12-27T14:45:53+00:00",
             },
             {
@@ -660,6 +661,7 @@ class DiscoveryTests(unittest.TestCase):
                 "source_last_date": "2027-01-05",
                 "aggregator_vacancy_count": "15",
                 "aggregator_qualification": "8th Std, Diploma in Nursing Therapy",
+                "candidate_issuing_links": [{"url": "https://virudhunagar.nic.in/health/recruitment.pdf", "host": "virudhunagar.nic.in"}],
                 "article_published_at": "2026-12-28T16:03:34+00:00",
             },
         ]
@@ -669,6 +671,17 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(combined["listing_count"], 2)
         self.assertEqual(set(combined["reported_vacancy_counts"]), {"29", "15"})
         self.assertEqual(len(combined["duplicate_listings"]), 1)
+        self.assertEqual(
+            {x["url"] for x in combined["candidate_issuing_links"]},
+            {
+                "https://virudhunagar.nic.in/notice.pdf",
+                "https://virudhunagar.nic.in/health/recruitment.pdf",
+            },
+        )
+        self.assertEqual(
+            len(combined["duplicate_listings"][0]["candidate_issuing_links"]),
+            1,
+        )
 
     def test_previous_combined_listings_are_restored_before_rescanning(self):
         stored = {
@@ -690,12 +703,14 @@ class DiscoveryTests(unittest.TestCase):
                     "vacancy_count": "800",
                     "qualification": "Any Degree",
                     "last_date": "2027-01-10",
+                    "candidate_issuing_links": [{"url": "https://tnpsc.gov.in/group2.pdf", "host": "tnpsc.gov.in"}],
                 }
             ],
         }
         restored = expand_duplicate_listings(stored)
         self.assertEqual(len(restored), 2)
         self.assertEqual(restored[1]["title"], "TNPSC Group 2 Recruitment")
+        self.assertEqual(restored[1]["candidate_issuing_links"][0]["url"], "https://tnpsc.gov.in/group2.pdf")
         self.assertNotIn("duplicate_listings", restored[1])
         self.assertEqual(len(deduplicate_discovery_notices(restored)), 2)
 
