@@ -30,7 +30,7 @@ The configured sources include TNPSC, Tamil Nadu TRB, UPSC examinations/recruitm
 The current implementation has regression tests for link extraction, off-domain filtering, notice classification, IBPS navigation false positives, ISRO table rows, India Post vacancy cards, MHA vacancy cards and date extraction.
 
 ## Editorial safeguards
-**Discovery is not verification.** A notice link is not automatically an open vacancy. The collector does not infer vacancy counts, eligibility, age, salary, fees, application dates or active/closed status.
+**Discovery is not verification.** Aggregator pages are discovery leads only. Dheena's Compass stores their headline and source link, not copied article text. A notice link is not automatically an open vacancy. The collector does not infer vacancy counts, eligibility, age, salary, fees, application dates or active/closed status.
 
 Only human-verified entries belong in `data/verified-vacancies.json`. Before publication, inspect the original notification and any corrigenda; verify posts, vacancies, qualification, age, salary, application window and official application URL; then set `verificationStatus` to `verified`. Results, corrigenda and exam-stage notices must not be passed off as fresh vacancies. Expired listings should remain in the archive.
 
