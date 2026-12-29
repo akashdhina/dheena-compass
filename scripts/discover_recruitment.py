@@ -263,9 +263,11 @@ def main() -> int:
         reverse=True,
     )[:MAX_NOTICES]
 
+    previous_notices = previous.get("notices", [])
+    changed = notices != previous_notices
     output = {
         "version": 1,
-        "generated_at": detected_at,
+        "generated_at": detected_at if changed else previous.get("generated_at"),
         "notice_count": len(notices),
         "notices": notices,
     }
