@@ -36,16 +36,22 @@
           <label>Sort<select id="notice-sort"><option value="newest">Recently detected</option><option value="oldest">Oldest detected</option><option value="title">Notice title</option></select></label>
         </div>
       </div>
+      <div id="scan-status" class="scan-status" role="status" hidden></div>
       <div class="tracker-summary"><span id="notice-count">Loading official source discoveries…</span><span id="notice-updated"></span></div>
+      <details class="source-status-panel">
+        <summary>Source availability details</summary>
+        <div id="source-status" class="source-status-list"></div>
+      </details>
       <div id="notice-list" class="notice-list" aria-live="polite"></div>
       <div id="notice-empty" class="empty-state" hidden><b>No matching notices found.</b><p>Try another search or remove a filter.</p></div>
       <div id="notice-loading" class="empty-state"><b>Loading notice feed</b><p>The page is reading the latest generated discovery file.</p></div>
       <div id="notice-error" class="empty-state" hidden><b>Notice feed is not available right now.</b><p>You can still visit the official recruitment websites directly. The scanner will retry on its next run.</p></div>
     </section>
     <section class="tracker-sources">
-      <p class="eyebrow">SOURCES MONITORED IN THE FIRST RELEASE</p>
-      <h2>Official websites only.</h2>
-      <p><a href="https://www.tnpsc.gov.in/English/Notification1.aspx" target="_blank" rel="noopener">TNPSC</a> · <a href="https://www.trb.tn.gov.in/notification.php?language=LG-1&status=Active" target="_blank" rel="noopener">Tamil Nadu TRB</a> · <a href="https://www.upsc.gov.in/active-examinations/" target="_blank" rel="noopener">UPSC examinations</a> · <a href="https://www.upsc.gov.in/advertisements/" target="_blank" rel="noopener">UPSC recruitment</a> · <a href="https://ssc.gov.in/home/notice-board" target="_blank" rel="noopener">SSC</a> · <a href="https://www.ibps.in/index.php/crp-updates/" target="_blank" rel="noopener">IBPS</a></p>
+      <p class="eyebrow">OFFICIAL SOURCE DIRECTORY</p>
+      <h2>Go to the original source.</h2>
+      <p>These are official recruitment and examination websites. Automated access is not available on every portal; where a site blocks or times out the collector, use its original notice page directly. A source link is not a confirmation that applications are open.</p>
+      <p><a href="https://www.tnpsc.gov.in/English/Notification1.aspx" target="_blank" rel="noopener">TNPSC notifications</a> · <a href="https://www.trb.tn.gov.in/notification.php?language=LG-1&status=Active" target="_blank" rel="noopener">Tamil Nadu TRB</a> · <a href="https://www.upsc.gov.in/active-examinations/" target="_blank" rel="noopener">UPSC examinations</a> · <a href="https://www.upsc.gov.in/advertisements/" target="_blank" rel="noopener">UPSC recruitment</a> · <a href="https://ssc.gov.in/home/notice-board" target="_blank" rel="noopener">SSC notices</a> · <a href="https://www.ibps.in/index.php/crp-updates/" target="_blank" rel="noopener">IBPS updates</a></p>
     </section>
   </main>
   <footer><a class="footer-brand" href="/">DHEENA’S COMPASS</a><span>Information That Moves You Forward.</span><span>© <span id="year"></span> Dheena’s Compass</span><a href="/editorial-policy.html">Editorial & verification policy</a></footer>
