@@ -4,6 +4,7 @@ from scripts.discover_recruitment import (
     classify_notice,
     extract_notices,
     notice_date_from_title,
+    same_official_host,
 )
 
 
@@ -118,6 +119,23 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(results[0]["notice_type"], "Recruitment notice")
         self.assertEqual(results[0]["notice_date"], "2026-12-10")
         self.assertEqual(results[0]["source_last_date"], "2027-02-10")
+
+    def test_same_official_organisation_subdomains_are_allowed(self):
+        self.assertTrue(same_official_host("https://apps.isro.gov.in/careers/notice.pdf", "https://www.isro.gov.in/ViewAllOpportunities.html"))
+        self.assertTrue(same_official_host("https://isro.gov.in/careers/notice.pdf", "https://www.isro.gov.in/ViewAllOpportunities.html"))
+        self.assertFalse(same_official_host("https://fake-isro.gov.in/notice.pdf", "https://www.isro.gov.in/ViewAllOpportunities.html"))
+
+    def test_india_post_navigation_links_are_not_recruitment_notices(self):
+        html = """
+        <nav><a href="/vacancies">Vacancies</a><a href="/documents/recruitmentrules">Recruitment Rules</a>
+        <a href="/vacancies/online-gds">Online GDS Recruitment</a></nav>
+        <div><a href="/documents/audit.pdf">Application Security Audit Report (PDF)</a></div>
+        """
+        source = {
+            "id": "indiapost-recruitments", "name": "India Post", "region": "India",
+            "url": "https://www.indiapost.gov.in/vacancies/recruitments",
+        }
+        self.assertEqual(extract_notices(html, source, source["url"], "2026-12-29T00:00:00Z"), [])
 
     def test_parses_date_from_ibps_notice_title(self):
         self.assertEqual(notice_date_from_title("24 Dec 26 Corrigendum"), "2026-12-24")
