@@ -10,6 +10,7 @@ on:
       - "scripts/discover_recruitment.py"
       - "data/recruitment-sources.json"
       - "tests/**"
+      - "requirements.txt"
       - ".github/workflows/recruitment-discovery.yml"
 
 permissions:
