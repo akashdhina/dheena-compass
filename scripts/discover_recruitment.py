@@ -41,10 +41,10 @@ MATCH_RE = re.compile(
     re.IGNORECASE,
 )
 AGGREGATOR_HEADLINE_RE = re.compile(
-    r"\\b(recruitment|vacanc(?:y|ies)|notification|government jobs?|govt jobs?|"
+    r"\b(recruitment|vacanc(?:y|ies)|notification|government jobs?|govt jobs?|"
     r"admit card|hall ticket|answer key|result|exam date|exam calendar|"
     r"merit list|selection list|cut.?off|score card|response sheet|"
-    r"document verification|interview|syllabus)\\b",
+    r"document verification|interview|syllabus)\b",
     re.IGNORECASE,
 )
 IBPS_NOTICE_RE = re.compile(
