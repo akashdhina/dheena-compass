@@ -823,6 +823,47 @@ def deduplicate_discovery_notices(notices: list[dict]) -> list[dict]:
     return output
 
 
+
+def expand_duplicate_listings(stored: dict) -> list[dict]:
+    """Restore previously combined variants before each scan/re-deduplication."""
+    primary = dict(stored)
+    variants = primary.pop("duplicate_listings", [])
+    primary.pop("listing_count", None)
+    for key in ("reported_vacancy_counts", "reported_qualifications", "reported_last_dates"):
+        primary.pop(key, None)
+    records = [primary]
+
+    for variant in variants if isinstance(variants, list) else []:
+        article_url = variant.get("source_article_url")
+        source_id = variant.get("source_id")
+        title = variant.get("title")
+        if not article_url or not source_id or not title:
+            continue
+        restored = dict(primary)
+        restored.update({
+            "id": stable_id(source_id, article_url),
+            "title": title,
+            "source_id": source_id,
+            "source_name": variant.get("source_name") or primary.get("source_name"),
+            "source_type": "aggregator",
+            "notice_type": primary.get("notice_type") or "Recruitment notice",
+            "region": primary.get("region") or "Not specified",
+            "official_url": None,
+            "source_article_url": article_url,
+            "source_context": "",
+            "notice_date": None,
+            "source_last_date": variant.get("last_date"),
+            "aggregator_vacancy_count": variant.get("vacancy_count"),
+            "aggregator_qualification": variant.get("qualification"),
+            "article_published_at": variant.get("article_published_at"),
+            "candidate_issuing_links": [],
+            "verification_status": "unverified",
+        })
+        records.append(restored)
+
+    return records
+
+
 def stable_id(source_id: str, url: str) -> str:
     digest = hashlib.sha256(f"{source_id}|{url}".encode("utf-8")).hexdigest()[:16]
     return f"{source_id}-{digest}"
@@ -1379,7 +1420,7 @@ def main() -> int:
     detected_at = utc_now()
     as_of = datetime.now(ZoneInfo("Asia/Kolkata")).date()
     existing = {}
-    for item in previous.get("notices", []):
+    for item in (restored for stored in previous.get("notices", []) for restored in expand_duplicate_listings(stored)):
         if not item.get("id") or not is_relevant_notice(item.get("source_id", ""), item.get("title", "")):
             continue
         if item.get("source_id") == "indiapost-recruitments" and not item.get("source_published_date"):
