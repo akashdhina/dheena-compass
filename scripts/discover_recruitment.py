@@ -590,6 +590,8 @@ def infer_region(
 ) -> str:
     """Infer region from the notice itself, never from an aggregator's feed scope."""
     if source_type != "aggregator":
+        if fallback_region == "India":
+            return "All India"
         return fallback_region or "Not specified"
 
     text = " ".join((title or "", context or "", source_url or ""))
