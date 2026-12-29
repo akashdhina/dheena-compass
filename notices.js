@@ -25,7 +25,7 @@ function dateOnly(value) {
 function isArchived(item) {
   if (item.discovery_status) return item.discovery_status === "archive";
   if (item.source_type !== "aggregator") return false;
-  const currentYear = new Date().getFullYear();
+  const currentYear = Number(new Intl.DateTimeFormat("en", { timeZone: "Asia/Kolkata", year: "numeric" }).format(new Date()));
   const years = (item.title || "").match(/\b20\d{2}\b/g) || [];
   if (years.some(year => Number(year) < currentYear)) return true;
   const todayInIndia = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
@@ -147,13 +147,19 @@ function renderNotices() {
     card.append(element(
       "p",
       "notice-source",
-      `${item.source_name || "Unknown source"} · ${isAggregator ? "Aggregator lead · Unverified" : "Issuing-organisation source"}`
+      `${item.source_name || "Unknown source"} · ${isAggregator ? "Aggregator lead · Unverified" : "Issuing-organisation source"}${item.listing_count > 1 ? ` · ${item.listing_count} listings combined` : ""}`
     ));
 
     const details = [];
     if (isAggregator) {
-      if (item.aggregator_vacancy_count) details.push(`${item.aggregator_vacancy_count} vacancies`);
-      if (item.aggregator_qualification) {
+      if (Array.isArray(item.reported_vacancy_counts) && item.reported_vacancy_counts.length > 1) {
+        details.push(`Vacancies reported: ${item.reported_vacancy_counts.join(" / ")}`);
+      } else if (item.aggregator_vacancy_count) {
+        details.push(`${item.aggregator_vacancy_count} vacancies`);
+      }
+      if (Array.isArray(item.reported_qualifications) && item.reported_qualifications.length > 1) {
+        details.push("Qualifications vary by listing");
+      } else if (item.aggregator_qualification) {
         const qualification = String(item.aggregator_qualification).replace(/[,;|\s]+$/, "");
         if (qualification) details.push(qualification);
       }
@@ -166,6 +172,19 @@ function renderNotices() {
       }
     }
     if (details.length) card.append(element("p", "notice-context notice-key-data", details.join(" · ")));
+
+    if (Array.isArray(item.duplicate_listings) && item.duplicate_listings.length) {
+      const alternates = element("div", "notice-duplicate-sources");
+      alternates.append(element("span", "notice-duplicate-label", "Other language/source listings:"));
+      for (const variant of item.duplicate_listings.slice(0, 3)) {
+        const variantLink = element("a", "", variant.source_name || "Alternate listing");
+        variantLink.href = safeOfficialUrl(variant.source_article_url);
+        variantLink.target = "_blank";
+        variantLink.rel = "noopener noreferrer";
+        if (variantLink.href) alternates.append(variantLink);
+      }
+      card.append(alternates);
+    }
 
     const bottom = element("div", "notice-card-bottom");
     const sourceDate = item.article_published_at || item.source_published_date;
