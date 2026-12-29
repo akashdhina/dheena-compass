@@ -26,7 +26,8 @@ function safeOfficialUrl(value) {
     const allowedHosts = [
       "ibps.in", "tnpsc.gov.in", "trb.tn.gov.in", "upsc.gov.in", "ssc.gov.in",
       "isro.gov.in", "indiapost.gov.in", "mha.gov.in", "rrbchennai.gov.in", "drdo.gov.in",
-      "jagranjosh.com", "adda247.com", "sarkarijobs.com", "freejobalert.com"
+      "jagranjosh.com", "adda247.com", "sarkarijobs.com", "freejobalert.com",
+      "sarkariresult.com", "jobrojgar.com", "rojgarwithankit.com"
     ];
     return allowedHosts.some(domain => host === domain || host.endsWith("." + domain)) ? url.href : "";
   } catch {
