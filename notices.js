@@ -27,7 +27,8 @@ function safeOfficialUrl(value) {
       "ibps.in", "tnpsc.gov.in", "trb.tn.gov.in", "upsc.gov.in", "ssc.gov.in",
       "isro.gov.in", "indiapost.gov.in", "mha.gov.in", "rrbchennai.gov.in", "drdo.gov.in",
       "jagranjosh.com", "adda247.com", "sarkarijobs.com", "freejobalert.com",
-      "sarkariresult.com", "jobrojgar.com", "rojgarwithankit.com"
+      "sarkariresult.com", "jobrojgar.com", "rojgarwithankit.com",
+      "tamilanjobs.com", "tamilanguide.in"
     ];
     return allowedHosts.some(domain => host === domain || host.endsWith("." + domain)) ? url.href : "";
   } catch {
@@ -135,6 +136,12 @@ function renderNotices() {
     if (item.source_last_date) sourceDates.push(`Source last date: ${dateOnly(item.source_last_date)}`);
     if (sourceDates.length) {
       card.append(element("p", "notice-context", sourceDates.join(" · ") + " (as displayed by the source page; verify in the original notice)"));
+    }
+    if (item.aggregator_vacancy_count || item.aggregator_qualification) {
+      const details = [];
+      if (item.aggregator_vacancy_count) details.push("Aggregator-listed vacancies: " + item.aggregator_vacancy_count);
+      if (item.aggregator_qualification) details.push("Aggregator-listed qualification: " + item.aggregator_qualification);
+      card.append(element("p", "notice-context", details.join(" · ") + " (unverified)"));
     }
     if (item.article_published_at) {
       card.append(element("p", "notice-context", "Aggregator article date: " + item.article_published_at));
