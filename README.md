@@ -10,7 +10,9 @@ An English-first information portal for government recruitment, official notices
 - `editorial-policy.html` — editorial and verification policy
 - `data/recruitment-sources.json` — configured official source pages
 - `data/discovered-notices.json` — source links discovered by automation
-- `data/verified-vacancies.json` — manually verified vacancies eligible for the main job board
+- `scripts/verify_recruitment.py` — automated checks against original issuing-organisation notifications
+- `data/verified-vacancies.json` — only vacancies that pass the official-notice verification threshold
+- `data/verification-review.json` — leads that were blocked, ambiguous or missing required official evidence
 
 ## Multi-source recruitment discovery
 
@@ -35,13 +37,15 @@ The scanner checks `robots.txt` before reading any source page or aggregator art
 4. Follows a small number of newest aggregator articles to record possible issuing-organisation links.
 5. Deduplicates repeated links from the same source and records source availability.
 6. Keeps aggregator-discovered notices separate from the verified vacancy database.
+7. Runs a second verification pass against candidate issuing-organisation notices and searchable PDFs.
+8. Publishes to the home board only when the original notice matches the lead and independently exposes both application dates and qualification evidence; ambiguous records stay in a review queue.
 
 The collector stores headlines, dates and URLs only. It does **not** copy the body of an aggregator article onto Dheena's Compass.
 
 ## Editorial safeguards
 **Discovery is not verification.** Aggregator pages are discovery leads only. Dheena's Compass stores their headline and source link, not copied article text. A notice link is not automatically an open vacancy. The collector does not infer vacancy counts, eligibility, age, salary, fees, application dates or active/closed status.
 
-Only human-verified entries belong in `data/verified-vacancies.json`. Before publication, inspect the original notification and any corrigenda; verify posts, vacancies, qualification, age, salary, application window and official application URL; then set `verificationStatus` to `verified`. Results, corrigenda and exam-stage notices must not be passed off as fresh vacancies. Expired listings should remain in the archive.
+Only records that pass the automated verification threshold belong in `data/verified-vacancies.json`. The bot must read a robots-permitted, trusted issuing-organisation notice (HTML or text-readable PDF), match it to the discovered organisation/post, and corroborate qualification plus both application dates from that official document. A trusted domain or a link label alone is never sufficient. Image-only PDFs, unclear dates, ambiguous identity, missing qualification and inaccessible sources remain in `data/verification-review.json`; they are not published automatically. Vacancy counts are published only when found in the official document. The discovery article is never treated as proof. Results, corrigenda and exam-stage notices never enter the vacancy board. Expired verified listings remain visible as closed records.
 
 ## Run locally
 ```bash
