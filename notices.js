@@ -110,7 +110,7 @@ function renderVerificationStatus(data) {
   const summary = data.summary;
   node.hidden = false;
   node.textContent =
-    `Verification bot: ${summary.leads_checked || 0} leads checked · ${summary.newly_verified || 0} published to the Opportunity Board · ${summary.pending_review || 0} awaiting review · ${summary.rejected || 0} rejected.`;
+    `Verification bot: ${summary.leads_checked || 0} candidate notices checked · ${summary.newly_verified || 0} published to the Opportunity Board · ${summary.pending_review || 0} awaiting review · ${summary.leads_without_candidates || 0} without an official link · ${summary.rejected || 0} rejected.`;
 }
 
 function renderNotices() {
