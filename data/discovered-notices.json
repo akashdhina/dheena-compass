@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generated_at": "2026-12-29T16:01:14Z",
-  "last_attempt_at": "2026-12-29T16:01:14Z",
-  "last_successful_scan_at": "2026-12-29T16:01:14Z",
+  "generated_at": "2026-12-29T16:07:40Z",
+  "last_attempt_at": "2026-12-29T16:07:40Z",
+  "last_successful_scan_at": "2026-12-29T16:07:40Z",
   "scan_status": "partial",
   "source_status": [
     {
@@ -63,10 +63,10 @@
       "id": "ibps-recent-updates",
       "name": "Institute of Banking Personnel Selection — Recent Updates",
       "source_type": "official",
-      "status": "ok",
-      "found": 16,
+      "status": "warning",
+      "found": 0,
       "new": 0,
-      "note": "Source page scanned successfully."
+      "note": "robots.txt check failed: SSLError"
     },
     {
       "id": "isro-current-opportunities",
@@ -81,10 +81,10 @@
       "id": "indiapost-recruitments",
       "name": "Department of Posts — Recruitments",
       "source_type": "official",
-      "status": "ok",
-      "found": 5,
+      "status": "warning",
+      "found": 0,
       "new": 0,
-      "note": "Source page scanned successfully."
+      "note": "robots.txt check failed: ReadTimeout"
     },
     {
       "id": "mha-vacancies",
@@ -137,8 +137,8 @@
       "source_type": "aggregator",
       "status": "ok",
       "found": 40,
-      "new": 11,
-      "note": "Source page scanned successfully. Checked 3 article pages for candidate issuing-organisation links."
+      "new": 0,
+      "note": "Source page scanned successfully. Checked 1 article pages for candidate issuing-organisation links. 2 article detail fetches had warnings."
     },
     {
       "id": "agg-sarkarijobs-tamil-nadu",
@@ -271,7 +271,7 @@
       "aggregator_qualification": "10th, 12th, GNM, Diploma in Paramedical Course, Diploma in Engg, B.Sc",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T16:01:14Z",
+      "detected_at": "2026-12-29T16:07:40Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -293,7 +293,7 @@
       "aggregator_qualification": "Any Degree, B.E/B.Tech, Bachelor Degree in Agriculture/Horticulture, BBA / BMS, MBA/PGDM, Post Graduate degree in Agriculture/Agriculture/Horticulture, CA/ CS/CMA/ICWA, ICAI, Ph.D,",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T16:01:14Z",
+      "detected_at": "2026-12-29T16:07:40Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -315,7 +315,7 @@
       "aggregator_qualification": "ANM, DGNM/B.Sc Nursing, B.Sc, 10th/12th + One Year Nursing Assistant/Multipurpose Hospital Worker Certificate Course, B.Sc MLT, BPT/MPT, B.Sc degree in Emergency Care Technology/Emergency Medicine Technology/Accident & Emergency Care Technology/Critical Care Technology, B.Sc in Radiology & Imaging Science Technology/B.Sc in Medical Radiology & Imaging Technology/B.Sc in Radiology & Imaging Technology/B.S c in Medical Technology (Radio D iagnosis & Imaging)/B.Sc in Medical Technology (Radiology & Imaging)/Bachelor of Medical Radiology & Imaging Technology/B.Sc in Radiography/B.Sc in Medical Technology in Radiography, B.Sc Degree in Dialysis Technology/Renal Dialysis Technology/Dialysis Therapy/B.Voc (Renal Dialysis Technology",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T16:01:14Z",
+      "detected_at": "2026-12-29T16:07:40Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -337,7 +337,7 @@
       "aggregator_qualification": "8th, 12th, DGNM/B.Sc Nursing, Diploma in Nursing Therapy, Any Degree, MBBS, BNYS, B.Com, B.A, BCS, MD (Siddha) PG",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:45:53+00:00",
-      "detected_at": "2026-12-29T16:01:14Z",
+      "detected_at": "2026-12-29T16:07:40Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -359,7 +359,7 @@
       "aggregator_qualification": "B.E/B.Tech, M.Tech",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:45:53+00:00",
-      "detected_at": "2026-12-29T16:01:14Z",
+      "detected_at": "2026-12-29T16:07:40Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -381,7 +381,7 @@
       "aggregator_qualification": "B.E/B.Tech , B.Sc, B.F.Sc., MSW, MBA, MA, M.Sc",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:45:53+00:00",
-      "detected_at": "2026-12-29T16:01:14Z",
+      "detected_at": "2026-12-29T16:07:40Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -403,7 +403,7 @@
       "aggregator_qualification": "12th, D.Pharm/B.Pharm, DMLT/B.Sc MLT, Diploma, B.Sc, B.E/B.Tech, BCA, M.D. / D.N.B., M.S./D.N.B., M.Ch. /D.N.B.",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T06:55:18+00:00",
-      "detected_at": "2026-12-29T16:01:14Z",
+      "detected_at": "2026-12-29T16:07:40Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -425,7 +425,7 @@
       "aggregator_qualification": "10th, ITI, Diploma, Any Degree, B.E//B.Tech, M.Sc, MCA M.E/M.Tech, Ph.D",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T16:01:14Z",
+      "detected_at": "2026-12-29T16:07:40Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -447,7 +447,7 @@
       "aggregator_qualification": "12th, ITI, Diploma, B.Sc, Any Degree, GNM/BSc. (Nursing)",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T02:26:50+00:00",
-      "detected_at": "2026-12-29T16:01:14Z",
+      "detected_at": "2026-12-29T16:07:40Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -469,7 +469,7 @@
       "aggregator_qualification": "Any Degree, B.E/B.Tech, Master’s Degree, CA/CFA/CS (Freshers)",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T16:01:14Z",
+      "detected_at": "2026-12-29T16:07:40Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -491,7 +491,7 @@
       "aggregator_qualification": "Diploma in Engineering",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T16:01:14Z",
+      "detected_at": "2026-12-29T16:07:40Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -513,7 +513,7 @@
       "aggregator_qualification": "10th, ITI",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-28T16:03:34+00:00",
-      "detected_at": "2026-12-29T16:01:14Z",
+      "detected_at": "2026-12-29T16:07:40Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -535,7 +535,7 @@
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-28T08:51:58+00:00",
-      "detected_at": "2026-12-29T16:01:14Z",
+      "detected_at": "2026-12-29T16:07:40Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -557,7 +557,7 @@
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-28T09:40:23+00:00",
-      "detected_at": "2026-12-29T16:01:14Z",
+      "detected_at": "2026-12-29T16:07:40Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -579,7 +579,7 @@
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T13:47:26+00:00",
-      "detected_at": "2026-12-29T16:01:14Z",
+      "detected_at": "2026-12-29T16:07:40Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -601,7 +601,7 @@
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T13:58:25+00:00",
-      "detected_at": "2026-12-29T16:01:14Z",
+      "detected_at": "2026-12-29T16:07:40Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -903,12 +903,12 @@
         }
       ],
       "article_published_at": "2026-10-07T06:21:24.875Z",
-      "detail_checked_at": "2026-12-29T16:01:14Z",
+      "detail_checked_at": "2026-12-29T16:07:40Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
       "aggregator_vacancy_count": null,
       "aggregator_qualification": null,
-      "last_changed_at": "2026-12-29T16:01:14Z",
+      "last_changed_at": "2026-12-29T16:07:40Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -968,7 +968,7 @@
       "discovery_status": "recent",
       "aggregator_vacancy_count": null,
       "aggregator_qualification": null,
-      "last_changed_at": "2026-12-29T16:01:14Z"
+      "last_changed_at": "2026-12-29T16:07:40Z"
     },
     {
       "id": "agg-tamilanjobs-latest-90fa8d55cbaee8dd",
@@ -1563,10 +1563,10 @@
         }
       ],
       "article_published_at": "2026-10-05T04:52:19.805Z",
-      "detail_checked_at": "2026-12-29T16:01:14Z",
+      "detail_checked_at": "2026-12-29T16:07:40Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T16:01:14Z",
+      "last_changed_at": "2026-12-29T16:07:40Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -1672,10 +1672,10 @@
         }
       ],
       "article_published_at": "2026-10-08T05:55:19.231Z",
-      "detail_checked_at": "2026-12-29T16:01:14Z",
+      "detail_checked_at": "2026-12-29T16:07:40Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T16:01:14Z",
+      "last_changed_at": "2026-12-29T16:07:40Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -1730,10 +1730,10 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": "2026-10-05T05:07:35.693Z",
-      "detail_checked_at": "2026-12-29T16:01:14Z",
+      "detail_checked_at": "2026-12-29T16:07:40Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T16:01:14Z",
+      "last_changed_at": "2026-12-29T16:07:40Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -1779,10 +1779,10 @@
           "verification_status": "unverified"
         }
       ],
-      "detail_checked_at": "2026-12-29T16:01:14Z",
+      "detail_checked_at": "2026-12-29T16:07:40Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T16:01:14Z"
+      "last_changed_at": "2026-12-29T16:07:40Z"
     },
     {
       "id": "agg-freejobalert-home-913bdd24329cbcb1",
@@ -1868,10 +1868,10 @@
           "verification_status": "unverified"
         }
       ],
-      "detail_checked_at": "2026-12-29T16:01:14Z",
+      "detail_checked_at": "2026-12-29T16:07:40Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T16:01:14Z"
+      "last_changed_at": "2026-12-29T16:07:40Z"
     },
     {
       "id": "agg-freejobalert-home-82a7594fdfa59bd4",
@@ -1948,10 +1948,10 @@
         }
       ],
       "article_published_at": "2026-07-22T04:48:05.309Z",
-      "detail_checked_at": "2026-12-29T16:01:14Z",
+      "detail_checked_at": "2026-12-29T16:07:40Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T16:01:14Z",
+      "last_changed_at": "2026-12-29T16:07:40Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -1997,10 +1997,10 @@
           "verification_status": "unverified"
         }
       ],
-      "detail_checked_at": "2026-12-29T16:01:14Z",
+      "detail_checked_at": "2026-12-29T16:07:40Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T16:01:14Z"
+      "last_changed_at": "2026-12-29T16:07:40Z"
     },
     {
       "id": "agg-sarkarijobs-tamil-nadu-3e209268f516ba1b",
@@ -2514,14 +2514,15 @@
       "official_url": null,
       "source_article_url": "https://www.jagranjosh.com/articles/wb-psc-clerkship-answer-key-2026-at-pscwbgovin-download-response-sheet-pdf-link-1800021202-1",
       "source_page": "https://www.jagranjosh.com/government-jobs",
-      "source_context": "WB PSC Clerkship Answer Key 2026 OUT at psc.wb.gov.in: Download Response Sheet PDF Link Active Sarkari Result 3 hours ago",
+      "source_context": "WB PSC Clerkship Answer Key 2026 OUT at psc.wb.gov.in: Download Response Sheet PDF Link Active Sarkari Result 4 hours ago",
       "notice_date": null,
       "source_published_date": null,
       "source_opening_date": null,
       "source_last_date": null,
       "detected_at": "2026-12-29T15:05:06Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "last_changed_at": "2026-12-29T16:07:40Z"
     },
     {
       "id": "agg-freejobalert-home-6a9d8a23064e77f4",
@@ -2896,9 +2897,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-29T16:01:14Z",
+      "detail_checked_at": "2026-12-29T16:07:40Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T16:01:14Z",
+      "last_changed_at": "2026-12-29T16:07:40Z",
       "discovery_status": "recent"
     },
     {
@@ -2941,9 +2942,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-29T16:01:14Z",
+      "detail_checked_at": "2026-12-29T16:07:40Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T16:01:14Z",
+      "last_changed_at": "2026-12-29T16:07:40Z",
       "discovery_status": "recent"
     },
     {
@@ -5523,9 +5524,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-22T09:29:12+05:30",
-      "detail_checked_at": "2026-12-29T16:01:14Z",
+      "detail_checked_at": "2026-12-29T16:07:40Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T16:01:14Z",
+      "last_changed_at": "2026-12-29T16:07:40Z",
       "discovery_status": "recent"
     },
     {
@@ -5705,14 +5706,15 @@
       "official_url": null,
       "source_article_url": "https://www.jagranjosh.com/articles/bsaeu-result-2026-out-at-bsaeu-in-direct-link-to-download-bed-and-med-marksheet-1800021297-1",
       "source_page": "https://www.jagranjosh.com/government-jobs",
-      "source_context": "BSAEU Result 2026 OUT at bsaeu.in; Direct Link to Download BEd and MEd Marksheet PDF Sarkari Result 2 hours ago",
+      "source_context": "BSAEU Result 2026 OUT at bsaeu.in; Direct Link to Download BEd and MEd Marksheet PDF Sarkari Result 3 hours ago",
       "notice_date": null,
       "source_published_date": null,
       "source_opening_date": null,
       "source_last_date": null,
       "detected_at": "2026-12-29T15:05:06Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "last_changed_at": "2026-12-29T16:07:40Z"
     },
     {
       "id": "agg-sarkarijobs-all-india-589fd7c0dc2c2d8e",
@@ -5808,11 +5810,12 @@
       "source_last_date": null,
       "detected_at": "2026-12-29T15:05:06Z",
       "verification_status": "unverified",
-      "detail_fetch_status": "checked",
+      "detail_fetch_status": "warning",
       "discovery_status": "recent",
       "candidate_issuing_links": [],
       "detail_checked_at": "2026-12-29T16:01:14Z",
-      "last_changed_at": "2026-12-29T16:01:14Z"
+      "last_changed_at": "2026-12-29T16:07:40Z",
+      "detail_fetch_note": "406 Client Error: Not Acceptable for url: https://www.sarkarijobs.com/news/answer-key/"
     },
     {
       "id": "agg-jobrojgar-latest-b273a9047029ac5f",
@@ -5834,9 +5837,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-29T16:01:14Z",
+      "detail_checked_at": "2026-12-29T16:07:40Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T16:01:14Z",
+      "last_changed_at": "2026-12-29T16:07:40Z",
       "discovery_status": "recent"
     },
     {
@@ -5860,9 +5863,10 @@
       "candidate_issuing_links": [],
       "article_published_at": null,
       "detail_checked_at": "2026-12-29T16:01:14Z",
-      "detail_fetch_status": "checked",
+      "detail_fetch_status": "warning",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T16:01:14Z"
+      "last_changed_at": "2026-12-29T16:07:40Z",
+      "detail_fetch_note": "406 Client Error: Not Acceptable for url: https://www.sarkarijobs.com/news/admit-cards/"
     },
     {
       "id": "agg-sarkarijobs-all-india-8e43977e1ce2faa4",
@@ -5904,9 +5908,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-29T16:01:14Z",
+      "detail_checked_at": "2026-12-29T16:07:40Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T16:01:14Z",
+      "last_changed_at": "2026-12-29T16:07:40Z",
       "discovery_status": "recent"
     },
     {
@@ -5956,14 +5960,15 @@
       "official_url": null,
       "source_article_url": "https://www.jagranjosh.com/articles/appsc-exam-calendar-2027-out-at-appsc-gov-in-check-cce-mains-ado-exam-dates-and-full-schedule-pdf-1800021285-1",
       "source_page": "https://www.jagranjosh.com/government-jobs",
-      "source_context": "APPSC Exam Calendar 2027 Out at appsc.gov.in: Check CCE Mains, ADO Exam Dates & Full Schedule PDF Here 4 hours ago",
+      "source_context": "APPSC Exam Calendar 2027 Out at appsc.gov.in: Check CCE Mains, ADO Exam Dates & Full Schedule PDF Here 5 hours ago",
       "notice_date": null,
       "source_published_date": null,
       "source_opening_date": null,
       "source_last_date": null,
       "detected_at": "2026-12-29T15:05:06Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "last_changed_at": "2026-12-29T16:07:40Z"
     },
     {
       "id": "agg-freejobalert-home-173256ee3c14a97e",
@@ -7456,9 +7461,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": "2021-11-10T17:10:43+05:30",
-      "detail_checked_at": "2026-12-29T16:01:14Z",
+      "detail_checked_at": "2026-12-29T16:07:40Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T16:01:14Z",
+      "last_changed_at": "2026-12-29T16:07:40Z",
       "discovery_status": "archive",
       "archive_reason": "Source publication date is over one year old"
     },
@@ -7513,14 +7518,14 @@
       "official_url": null,
       "source_article_url": "https://www.jagranjosh.com/articles/rrb-group-d-2026-check-yearwise-vacancy-age-salary-comparison-1800021280-1",
       "source_page": "https://www.jagranjosh.com/government-jobs",
-      "source_context": "RRB Group D 2026: Check Year-Wise Vacancy, Age & Salary Comparison 4 hours ago",
+      "source_context": "RRB Group D 2026: Check Year-Wise Vacancy, Age & Salary Comparison 5 hours ago",
       "notice_date": null,
       "source_published_date": null,
       "source_opening_date": null,
       "source_last_date": null,
       "detected_at": "2026-12-29T15:00:14Z",
       "verification_status": "unverified",
-      "last_changed_at": "2026-12-29T15:05:06Z",
+      "last_changed_at": "2026-12-29T16:07:40Z",
       "discovery_status": "recent"
     },
     {
@@ -7543,9 +7548,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T19:07:11+05:30",
-      "detail_checked_at": "2026-12-29T16:01:14Z",
+      "detail_checked_at": "2026-12-29T16:07:40Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T16:01:14Z",
+      "last_changed_at": "2026-12-29T16:07:40Z",
       "discovery_status": "recent"
     },
     {

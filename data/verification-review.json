@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generated_at": "2026-12-29T16:04:41Z",
+  "generated_at": "2026-12-29T16:12:19Z",
   "summary": {
-    "checked_at": "2026-12-29T16:04:41Z",
+    "checked_at": "2026-12-29T16:12:19Z",
     "leads_checked": 23,
     "leads_with_candidates": 23,
     "leads_without_candidates": 208,
@@ -20,12 +20,12 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/tamil-nadu-public-service-commission-group-4-exam-2025",
       "status": "pending_review",
       "reason": "No candidate passed the automatic verification threshold.",
-      "checkedAt": "2026-12-29T16:03:03Z",
+      "checkedAt": "2026-12-29T16:09:38Z",
       "candidateChecks": [
         {
           "url": "https://tnpsc.gov.in",
-          "status": "skipped",
-          "reason": "Generic homepage is not a recruitment notification."
+          "status": "pending_review",
+          "reason": "robots.txt check failed: ConnectTimeout"
         },
         {
           "url": "https://tnpsc.gov.in/web/examdashboard/index.aspx?notid=b152731b-9a03-4a94-8737-b49d4cc2336a",
@@ -47,12 +47,13 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/railway-recruitment-board-rrb-ntpc-exam-2025",
       "status": "pending_review",
       "reason": "No candidate passed the automatic verification threshold.",
-      "checkedAt": "2026-12-29T16:03:15Z",
+      "checkedAt": "2026-12-29T16:09:52Z",
       "candidateChecks": [
         {
           "url": "https://www.rrbapply.gov.in/",
-          "status": "skipped",
-          "reason": "Generic homepage is not a recruitment notification."
+          "status": "pending_review",
+          "reason": "HTTPError: 404 Client Error: Not Found for url: https://www.rrbapply.gov.in/",
+          "directCheck": "HTTPError: 404 Client Error: Not Found for url: https://www.rrbapply.gov.in/"
         },
         {
           "url": "https://indianrailways.gov.in/railwayboard/view_section.jsp?lang=0&id=0,7,1281",
@@ -69,12 +70,14 @@
       "sourceArticleUrl": "https://www.indiapost.gov.in/vacancies/recruitments?hl=en-US",
       "status": "pending_review",
       "reason": "No candidate passed the automatic verification threshold.",
-      "checkedAt": "2026-12-29T16:03:17Z",
+      "checkedAt": "2026-12-29T16:09:54Z",
       "candidateChecks": [
         {
           "url": "https://www.indiapost.gov.in/vacancies/recruitments?hl=en-US",
           "status": "pending_review",
-          "reason": "Official notification does not expose both application opening and closing dates."
+          "reason": "Official notification does not expose both application opening and closing dates.",
+          "discoveredFrom": null,
+          "linkEvidence": null
         }
       ]
     },
@@ -86,12 +89,14 @@
       "sourceArticleUrl": "https://www.indiapost.gov.in/vacancies/recruitments?hl=en-US",
       "status": "pending_review",
       "reason": "No candidate passed the automatic verification threshold.",
-      "checkedAt": "2026-12-29T16:03:17Z",
+      "checkedAt": "2026-12-29T16:09:54Z",
       "candidateChecks": [
         {
           "url": "https://www.indiapost.gov.in/vacancies/recruitments?hl=en-US",
           "status": "pending_review",
-          "reason": "Official notification does not expose both application opening and closing dates."
+          "reason": "Official notification does not expose both application opening and closing dates.",
+          "discoveredFrom": null,
+          "linkEvidence": null
         }
       ]
     },
@@ -103,12 +108,14 @@
       "sourceArticleUrl": "https://www.indiapost.gov.in/vacancies/recruitments?hl=en-US",
       "status": "pending_review",
       "reason": "No candidate passed the automatic verification threshold.",
-      "checkedAt": "2026-12-29T16:03:17Z",
+      "checkedAt": "2026-12-29T16:09:54Z",
       "candidateChecks": [
         {
           "url": "https://www.indiapost.gov.in/vacancies/recruitments?hl=en-US",
           "status": "pending_review",
-          "reason": "Official notification does not expose both application opening and closing dates."
+          "reason": "Official notification does not expose both application opening and closing dates.",
+          "discoveredFrom": null,
+          "linkEvidence": null
         }
       ]
     },
@@ -120,19 +127,8 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/hal-india-junior-executive-recruitment-2026-150-vacancies",
       "status": "pending_review",
       "reason": "No candidate passed the automatic verification threshold.",
-      "checkedAt": "2026-12-29T16:03:19Z",
-      "candidateChecks": [
-        {
-          "url": "https://hal-india.co.in/home",
-          "status": "pending_review",
-          "reason": "ValueError: Official page is not a readable, specific recruitment notification."
-        },
-        {
-          "url": "https://hal-india.co.in/career",
-          "status": "pending_review",
-          "reason": "ValueError: Official page is not a readable, specific recruitment notification."
-        }
-      ]
+      "checkedAt": "2026-12-29T16:10:08Z",
+      "candidateChecks": []
     },
     {
       "id": "indiapost-recruitments-60cee3a6e0a1df92",
@@ -142,12 +138,14 @@
       "sourceArticleUrl": "https://www.indiapost.gov.in/vacancies/recruitments?hl=en-US",
       "status": "pending_review",
       "reason": "No candidate passed the automatic verification threshold.",
-      "checkedAt": "2026-12-29T16:03:20Z",
+      "checkedAt": "2026-12-29T16:10:09Z",
       "candidateChecks": [
         {
           "url": "https://www.indiapost.gov.in/vacancies/recruitments?hl=en-US",
           "status": "pending_review",
-          "reason": "Official notification does not expose both application opening and closing dates."
+          "reason": "Official notification does not expose both application opening and closing dates.",
+          "discoveredFrom": null,
+          "linkEvidence": null
         }
       ]
     },
@@ -159,17 +157,14 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/sjhifm-recruitment-2026-interns-research-assistant-3095011",
       "status": "pending_review",
       "reason": "No candidate passed the automatic verification threshold.",
-      "checkedAt": "2026-12-29T16:03:26Z",
+      "checkedAt": "2026-12-29T16:10:19Z",
       "candidateChecks": [
-        {
-          "url": "https://sjhifm.finhry.gov.in",
-          "status": "skipped",
-          "reason": "Generic homepage is not a recruitment notification."
-        },
         {
           "url": "https://cdnbbsr.s3waas.gov.in/s38b4224068a41c5d37f5e2d54f3995089/uploads/2026/12/20261229621054029.pdf",
           "status": "pending_review",
-          "reason": "Official notification does not expose both application opening and closing dates."
+          "reason": "Official notification does not expose both application opening and closing dates.",
+          "discoveredFrom": null,
+          "linkEvidence": null
         }
       ]
     },
@@ -181,17 +176,36 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/iiser-bhopal-institute-post-doctoral-fellow-ipdf-recruitment-2026-3095009",
       "status": "pending_review",
       "reason": "No candidate passed the automatic verification threshold.",
-      "checkedAt": "2026-12-29T16:03:29Z",
+      "checkedAt": "2026-12-29T16:10:58Z",
       "candidateChecks": [
         {
           "url": "https://www.iiserb.ac.in/assets_external/dofa/29_Dec_2026_17_16_41_Advertisement_for_the_post_of_Institute_Post-Doctoral_Fellow_ASM_EECS.pdf",
           "status": "pending_review",
-          "reason": "Official notification does not expose both application opening and closing dates."
+          "reason": "Official notification does not expose both application opening and closing dates.",
+          "discoveredFrom": null,
+          "linkEvidence": null
         },
         {
-          "url": "https://www.iiserb.ac.in",
-          "status": "skipped",
-          "reason": "Generic homepage is not a recruitment notification."
+          "url": "https://ccd.iiserb.ac.in/",
+          "status": "pending_review",
+          "reason": "robots.txt check failed: SSLError"
+        },
+        {
+          "url": "https://www.iiserb.ac.in/assets/Appointment_of_Director_IISERB_151026.pdf",
+          "status": "pending_review",
+          "reason": "Official notification does not expose both application opening and closing dates.",
+          "discoveredFrom": "https://www.iiserb.ac.in",
+          "linkEvidence": {
+            "url": "https://www.iiserb.ac.in/assets/Appointment_of_Director_IISERB_151026.pdf",
+            "label": "Extension of last date for submission of applications for the post of Director, IISER Bhopal",
+            "host": "www.iiserb.ac.in",
+            "score": 11,
+            "matchedContextTerms": [
+              "bhopal",
+              "iiser"
+            ],
+            "parentContext": "Extension of last date for submission of applications for the post of Director, IISER Bhopal | Phd Admissions 2026 | Certificate Course | BS-MS/BS/BTech Admissions | IISER Admission 2026 | School of Sustainable Systems and Technologies | Malaviya Mission Teach"
+          }
         }
       ]
     },
@@ -203,22 +217,21 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/probationary-officers-2026",
       "status": "pending_review",
       "reason": "No candidate passed the automatic verification threshold.",
-      "checkedAt": "2026-12-29T16:03:35Z",
+      "checkedAt": "2026-12-29T16:11:13Z",
       "candidateChecks": [
         {
           "url": "https://www.ibps.in/",
-          "status": "skipped",
-          "reason": "Generic homepage is not a recruitment notification."
-        },
-        {
-          "url": "https://www.ibps.in/index.php/careers/",
           "status": "pending_review",
-          "reason": "ValueError: Official page is not a readable, specific recruitment notification."
+          "reason": "Official document does not sufficiently match the discovered post/organisation.",
+          "discoveredFrom": null,
+          "linkEvidence": null
         },
         {
           "url": "https://ibpsreg.ibps.in/crppoxvijun26/",
           "status": "pending_review",
-          "reason": "Official notification does not expose both application opening and closing dates."
+          "reason": "Official notification does not expose both application opening and closing dates.",
+          "discoveredFrom": null,
+          "linkEvidence": null
         }
       ]
     },
@@ -230,17 +243,20 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/cmo-ghazipur-recruitment-2026-asha-and-urban-asha-3095007",
       "status": "pending_review",
       "reason": "No candidate passed the automatic verification threshold.",
-      "checkedAt": "2026-12-29T16:03:36Z",
+      "checkedAt": "2026-12-29T16:11:18Z",
       "candidateChecks": [
         {
           "url": "https://cdn.s3waas.gov.in/s3f2fc990265c712c49d51a18a32b39f0c/uploads/2026/12/17985518537285.pdf",
           "status": "pending_review",
-          "reason": "ValueError: PDF has insufficient machine-readable text; manual review required."
+          "reason": "ValueError: Link is not an HTML listing page for further same-host discovery.",
+          "directCheck": "ValueError: PDF has insufficient machine-readable text; manual review required."
         },
         {
           "url": "https://ghazipur.nic.in",
-          "status": "skipped",
-          "reason": "Generic homepage is not a recruitment notification."
+          "status": "pending_review",
+          "reason": "Official document does not sufficiently match the discovered post/organisation.",
+          "discoveredFrom": null,
+          "linkEvidence": null
         }
       ]
     },
@@ -252,7 +268,7 @@
       "sourceArticleUrl": "https://tn.sarkarijobs.com/tnpsc-recruitment-notifications/",
       "status": "pending_review",
       "reason": "No candidate passed the automatic verification threshold.",
-      "checkedAt": "2026-12-29T16:03:51Z",
+      "checkedAt": "2026-12-29T16:11:31Z",
       "candidateChecks": [
         {
           "url": "https://www.tnpsc.gov.in/Document/english/CTS%20-Non%20Interview-II%20English.pdf",
@@ -261,8 +277,8 @@
         },
         {
           "url": "https://www.tnpsc.gov.in/",
-          "status": "skipped",
-          "reason": "Generic homepage is not a recruitment notification."
+          "status": "pending_review",
+          "reason": "robots.txt check failed: ConnectTimeout"
         },
         {
           "url": "https://tnpsc.gov.in/document/english/CTSE%20(Interview%20Posts)%20%20English.pdf",
@@ -294,12 +310,13 @@
       "sourceArticleUrl": "https://tn.sarkarijobs.com/2026/12/29/tnjfu-assistant-professor-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate passed the automatic verification threshold.",
-      "checkedAt": "2026-12-29T16:03:52Z",
+      "checkedAt": "2026-12-29T16:11:31Z",
       "candidateChecks": [
         {
           "url": "https://tnjfu.ac.in/assets/tnjfu/documents/careers/fc-and-ri-thoothukudi-assistant-professor-contractual-ftfe-civf-2026.pdf",
           "status": "pending_review",
-          "reason": "ValueError: PDF has insufficient machine-readable text; manual review required."
+          "reason": "ValueError: Link is not an HTML listing page for further same-host discovery.",
+          "directCheck": "ValueError: PDF has insufficient machine-readable text; manual review required."
         }
       ]
     },
@@ -311,12 +328,14 @@
       "sourceArticleUrl": "https://www.indiapost.gov.in/vacancies/recruitments?hl=en-US",
       "status": "pending_review",
       "reason": "No candidate passed the automatic verification threshold.",
-      "checkedAt": "2026-12-29T16:03:53Z",
+      "checkedAt": "2026-12-29T16:11:34Z",
       "candidateChecks": [
         {
           "url": "https://www.indiapost.gov.in/vacancies/recruitments?hl=en-US",
           "status": "pending_review",
-          "reason": "Official notification does not expose both application opening and closing dates."
+          "reason": "Official notification does not expose both application opening and closing dates.",
+          "discoveredFrom": null,
+          "linkEvidence": null
         }
       ]
     },
@@ -328,17 +347,21 @@
       "sourceArticleUrl": "https://tn.sarkarijobs.com/2026/12/28/dge-ncs-young-professional-recruitment-2027-tn/",
       "status": "pending_review",
       "reason": "No candidate passed the automatic verification threshold.",
-      "checkedAt": "2026-12-29T16:04:02Z",
+      "checkedAt": "2026-12-29T16:11:42Z",
       "candidateChecks": [
         {
           "url": "https://ncs.gov.in/yp-registration",
           "status": "pending_review",
-          "reason": "Official document does not sufficiently match the discovered post/organisation."
+          "reason": "Official document does not sufficiently match the discovered post/organisation.",
+          "discoveredFrom": null,
+          "linkEvidence": null
         },
         {
           "url": "https://ncs.gov.in/assets/pdf/yp-annexure-i-state-wise-vacancies.pdf",
           "status": "pending_review",
-          "reason": "Official document does not contain recruitment/advertisement wording."
+          "reason": "Official document does not contain recruitment/advertisement wording.",
+          "discoveredFrom": null,
+          "linkEvidence": null
         }
       ]
     },
@@ -350,12 +373,48 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/sju-recruitment-2026-office-assistant-physics-lab-assistant-3094991",
       "status": "pending_review",
       "reason": "No candidate passed the automatic verification threshold.",
-      "checkedAt": "2026-12-29T16:04:02Z",
+      "checkedAt": "2026-12-29T16:11:44Z",
       "candidateChecks": [
         {
           "url": "https://www.sju.edu.in",
-          "status": "skipped",
-          "reason": "Generic homepage is not a recruitment notification."
+          "status": "pending_review",
+          "reason": "Official notification does not expose both application opening and closing dates.",
+          "discoveredFrom": null,
+          "linkEvidence": null
+        },
+        {
+          "url": "https://www.sju.edu.in/assets/documents/SJU-Refund-Policy.pdf",
+          "status": "pending_review",
+          "reason": "Official notification does not expose both application opening and closing dates.",
+          "discoveredFrom": "https://www.sju.edu.in",
+          "linkEvidence": {
+            "url": "https://www.sju.edu.in/assets/documents/SJU-Refund-Policy.pdf",
+            "label": "Refund Policy",
+            "host": "www.sju.edu.in",
+            "score": 11,
+            "matchedContextTerms": [
+              "com",
+              "sju"
+            ],
+            "parentContext": "SJU Intranet Staff Login Applicant/Student Login Parent Login Research and Development Cell Library Refund Policy Terms and Conditions Anti Ragging Committee Campus Ministry Academic Council"
+          }
+        },
+        {
+          "url": "https://www.sju.edu.in/whysju/Career.php",
+          "status": "pending_review",
+          "reason": "Official notification does not expose both application opening and closing dates.",
+          "discoveredFrom": "https://www.sju.edu.in",
+          "linkEvidence": {
+            "url": "https://www.sju.edu.in/whysju/Career.php",
+            "label": "Career",
+            "host": "www.sju.edu.in",
+            "score": 6,
+            "matchedContextTerms": [
+              "office",
+              "sju"
+            ],
+            "parentContext": "Alumni Research CRC NAAC IQAC Notices Annual Report Library Public Self - Disclosure Career Office For International Affairs Climate & Emissions Clock"
+          }
         }
       ]
     },
@@ -367,12 +426,12 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/gudm-water-supply-and-sewerage-expert-recruitment-2026-3094995",
       "status": "pending_review",
       "reason": "No candidate passed the automatic verification threshold.",
-      "checkedAt": "2026-12-29T16:04:15Z",
+      "checkedAt": "2026-12-29T16:11:56Z",
       "candidateChecks": [
         {
           "url": "https://gudm.gujarat.gov.in/",
-          "status": "skipped",
-          "reason": "Generic homepage is not a recruitment notification."
+          "status": "pending_review",
+          "reason": "robots.txt check failed: ConnectionError"
         },
         {
           "url": "https://gudm.gujarat.gov.in/writereaddata/Portal/images/pdf/EoI_Appointment_of_Water_Supply_and_Sewerage_Expert_Final.pdf",
@@ -389,12 +448,13 @@
       "sourceArticleUrl": "https://www.ibps.in/wp-content/uploads/PO_SPL_Combined_Window_CRP-XVI.pdf",
       "status": "pending_review",
       "reason": "No candidate passed the automatic verification threshold.",
-      "checkedAt": "2026-12-29T16:04:16Z",
+      "checkedAt": "2026-12-29T16:12:00Z",
       "candidateChecks": [
         {
           "url": "https://www.ibps.in/wp-content/uploads/PO_SPL_Combined_Window_CRP-XVI.pdf",
           "status": "pending_review",
-          "reason": "Official notification does not expose both application opening and closing dates."
+          "reason": "ValueError: Link is not an HTML listing page for further same-host discovery.",
+          "directCheck": "SSLError: HTTPSConnectionPool(host='www.ibps.in', port=443): Max retries exceeded with url: /wp-content/uploads/PO_SPL_Combined_Wi"
         }
       ]
     },
@@ -406,12 +466,14 @@
       "sourceArticleUrl": "https://www.ibps.in/wp-content/uploads/CRP-CSA_XV_BANKWISE_STATEWISE_VACANCY_27.10.25.pdf",
       "status": "pending_review",
       "reason": "No candidate passed the automatic verification threshold.",
-      "checkedAt": "2026-12-29T16:04:20Z",
+      "checkedAt": "2026-12-29T16:12:03Z",
       "candidateChecks": [
         {
           "url": "https://www.ibps.in/wp-content/uploads/CRP-CSA_XV_BANKWISE_STATEWISE_VACANCY_27.10.25.pdf",
           "status": "pending_review",
-          "reason": "Official document does not contain recruitment/advertisement wording."
+          "reason": "Official document does not contain recruitment/advertisement wording.",
+          "discoveredFrom": null,
+          "linkEvidence": null
         }
       ]
     },
@@ -423,12 +485,14 @@
       "sourceArticleUrl": "https://www.ibps.in/wp-content/uploads/Annexure_Corrigendum_23.12.2026.pdf",
       "status": "pending_review",
       "reason": "No candidate passed the automatic verification threshold.",
-      "checkedAt": "2026-12-29T16:04:25Z",
+      "checkedAt": "2026-12-29T16:12:08Z",
       "candidateChecks": [
         {
           "url": "https://www.ibps.in/wp-content/uploads/Annexure_Corrigendum_23.12.2026.pdf",
           "status": "pending_review",
-          "reason": "Official document does not contain recruitment/advertisement wording."
+          "reason": "Official document does not contain recruitment/advertisement wording.",
+          "discoveredFrom": null,
+          "linkEvidence": null
         }
       ]
     },
@@ -440,12 +504,14 @@
       "sourceArticleUrl": "https://www.ibps.in/wp-content/uploads/CRP-CSA_XV_BANKWISE_STATEWISE_VACANCY_14.11.2025.pdf",
       "status": "pending_review",
       "reason": "No candidate passed the automatic verification threshold.",
-      "checkedAt": "2026-12-29T16:04:31Z",
+      "checkedAt": "2026-12-29T16:12:12Z",
       "candidateChecks": [
         {
           "url": "https://www.ibps.in/wp-content/uploads/CRP-CSA_XV_BANKWISE_STATEWISE_VACANCY_14.11.2025.pdf",
           "status": "pending_review",
-          "reason": "Official document does not contain recruitment/advertisement wording."
+          "reason": "Official document does not contain recruitment/advertisement wording.",
+          "discoveredFrom": null,
+          "linkEvidence": null
         }
       ]
     },
@@ -457,12 +523,14 @@
       "sourceArticleUrl": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf",
       "status": "pending_review",
       "reason": "No candidate passed the automatic verification threshold.",
-      "checkedAt": "2026-12-29T16:04:37Z",
+      "checkedAt": "2026-12-29T16:12:16Z",
       "candidateChecks": [
         {
           "url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf",
           "status": "pending_review",
-          "reason": "Official notification does not expose both application opening and closing dates."
+          "reason": "Official notification does not expose both application opening and closing dates.",
+          "discoveredFrom": null,
+          "linkEvidence": null
         }
       ]
     },
@@ -474,12 +542,14 @@
       "sourceArticleUrl": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
       "status": "pending_review",
       "reason": "No candidate passed the automatic verification threshold.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": [
         {
           "url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
           "status": "pending_review",
-          "reason": "Official notification does not expose both application opening and closing dates."
+          "reason": "Official notification does not expose both application opening and closing dates.",
+          "discoveredFrom": null,
+          "linkEvidence": null
         }
       ]
     },
@@ -491,7 +561,7 @@
       "sourceArticleUrl": "https://tamilanguide.in/virudhunagar-dhs-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -502,7 +572,7 @@
       "sourceArticleUrl": "https://tamilanguide.in/crpf-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -513,7 +583,7 @@
       "sourceArticleUrl": "https://tamilanguide.in/nabard-bank-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -524,7 +594,7 @@
       "sourceArticleUrl": "https://tamilanguide.in/nlc-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -535,7 +605,7 @@
       "sourceArticleUrl": "https://tamilanguide.in/thoothukudi-dhs-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -546,7 +616,7 @@
       "sourceArticleUrl": "https://tamilanguide.in/tn-forest-department-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -557,7 +627,7 @@
       "sourceArticleUrl": "https://tamilanguide.in/tnpsc-ctse-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -568,7 +638,7 @@
       "sourceArticleUrl": "https://tamilanguide.in/tmc-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -579,7 +649,7 @@
       "sourceArticleUrl": "https://tamilanguide.in/tifr-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -590,7 +660,7 @@
       "sourceArticleUrl": "https://tamilanguide.in/npcil-maps-kalpakkam-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -601,7 +671,7 @@
       "sourceArticleUrl": "https://tamilanguide.in/sebi-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -612,7 +682,7 @@
       "sourceArticleUrl": "https://tamilanguide.in/ipa-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -623,7 +693,7 @@
       "sourceArticleUrl": "https://tamilanguide.in/rrb-group-d-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -634,7 +704,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/tiruvallur-gmc-recruitment-2026-4-lab-technician-van-driver-vacancies",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -645,7 +715,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/tamil-nadu-public-service-commission-group-2-2a-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -656,7 +726,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/tn-health-staff-nurse-recruitment-2026-4724-vacancies-apply-online",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -667,7 +737,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/tmb-recruitment-2026-relationship-manager-multiple-vacancies-2",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -678,7 +748,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/sivaganga-dcpu-recruitment-2026-2-office-assistant-vacancies",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -689,7 +759,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/staff-selection-commission-ssc-ssc-cgl-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -700,7 +770,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/railway-recruitment-board-rrb-technician-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -711,7 +781,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/railway-recruitment-board-rrb-accounts-clerk-typist-junior-clerk-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -722,7 +792,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/railway-recruitment-board-rrb-paramedical-staff-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -733,7 +803,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/rites-ltd-assistant-manager-manager-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -744,7 +814,7 @@
       "sourceArticleUrl": "https://tn.sarkarijobs.com/2026/12/28/karur-dcpu-support-person-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -755,7 +825,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/dhs-pudukkottai-recruitment-2026-53-audiologist-medical-officer-uhw-vacancies",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -766,7 +836,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/dhs-kanniyakumari-recruitment-2026-81-anm-nursing-assistant-vacancies",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -777,7 +847,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/dcpu-tiruvallur-recruitment-2026-2-office-assistant-vacancies",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -788,7 +858,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/dcpu-thoothukudi-recruitment-2026-3-assistant-junior-assistant-vacancies",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -799,7 +869,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/central-power-research-institute-cpri-engineering-officer-technician-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -810,7 +880,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/bharat-electronics-limited-bel-trade-apprentice-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -821,7 +891,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/bank-of-baroda-bob-wealth-executive-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -832,7 +902,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/pudukkottai-forest-department-intern-naturalist-recruitment-2026-3095003",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -843,7 +913,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/mtr-veterinary-doctor-recruitment-2026-3095001",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -854,7 +924,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/knu-guest-lecturer-law-recruitment-2026-3094997",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -865,7 +935,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/icar-sbi-young-professional-i-recruitment-2026-3095005",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -876,7 +946,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/icar-iiss-young-professional-ii-recruitment-2026-3094999",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -887,7 +957,7 @@
       "sourceArticleUrl": "https://tn.sarkarijobs.com/2026/12/28/madras-high-court-photocopier-operator-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -898,7 +968,7 @@
       "sourceArticleUrl": "https://tn.sarkarijobs.com/2026/12/28/madras-high-court-transport-assistant-chauffeur-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -909,7 +979,7 @@
       "sourceArticleUrl": "https://tn.sarkarijobs.com/2026/12/28/madras-high-court-bearer-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -920,7 +990,7 @@
       "sourceArticleUrl": "https://tn.sarkarijobs.com/2026/12/28/lic-hfl-junior-assistant-recruitment-madurai-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -931,7 +1001,7 @@
       "sourceArticleUrl": "https://tn.sarkarijobs.com/2026/12/28/iim-trichy-academic-associate-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -942,7 +1012,7 @@
       "sourceArticleUrl": "https://tn.sarkarijobs.com/2026/12/28/dhs-virudhunagar-health-inspector-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -953,7 +1023,7 @@
       "sourceArticleUrl": "https://tn.sarkarijobs.com/2026/12/28/dhs-virudhunagar-hospital-assistant-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -964,7 +1034,7 @@
       "sourceArticleUrl": "https://tn.sarkarijobs.com/2026/12/28/dhs-virudhunagar-ayush-medical-officer-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -975,7 +1045,7 @@
       "sourceArticleUrl": "https://tn.sarkarijobs.com/2026/12/28/dhs-virudhunagar-sanitation-worker-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -986,7 +1056,7 @@
       "sourceArticleUrl": "https://tn.sarkarijobs.com/2026/12/28/dhs-virudhunagar-medical-officer-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -997,7 +1067,7 @@
       "sourceArticleUrl": "https://tn.sarkarijobs.com/2026/12/28/dhs-virudhunagar-dental-surgeon-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1008,7 +1078,7 @@
       "sourceArticleUrl": "https://tn.sarkarijobs.com/2026/12/28/dhs-virudhunagar-accounts-assistant-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1019,7 +1089,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/yisu-registrar-recruitment-2026-3094883",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1030,7 +1100,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/yisu-assistant-professor-recruitment-2026-3094867",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1041,7 +1111,7 @@
       "sourceArticleUrl": "https://www.jagranjosh.com/articles/wbprb-police-recruitment-2027-short-notice-wbprb-releases-new-vacancies-check-eligibility-selection-steps-and-more-1800020980-1",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1052,7 +1122,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/wb-gram-panchayat-recruitment-2027-10486",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1063,7 +1133,7 @@
       "sourceArticleUrl": "https://tamilanguide.in/vellore-dhs-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1074,7 +1144,7 @@
       "sourceArticleUrl": "https://www.sarkarijobs.com/university-of-kerala-engineering-unit-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1085,7 +1155,7 @@
       "sourceArticleUrl": "https://tamilanguide.in/uiic-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1096,7 +1166,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/union-bank-of-india-ubi-manager-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1107,7 +1177,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/union-public-service-commission-upsc-assistant-executive-engineer-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1118,7 +1188,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/tnstc-apprentices-recruitment-2026-1521-vacancies-apply-online-now",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1129,7 +1199,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/tn-india-post-gramin-dak-sevaks-recruitment-2026-2095-vacancies-apply-online",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1140,7 +1210,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/tmc-senior-resident-recruitment-2026-walkin-3094913",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1151,7 +1221,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/tmb-agricultural-officer-recruitment-2026-multiple-vacancies",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1162,7 +1232,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/thsti-recruitment-2026-project-associate-project-associate-i-3094952",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1173,7 +1243,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/thsti-project-manager-product-management-recruitment-2026-3094949",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1184,7 +1254,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/sofed-recruitment-2026-accountant-assistant-resort-manager-3094946",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1195,7 +1265,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/simdega-district-superintendent-recruitment-2026-3094942",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1206,7 +1276,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/salem-osc-recruitment-2026-4-case-worker-guard-vacancies",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1217,7 +1287,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/sainik-school-amaravathinagar-pgt-tgt-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1228,7 +1298,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/smtr-nature-conservation-practitioner-intern-recruitment-2026-3094902",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1239,7 +1309,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/smp-kolkata-commander-dredger-despatch-services-recruitment-2026-3094854",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1250,7 +1320,7 @@
       "sourceArticleUrl": "https://www.sarkarijobs.com/ri-bhoi-district-civilian-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1261,7 +1331,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/rlda-recruitment-2026-general-manager-3094940",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1272,7 +1342,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/rites-recruitment-2026-individual-consultant-and-used-water-expert-3094886",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1283,7 +1353,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/panchayat-samiti-boudh-jogana-sahayaka-supply-recruitment-2026-3094989",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1294,7 +1364,7 @@
       "sourceArticleUrl": "https://www.jagranjosh.com/articles/pspcl-clerk-recruitment-2026-notification-out-apply-online-for-450-posts-check-eligibility-criteria-and-other-details-here-1800021234-1",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1305,7 +1375,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/pspcl-clerk-recruitment-2026-3093526",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1316,7 +1386,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/prc-recruitment-2026-associate-professor-assistant-professor-3082650",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1327,7 +1397,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/pjtau-kvk-kampasagar-young-professional-i-recruitment-2026-3094864",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1338,7 +1408,7 @@
       "sourceArticleUrl": "https://tamilanguide.in/pgimer-chandigarh-recruitment-2027-47-group-b-c-posts-apply-now/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1349,7 +1419,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/pension-fund-regulatory-and-development-authority-pfrda-assistant-manager-grade-a-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1360,7 +1430,7 @@
       "sourceArticleUrl": "https://www.sarkarijobs.com/oil-india-recruitment/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1371,7 +1441,7 @@
       "sourceArticleUrl": "https://tamilanguide.in/nml-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1382,7 +1452,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/nagarkurnool-district-recruitment-2026-typist-sweeper-cook-3094985",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1393,7 +1463,7 @@
       "sourceArticleUrl": "https://www.sarkarijobs.com/npcil-recruitment/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1404,7 +1474,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/nmedt-recruitment-2026-social-media-manager-content-writer-3094930",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1415,7 +1485,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/nit-raipur-project-associate-i-recruitment-2026-apply-online-3063751",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1426,7 +1496,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/nit-goa-recruitment-2026-junior-research-fellow-project-associate-3094898",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1437,7 +1507,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/nit-calicut-junior-research-fellow-jrf-mechanical-recruitment-2026-3094869",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1448,7 +1518,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/nios-recruitment-2026-research-assistant-senior-consultant-3094934",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1459,7 +1529,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/nift-director-general-recruitment-2026-3094916",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1470,7 +1540,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/national-centre-for-radio-astrophysics-ncra-tifr-administrative-trainee-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1481,7 +1551,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/minority-development-department-maharashtra-deputy-recruitment-2026-3094977",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1492,7 +1562,7 @@
       "sourceArticleUrl": "https://www.sarkarijobs.com/maharajganj-nrlm-recruitment-2027-accountant-mis-assistant/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1503,7 +1573,7 @@
       "sourceArticleUrl": "https://tamilanguide.in/madras-high-court-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1514,7 +1584,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/mssidc-recruitment-2026-trainee-trainer-3094895",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1525,7 +1595,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/mppgcl-recruitment-2026-office-assistant-junior-stenographer-3094981",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1536,7 +1606,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/mpkv-recruitment-2026-lab-field-assistant-young-professional-3094918",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1547,7 +1617,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/mpesb-police-constable-driver-recruitment-2026-3094900",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1558,7 +1628,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/mnnit-allahabad-junior-research-fellow-jrf-recruitment-2026-3092297",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1569,7 +1639,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/mea-consultant-in-cccs-division-recruitment-2026-3094862",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1580,7 +1650,7 @@
       "sourceArticleUrl": "https://www.sarkarijobs.com/latehar-forest-division-recruitment-2027-technical-team/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1591,7 +1661,7 @@
       "sourceArticleUrl": "https://www.sarkarijobs.com/latehar-forest-division-recruitment-2027-research-fellows/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1602,7 +1672,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/lssssb-matriculation-level-recruitment-2026-3094884",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1613,7 +1683,7 @@
       "sourceArticleUrl": "https://tamilanguide.in/lic-hfl-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1624,7 +1694,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/kirti-college-of-law-recruitment-2026-clerk-cum-typist-peon-3094983",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1635,7 +1705,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/kerala-high-court-carpenter-recruitment-2026-3093544",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1646,7 +1716,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/kashmir-university-associate-professor-recruitment-2026-3081306",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1657,7 +1727,7 @@
       "sourceArticleUrl": "https://www.sarkarijobs.com/pondicherry-university-group-a-non-teaching-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1668,7 +1738,7 @@
       "sourceArticleUrl": "https://www.sarkarijobs.com/jagtial-district-pwd-backlog-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1679,7 +1749,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/jncasr-project-associate-recruitment-2026-3094871",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1690,7 +1760,7 @@
       "sourceArticleUrl": "https://tamilanguide.in/indian-navy-recruitment-2027-2/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1701,7 +1771,7 @@
       "sourceArticleUrl": "https://tamilanguide.in/indian-air-force-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1712,7 +1782,7 @@
       "sourceArticleUrl": "https://www.sarkarijobs.com/india-post-recruitment/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1723,7 +1793,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/india-optel-recruitment-2026-apply-offline-for-19-project-technician-divisional-project-manager-and-more-posts-3090179",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1734,7 +1804,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/income-tax-department-canteen-attendant-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1745,7 +1815,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/indian-space-research-organisation-isro-junior-personal-assistant-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1756,7 +1826,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/isro-icrb-scientist-engineer-recruitment-2026-92-vacancies-apply-now",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1767,7 +1837,7 @@
       "sourceArticleUrl": "https://www.sarkarijobs.com/iocl-recruitment/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1778,7 +1848,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/iit-kanpur-computer-analyst-recruitment-2026-3094967",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1789,7 +1859,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/iit-indore-recruitment-2026-sic-technical-supervisor-3094957",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1800,7 +1870,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/iit-indore-senior-research-fellow-jrf-recruitment-2026-3094778",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1811,7 +1881,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/iipa-research-officer-municipal-accounting-recruitment-2026-3094979",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1822,7 +1892,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/iim-mumbai-research-associate-centre-of-excellence-recruitment-2026-3094954",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1833,7 +1903,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/igims-senior-resident-gynecological-oncology-recruitment-2026-3094892",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1844,7 +1914,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/icf-apprentice-recruitment-2026-1010-vacancies",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1855,7 +1925,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/institute-of-banking-personnel-selection-ibps-customer-service-associates-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1866,7 +1936,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/indian-air-force-agniveer-non-combatant-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1877,7 +1947,7 @@
       "sourceArticleUrl": "https://www.sarkarijobs.com/hcl-recruitment/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1888,7 +1958,7 @@
       "sourceArticleUrl": "https://www.jagranjosh.com/articles/hprca-fireman-recruitment-2026-apply-online-begins-for-232-vacancies-check-eligibility-and-other-details-here-1800020941-1",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1899,7 +1969,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/hindustan-aeronautics-limited-hal-india-design-trainee-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1910,7 +1980,7 @@
       "sourceArticleUrl": "https://www.sarkarijobs.com/guwahati-municipal-corporation-office-assistant-recruitment-2027/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1921,7 +1991,7 @@
       "sourceArticleUrl": "https://www.jagranjosh.com/articles-sarkari-naukri-1303378740-1",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1932,7 +2002,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/gudm-mis-support-team-member-recruitment-2026-3094987",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1943,7 +2013,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/gtu-ipr-chair-recruitment-2026-apply-offline-3094905",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1954,7 +2024,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/esis-hospital-thane-recruitment-2026-walkin-for-11-medical-officer-physician-and-more-posts-3094911",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1965,7 +2035,7 @@
       "sourceArticleUrl": "https://www.sarkarijobs.com/esic-recruitment/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1976,7 +2046,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/esic-haridwar-recruitment-2026-walkin-for-140-professor-assistant-professor-and-more-posts-3094909",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1987,7 +2057,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/dot-chairperson-recruitment-2026-3094846",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -1998,7 +2068,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/district-programme-officer-unnao-anganwadi-helper-recruitment-2026-3094938",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2009,7 +2079,7 @@
       "sourceArticleUrl": "https://www.sarkarijobs.com/deoria-kgbv-recruitment-2027-23-teaching-non-teaching-posts/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2020,7 +2090,7 @@
       "sourceArticleUrl": "https://defence.sarkarijobs.com/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2031,7 +2101,7 @@
       "sourceArticleUrl": "https://www.sarkarijobs.com/drdo-recruitment/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2042,7 +2112,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/dio-recruitment-2026-program-director-program-executive-3094969",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2053,7 +2123,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/dhs-thanjavur-recruitment-2026-2-laboratory-technician-posts",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2064,7 +2134,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/dhs-salem-recruitment-2026-36-anm-assistant-vacancies",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2075,7 +2145,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/dgft-young-professional-recruitment-2026-3094856",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2086,7 +2156,7 @@
       "sourceArticleUrl": "https://www.sarkarijobs.com/dge-ncs-young-professional-recruitment-2027-140-posts/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2097,7 +2167,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/dcpu-tiruchirappalli-support-person-recruitment-2026-apply-offline-3094921",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2108,7 +2178,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/dcpu-ranipet-support-person-recruitment-2026-apply-offline-for-20-posts-3094907",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2119,7 +2189,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/collector-and-district-magistrate-panchmahal-recruitment-2026-3094973",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2130,7 +2200,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/cochin-shipyard-limited-csl-executive-trainee-environment-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2141,7 +2211,7 @@
       "sourceArticleUrl": "https://www.sarkarijobs.com/cochin-shipyard-recruitment/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2152,7 +2222,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/cochin-port-trust-assistant-executive-engineer-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2163,7 +2233,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/civil-hospital-buldhana-ictc-lab-technician-recruitment-2026-3094963",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2174,7 +2244,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/csr-ti-recruitment-2026-project-assistant-3094961",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2185,7 +2255,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/csl-recruitment-2026-intern-warehouse-assistant-electrician-3094564",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2196,7 +2266,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/csir-cmeri-coefm-project-assistant-ii-recruitment-2026-3094993",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2207,7 +2277,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/csir-national-geophysical-research-institute-technician-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2218,7 +2288,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/csb-sspc-junior-research-fellow-recruitment-2026-3094971",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2229,7 +2299,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/cris-project-officer-official-language-recruitment-2026-3094975",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2240,7 +2310,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/central-pollution-control-board-cpcb-scientific-assistant-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2251,7 +2321,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/cpao-consultant-for-pensioner-facility-cell-recruitment-2026-apply-offline-3087087",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2262,7 +2332,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/cgssb-recruitment-2026-constable-excise-constable-3094965",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2273,7 +2343,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/cgpsc-subedar-sub-inspector-cadre-platoon-commander-recruitment-2026-3091131",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2284,7 +2354,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/cgpsc-recruitment-2026-deputy-collector-dsp-3094848",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2295,7 +2365,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/cci-recruitment-2026-kiln-operator-mill-operator-3094878",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2306,7 +2376,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/cci-consultant-marketing-recruitment-2026-3094890",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2317,7 +2387,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/cci-consultant-mm-recruitment-2026-3094880",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2328,7 +2398,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/cci-consultant-finance-marketing-recruitment-2026-3094876",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2339,7 +2409,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/cblu-librarian-recruitment-2026-3088856",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2350,7 +2420,7 @@
       "sourceArticleUrl": "https://www.sarkarijobs.com/bharat-electronics-recruitment/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2361,7 +2431,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/bank-of-india-boi-credit-officer-gbo-stream-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2372,7 +2442,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/bank-of-baroda-bob-local-bank-officer-lbo-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2383,7 +2453,7 @@
       "sourceArticleUrl": "https://bank.sarkarijobs.com/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2394,7 +2464,7 @@
       "sourceArticleUrl": "https://www.sarkarijobs.com/border-roads-organisation-bro-recruitment/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2405,7 +2475,7 @@
       "sourceArticleUrl": "https://www.sarkarijobs.com/bcpl-recruitment/",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2416,7 +2486,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/assam-riffles-technical-and-tradesman-recruitment-rally-notification-2026-3068597",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2427,7 +2497,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/avfu-field-assistant-recruitment-2026-3094926",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2438,7 +2508,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/aps-ahmednagar-recruitment-2026-apply-offline-for-ldc-deo-and-more-posts-3094919",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2449,7 +2519,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/angrau-teaching-associate-11-months-recruitment-2026-3094936",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2460,7 +2530,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/angrau-physical-director-physical-education-recruitment-2026-3094924",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2471,7 +2541,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/aiish-recruitment-2026-speech-language-pathologist-and-audiologist-3094959",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2482,7 +2552,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/aiims-new-delhi-project-technical-support-i-recruitment-2026-3094944",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2493,7 +2563,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/aiims-nagpur-recruitment-2026-project-nurse-and-project-technical-3094888",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2504,7 +2574,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/aiims-delhi-recruitment-2026-project-research-scientist-3094932",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2515,7 +2585,7 @@
       "sourceArticleUrl": "https://www.freejobalert.com/articles/aiims-delhi-project-research-scientist-ii-non-medical-recruitment-2026-3094928",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2526,7 +2596,7 @@
       "sourceArticleUrl": "https://jobrojgar.com/jobs/upessc-up-principal-intermediate-level",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2537,7 +2607,7 @@
       "sourceArticleUrl": "https://jobrojgar.com/jobs/lic-housing-finance-limited-apprentice",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2548,7 +2618,7 @@
       "sourceArticleUrl": "https://jobrojgar.com/jobs/up-ecce-educator-fatehpur",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2559,7 +2629,7 @@
       "sourceArticleUrl": "https://jobrojgar.com/jobs/railway-rrb-ministerial-isolated",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2570,7 +2640,7 @@
       "sourceArticleUrl": "https://jobrojgar.com/jobs/bihar-vidhan-sabha",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2581,7 +2651,7 @@
       "sourceArticleUrl": "https://jobrojgar.com/jobs/indian-army-10-plus-2-technical-entry",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2592,7 +2662,7 @@
       "sourceArticleUrl": "https://jobrojgar.com/jobs/indian-bank-apprentice",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2603,7 +2673,7 @@
       "sourceArticleUrl": "https://jobrojgar.com/jobs/mpesb-group-3-subengineer",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2614,7 +2684,7 @@
       "sourceArticleUrl": "https://jobrojgar.com/jobs/sci-senior-personal-assistant",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2625,7 +2695,7 @@
       "sourceArticleUrl": "https://jobrojgar.com/jobs/up-anganwadi-worker",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2636,7 +2706,7 @@
       "sourceArticleUrl": "https://jobrojgar.com/jobs/railway-rrb-paramedical",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2647,7 +2717,7 @@
       "sourceArticleUrl": "https://jobrojgar.com/jobs/bihar-bpsc-school-teacher",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2658,7 +2728,7 @@
       "sourceArticleUrl": "https://jobrojgar.com/jobs/join-indian-army-10-plus-2-tes",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2669,7 +2739,7 @@
       "sourceArticleUrl": "https://jobrojgar.com/jobs/upessc-up-primary-teacher-recruitment",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2680,7 +2750,7 @@
       "sourceArticleUrl": "https://jobrojgar.com/jobs/mpesb-mp-police-constable-driver",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2691,7 +2761,7 @@
       "sourceArticleUrl": "https://jobrojgar.com/jobs/central-warehousing-corporation",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2702,7 +2772,7 @@
       "sourceArticleUrl": "https://jobrojgar.com/jobs/icsil-data-entry-operator-deo",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2713,7 +2783,7 @@
       "sourceArticleUrl": "https://jobrojgar.com/jobs/bhel-artisan-various-trade",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2724,7 +2794,7 @@
       "sourceArticleUrl": "https://jobrojgar.com/jobs/nwr-region-rrc-jaipur-act-apprentices",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2735,7 +2805,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/saha-institute-of-nuclear-physics-sinp-scientist-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2746,7 +2816,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/sbi-specialist-cadre-officers-recruitment-2026-207-vacancies-apply-online",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2757,7 +2827,7 @@
       "sourceArticleUrl": "https://www.jagranjosh.com/articles/rrb-group-d-2026-check-yearwise-vacancy-age-salary-comparison-1800021280-1",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     },
     {
@@ -2768,7 +2838,7 @@
       "sourceArticleUrl": "https://www.tamilanjobs.com/punjab-national-bank-pnb-local-bank-officer-exam-2026",
       "status": "pending_review",
       "reason": "No candidate issuing-organisation link was extracted.",
-      "checkedAt": "2026-12-29T16:04:41Z",
+      "checkedAt": "2026-12-29T16:12:19Z",
       "candidateChecks": []
     }
   ]

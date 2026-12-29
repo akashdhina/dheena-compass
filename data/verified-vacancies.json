@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_at": "2026-12-29T16:04:41Z",
+  "generated_at": "2026-12-29T16:12:19Z",
   "policy": "Automatically published only after a readable, matching issuing-organisation notification corroborates identity, qualification and both application dates. Unclear or blocked records remain in the review queue.",
   "verification_run": {
-    "checked_at": "2026-12-29T16:04:41Z",
+    "checked_at": "2026-12-29T16:12:19Z",
     "leads_checked": 23,
     "leads_with_candidates": 23,
     "leads_without_candidates": 208,
