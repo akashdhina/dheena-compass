@@ -25,7 +25,7 @@ function safeHttpUrl(value) {
 const statusOf = vacancy => {
   const start = vacancy.applicationStart || "";
   const end = vacancy.applicationEnd || "";
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(start) || !/^\\d{4}-\\d{2}-\\d{2}$/.test(end)) return "unavailable";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(start) || !/^\d{4}-\d{2}-\d{2}$/.test(end)) return "unavailable";
   if (today < start) return "upcoming";
   if (today <= end) return "open";
   return "closed";
