@@ -23,7 +23,11 @@ function safeOfficialUrl(value) {
     const url = new URL(value);
     if (url.protocol !== "https:") return "";
     const host = url.hostname.toLowerCase();
-    const allowedHosts = ["ibps.in", "tnpsc.gov.in", "trb.tn.gov.in", "upsc.gov.in", "ssc.gov.in", "isro.gov.in", "indiapost.gov.in", "mha.gov.in", "rrbchennai.gov.in", "drdo.gov.in"];
+    const allowedHosts = [
+      "ibps.in", "tnpsc.gov.in", "trb.tn.gov.in", "upsc.gov.in", "ssc.gov.in",
+      "isro.gov.in", "indiapost.gov.in", "mha.gov.in", "rrbchennai.gov.in", "drdo.gov.in",
+      "jagranjosh.com", "adda247.com", "sarkarijobs.com", "freejobalert.com"
+    ];
     return allowedHosts.some(domain => host === domain || host.endsWith("." + domain)) ? url.href : "";
   } catch {
     return "";
@@ -74,13 +78,15 @@ function renderNotices() {
   const query = $("notice-search").value.trim().toLowerCase();
   const type = $("notice-type").value;
   const region = $("notice-region").value;
+  const sourceType = $("notice-source-type").value;
   const sort = $("notice-sort").value;
 
   const items = state.notices.filter(item => {
     const haystack = [item.title, item.source_name, item.region, item.notice_type, item.source_context].join(" ").toLowerCase();
     return (!query || haystack.includes(query))
       && (!type || item.notice_type === type)
-      && (!region || item.region === region);
+      && (!region || item.region === region)
+      && (!sourceType || (item.source_type || "official") === sourceType);
   });
 
   items.sort((a, b) => {
@@ -117,8 +123,12 @@ function renderNotices() {
     if (sourceDates.length) {
       card.append(element("p", "notice-context", sourceDates.join(" · ") + " (as displayed by the source page; verify in the original notice)"));
     }
-    const link = element("a", "notice-open", "Open official notice ↗");
-    link.href = safeOfficialUrl(item.official_url);
+    const isAggregator = item.source_type === "aggregator";
+    if (isAggregator) {
+      card.append(element("p", "notice-source-warning", "Aggregator discovery · not independently verified"));
+    }
+    const link = element("a", "notice-open", isAggregator ? "Read aggregator summary ↗" : "Open issuing-organisation page ↗");
+    link.href = safeOfficialUrl(isAggregator ? item.source_article_url : item.official_url);
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     if (link.href) bottom.append(link);
@@ -154,7 +164,7 @@ async function loadNotices() {
   }
 }
 
-["notice-search", "notice-type", "notice-region", "notice-sort"].forEach(id => {
+["notice-search", "notice-type", "notice-region", "notice-source-type", "notice-sort"].forEach(id => {
   $(id).addEventListener(id === "notice-search" ? "input" : "change", renderNotices);
 });
 
