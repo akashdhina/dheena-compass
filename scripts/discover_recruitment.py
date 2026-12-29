@@ -695,11 +695,23 @@ def canonical_notice_identity(item: dict) -> tuple[str, ...]:
     slug = slug.replace("district-health-department", "dhs")
     slug = slug.replace("health-department", "dhs")
     slug = slug.replace("tamil-nadu-public-service-commission", "tnpsc")
-    tokens = re.findall(r"[a-z]+", slug)
-    meaningful = sorted({
-        token for token in tokens
-        if len(token) > 1 and token not in DUPLICATE_SLUG_STOPWORDS
-    })
+    tokens = re.findall(r"[a-z]+|[0-9]+[a-z]*", slug)
+    meaningful_tokens = set()
+    numbered_exam_terms = {"group", "class", "level", "grade", "phase", "paper", "stage", "tier", "part", "series"}
+    for index, token in enumerate(tokens):
+        if token in DUPLICATE_SLUG_STOPWORDS:
+            continue
+        if token.isdigit():
+            # Strip calendar years and vacancy counts, but keep identifiers such as Group 2/4.
+            previous = tokens[index - 1] if index else ""
+            if len(token) == 4 and token.startswith(("19", "20")):
+                continue
+            if previous not in numbered_exam_terms:
+                continue
+        elif len(token) < 2:
+            continue
+        meaningful_tokens.add(token)
+    meaningful = sorted(meaningful_tokens)
     return tuple(meaningful) if len(meaningful) >= 2 else ()
 
 
