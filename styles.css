@@ -25,3 +25,84 @@
 .notice-duplicate-sources{display:flex;flex-wrap:wrap;gap:7px 12px;align-items:center;padding-top:9px;margin-top:8px;border-top:1px solid #eceee8}.notice-duplicate-label{font-size:9px;color:var(--muted)}.notice-duplicate-sources a{font-size:9px;color:var(--blue);text-decoration:underline}
 
 .verification-summary,.verification-status{margin:12px 0 18px;padding:10px 12px;border-left:3px solid #7a8e7d;background:#f0f3ef;color:#334139;font-size:11px;line-height:1.55}.verification-status{margin:12px 0}
+
+
+/* Readability pass: increase text sizes across the site */
+body{font-size:17px;line-height:1.65}
+.notice{font-size:12px}
+.brand{font-size:16px}
+.brand small{font-size:10px}
+.main-nav a,.text-link{font-size:15px}
+.eyebrow{font-size:12px}
+.hero-intro{font-size:18px}
+.quick-links b{font-size:15px}
+.quick-links small{font-size:13px}
+.quick-icon{font-size:14px}
+.muted{font-size:15px}
+.section-index{font-size:11px}
+.demo-warning,.tracker-disclaimer{font-size:14px;line-height:1.6}
+.search-box input{font-size:16px}
+.filters label{font-size:13px}
+.filters select{font-size:14px}
+.tab{font-size:14px}
+.tab span{font-size:12px}
+.results-meta{font-size:13px}
+.reset-button{font-size:13px}
+.job-sector{font-size:11px}
+.status{font-size:11px}
+.job-card h3{font-size:19px}
+.job-org{font-size:14px}
+.job-details{font-size:13px}
+.job-bottom{font-size:13px}
+.empty-state p{font-size:14px}
+.exam-strip>div>p:last-child{font-size:15px}
+.exam-cards span{font-size:11px}
+.exam-cards b{font-size:18px}
+.exam-cards p{font-size:13px}
+.resource-grid h3{font-size:18px}
+.resource-grid p{font-size:14px}
+.about-band>p:last-child{font-size:15px;line-height:1.7}
+footer{font-size:12px}
+.footer-brand{font-size:13px}
+.tracker-hero>p:not(.eyebrow){font-size:17px;line-height:1.65}
+.tracker-summary{font-size:13px}
+.notice-type,.notice-region{font-size:11px}
+.notice-card h2{font-size:18px}
+.notice-source,.notice-context{font-size:14px}
+.notice-card-bottom{font-size:12px}
+.tracker-sources>p:last-child{font-size:14px}
+.scan-status{font-size:14px}
+.source-status-panel summary{font-size:14px}
+.source-status-heading b{font-size:13px}
+.source-status-badge{font-size:10px}
+.source-status-row p{font-size:13px}
+.source-layer-badge{font-size:10px}
+.notice-source-warning{font-size:12px}
+.candidate-link-heading{font-size:12px}
+.candidate-link{font-size:13px}
+.notice-archive-tag{font-size:10px}
+.notice-duplicate-label,.notice-duplicate-sources a{font-size:12px}
+.tracker-archive-note{font-size:13px}
+.verification-summary,.verification-status{font-size:14px;line-height:1.65}
+@media(max-width:700px){
+  body{font-size:16px}
+  .notice{font-size:11px}
+  .brand{font-size:15px}
+  .brand small{font-size:9px}
+  .main-nav a{font-size:16px}
+  .hero-intro{font-size:16px}
+  .section h2,.exam-strip h2{font-size:36px}
+  .filters label{font-size:13px}
+  .filters select{font-size:15px}
+  .tab{font-size:14px}
+  .job-card h3{font-size:19px}
+  .job-org{font-size:14px}
+  .job-details,.job-bottom{font-size:13px}
+  .exam-cards b{font-size:17px}
+  .exam-cards p{font-size:13px}
+  .tracker-hero>p:not(.eyebrow){font-size:15px}
+  .notice-card h2{font-size:18px}
+  .notice-source,.notice-context{font-size:14px}
+  .notice-card-bottom{font-size:12px}
+  footer{font-size:12px}
+}
