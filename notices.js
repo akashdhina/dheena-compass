@@ -1,11 +1,33 @@
 const $ = id => document.getElementById(id);
 const state = { notices: [] };
 
-function safeDate(value) {
-  if (!value) return "Detection date unavailable";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Detection date unavailable";
-  return date.toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+function dateTime(value) {
+  if (!value) return "Not available";
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return "Not available";
+  return parsed.toLocaleString("en-IN", {
+    day: "numeric", month: "short", year: "numeric",
+    hour: "2-digit", minute: "2-digit"
+  });
+}
+
+function dateOnly(value) {
+  if (!value) return "Date not stated on source page";
+  const parsed = new Date(value + "T00:00:00");
+  if (Number.isNaN(parsed.getTime())) return "Date not stated on source page";
+  return parsed.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+}
+
+function safeOfficialUrl(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:") return "";
+    const host = url.hostname.toLowerCase();
+    const allowedHosts = ["ibps.in", "tnpsc.gov.in", "trb.tn.gov.in", "upsc.gov.in", "ssc.gov.in"];
+    return allowedHosts.some(domain => host === domain || host.endsWith("." + domain)) ? url.href : "";
+  } catch {
+    return "";
+  }
 }
 
 function element(tag, className, text) {
@@ -13,6 +35,39 @@ function element(tag, className, text) {
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
+}
+
+function renderSourceStatus(data) {
+  const panel = $("scan-status");
+  const details = $("source-status");
+  const status = data.scan_status || "unknown";
+  const lastSuccess = data.last_successful_scan_at
+    ? dateTime(data.last_successful_scan_at)
+    : "No successful scan recorded yet";
+
+  panel.hidden = false;
+  panel.className = "scan-status " + status;
+
+  if (status === "success") {
+    panel.textContent = `Automatic scan completed. Last successful source check: ${lastSuccess}.`;
+  } else if (status === "partial") {
+    panel.textContent = `Some official sources were unavailable. Successful sources were checked at ${lastSuccess}; see source availability details.`;
+  } else if (status === "unavailable") {
+    panel.textContent = `The latest automatic scan could not access any configured source. The previous notice feed has been retained. Last successful source check: ${lastSuccess}.`;
+  } else {
+    panel.textContent = "Source scan status is not available. Check the original recruitment websites directly.";
+  }
+
+  details.replaceChildren();
+  for (const source of (Array.isArray(data.source_status) ? data.source_status : [])) {
+    const row = element("div", "source-status-row");
+    const heading = element("div", "source-status-heading");
+    heading.append(element("b", "", source.name || source.id || "Official source"));
+    heading.append(element("span", "source-status-badge " + (source.status || "warning"), source.status === "ok" ? "Scanned" : "Unavailable"));
+    row.append(heading);
+    row.append(element("p", "", source.note || (source.status === "ok" ? `${source.found || 0} links found` : "No source details supplied.")));
+    details.append(row);
+  }
 }
 
 function renderNotices() {
@@ -30,7 +85,9 @@ function renderNotices() {
 
   items.sort((a, b) => {
     if (sort === "title") return (a.title || "").localeCompare(b.title || "");
-    const comparison = new Date(a.detected_at || 0) - new Date(b.detected_at || 0);
+    const dateA = a.notice_date || a.detected_at || "";
+    const dateB = b.notice_date || b.detected_at || "";
+    const comparison = dateA.localeCompare(dateB);
     return sort === "oldest" ? comparison : -comparison;
   });
 
@@ -46,14 +103,19 @@ function renderNotices() {
     card.append(top);
     card.append(element("h2", "", item.title || "Untitled official notice"));
     card.append(element("p", "notice-source", item.source_name || "Official source"));
-    if (item.source_context) card.append(element("p", "notice-context", item.source_context));
+    if (item.source_context && item.source_context !== item.title) {
+      card.append(element("p", "notice-context", item.source_context));
+    }
     const bottom = element("div", "notice-card-bottom");
-    bottom.append(element("span", "", `Detected ${safeDate(item.detected_at)}`));
+    const dateLabel = item.notice_date
+      ? `Notice dated ${dateOnly(item.notice_date)} · Detected ${dateTime(item.detected_at)}`
+      : `Detected ${dateTime(item.detected_at)} · Source date not extracted`;
+    bottom.append(element("span", "", dateLabel));
     const link = element("a", "notice-open", "Open official notice ↗");
-    link.href = item.official_url;
+    link.href = safeOfficialUrl(item.official_url);
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    bottom.append(link);
+    if (link.href) bottom.append(link);
     card.append(bottom);
     $("notice-list").append(card);
   }
@@ -74,7 +136,10 @@ async function loadNotices() {
     const data = await response.json();
     state.notices = Array.isArray(data.notices) ? data.notices : [];
     $("notice-loading").hidden = true;
-    if (data.generated_at) $("notice-updated").textContent = `Feed generated ${safeDate(data.generated_at)}`;
+    if (data.generated_at) {
+      $("notice-updated").textContent = `Feed last changed ${dateTime(data.generated_at)}`;
+    }
+    renderSourceStatus(data);
     renderNotices();
   } catch (error) {
     console.error("Unable to load notice feed:", error);
