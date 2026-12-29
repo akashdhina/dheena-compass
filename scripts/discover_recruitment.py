@@ -355,7 +355,7 @@ def extract_notices(html: str, source: dict, page_url: str, detected_at: str) ->
         if source["id"] == "indiapost-recruitments":
             if not source_dates["source_published_date"]:
                 continue
-            if re.search(r"\\bHindi Version\\b", title, re.I):
+            if re.search(r"Hindi Version", title, re.I):
                 continue
         notice_id = stable_id(source["id"], absolute)
         notice_date = notice_date_from_title(title) or source_dates["source_published_date"] or source_dates["source_opening_date"]
@@ -397,7 +397,7 @@ def main() -> int:
             continue
         if item.get("source_id") == "indiapost-recruitments" and not item.get("source_published_date"):
             continue
-        if re.search(r"\\bHindi Version\\b", item.get("title", ""), re.I):
+        if re.search(r"Hindi Version", item.get("title", ""), re.I):
             continue
         url_key = item.get("official_url", "").split("#", 1)[0].rstrip("/")
         if not url_key or url_key in seen_urls:
