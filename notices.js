@@ -28,7 +28,8 @@ function isArchived(item) {
   const currentYear = new Date().getFullYear();
   const years = (item.title || "").match(/\\b20\\d{2}\\b/g) || [];
   if (years.some(year => Number(year) < currentYear)) return true;
-  if (item.source_last_date && item.source_last_date < new Date().toISOString().slice(0, 10)) return true;
+  const todayInIndia = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+  if (item.source_last_date && item.source_last_date < todayInIndia) return true;
   return false;
 }
 
