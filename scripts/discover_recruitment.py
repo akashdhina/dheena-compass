@@ -12,6 +12,8 @@ import os
 import re
 import sys
 import time
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urldefrag, urljoin, urlparse
@@ -27,7 +29,7 @@ USER_AGENT = "DheenasCompassBot/1.0 (+https://dheena.in; public recruitment noti
 TIMEOUT = 12
 MAX_RESPONSE_BYTES = 8 * 1024 * 1024
 MAX_NOTICES = 1200
-MAX_AGGREGATOR_DETAIL_PAGES = 8
+MAX_AGGREGATOR_DETAIL_PAGES = 5
 REQUEST_DELAY_SECONDS = 0.6
 
 MATCH_RE = re.compile(
@@ -498,6 +500,98 @@ def stable_id(source_id: str, url: str) -> str:
     return f"{source_id}-{digest}"
 
 
+def fetch_rss(url: str) -> tuple[bytes, str]:
+    response = SESSION.get(url, timeout=TIMEOUT, allow_redirects=True, stream=True)
+    response.raise_for_status()
+    chunks = []
+    total = 0
+    for chunk in response.iter_content(chunk_size=65536):
+        if not chunk:
+            continue
+        total += len(chunk)
+        if total > MAX_RESPONSE_BYTES:
+            raise ValueError("RSS response exceeded 8 MiB safety limit")
+        chunks.append(chunk)
+    return b"".join(chunks), response.url
+
+
+def parse_feed_date(value: str) -> tuple[str | None, str | None]:
+    value = clean_text(value)
+    if not value:
+        return None, None
+    try:
+        parsed = parsedate_to_datetime(value)
+        return parsed.date().isoformat(), parsed.isoformat()
+    except (TypeError, ValueError, OverflowError):
+        pass
+    parsed_date = parse_date_value(value)
+    return parsed_date, value[:60] if value else None
+
+
+def extract_rss_notices(xml_bytes: bytes, source: dict, feed_url: str, detected_at: str) -> list[dict]:
+    root = ET.fromstring(xml_bytes)
+    entries = root.findall(".//item")
+    atom_ns = "{http://www.w3.org/2005/Atom}"
+    if not entries:
+        entries = root.findall(f".//{atom_ns}entry")
+
+    notices = {}
+    for entry in entries:
+        title_node = entry.find("title")
+        if title_node is None:
+            title_node = entry.find(f"{atom_ns}title")
+        title = clean_text(" ".join(title_node.itertext())) if title_node is not None else ""
+        if not title or not is_relevant_notice(source["id"], title):
+            continue
+
+        link = ""
+        link_node = entry.find("link")
+        if link_node is not None:
+            link = clean_text(link_node.text or link_node.get("href", ""))
+        if not link:
+            atom_link = entry.find(f"{atom_ns}link")
+            if atom_link is not None:
+                link = clean_text(atom_link.get("href", "") or atom_link.text or "")
+        if not link:
+            guid = entry.find("guid")
+            if guid is not None and guid.get("isPermaLink", "true").lower() != "false":
+                link = clean_text(guid.text or "")
+
+        article_url = urldefrag(urljoin(feed_url, link))[0]
+        parsed_url = urlparse(article_url)
+        if parsed_url.scheme != "https" or not same_official_host(article_url, source["url"]):
+            continue
+
+        pub_node = entry.find("pubDate")
+        if pub_node is None:
+            pub_node = entry.find(f"{atom_ns}published")
+        if pub_node is None:
+            pub_node = entry.find(f"{atom_ns}updated")
+        pub_value = clean_text(" ".join(pub_node.itertext())) if pub_node is not None else ""
+        notice_date, published_at = parse_feed_date(pub_value)
+
+        notice_id = stable_id(source["id"], article_url)
+        notices[notice_id] = {
+            "id": notice_id,
+            "title": title[:240],
+            "notice_type": classify_notice(title, source["id"]),
+            "source_id": source["id"],
+            "source_name": source["name"],
+            "source_type": "aggregator",
+            "region": source.get("region", "All India"),
+            "official_url": None,
+            "source_article_url": article_url,
+            "source_page": feed_url,
+            "source_context": "",
+            "notice_date": notice_date,
+            "article_published_at": published_at,
+            "detected_at": detected_at,
+            "verification_status": "unverified",
+        }
+
+    return list(notices.values())
+
+
 def extract_notices(html: str, source: dict, page_url: str, detected_at: str) -> list[dict]:
     if source["id"] == "isro-current-opportunities":
         return extract_isro_table_rows(html, source, page_url, detected_at)
@@ -707,8 +801,12 @@ def main() -> int:
             allowed, robots_note = robots_check(url)
             if not allowed:
                 raise PermissionError(robots_note)
-            html, final_url = fetch_page(url)
-            found = extract_notices(html, source, final_url, detected_at)
+            if source.get("feed_format") == "rss":
+                feed_bytes, final_url = fetch_rss(url)
+                found = extract_rss_notices(feed_bytes, source, final_url, detected_at)
+            else:
+                html, final_url = fetch_page(url)
+                found = extract_notices(html, source, final_url, detected_at)
             detail_checked = 0
             detail_failures = 0
             if source.get("source_type") == "aggregator":
