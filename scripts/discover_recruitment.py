@@ -38,6 +38,13 @@ MATCH_RE = re.compile(
     r"updated vacancies|scores? of|window notification)\b",
     re.IGNORECASE,
 )
+AGGREGATOR_HEADLINE_RE = re.compile(
+    r"\\b(recruitment|vacanc(?:y|ies)|notification|government jobs?|govt jobs?|"
+    r"admit card|hall ticket|answer key|result|exam date|exam calendar|"
+    r"merit list|selection list|cut.?off|score card|response sheet|"
+    r"document verification|interview|syllabus)\\b",
+    re.IGNORECASE,
+)
 IBPS_NOTICE_RE = re.compile(
     r"\b(corrigendum|updated vacancies|scores? of|provisional allotment|"
     r"notification for common recruitment process|window notification|notice dated)\b",
@@ -461,6 +468,8 @@ def is_relevant_notice(source_id: str, title: str) -> bool:
         return len(title) > 10
     if not MATCH_RE.search(title):
         return False
+    if source_id.startswith("agg-") and not AGGREGATOR_HEADLINE_RE.search(title):
+        return False
     # IBPS has a large static navigation tree on the Recent Updates page.
     # Only retain links whose own label describes a dated recruitment/exam update.
     if source_id.startswith("ibps-"):
@@ -703,7 +712,8 @@ def main() -> int:
             detail_checked = 0
             detail_failures = 0
             if source.get("source_type") == "aggregator":
-                found.sort(key=lambda item: item.get("notice_date") or item.get("title", ""), reverse=True)
+                # Preserve the page's own ordering; most aggregator listing pages
+                # put the newest article first. Do not reorder by headline text.
                 detail_checked, detail_failures = enrich_aggregator_items(found, detected_at)
             source_added = 0
             for item in found:
