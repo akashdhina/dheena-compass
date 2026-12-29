@@ -1,6 +1,13 @@
 {
   "version": 1,
   "generated_at": null,
-  "policy": "Only human-verified official recruitment records belong in this feed.",
-  "vacancies": []
+  "policy": "Only records corroborated against a matching, robots-permitted issuing-organisation notification with qualification and both application dates are published automatically. Ambiguous records remain in verification-review.json.",
+  "vacancies": [],
+  "verification_run": {
+    "checked_at": null,
+    "leads_checked": 0,
+    "newly_verified": 0,
+    "pending_review": 0,
+    "rejected": 0
+  }
 }
