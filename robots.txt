@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dheena.in/sitemap.xml
