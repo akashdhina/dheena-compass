@@ -12,7 +12,7 @@
   <script defer src="/notices.js"></script>
 </head>
 <body>
-  <div class="notice"><span class="notice-dot"></span> Recruitment discovery monitor</div>
+  <div class="notice"><span class="notice-dot"></span> Recruitment & examination updates</div>
   <header class="site-header">
     <a class="brand" href="/" aria-label="Dheena’s Compass home"><span class="brand-mark">✳</span><span>DHEENA’S <b>COMPASS</b><small>INFORMATION THAT MOVES YOU FORWARD</small></span></a>
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
@@ -22,10 +22,10 @@
   </header>
   <main class="notice-tracker">
     <section class="tracker-hero">
-      <p class="eyebrow">AUTOMATIC DISCOVERY · MULTI-SOURCE SEARCH</p>
+      <p class="eyebrow">RECRUITMENT & EXAMINATION UPDATES</p>
       <h1>Recruitment radar.<br><em>Wider coverage.</em></h1>
-      <p>Recruitment and examination updates collected from issuing-organisation portals and selected Indian job-alert sources. Use aggregators to spot opportunities early; confirm every vacancy at the issuing organisation before applying.</p>
-      <div class="tracker-disclaimer"><b>Verification rule:</b> Aggregator entries are discovery leads only. Their summaries may be incomplete or outdated. We do not republish their article text. Every vacancy, date, eligibility rule and application link must be checked against the original issuing organisation. A detected notice is not automatically an open vacancy.</div>
+      <p>Important recruitment and examination notices from across India, organised to help you find relevant opportunities. Always confirm eligibility and application details in the original notification.</p>
+      <div class="tracker-disclaimer">Use this page to explore recruitment updates and find the original source. Third-party summaries may contain errors or outdated details; the issuing organisation’s notification is the final authority.</div>
     </section>
     <section class="tracker-board" aria-label="Recruitment radar">
       <div class="tracker-controls">
@@ -39,22 +39,16 @@
         </div>
       </div>
       <p class="tracker-archive-note">The archive keeps older recruitment years and leads with a source-listed deadline that has passed. Aggregator dates remain unverified; archived does not mean the issuing organisation has confirmed closure.</p>
-      <div id="verification-status" class="verification-status" role="status" hidden></div>
-      <div id="scan-status" class="scan-status" role="status" hidden></div>
-      <div class="tracker-summary"><span id="notice-count">Loading official source discoveries…</span><span id="notice-updated"></span></div>
-      <details class="source-status-panel">
-        <summary>Source availability details</summary>
-        <div id="source-status" class="source-status-list"></div>
-      </details>
+      <div class="tracker-summary"><span id="notice-count">Loading recruitment updates…</span><span id="notice-updated"></span></div>
       <div id="notice-list" class="notice-list" aria-live="polite"></div>
       <div id="notice-empty" class="empty-state" hidden><b>No matching notices found.</b><p>Try another search or remove a filter.</p></div>
       <div id="notice-loading" class="empty-state"><b>Loading notice feed</b><p>The page is reading the latest generated discovery file.</p></div>
       <div id="notice-error" class="empty-state" hidden><b>Notice feed is not available right now.</b><p>You can still visit the official recruitment websites directly. The scanner will retry on its next run.</p></div>
     </section>
     <section class="tracker-sources">
-      <p class="eyebrow">SOURCE NETWORK</p>
-      <h2>Find widely. Verify at origin.</h2>
-      <p>The tracker uses issuing-organisation pages where automated access is permitted, alongside job-alert aggregators for broader discovery. Aggregator article links are clearly marked and never treated as official notification links. If a site blocks or times out the collector, it is reported as unavailable rather than bypassed.</p>
+      <p class="eyebrow">USEFUL OFFICIAL LINKS</p>
+      <h2>Go to the source.</h2>
+      <p>Use these official recruitment websites to check notifications, eligibility conditions, application dates and updates directly.</p>
       <p><a href="https://www.tnpsc.gov.in/English/Notification1.aspx" target="_blank" rel="noopener">TNPSC notifications</a> · <a href="https://www.trb.tn.gov.in/notification.php?language=LG-1&status=Active" target="_blank" rel="noopener">Tamil Nadu TRB</a> · <a href="https://www.upsc.gov.in/active-examinations/" target="_blank" rel="noopener">UPSC examinations</a> · <a href="https://www.upsc.gov.in/advertisements/" target="_blank" rel="noopener">UPSC recruitment</a> · <a href="https://ssc.gov.in/home/notice-board" target="_blank" rel="noopener">SSC notices</a> · <a href="https://www.ibps.in/index.php/crp-updates/" target="_blank" rel="noopener">IBPS updates</a> · <a href="https://www.isro.gov.in/ViewAllOpportunities.html" target="_blank" rel="noopener">ISRO opportunities</a> · <a href="https://www.indiapost.gov.in/vacancies/recruitments" target="_blank" rel="noopener">India Post recruitments</a> · <a href="https://www.mha.gov.in/vacancies?page=0" target="_blank" rel="noopener">MHA vacancies</a> · <a href="https://www.rrbchennai.gov.in/" target="_blank" rel="noopener">RRB Chennai</a> · <a href="https://drdo.gov.in/drdo/offerings/vacancies" target="_blank" rel="noopener">DRDO vacancies</a> · <a href="https://employmentnews.gov.in/" target="_blank" rel="noopener">Employment News</a> · <a href="https://www.ncs.gov.in/pages/govt-job-vacancies.aspx" target="_blank" rel="noopener">NCS government recruitment directory</a></p>
       <p><a href="https://www.jagranjosh.com/government-jobs" target="_blank" rel="noopener">Jagran Josh</a> · <a href="https://www.adda247.com/exams/government-jobs/" target="_blank" rel="noopener">Adda247</a> · <a href="https://www.sarkarijobs.com/recruitmentalerts/" target="_blank" rel="noopener">SarkariJobs — India</a> · <a href="https://tn.sarkarijobs.com/" target="_blank" rel="noopener">SarkariJobs — Tamil Nadu</a> · <a href="https://www.freejobalert.com/feed/" target="_blank" rel="noopener">FreeJobAlert RSS</a> · <a href="https://www.sarkariresult.com/feed_rss.xml" target="_blank" rel="noopener">SarkariResult RSS</a> · <a href="https://jobrojgar.com/latestjob" target="_blank" rel="noopener">JobRojgar</a> · <a href="https://tamilanguide.in/tn-gov-jobs-2019-2020/" target="_blank" rel="noopener">TamilanGuide — Tamil Nadu</a> · <a href="https://tamilanguide.in/" target="_blank" rel="noopener">TamilanGuide — Latest Jobs</a> · <a href="https://t.me/s/ta453" target="_blank" rel="noopener">TamilanGuide Jobs Alert — Telegram</a> · <a href="https://www.tamilanjobs.com/" target="_blank" rel="noopener">TamilanJobs</a></p>
     </section>
