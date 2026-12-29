@@ -842,7 +842,7 @@ KNOWN_PUBLIC_RECRUITER_HOSTS = (
 )
 CANDIDATE_LINK_RE = re.compile(
     r"\b(official|notification|advertisement|recruitment|career|careers|"
-    r"vacancy|vacancies|apply|application|job|jobs|download)\b",
+    r"vacancy|vacancies|apply|application|job|jobs|download|website|district|portal)\b",
     re.IGNORECASE,
 )
 
