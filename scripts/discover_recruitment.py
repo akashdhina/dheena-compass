@@ -524,14 +524,17 @@ def extract_notices(html: str, source: dict, page_url: str, detected_at: str) ->
             continue
         notice_id = stable_id(source["id"], absolute)
         notice_date = notice_date_from_title(title) or source_dates["source_published_date"] or source_dates["source_opening_date"]
+        is_aggregator = source.get("source_type") == "aggregator"
         notices[notice_id] = {
             "id": notice_id,
             "title": title[:240],
             "notice_type": classify_notice(title, source["id"]),
             "source_id": source["id"],
             "source_name": source["name"],
+            "source_type": "aggregator" if is_aggregator else "official",
             "region": source.get("region", "India"),
-            "official_url": absolute,
+            "official_url": None if is_aggregator else absolute,
+            "source_article_url": absolute if is_aggregator else None,
             "source_page": page_url,
             "source_context": context[:350],
             "notice_date": notice_date,
@@ -564,7 +567,8 @@ def main() -> int:
             continue
         if re.search(r"Hindi Version", item.get("title", ""), re.I):
             continue
-        url_key = item.get("official_url", "").split("#", 1)[0].rstrip("/")
+        item.setdefault("source_type", "official")
+        url_key = (item.get("official_url") or item.get("source_article_url") or "").split("#", 1)[0].rstrip("/")
         if not url_key or url_key in seen_urls:
             continue
         seen_urls.add(url_key)
@@ -609,14 +613,17 @@ def main() -> int:
             added += source_added
             successful_sources += 1
             source_results.append({
-                "id": source["id"], "name": source["name"], "status": "ok",
-                "found": len(found), "new": source_added, "note": "Source page scanned successfully."
+                "id": source["id"], "name": source["name"],
+                "source_type": source.get("source_type", "official"),
+                "status": "ok", "found": len(found), "new": source_added,
+                "note": "Source page scanned successfully."
             })
         except Exception as exc:
             failures += 1
             source_results.append({
-                "id": source["id"], "name": source["name"], "status": "warning",
-                "found": 0, "new": 0, "note": str(exc)[:220]
+                "id": source["id"], "name": source["name"],
+                "source_type": source.get("source_type", "official"),
+                "status": "warning", "found": 0, "new": 0, "note": str(exc)[:220]
             })
         time.sleep(REQUEST_DELAY_SECONDS)
 
@@ -659,14 +666,15 @@ def main() -> int:
         f"- Notices retained in discovery feed: **{len(notices)}**",
         f"- Scan status: **{scan_status.upper()}**",
         "",
-        "| Official source | Result | Links found | New links | Note |",
-        "|---|---:|---:|---:|---|",
+        "| Source | Layer | Result | Links found | New links | Note |",
+        "|---|---|---:|---:|---:|---|",
     ]
     for result in source_results:
         safe_name = result["name"].replace("|", "\\|")
         safe_note = result["note"].replace("|", "\\|")
         lines.append(
-            f"| {safe_name} | {result['status'].upper()} | {result['found']} | "
+            f"| {safe_name} | {result.get('source_type', 'official')} | "
+            f"{result['status'].upper()} | {result['found']} | "
             f"{result['new']} | {safe_note} |"
         )
 
