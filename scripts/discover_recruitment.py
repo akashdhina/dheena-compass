@@ -144,26 +144,119 @@ def fetch_page(url: str) -> tuple[str, str]:
     return body, response.url
 
 
-def row_context(anchor) -> tuple[str, str]:
-    # The linked text is the notice title. Do not substitute page-wide or table-wide text.
-    title = clean_text(anchor.get_text(" ", strip=True))
+def parse_date_value(value: str) -> str | None:
+    value = clean_text(value)
+    numeric = re.search(r"\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b", value)
+    if numeric:
+        day, month, year = map(int, numeric.groups())
+        try:
+            return date(year, month, day).isoformat()
+        except ValueError:
+            return None
+
+    textual = re.search(
+        r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})\b",
+        value,
+        re.IGNORECASE,
+    )
+    if textual:
+        month_name, day_text, year_text = textual.groups()
+        month_key = month_name[:3].lower()
+        day, year = int(day_text), int(year_text)
+        try:
+            return date(year, MONTHS[month_key], day).isoformat()
+        except ValueError:
+            return None
+    return None
+
+
+def labeled_date(context: str, label_pattern: str) -> str | None:
+    match = re.search(
+        rf"(?:{label_pattern})\s*:?\s*([A-Za-z]{{3,9}}\.?\s+\d{{1,2}},?\s+\d{{4}}|\d{{1,2}}[./-]\d{{1,2}}[./-]\d{{4}})",
+        context,
+        re.IGNORECASE,
+    )
+    return parse_date_value(match.group(1)) if match else None
+
+
+def row_context(anchor, source_id: str) -> tuple[str, str]:
+    linked_title = clean_text(anchor.get_text(" ", strip=True))
     row = anchor.find_parent("tr")
+
     if row:
         cells = [
             clean_text(cell.get_text(" ", strip=True))
             for cell in row.find_all(["td", "th"], recursive=False)
         ]
         cells = [cell for cell in cells if cell]
-        context = clean_text(" | ".join(cells))
-        if 0 < len(context) <= 350:
-            return title, context
 
-    for node in anchor.parents:
-        if getattr(node, "name", None) in ("li", "article", "p"):
+        if source_id == "isro-current-opportunities" and cells:
+            headers = []
+            table = row.find_parent("table")
+            header_row = table.find("tr") if table else None
+            if header_row:
+                headers = [
+                    clean_text(cell.get_text(" ", strip=True)).lower()
+                    for cell in header_row.find_all(["th", "td"], recursive=False)
+                ]
+            post_index = next((i for i, name in enumerate(headers) if name == "post"), None)
+            title = cells[post_index] if post_index is not None and post_index < len(cells) else ""
+            if not title:
+                title = next((cell for cell in cells if len(cell) > 12 and MATCH_RE.search(cell)), linked_title)
+            context_parts = []
+            for index, cell in enumerate(cells):
+                label = headers[index].title() if index < len(headers) and headers[index] else f"Column {index + 1}"
+                context_parts.append(f"{label}: {cell}")
+            return clean_text(title), clean_text(" | ".join(context_parts))[:900]
+
+        context = clean_text(" | ".join(cells))
+        if 0 < len(context) <= 650:
+            if len(linked_title) < 10 or linked_title.lower() in NOISE_TITLES:
+                candidate = next((cell for cell in cells if len(cell) > 12 and MATCH_RE.search(cell)), "")
+                return candidate or linked_title, context
+            return linked_title, context
+
+    # India Post and MHA put the title and date fields in a card, while the
+    # clickable control is often only "View" or "Download".
+    if source_id in {"indiapost-recruitments", "mha-vacancies"}:
+        for node in anchor.parents:
+            if getattr(node, "name", None) not in {"div", "li", "article", "section"}:
+                continue
             context = clean_text(node.get_text(" ", strip=True))
-            if 0 < len(context) <= 350:
-                return title, context
-    return title, title
+            if not (25 <= len(context) <= 1200):
+                continue
+            if not re.search(r"\b(Published|Publish Date|Last Date|Opening Date)\b", context, re.I):
+                continue
+
+            title = ""
+            for heading in node.find_all(["h2", "h3", "h4", "h5"]):
+                candidate = clean_text(heading.get_text(" ", strip=True))
+                if len(candidate) > 10 and MATCH_RE.search(candidate):
+                    title = candidate
+                    break
+            if not title:
+                prefix = re.split(
+                    r"\b(?:Published|Publish Date|Last Date|Opening Date|Type/Size|View|Download)\b",
+                    context,
+                    maxsplit=1,
+                    flags=re.IGNORECASE,
+                )[0]
+                title = re.sub(r"^(?:Title\s*:\s*)", "", prefix, flags=re.IGNORECASE).strip(" :|-")
+                words = title.split()
+                if len(words) >= 8 and len(words) % 2 == 0:
+                    midpoint = len(words) // 2
+                    if words[:midpoint] == words[midpoint:]:
+                        title = " ".join(words[:midpoint])
+            if len(title) > 10 and MATCH_RE.search(title):
+                return clean_text(title), context[:900]
+
+    if len(linked_title) >= 10 and linked_title.lower() not in NOISE_TITLES:
+        for node in anchor.parents:
+            if getattr(node, "name", None) in {"li", "article", "p"}:
+                context = clean_text(node.get_text(" ", strip=True))
+                if 0 < len(context) <= 350:
+                    return linked_title, context
+    return linked_title, linked_title
 
 
 def notice_date_from_title(title: str) -> str | None:
@@ -179,6 +272,14 @@ def notice_date_from_title(title: str) -> str | None:
         return date(year, month, day).isoformat()
     except ValueError:
         return None
+
+
+def extract_source_dates(context: str) -> dict:
+    return {
+        "source_published_date": labeled_date(context, r"Published|Publish Date|Issued Date"),
+        "source_opening_date": labeled_date(context, r"Opening Date"),
+        "source_last_date": labeled_date(context, r"Last Date(?: of Submission)?"),
+    }
 
 
 def is_relevant_notice(source_id: str, title: str) -> bool:
@@ -224,7 +325,7 @@ def extract_notices(html: str, source: dict, page_url: str, detected_at: str) ->
         if parsed.scheme not in ("http", "https") or not same_official_host(absolute, source["url"]):
             continue
 
-        title, context = row_context(anchor)
+        title, context = row_context(anchor, source["id"])
         title = clean_text(title)
         if len(title) < 10 or title.lower() in NOISE_TITLES:
             continue
@@ -234,6 +335,8 @@ def extract_notices(html: str, source: dict, page_url: str, detected_at: str) ->
             continue
 
         notice_id = stable_id(source["id"], absolute)
+        source_dates = extract_source_dates(context)
+        notice_date = notice_date_from_title(title) or source_dates["source_published_date"] or source_dates["source_opening_date"]
         notices[notice_id] = {
             "id": notice_id,
             "title": title[:240],
@@ -244,7 +347,8 @@ def extract_notices(html: str, source: dict, page_url: str, detected_at: str) ->
             "official_url": absolute,
             "source_page": page_url,
             "source_context": context[:350],
-            "notice_date": notice_date_from_title(title),
+            "notice_date": notice_date,
+            **source_dates,
             "detected_at": detected_at,
             "verification_status": "unverified",
         }
@@ -303,7 +407,8 @@ def main() -> int:
                     changed = False
                     for key in (
                         "title", "notice_type", "source_context", "official_url",
-                        "source_page", "notice_date",
+                        "source_page", "notice_date", "source_published_date",
+                        "source_opening_date", "source_last_date",
                     ):
                         if old.get(key) != item.get(key):
                             old[key] = item[key]
