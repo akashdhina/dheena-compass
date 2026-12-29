@@ -6,6 +6,7 @@ from scripts.verify_recruitment import (
     extract_qualification,
     match_identity,
     validate_document,
+    verification_candidates,
 )
 
 from scripts.discover_recruitment import (
@@ -802,6 +803,23 @@ class DiscoveryTests(unittest.TestCase):
         )
 
 
+
+
+    def test_verifier_uses_direct_official_notice_urls_without_aggregator_handoff(self):
+        official = {
+            "source_type": "official",
+            "official_url": "https://tnpsc.gov.in/Document/english/group4.pdf",
+        }
+        aggregator = {
+            "source_type": "aggregator",
+            "official_url": None,
+            "candidate_issuing_links": [],
+        }
+        self.assertEqual(
+            verification_candidates(official)[0]["url"],
+            "https://tnpsc.gov.in/Document/english/group4.pdf",
+        )
+        self.assertEqual(verification_candidates(aggregator), [])
 
     def test_verifier_extracts_both_official_application_dates(self):
         start, end = extract_application_dates(
