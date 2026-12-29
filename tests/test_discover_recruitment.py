@@ -537,6 +537,26 @@ class DiscoveryTests(unittest.TestCase):
             "All India",
         )
 
+    def test_tamil_correction_notices_and_tnrd_region_are_recognised(self):
+        self.assertEqual(
+            classify_notice(
+                "TNRD Panchayat Secretary 2026",
+                "agg-tamilanguide-telegram",
+                "விண்ணப்பத்தைத் திருத்துவதற்கான காலம்",
+            ),
+            "Correction / addendum",
+        )
+        self.assertEqual(
+            infer_region(
+                "TNRD Panchayat Secretary 2026",
+                "",
+                "aggregator",
+                "Tamil Nadu",
+                "https://tamilanguide.in/tnrd-panchayat-secretary-2026/",
+            ),
+            "Tamil Nadu",
+        )
+
     def test_stale_aggregator_notices_are_archived_not_deleted(self):
         as_of = date(2026, 12, 29)
         self.assertEqual(
