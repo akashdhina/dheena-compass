@@ -725,6 +725,7 @@ def _listing_snapshot(item: dict) -> dict:
         "qualification": item.get("aggregator_qualification"),
         "last_date": item.get("source_last_date"),
         "article_published_at": item.get("article_published_at"),
+        "candidate_issuing_links": item.get("candidate_issuing_links", []),
     }
 
 
@@ -791,6 +792,14 @@ def deduplicate_discovery_notices(notices: list[dict]) -> list[dict]:
         ordered = sorted(group, key=_notice_detail_score, reverse=True)
         primary = dict(ordered[0])
         all_listings = [_listing_snapshot(item) for item in ordered]
+        candidate_links = {}
+        for item in ordered:
+            for candidate in item.get("candidate_issuing_links") or []:
+                candidate_url = candidate.get("url")
+                if candidate_url:
+                    candidate_links[candidate_url] = candidate
+        if candidate_links:
+            primary["candidate_issuing_links"] = list(candidate_links.values())[:24]
         primary["listing_count"] = len(ordered)
         primary["duplicate_listings"] = all_listings[1:]
 
@@ -856,7 +865,7 @@ def expand_duplicate_listings(stored: dict) -> list[dict]:
             "aggregator_vacancy_count": variant.get("vacancy_count"),
             "aggregator_qualification": variant.get("qualification"),
             "article_published_at": variant.get("article_published_at"),
-            "candidate_issuing_links": [],
+            "candidate_issuing_links": variant.get("candidate_issuing_links", []),
             "verification_status": "unverified",
         })
         records.append(restored)
