@@ -531,6 +531,12 @@ class DiscoveryTests(unittest.TestCase):
         self.assertTrue(merge_notice_item(old, new))
         self.assertEqual(len(old["candidate_issuing_links"]), 1)
 
+    def test_official_india_region_is_normalised_for_filters(self):
+        self.assertEqual(
+            infer_region("India Post recruitment", "", "official", "India"),
+            "All India",
+        )
+
     def test_stale_aggregator_notices_are_archived_not_deleted(self):
         as_of = date(2026, 12, 29)
         self.assertEqual(
