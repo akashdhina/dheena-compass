@@ -5,7 +5,6 @@ from scripts.discover_recruitment import (
     classify_notice,
     discovery_archive_state,
     infer_region,
-    classify_notice,
     extract_notices,
     notice_date_from_title,
     same_official_host,
@@ -400,6 +399,8 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(item["source_last_date"], "2026-12-27")
         self.assertIsNone(item["official_url"])
         self.assertEqual(item["source_type"], "aggregator")
+        self.assertEqual(item["region"], "Tamil Nadu")
+        self.assertEqual(item["notice_type"], "Recruitment notice")
         self.assertEqual(item["candidate_issuing_links"], [])
         self.assertEqual(item["article_published_at"], "2026-12-29T09:30:00+05:30")
 
