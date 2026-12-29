@@ -135,7 +135,7 @@ function renderNotices() {
     if (isAggregator) {
       if (item.aggregator_vacancy_count) details.push(`${item.aggregator_vacancy_count} vacancies`);
       if (item.aggregator_qualification) {
-        const qualification = String(item.aggregator_qualification).replace(/[,;|\\s]+$/, "");
+        const qualification = String(item.aggregator_qualification).replace(/[,;|\s]+$/, "");
         if (qualification) details.push(qualification);
       }
       if (item.source_last_date) details.push(`Last date: ${dateOnly(item.source_last_date)}`);
