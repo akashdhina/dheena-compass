@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generated_at": "2026-12-29T15:31:49Z",
-  "last_attempt_at": "2026-12-29T15:31:49Z",
-  "last_successful_scan_at": "2026-12-29T15:31:49Z",
+  "generated_at": "2026-12-29T15:35:24Z",
+  "last_attempt_at": "2026-12-29T15:35:24Z",
+  "last_successful_scan_at": "2026-12-29T15:35:24Z",
   "scan_status": "partial",
   "source_status": [
     {
@@ -83,7 +83,7 @@
       "source_type": "official",
       "status": "ok",
       "found": 5,
-      "new": 4,
+      "new": 0,
       "note": "Source page scanned successfully."
     },
     {
@@ -182,7 +182,7 @@
       "source_type": "aggregator",
       "status": "ok",
       "found": 20,
-      "new": 14,
+      "new": 0,
       "note": "Source page scanned successfully. Checked 3 article pages for candidate issuing-organisation links."
     },
     {
@@ -191,7 +191,7 @@
       "source_type": "aggregator",
       "status": "ok",
       "found": 51,
-      "new": 6,
+      "new": 0,
       "note": "Source page scanned successfully. Checked 3 article pages for candidate issuing-organisation links."
     },
     {
@@ -204,29 +204,53 @@
       "note": "Source page scanned successfully. Checked 0 article pages for candidate issuing-organisation links."
     }
   ],
-  "notice_count": 349,
+  "notice_count": 326,
   "notices": [
     {
-      "id": "agg-tamilanguide-telegram-a2fc9aacca741aa5",
-      "title": "விருதுநகர் மாவட்ட சுகாதாரத்துறையில் வேலை;",
+      "id": "agg-tamilanguide-telegram-55cbb4b841b69e04",
+      "title": "Virudhunagar DHS Recruitment 2027",
       "notice_type": "Recruitment notice",
       "source_id": "agg-tamilanguide-telegram",
       "source_name": "TamilanGuide — Public Telegram Jobs Alert",
       "source_type": "aggregator",
       "region": "Tamil Nadu",
       "official_url": null,
-      "source_article_url": "https://tamilanguide.in/virudhunagar-dhs-recruitment-2026/",
+      "source_article_url": "https://tamilanguide.in/virudhunagar-dhs-recruitment-2027/",
       "source_page": "https://t.me/s/ta453",
-      "source_context": "Aggregator-listed vacancies: 29 | Aggregator-listed qualification: 8th, 12th + Health Inspector, BDS, | Aggregator-listed last date: 05.01.2027",
+      "source_context": "Aggregator-listed vacancies: 15 | Aggregator-listed qualification: 8th Std, Diploma in Nursing Therapy | Aggregator-listed last date: 05.01.2027",
       "notice_date": null,
       "source_last_date": "2027-01-05",
-      "aggregator_vacancy_count": "29",
-      "aggregator_qualification": "8th, 12th + Health Inspector, BDS,",
+      "aggregator_vacancy_count": "15",
+      "aggregator_qualification": "8th Std, Diploma in Nursing Therapy",
       "candidate_issuing_links": [],
-      "article_published_at": "2026-12-27T14:45:53+00:00",
-      "detected_at": "2026-12-29T15:31:49Z",
+      "article_published_at": "2026-12-28T16:03:34+00:00",
+      "detected_at": "2026-12-29T15:05:06Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "listing_count": 2,
+      "duplicate_listings": [
+        {
+          "source_id": "agg-tamilanguide-telegram",
+          "source_name": "TamilanGuide — Public Telegram Jobs Alert",
+          "title": "விருதுநகர் மாவட்ட சுகாதாரத்துறையில் வேலை;",
+          "source_article_url": "https://tamilanguide.in/virudhunagar-dhs-recruitment-2026/",
+          "vacancy_count": "29",
+          "qualification": "8th, 12th + Health Inspector, BDS,",
+          "last_date": "2027-01-05",
+          "article_published_at": "2026-12-27T14:45:53+00:00"
+        }
+      ],
+      "reported_vacancy_counts": [
+        "15",
+        "29"
+      ],
+      "reported_qualifications": [
+        "8th Std, Diploma in Nursing Therapy",
+        "8th, 12th + Health Inspector, BDS,"
+      ],
+      "reported_last_dates": [
+        "2027-01-05"
+      ]
     },
     {
       "id": "agg-tamilanguide-telegram-1ac56cbd68568891",
@@ -246,7 +270,7 @@
       "aggregator_qualification": "10th, 12th, GNM, Diploma in Paramedical Course, Diploma in Engg,",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T15:31:49Z",
+      "detected_at": "2026-12-29T15:35:24Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -268,7 +292,7 @@
       "aggregator_qualification": "Any Degree, B.E/",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T15:31:49Z",
+      "detected_at": "2026-12-29T15:35:24Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -290,7 +314,7 @@
       "aggregator_qualification": "ANM, DGNM/",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T15:31:49Z",
+      "detected_at": "2026-12-29T15:35:24Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -312,7 +336,7 @@
       "aggregator_qualification": "8th, 12th, DGNM/",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:45:53+00:00",
-      "detected_at": "2026-12-29T15:31:49Z",
+      "detected_at": "2026-12-29T15:35:24Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -334,7 +358,7 @@
       "aggregator_qualification": "B.E/",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:45:53+00:00",
-      "detected_at": "2026-12-29T15:31:49Z",
+      "detected_at": "2026-12-29T15:35:24Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -356,7 +380,7 @@
       "aggregator_qualification": "B.E/",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:45:53+00:00",
-      "detected_at": "2026-12-29T15:31:49Z",
+      "detected_at": "2026-12-29T15:35:24Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -378,7 +402,7 @@
       "aggregator_qualification": "12th, D.Pharm/B.Pharm, DMLT/",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T06:55:18+00:00",
-      "detected_at": "2026-12-29T15:31:49Z",
+      "detected_at": "2026-12-29T15:35:24Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -400,7 +424,7 @@
       "aggregator_qualification": "10th, ITI, Diploma, Any Degree, B.E//",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T15:31:49Z",
+      "detected_at": "2026-12-29T15:35:24Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -422,7 +446,7 @@
       "aggregator_qualification": "12th, ITI, Diploma,",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T02:26:50+00:00",
-      "detected_at": "2026-12-29T15:31:49Z",
+      "detected_at": "2026-12-29T15:35:24Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -444,7 +468,7 @@
       "aggregator_qualification": "Any Degree, B.E/",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T15:31:49Z",
+      "detected_at": "2026-12-29T15:35:24Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -466,7 +490,7 @@
       "aggregator_qualification": "Diploma in Engineering",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T15:31:49Z",
+      "detected_at": "2026-12-29T15:35:24Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -488,7 +512,7 @@
       "aggregator_qualification": "10th, ITI",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-28T16:03:34+00:00",
-      "detected_at": "2026-12-29T15:31:49Z",
+      "detected_at": "2026-12-29T15:35:24Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -510,7 +534,7 @@
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-28T08:51:58+00:00",
-      "detected_at": "2026-12-29T15:31:49Z",
+      "detected_at": "2026-12-29T15:35:24Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -532,7 +556,51 @@
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-28T09:40:23+00:00",
-      "detected_at": "2026-12-29T15:31:49Z",
+      "detected_at": "2026-12-29T15:35:24Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-tamilanguide-telegram-c14a11b3f5f0062c",
+      "title": "Rrb Technician 2026",
+      "notice_type": "Result / selection update",
+      "source_id": "agg-tamilanguide-telegram",
+      "source_name": "TamilanGuide — Public Telegram Jobs Alert",
+      "source_type": "aggregator",
+      "region": "All India",
+      "official_url": null,
+      "source_article_url": "https://tamilanguide.in/rrb-technician-2026/",
+      "source_page": "https://t.me/s/ta453",
+      "source_context": "✅\nRRB Technician Grade-I 2026 CBT 1 Result\nவெளியானது\n✅\nResult\nLink:\nhttps://tamilanguide.in/rrb-technician-2026/",
+      "notice_date": null,
+      "source_last_date": null,
+      "aggregator_vacancy_count": null,
+      "aggregator_qualification": null,
+      "candidate_issuing_links": [],
+      "article_published_at": "2026-12-29T13:47:26+00:00",
+      "detected_at": "2026-12-29T15:35:24Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-tamilanguide-telegram-c10c5ca8a5dbcc23",
+      "title": "Rrb Ntpc Under Graduate Level 2026",
+      "notice_type": "Exam-stage update",
+      "source_id": "agg-tamilanguide-telegram",
+      "source_name": "TamilanGuide — Public Telegram Jobs Alert",
+      "source_type": "aggregator",
+      "region": "All India",
+      "official_url": null,
+      "source_article_url": "https://tamilanguide.in/rrb-ntpc-under-graduate-level-2026/",
+      "source_page": "https://t.me/s/ta453",
+      "source_context": "✅\nRRB NTPC (Under Graduate Level) 2026 Admit Card வெளியானது\n✅\nAdmit Card Out For 2nd January 2026 Examination\n✅\nExam City Intimation Out For 2nd, 4th, 5th & 6th, 7th, 8th, 9th January 2026 Examination\n✅\nAdmit Card & City Intimation Link:\nhttps://tamilanguide.in/rrb-ntpc-under-graduate-level-2026/",
+      "notice_date": null,
+      "source_last_date": null,
+      "aggregator_vacancy_count": null,
+      "aggregator_qualification": null,
+      "candidate_issuing_links": [],
+      "article_published_at": "2026-12-29T13:58:25+00:00",
+      "detected_at": "2026-12-29T15:35:24Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -554,7 +622,20 @@
       "source_last_date": null,
       "detected_at": "2026-12-29T15:31:49Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "listing_count": 2,
+      "duplicate_listings": [
+        {
+          "source_id": "agg-tamilanjobs-government-jobs",
+          "source_name": "TamilanJobs — Government Jobs",
+          "title": "Tiruvallur GMC Recruitment 2026 - 4 Lab Technician & Van Driver Vacancies",
+          "source_article_url": "https://www.tamilanjobs.com/tiruvallur-gmc-recruitment-2026-4-lab-technician-van-driver-vacancies",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": null
+        }
+      ]
     },
     {
       "id": "agg-tamilanjobs-latest-d6af9ddb743b3a5e",
@@ -595,9 +676,33 @@
         }
       ],
       "article_published_at": "2026-10-07T06:21:24.875Z",
-      "detail_checked_at": "2026-12-29T15:31:49Z",
+      "detail_checked_at": "2026-12-29T15:35:24Z",
       "detail_fetch_status": "checked",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "last_changed_at": "2026-12-29T15:35:24Z",
+      "listing_count": 3,
+      "duplicate_listings": [
+        {
+          "source_id": "agg-tamilanjobs-government-jobs",
+          "source_name": "TamilanJobs — Government Jobs",
+          "title": "TNPSC Group 4 Recruitment 2026 - 6574 Vacancies | Apply Online Now",
+          "source_article_url": "https://www.tamilanjobs.com/tamil-nadu-public-service-commission-group-4-exam-2025",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": "2026-10-07T06:21:24.875Z"
+        },
+        {
+          "source_id": "agg-tamilanjobs-government-jobs",
+          "source_name": "TamilanJobs — Government Jobs",
+          "title": "TNPSC Group 2 Recruitment 2026: 800+ Vacancies | Apply Online Today",
+          "source_article_url": "https://www.tamilanjobs.com/tamil-nadu-public-service-commission-group-2-2a-exam-2026",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": null
+        }
+      ]
     },
     {
       "id": "agg-tamilanjobs-latest-90fa8d55cbaee8dd",
@@ -617,7 +722,20 @@
       "source_last_date": null,
       "detected_at": "2026-12-29T15:31:49Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "listing_count": 2,
+      "duplicate_listings": [
+        {
+          "source_id": "agg-tamilanjobs-government-jobs",
+          "source_name": "TamilanJobs — Government Jobs",
+          "title": "TN Health Staff Nurse Recruitment 2026 - 4724 Vacancies | Apply Online",
+          "source_article_url": "https://www.tamilanjobs.com/tn-health-staff-nurse-recruitment-2026-4724-vacancies-apply-online",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": null
+        }
+      ]
     },
     {
       "id": "agg-tamilanjobs-latest-5fcc6238ba3e5acc",
@@ -637,7 +755,20 @@
       "source_last_date": null,
       "detected_at": "2026-12-29T15:31:49Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "listing_count": 2,
+      "duplicate_listings": [
+        {
+          "source_id": "agg-tamilanjobs-government-jobs",
+          "source_name": "TamilanJobs — Government Jobs",
+          "title": "TMB Recruitment 2026 - Relationship Manager Multiple Vacancies",
+          "source_article_url": "https://www.tamilanjobs.com/tmb-recruitment-2026-relationship-manager-multiple-vacancies-2",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": null
+        }
+      ]
     },
     {
       "id": "agg-tamilanjobs-latest-1f6034a42b44dd40",
@@ -657,7 +788,20 @@
       "source_last_date": null,
       "detected_at": "2026-12-29T15:31:49Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "listing_count": 2,
+      "duplicate_listings": [
+        {
+          "source_id": "agg-tamilanjobs-government-jobs",
+          "source_name": "TamilanJobs — Government Jobs",
+          "title": "Sivaganga DCPU Recruitment 2026 - 2 Office Assistant Vacancies",
+          "source_article_url": "https://www.tamilanjobs.com/sivaganga-dcpu-recruitment-2026-2-office-assistant-vacancies",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": null
+        }
+      ]
     },
     {
       "id": "agg-tamilanjobs-government-jobs-fbee1d3b46b50e04",
@@ -678,51 +822,20 @@
       "detected_at": "2026-12-29T15:31:49Z",
       "verification_status": "unverified",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:31:49Z"
-    },
-    {
-      "id": "agg-tamilanguide-telegram-c14a11b3f5f0062c",
-      "title": "Rrb Technician 2026",
-      "notice_type": "Result / selection update",
-      "source_id": "agg-tamilanguide-telegram",
-      "source_name": "TamilanGuide — Public Telegram Jobs Alert",
-      "source_type": "aggregator",
-      "region": "All India",
-      "official_url": null,
-      "source_article_url": "https://tamilanguide.in/rrb-technician-2026/",
-      "source_page": "https://t.me/s/ta453",
-      "source_context": "✅\nRRB Technician Grade-I 2026 CBT 1 Result\nவெளியானது\n✅\nResult\nLink:\nhttps://tamilanguide.in/rrb-technician-2026/",
-      "notice_date": null,
-      "source_last_date": null,
-      "aggregator_vacancy_count": null,
-      "aggregator_qualification": null,
-      "candidate_issuing_links": [],
-      "article_published_at": "2026-12-29T13:47:26+00:00",
-      "detected_at": "2026-12-29T15:31:49Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanguide-telegram-c10c5ca8a5dbcc23",
-      "title": "Rrb Ntpc Under Graduate Level 2026",
-      "notice_type": "Exam-stage update",
-      "source_id": "agg-tamilanguide-telegram",
-      "source_name": "TamilanGuide — Public Telegram Jobs Alert",
-      "source_type": "aggregator",
-      "region": "All India",
-      "official_url": null,
-      "source_article_url": "https://tamilanguide.in/rrb-ntpc-under-graduate-level-2026/",
-      "source_page": "https://t.me/s/ta453",
-      "source_context": "✅\nRRB NTPC (Under Graduate Level) 2026 Admit Card வெளியானது\n✅\nAdmit Card Out For 2nd January 2026 Examination\n✅\nExam City Intimation Out For 2nd, 4th, 5th & 6th, 7th, 8th, 9th January 2026 Examination\n✅\nAdmit Card & City Intimation Link:\nhttps://tamilanguide.in/rrb-ntpc-under-graduate-level-2026/",
-      "notice_date": null,
-      "source_last_date": null,
-      "aggregator_vacancy_count": null,
-      "aggregator_qualification": null,
-      "candidate_issuing_links": [],
-      "article_published_at": "2026-12-29T13:58:25+00:00",
-      "detected_at": "2026-12-29T15:31:49Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
+      "last_changed_at": "2026-12-29T15:35:24Z",
+      "listing_count": 2,
+      "duplicate_listings": [
+        {
+          "source_id": "agg-tamilanjobs-latest",
+          "source_name": "TamilanJobs — Latest Updates",
+          "title": "SSC CGL Recruitment 2026 - 12256 Vacancies | Apply Online Now 3 months ago",
+          "source_article_url": "https://www.tamilanjobs.com/staff-selection-commission-ssc-ssc-cgl-exam-2026",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": null
+        }
+      ]
     },
     {
       "id": "agg-tamilanjobs-government-jobs-7ab10e3b8dc1b16e",
@@ -742,7 +855,20 @@
       "source_last_date": null,
       "detected_at": "2026-12-29T15:31:49Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "listing_count": 2,
+      "duplicate_listings": [
+        {
+          "source_id": "agg-tamilanjobs-latest",
+          "source_name": "TamilanJobs — Latest Updates",
+          "title": "RRB Technician Recruitment 2026: 6565 Vacancies | Apply Online Now 2 months ago",
+          "source_article_url": "https://www.tamilanjobs.com/railway-recruitment-board-rrb-technician-exam-2026",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": null
+        }
+      ]
     },
     {
       "id": "agg-tamilanjobs-government-jobs-e76cb509a253a2aa",
@@ -763,7 +889,20 @@
       "detected_at": "2026-12-29T15:31:49Z",
       "verification_status": "unverified",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:31:49Z"
+      "last_changed_at": "2026-12-29T15:35:24Z",
+      "listing_count": 2,
+      "duplicate_listings": [
+        {
+          "source_id": "agg-tamilanjobs-latest",
+          "source_name": "TamilanJobs — Latest Updates",
+          "title": "RRB Recruitment 2026 - 1688 Accounts Clerk Typist & Junior Clerk Vacancies 3 months ago",
+          "source_article_url": "https://www.tamilanjobs.com/railway-recruitment-board-rrb-accounts-clerk-typist-junior-clerk-exam-2026",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": null
+        }
+      ]
     },
     {
       "id": "agg-tamilanjobs-government-jobs-921fbf9bb31e6b51",
@@ -783,7 +922,20 @@
       "source_last_date": null,
       "detected_at": "2026-12-29T15:31:49Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "listing_count": 2,
+      "duplicate_listings": [
+        {
+          "source_id": "agg-tamilanjobs-latest",
+          "source_name": "TamilanJobs — Latest Updates",
+          "title": "RRB Paramedical Staff Recruitment 2026 - 590 Vacancies | Apply Online 3 months ago",
+          "source_article_url": "https://www.tamilanjobs.com/railway-recruitment-board-rrb-paramedical-staff-exam-2026",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": null
+        }
+      ]
     },
     {
       "id": "agg-tamilanjobs-government-jobs-f1922df4eaaca42c",
@@ -818,9 +970,23 @@
         }
       ],
       "article_published_at": "2026-10-05T04:52:19.805Z",
-      "detail_checked_at": "2026-12-29T15:31:49Z",
+      "detail_checked_at": "2026-12-29T15:35:24Z",
       "detail_fetch_status": "checked",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "last_changed_at": "2026-12-29T15:35:24Z",
+      "listing_count": 2,
+      "duplicate_listings": [
+        {
+          "source_id": "agg-tamilanjobs-latest",
+          "source_name": "TamilanJobs — Latest Updates",
+          "title": "RRB NTPC Recruitment 2026: 3477 Vacancies | Apply Online Now 2 months ago",
+          "source_article_url": "https://www.tamilanjobs.com/railway-recruitment-board-rrb-ntpc-exam-2025",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": null
+        }
+      ]
     },
     {
       "id": "agg-tamilanjobs-government-jobs-d40a265f99e00943",
@@ -840,7 +1006,20 @@
       "source_last_date": null,
       "detected_at": "2026-12-29T15:31:49Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "listing_count": 2,
+      "duplicate_listings": [
+        {
+          "source_id": "agg-tamilanjobs-latest",
+          "source_name": "TamilanJobs — Latest Updates",
+          "title": "RITES Recruitment 2026 - 29 Assistant Manager & Manager Vacancies 3 months ago",
+          "source_article_url": "https://www.tamilanjobs.com/rites-ltd-assistant-manager-manager-exam-2026",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": null
+        }
+      ]
     },
     {
       "id": "indiapost-recruitments-3cc8c90fd5aae727",
@@ -858,7 +1037,8 @@
       "source_last_date": null,
       "detected_at": "2026-12-29T15:31:49Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "source_type": "official"
     },
     {
       "id": "indiapost-recruitments-41a9257cfee83335",
@@ -876,7 +1056,8 @@
       "source_last_date": null,
       "detected_at": "2026-12-29T15:31:49Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "source_type": "official"
     },
     {
       "id": "indiapost-recruitments-1da8d2d91c17a7ad",
@@ -894,27 +1075,65 @@
       "source_last_date": null,
       "detected_at": "2026-12-29T15:31:49Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "source_type": "official"
     },
     {
-      "id": "agg-tamilanjobs-latest-5d0835910afa1147",
-      "title": "IBPS Recruitment 2026 - 7365 Probationary Officers Vacancies | Apply Online 3 months ago",
+      "id": "agg-tamilanjobs-government-jobs-3972c6f09ab89c8f",
+      "title": "IBPS Recruitment 2026 - 7365 Probationary Officers Vacancies | Apply Online",
       "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanjobs-latest",
-      "source_name": "TamilanJobs — Latest Updates",
+      "source_id": "agg-tamilanjobs-government-jobs",
+      "source_name": "TamilanJobs — Government Jobs",
       "source_type": "aggregator",
       "region": "All India",
       "official_url": null,
       "source_article_url": "https://www.tamilanjobs.com/probationary-officers-2026",
-      "source_page": "https://www.tamilanjobs.com/",
-      "source_context": "IBPS Recruitment 2026 - 7365 Probationary Officers Vacancies | Apply Online 3 months ago",
+      "source_page": "https://www.tamilanjobs.com/jobs",
+      "source_context": "IBPS Recruitment 2026 - 7365 Probationary Officers Vacancies | Apply Online Institute of Banking Personnel Selection (IBPS)",
       "notice_date": null,
       "source_published_date": null,
       "source_opening_date": null,
       "source_last_date": null,
-      "detected_at": "2026-12-29T15:31:49Z",
+      "detected_at": "2026-12-29T15:29:29Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "candidate_issuing_links": [
+        {
+          "label": "Official Website www.ibps.in",
+          "url": "https://www.ibps.in/",
+          "host": "ibps.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "Career Page www.ibps.in",
+          "url": "https://www.ibps.in/index.php/careers/",
+          "host": "ibps.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "Apply Online ibpsreg.ibps.in",
+          "url": "https://ibpsreg.ibps.in/crppoxvijun26/",
+          "host": "ibpsreg.ibps.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "article_published_at": "2026-07-22T04:48:05.309Z",
+      "detail_checked_at": "2026-12-29T15:35:24Z",
+      "detail_fetch_status": "checked",
+      "discovery_status": "recent",
+      "last_changed_at": "2026-12-29T15:35:24Z",
+      "listing_count": 2,
+      "duplicate_listings": [
+        {
+          "source_id": "agg-tamilanjobs-latest",
+          "source_name": "TamilanJobs — Latest Updates",
+          "title": "IBPS Recruitment 2026 - 7365 Probationary Officers Vacancies | Apply Online 3 months ago",
+          "source_article_url": "https://www.tamilanjobs.com/probationary-officers-2026",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": null
+        }
+      ]
     },
     {
       "id": "agg-tamilanjobs-latest-f29bf05e05250cfb",
@@ -949,9 +1168,23 @@
         }
       ],
       "article_published_at": "2026-10-08T05:55:19.231Z",
-      "detail_checked_at": "2026-12-29T15:31:49Z",
+      "detail_checked_at": "2026-12-29T15:35:24Z",
       "detail_fetch_status": "checked",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "last_changed_at": "2026-12-29T15:35:24Z",
+      "listing_count": 2,
+      "duplicate_listings": [
+        {
+          "source_id": "agg-tamilanjobs-government-jobs",
+          "source_name": "TamilanJobs — Government Jobs",
+          "title": "HAL India Junior Executive Recruitment 2026 - 150 Vacancies",
+          "source_article_url": "https://www.tamilanjobs.com/hal-india-junior-executive-recruitment-2026-150-vacancies",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": null
+        }
+      ]
     },
     {
       "id": "agg-tamilanjobs-latest-0bb20de0fcd41e5e",
@@ -971,7 +1204,20 @@
       "source_last_date": null,
       "detected_at": "2026-12-29T15:31:49Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "listing_count": 2,
+      "duplicate_listings": [
+        {
+          "source_id": "agg-tamilanjobs-government-jobs",
+          "source_name": "TamilanJobs — Government Jobs",
+          "title": "DHS Pudukkottai Recruitment 2026 - 53 Audiologist Medical Officer UHW Vacancies",
+          "source_article_url": "https://www.tamilanjobs.com/dhs-pudukkottai-recruitment-2026-53-audiologist-medical-officer-uhw-vacancies",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": null
+        }
+      ]
     },
     {
       "id": "agg-tamilanjobs-latest-fc225db01a1de985",
@@ -991,7 +1237,20 @@
       "source_last_date": null,
       "detected_at": "2026-12-29T15:31:49Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "listing_count": 2,
+      "duplicate_listings": [
+        {
+          "source_id": "agg-tamilanjobs-government-jobs",
+          "source_name": "TamilanJobs — Government Jobs",
+          "title": "DHS Kanniyakumari Recruitment 2026 - 81 ANM Nursing Assistant Vacancies",
+          "source_article_url": "https://www.tamilanjobs.com/dhs-kanniyakumari-recruitment-2026-81-anm-nursing-assistant-vacancies",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": null
+        }
+      ]
     },
     {
       "id": "agg-tamilanjobs-latest-99cafb6b2aa53160",
@@ -1011,7 +1270,20 @@
       "source_last_date": null,
       "detected_at": "2026-12-29T15:31:49Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "listing_count": 2,
+      "duplicate_listings": [
+        {
+          "source_id": "agg-tamilanjobs-government-jobs",
+          "source_name": "TamilanJobs — Government Jobs",
+          "title": "DCPU Tiruvallur Recruitment 2026 - 2 Office Assistant Vacancies",
+          "source_article_url": "https://www.tamilanjobs.com/dcpu-tiruvallur-recruitment-2026-2-office-assistant-vacancies",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": null
+        }
+      ]
     },
     {
       "id": "agg-tamilanjobs-latest-bb21873852ea5fe9",
@@ -1031,7 +1303,20 @@
       "source_last_date": null,
       "detected_at": "2026-12-29T15:31:49Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "listing_count": 2,
+      "duplicate_listings": [
+        {
+          "source_id": "agg-tamilanjobs-government-jobs",
+          "source_name": "TamilanJobs — Government Jobs",
+          "title": "DCPU Thoothukudi Recruitment 2026 - 3 Assistant Junior Assistant Vacancies",
+          "source_article_url": "https://www.tamilanjobs.com/dcpu-thoothukudi-recruitment-2026-3-assistant-junior-assistant-vacancies",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": null
+        }
+      ]
     },
     {
       "id": "indiapost-recruitments-60cee3a6e0a1df92",
@@ -1049,7 +1334,8 @@
       "source_last_date": null,
       "detected_at": "2026-12-29T15:31:49Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "source_type": "official"
     },
     {
       "id": "agg-tamilanjobs-latest-9ef8a177902cefd6",
@@ -1069,7 +1355,20 @@
       "source_last_date": null,
       "detected_at": "2026-12-29T15:31:49Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "listing_count": 2,
+      "duplicate_listings": [
+        {
+          "source_id": "agg-tamilanjobs-government-jobs",
+          "source_name": "TamilanJobs — Government Jobs",
+          "title": "CPRI Engineering Officer Technician Recruitment 2026 - 110 Vacancies",
+          "source_article_url": "https://www.tamilanjobs.com/central-power-research-institute-cpri-engineering-officer-technician-exam-2026",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": null
+        }
+      ]
     },
     {
       "id": "agg-tamilanjobs-latest-a5ff9202a83d7f51",
@@ -1091,9 +1390,23 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": "2026-10-05T05:07:35.693Z",
-      "detail_checked_at": "2026-12-29T15:31:49Z",
+      "detail_checked_at": "2026-12-29T15:35:24Z",
       "detail_fetch_status": "checked",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "last_changed_at": "2026-12-29T15:35:24Z",
+      "listing_count": 2,
+      "duplicate_listings": [
+        {
+          "source_id": "agg-tamilanjobs-government-jobs",
+          "source_name": "TamilanJobs — Government Jobs",
+          "title": "Bank Of Baroda Wealth Executive Recruitment 2026 - 1100 Vacancies",
+          "source_article_url": "https://www.tamilanjobs.com/bank-of-baroda-bob-wealth-executive-exam-2026",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": null
+        }
+      ]
     },
     {
       "id": "agg-tamilanjobs-latest-2d99dcdcc4f00a91",
@@ -1113,151 +1426,20 @@
       "source_last_date": null,
       "detected_at": "2026-12-29T15:31:49Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanjobs-government-jobs-1c1a0a626c7c0360",
-      "title": "Tiruvallur GMC Recruitment 2026 - 4 Lab Technician & Van Driver Vacancies",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanjobs-government-jobs",
-      "source_name": "TamilanJobs — Government Jobs",
-      "source_type": "aggregator",
-      "region": "Tamil Nadu",
-      "official_url": null,
-      "source_article_url": "https://www.tamilanjobs.com/tiruvallur-gmc-recruitment-2026-4-lab-technician-van-driver-vacancies",
-      "source_page": "https://www.tamilanjobs.com/jobs",
-      "source_context": "Tiruvallur GMC Recruitment 2026 - 4 Lab Technician & Van Driver Vacancies Tiruvallur District",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:29:29Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanjobs-government-jobs-6d3f6d8a2f7a541d",
-      "title": "TNPSC Group 4 Recruitment 2026 - 6574 Vacancies | Apply Online Now",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanjobs-government-jobs",
-      "source_name": "TamilanJobs — Government Jobs",
-      "source_type": "aggregator",
-      "region": "Tamil Nadu",
-      "official_url": null,
-      "source_article_url": "https://www.tamilanjobs.com/tamil-nadu-public-service-commission-group-4-exam-2025",
-      "source_page": "https://www.tamilanjobs.com/jobs",
-      "source_context": "TNPSC Group 4 Recruitment 2026 - 6574 Vacancies | Apply Online Now Tamil Nadu Public Service Commission",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:29:29Z",
-      "verification_status": "unverified",
-      "candidate_issuing_links": [
-        {
-          "label": "Official Website tnpsc.gov.in",
-          "url": "https://tnpsc.gov.in",
-          "host": "tnpsc.gov.in",
-          "verification_status": "unverified"
-        },
-        {
-          "label": "Career Page tnpsc.gov.in",
-          "url": "https://tnpsc.gov.in/web/examdashboard/index.aspx?notid=b152731b-9a03-4a94-8737-b49d4cc2336a",
-          "host": "tnpsc.gov.in",
-          "verification_status": "unverified"
-        },
-        {
-          "label": "Apply Online tnpsc.gov.in",
-          "url": "https://tnpsc.gov.in/web/examdashboard/index.aspx?notid=7a880763-80dc-4c3a-bbbe-81b6a3a75a87",
-          "host": "tnpsc.gov.in",
-          "verification_status": "unverified"
-        }
-      ],
-      "article_published_at": "2026-10-07T06:21:24.875Z",
-      "detail_checked_at": "2026-12-29T15:31:49Z",
-      "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:31:49Z"
-    },
-    {
-      "id": "agg-tamilanjobs-government-jobs-398a458a7b37e9fa",
-      "title": "TN Health Staff Nurse Recruitment 2026 - 4724 Vacancies | Apply Online",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanjobs-government-jobs",
-      "source_name": "TamilanJobs — Government Jobs",
-      "source_type": "aggregator",
-      "region": "Tamil Nadu",
-      "official_url": null,
-      "source_article_url": "https://www.tamilanjobs.com/tn-health-staff-nurse-recruitment-2026-4724-vacancies-apply-online",
-      "source_page": "https://www.tamilanjobs.com/jobs?sortBy=createdAt&sortOrder=desc&page=2",
-      "source_context": "TN Health Staff Nurse Recruitment 2026 - 4724 Vacancies | Apply Online Tamil Nadu Health Department (TN Health Department)",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:29:29Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanjobs-government-jobs-be844a35264e3a9c",
-      "title": "TMB Recruitment 2026 - Relationship Manager Multiple Vacancies",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanjobs-government-jobs",
-      "source_name": "TamilanJobs — Government Jobs",
-      "source_type": "aggregator",
-      "region": "Not specified",
-      "official_url": null,
-      "source_article_url": "https://www.tamilanjobs.com/tmb-recruitment-2026-relationship-manager-multiple-vacancies-2",
-      "source_page": "https://www.tamilanjobs.com/jobs",
-      "source_context": "TMB Recruitment 2026 - Relationship Manager Multiple Vacancies Tamilnad Mercantile Bank Ltd. (TMB)",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:29:29Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanjobs-government-jobs-96eb283615466354",
-      "title": "Sivaganga DCPU Recruitment 2026 - 2 Office Assistant Vacancies",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanjobs-government-jobs",
-      "source_name": "TamilanJobs — Government Jobs",
-      "source_type": "aggregator",
-      "region": "Tamil Nadu",
-      "official_url": null,
-      "source_article_url": "https://www.tamilanjobs.com/sivaganga-dcpu-recruitment-2026-2-office-assistant-vacancies",
-      "source_page": "https://www.tamilanjobs.com/jobs",
-      "source_context": "Sivaganga DCPU Recruitment 2026 - 2 Office Assistant Vacancies Sivaganga District",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:29:29Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanjobs-latest-1e09a412d18eae14",
-      "title": "SSC CGL Recruitment 2026 - 12256 Vacancies | Apply Online Now 3 months ago",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanjobs-latest",
-      "source_name": "TamilanJobs — Latest Updates",
-      "source_type": "aggregator",
-      "region": "All India",
-      "official_url": null,
-      "source_article_url": "https://www.tamilanjobs.com/staff-selection-commission-ssc-ssc-cgl-exam-2026",
-      "source_page": "https://www.tamilanjobs.com/",
-      "source_context": "SSC CGL Recruitment 2026 - 12256 Vacancies | Apply Online Now 3 months ago",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:29:29Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
+      "listing_count": 2,
+      "duplicate_listings": [
+        {
+          "source_id": "agg-tamilanjobs-government-jobs",
+          "source_name": "TamilanJobs — Government Jobs",
+          "title": "BEL Trade Apprentice Recruitment 2026 - Multiple Vacancies",
+          "source_article_url": "https://www.tamilanjobs.com/bharat-electronics-limited-bel-trade-apprentice-exam-2026",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": null
+        }
+      ]
     },
     {
       "id": "agg-freejobalert-home-b90c9b585d0ac6d8",
@@ -1289,110 +1471,10 @@
           "verification_status": "unverified"
         }
       ],
-      "detail_checked_at": "2026-12-29T15:31:49Z",
+      "detail_checked_at": "2026-12-29T15:35:24Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:31:49Z"
-    },
-    {
-      "id": "agg-tamilanjobs-latest-c709f3845724c556",
-      "title": "RRB Technician Recruitment 2026: 6565 Vacancies | Apply Online Now 2 months ago",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanjobs-latest",
-      "source_name": "TamilanJobs — Latest Updates",
-      "source_type": "aggregator",
-      "region": "All India",
-      "official_url": null,
-      "source_article_url": "https://www.tamilanjobs.com/railway-recruitment-board-rrb-technician-exam-2026",
-      "source_page": "https://www.tamilanjobs.com/",
-      "source_context": "RRB Technician Recruitment 2026: 6565 Vacancies | Apply Online Now 2 months ago",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:29:29Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanjobs-latest-2b854ff90dd62120",
-      "title": "RRB Recruitment 2026 - 1688 Accounts Clerk Typist & Junior Clerk Vacancies 3 months ago",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanjobs-latest",
-      "source_name": "TamilanJobs — Latest Updates",
-      "source_type": "aggregator",
-      "region": "All India",
-      "official_url": null,
-      "source_article_url": "https://www.tamilanjobs.com/railway-recruitment-board-rrb-accounts-clerk-typist-junior-clerk-exam-2026",
-      "source_page": "https://www.tamilanjobs.com/",
-      "source_context": "RRB Recruitment 2026 - 1688 Accounts Clerk Typist & Junior Clerk Vacancies 3 months ago",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:29:29Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanjobs-latest-d7cc6850be7d0ddb",
-      "title": "RRB Paramedical Staff Recruitment 2026 - 590 Vacancies | Apply Online 3 months ago",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanjobs-latest",
-      "source_name": "TamilanJobs — Latest Updates",
-      "source_type": "aggregator",
-      "region": "All India",
-      "official_url": null,
-      "source_article_url": "https://www.tamilanjobs.com/railway-recruitment-board-rrb-paramedical-staff-exam-2026",
-      "source_page": "https://www.tamilanjobs.com/",
-      "source_context": "RRB Paramedical Staff Recruitment 2026 - 590 Vacancies | Apply Online 3 months ago",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:29:29Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanjobs-latest-a94f0277cb19f002",
-      "title": "RRB NTPC Recruitment 2026: 3477 Vacancies | Apply Online Now 2 months ago",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanjobs-latest",
-      "source_name": "TamilanJobs — Latest Updates",
-      "source_type": "aggregator",
-      "region": "All India",
-      "official_url": null,
-      "source_article_url": "https://www.tamilanjobs.com/railway-recruitment-board-rrb-ntpc-exam-2025",
-      "source_page": "https://www.tamilanjobs.com/",
-      "source_context": "RRB NTPC Recruitment 2026: 3477 Vacancies | Apply Online Now 2 months ago",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:29:29Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanjobs-latest-c4725a8ea12c700a",
-      "title": "RITES Recruitment 2026 - 29 Assistant Manager & Manager Vacancies 3 months ago",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanjobs-latest",
-      "source_name": "TamilanJobs — Latest Updates",
-      "source_type": "aggregator",
-      "region": "Not specified",
-      "official_url": null,
-      "source_article_url": "https://www.tamilanjobs.com/rites-ltd-assistant-manager-manager-exam-2026",
-      "source_page": "https://www.tamilanjobs.com/",
-      "source_context": "RITES Recruitment 2026 - 29 Assistant Manager & Manager Vacancies 3 months ago",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:29:29Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
+      "last_changed_at": "2026-12-29T15:35:24Z"
     },
     {
       "id": "agg-freejobalert-home-913bdd24329cbcb1",
@@ -1478,10 +1560,10 @@
           "verification_status": "unverified"
         }
       ],
-      "detail_checked_at": "2026-12-29T15:31:49Z",
+      "detail_checked_at": "2026-12-29T15:35:24Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:31:49Z"
+      "last_changed_at": "2026-12-29T15:35:24Z"
     },
     {
       "id": "agg-freejobalert-home-82a7594fdfa59bd4",
@@ -1520,170 +1602,6 @@
       "discovery_status": "recent"
     },
     {
-      "id": "agg-tamilanjobs-government-jobs-3972c6f09ab89c8f",
-      "title": "IBPS Recruitment 2026 - 7365 Probationary Officers Vacancies | Apply Online",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanjobs-government-jobs",
-      "source_name": "TamilanJobs — Government Jobs",
-      "source_type": "aggregator",
-      "region": "All India",
-      "official_url": null,
-      "source_article_url": "https://www.tamilanjobs.com/probationary-officers-2026",
-      "source_page": "https://www.tamilanjobs.com/jobs",
-      "source_context": "IBPS Recruitment 2026 - 7365 Probationary Officers Vacancies | Apply Online Institute of Banking Personnel Selection (IBPS)",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:29:29Z",
-      "verification_status": "unverified",
-      "candidate_issuing_links": [
-        {
-          "label": "Official Website www.ibps.in",
-          "url": "https://www.ibps.in/",
-          "host": "ibps.in",
-          "verification_status": "unverified"
-        },
-        {
-          "label": "Career Page www.ibps.in",
-          "url": "https://www.ibps.in/index.php/careers/",
-          "host": "ibps.in",
-          "verification_status": "unverified"
-        },
-        {
-          "label": "Apply Online ibpsreg.ibps.in",
-          "url": "https://ibpsreg.ibps.in/crppoxvijun26/",
-          "host": "ibpsreg.ibps.in",
-          "verification_status": "unverified"
-        }
-      ],
-      "article_published_at": "2026-07-22T04:48:05.309Z",
-      "detail_checked_at": "2026-12-29T15:31:49Z",
-      "detail_fetch_status": "checked",
-      "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:31:49Z"
-    },
-    {
-      "id": "agg-tamilanjobs-government-jobs-9b5557e0d436b5ff",
-      "title": "HAL India Junior Executive Recruitment 2026 - 150 Vacancies",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanjobs-government-jobs",
-      "source_name": "TamilanJobs — Government Jobs",
-      "source_type": "aggregator",
-      "region": "All India",
-      "official_url": null,
-      "source_article_url": "https://www.tamilanjobs.com/hal-india-junior-executive-recruitment-2026-150-vacancies",
-      "source_page": "https://www.tamilanjobs.com/jobs",
-      "source_context": "HAL India Junior Executive Recruitment 2026 - 150 Vacancies Hindustan Aeronautics Limited (HAL India)",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:29:29Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanjobs-government-jobs-bdfb0e8a2b2c886e",
-      "title": "DHS Pudukkottai Recruitment 2026 - 53 Audiologist Medical Officer UHW Vacancies",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanjobs-government-jobs",
-      "source_name": "TamilanJobs — Government Jobs",
-      "source_type": "aggregator",
-      "region": "Tamil Nadu",
-      "official_url": null,
-      "source_article_url": "https://www.tamilanjobs.com/dhs-pudukkottai-recruitment-2026-53-audiologist-medical-officer-uhw-vacancies",
-      "source_page": "https://www.tamilanjobs.com/jobs",
-      "source_context": "DHS Pudukkottai Recruitment 2026 - 53 Audiologist Medical Officer UHW Vacancies Pudukkottai District",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:29:29Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanjobs-government-jobs-93052f9ae6f8c4fc",
-      "title": "DHS Kanniyakumari Recruitment 2026 - 81 ANM Nursing Assistant Vacancies",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanjobs-government-jobs",
-      "source_name": "TamilanJobs — Government Jobs",
-      "source_type": "aggregator",
-      "region": "Not specified",
-      "official_url": null,
-      "source_article_url": "https://www.tamilanjobs.com/dhs-kanniyakumari-recruitment-2026-81-anm-nursing-assistant-vacancies",
-      "source_page": "https://www.tamilanjobs.com/jobs?sortBy=createdAt&sortOrder=desc&page=2",
-      "source_context": "DHS Kanniyakumari Recruitment 2026 - 81 ANM Nursing Assistant Vacancies Kanniyakumari District",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:29:29Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanjobs-government-jobs-9f0449c9043026b9",
-      "title": "DCPU Tiruvallur Recruitment 2026 - 2 Office Assistant Vacancies",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanjobs-government-jobs",
-      "source_name": "TamilanJobs — Government Jobs",
-      "source_type": "aggregator",
-      "region": "Tamil Nadu",
-      "official_url": null,
-      "source_article_url": "https://www.tamilanjobs.com/dcpu-tiruvallur-recruitment-2026-2-office-assistant-vacancies",
-      "source_page": "https://www.tamilanjobs.com/jobs",
-      "source_context": "DCPU Tiruvallur Recruitment 2026 - 2 Office Assistant Vacancies Tiruvallur District",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:29:29Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanjobs-government-jobs-d4082a15dcd8eac8",
-      "title": "DCPU Thoothukudi Recruitment 2026 - 3 Assistant Junior Assistant Vacancies",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanjobs-government-jobs",
-      "source_name": "TamilanJobs — Government Jobs",
-      "source_type": "aggregator",
-      "region": "Tamil Nadu",
-      "official_url": null,
-      "source_article_url": "https://www.tamilanjobs.com/dcpu-thoothukudi-recruitment-2026-3-assistant-junior-assistant-vacancies",
-      "source_page": "https://www.tamilanjobs.com/jobs?sortBy=createdAt&sortOrder=desc&page=2",
-      "source_context": "DCPU Thoothukudi Recruitment 2026 - 3 Assistant Junior Assistant Vacancies Thoothukudi District",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:29:29Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanjobs-government-jobs-82da69b5be898dc5",
-      "title": "CPRI Engineering Officer Technician Recruitment 2026 - 110 Vacancies",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanjobs-government-jobs",
-      "source_name": "TamilanJobs — Government Jobs",
-      "source_type": "aggregator",
-      "region": "All India",
-      "official_url": null,
-      "source_article_url": "https://www.tamilanjobs.com/central-power-research-institute-cpri-engineering-officer-technician-exam-2026",
-      "source_page": "https://www.tamilanjobs.com/jobs?sortBy=createdAt&sortOrder=desc&page=2",
-      "source_context": "CPRI Engineering Officer Technician Recruitment 2026 - 110 Vacancies Central Power Research Institute (CPRI)",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:29:29Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
       "id": "agg-freejobalert-home-175f4b8c4f7ad836",
       "title": "CMO Ghazipur Recruitment 2026 – Apply Offline for 57 ASHA and Urban ASHA Posts",
       "notice_type": "Recruitment notice",
@@ -1713,50 +1631,10 @@
           "verification_status": "unverified"
         }
       ],
-      "detail_checked_at": "2026-12-29T15:31:49Z",
+      "detail_checked_at": "2026-12-29T15:35:24Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:31:49Z"
-    },
-    {
-      "id": "agg-tamilanjobs-government-jobs-099ea54c73f2c7ed",
-      "title": "Bank Of Baroda Wealth Executive Recruitment 2026 - 1100 Vacancies",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanjobs-government-jobs",
-      "source_name": "TamilanJobs — Government Jobs",
-      "source_type": "aggregator",
-      "region": "All India",
-      "official_url": null,
-      "source_article_url": "https://www.tamilanjobs.com/bank-of-baroda-bob-wealth-executive-exam-2026",
-      "source_page": "https://www.tamilanjobs.com/jobs",
-      "source_context": "Bank Of Baroda Wealth Executive Recruitment 2026 - 1100 Vacancies Bank of Baroda (BOB)",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:29:29Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanjobs-government-jobs-362847d897333719",
-      "title": "BEL Trade Apprentice Recruitment 2026 - Multiple Vacancies",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanjobs-government-jobs",
-      "source_name": "TamilanJobs — Government Jobs",
-      "source_type": "aggregator",
-      "region": "All India",
-      "official_url": null,
-      "source_article_url": "https://www.tamilanjobs.com/bharat-electronics-limited-bel-trade-apprentice-exam-2026",
-      "source_page": "https://www.tamilanjobs.com/jobs?sortBy=createdAt&sortOrder=desc&page=2",
-      "source_context": "BEL Trade Apprentice Recruitment 2026 - Multiple Vacancies Bharat Electronics Limited (BEL)",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:29:29Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
+      "last_changed_at": "2026-12-29T15:35:24Z"
     },
     {
       "id": "agg-sarkarijobs-tamil-nadu-3e209268f516ba1b",
@@ -1851,10 +1729,10 @@
         }
       ],
       "article_published_at": "2026-12-15T18:23:14+05:30",
-      "detail_checked_at": "2026-12-29T15:31:49Z",
+      "detail_checked_at": "2026-12-29T15:35:24Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:31:49Z"
+      "last_changed_at": "2026-12-29T15:35:24Z"
     },
     {
       "id": "agg-sarkarijobs-tamil-nadu-0c72f2d2152a4e17",
@@ -1883,10 +1761,10 @@
         }
       ],
       "article_published_at": "2026-12-29T11:56:46+05:30",
-      "detail_checked_at": "2026-12-29T15:31:49Z",
+      "detail_checked_at": "2026-12-29T15:35:24Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:31:49Z"
+      "last_changed_at": "2026-12-29T15:35:24Z"
     },
     {
       "id": "indiapost-recruitments-cb94e6ce497a1520",
@@ -2005,7 +1883,20 @@
       "source_last_date": null,
       "detected_at": "2026-12-29T15:26:13Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "listing_count": 2,
+      "duplicate_listings": [
+        {
+          "source_id": "agg-sarkarijobs-all-india",
+          "source_name": "SarkariJobs — Recruitment Alerts",
+          "title": "Job Karur DCPU Recruitment 2027 for 20 Support Persons Posts, Apply by 13 January",
+          "source_article_url": "https://www.sarkarijobs.com/karur-dcpu-support-person-recruitment-2027/",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": null
+        }
+      ]
     },
     {
       "id": "agg-sarkarijobs-tamil-nadu-b342f5cfda2e6cc2",
@@ -2200,10 +2091,10 @@
         }
       ],
       "article_published_at": "2026-12-28T12:33:18+05:30",
-      "detail_checked_at": "2026-12-29T15:31:49Z",
+      "detail_checked_at": "2026-12-29T15:35:24Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:31:49Z"
+      "last_changed_at": "2026-12-29T15:35:24Z"
     },
     {
       "id": "agg-freejobalert-home-2bc293fb7a8e73a0",
@@ -2313,28 +2204,6 @@
       "source_context": "",
       "notice_date": "2026-12-29",
       "article_published_at": "2026-12-29T09:58:28+00:00",
-      "detected_at": "2026-12-29T15:05:06Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanguide-telegram-55cbb4b841b69e04",
-      "title": "Virudhunagar DHS Recruitment 2027",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanguide-telegram",
-      "source_name": "TamilanGuide — Public Telegram Jobs Alert",
-      "source_type": "aggregator",
-      "region": "Tamil Nadu",
-      "official_url": null,
-      "source_article_url": "https://tamilanguide.in/virudhunagar-dhs-recruitment-2027/",
-      "source_page": "https://t.me/s/ta453",
-      "source_context": "Aggregator-listed vacancies: 15 | Aggregator-listed qualification: 8th Std, Diploma in Nursing Therapy | Aggregator-listed last date: 05.01.2027",
-      "notice_date": null,
-      "source_last_date": "2027-01-05",
-      "aggregator_vacancy_count": "15",
-      "aggregator_qualification": "8th Std, Diploma in Nursing Therapy",
-      "candidate_issuing_links": [],
-      "article_published_at": "2026-12-28T16:03:34+00:00",
       "detected_at": "2026-12-29T15:05:06Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
@@ -2481,27 +2350,6 @@
       "source_last_date": null,
       "detected_at": "2026-12-29T15:05:06Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanjobs-government-jobs-9fc4a1636a5cfbbe",
-      "title": "TNPSC Group 2 Recruitment 2026: 800+ Vacancies | Apply Online Today",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanjobs-government-jobs",
-      "source_name": "TamilanJobs — Government Jobs",
-      "source_type": "aggregator",
-      "region": "Tamil Nadu",
-      "official_url": null,
-      "source_article_url": "https://www.tamilanjobs.com/tamil-nadu-public-service-commission-group-2-2a-exam-2026",
-      "source_page": "https://www.tamilanjobs.com/jobs?sortBy=createdAt&sortOrder=desc&page=3",
-      "source_context": "TNPSC Group 2 Recruitment 2026: 800+ Vacancies | Apply Online Today Tamil Nadu Public Service Commission",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:05:06Z",
-      "verification_status": "unverified",
-      "last_changed_at": "2026-12-29T15:31:49Z",
       "discovery_status": "recent"
     },
     {
@@ -2694,9 +2542,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-29T15:31:49Z",
+      "detail_checked_at": "2026-12-29T15:35:24Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T15:31:49Z",
+      "last_changed_at": "2026-12-29T15:35:24Z",
       "discovery_status": "recent"
     },
     {
@@ -2739,9 +2587,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-29T15:31:49Z",
+      "detail_checked_at": "2026-12-29T15:35:24Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T15:31:49Z",
+      "last_changed_at": "2026-12-29T15:35:24Z",
       "discovery_status": "recent"
     },
     {
@@ -3766,26 +3614,6 @@
       "discovery_status": "recent"
     },
     {
-      "id": "agg-sarkarijobs-all-india-f3f4835b0946808e",
-      "title": "Job Karur DCPU Recruitment 2027 for 20 Support Persons Posts, Apply by 13 January",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-sarkarijobs-all-india",
-      "source_name": "SarkariJobs — Recruitment Alerts",
-      "source_type": "aggregator",
-      "region": "Tamil Nadu",
-      "official_url": null,
-      "source_article_url": "https://www.sarkarijobs.com/karur-dcpu-support-person-recruitment-2027/",
-      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
-      "source_context": "Job Karur DCPU Recruitment 2027 for 20 Support Persons Posts, Apply by 13 January",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:05:06Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
       "id": "agg-sarkarijobs-all-india-558cdf4c47e1f034",
       "title": "Job Jagtial District Recruitment 2027 for 18 Office Subordinate, Cook, Kamati and Other Civilian Posts",
       "notice_type": "Recruitment notice",
@@ -3932,14 +3760,15 @@
       "official_url": null,
       "source_article_url": "https://www.jagranjosh.com/articles/jkssb-exam-calendar-2027-check-exam-schedule-and-pdf-download-link-here-1800021277-1",
       "source_page": "https://www.jagranjosh.com/government-jobs",
-      "source_context": "JKSSB Exam Calendar 2027: Check Exam Schedule and PDF Download Link Here 5 hours ago",
+      "source_context": "JKSSB Exam Calendar 2027: Check Exam Schedule and PDF Download Link Here 6 hours ago",
       "notice_date": null,
       "source_published_date": null,
       "source_opening_date": null,
       "source_last_date": null,
       "detected_at": "2026-12-29T15:05:06Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "last_changed_at": "2026-12-29T15:35:24Z"
     },
     {
       "id": "agg-jagran-government-jobs-77eefb252ef832ac",
@@ -5349,9 +5178,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-22T09:29:12+05:30",
-      "detail_checked_at": "2026-12-29T15:31:49Z",
+      "detail_checked_at": "2026-12-29T15:35:24Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T15:31:49Z",
+      "last_changed_at": "2026-12-29T15:35:24Z",
       "discovery_status": "recent"
     },
     {
@@ -5635,8 +5464,8 @@
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
       "candidate_issuing_links": [],
-      "detail_checked_at": "2026-12-29T15:31:49Z",
-      "last_changed_at": "2026-12-29T15:31:49Z"
+      "detail_checked_at": "2026-12-29T15:35:24Z",
+      "last_changed_at": "2026-12-29T15:35:24Z"
     },
     {
       "id": "agg-jobrojgar-latest-b273a9047029ac5f",
@@ -5658,9 +5487,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-29T15:31:49Z",
+      "detail_checked_at": "2026-12-29T15:35:24Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T15:31:49Z",
+      "last_changed_at": "2026-12-29T15:35:24Z",
       "discovery_status": "recent"
     },
     {
@@ -5683,10 +5512,10 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-29T15:31:49Z",
+      "detail_checked_at": "2026-12-29T15:35:24Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:31:49Z"
+      "last_changed_at": "2026-12-29T15:35:24Z"
     },
     {
       "id": "agg-sarkarijobs-all-india-8e43977e1ce2faa4",
@@ -5728,9 +5557,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-29T15:31:49Z",
+      "detail_checked_at": "2026-12-29T15:35:24Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T15:31:49Z",
+      "last_changed_at": "2026-12-29T15:35:24Z",
       "discovery_status": "recent"
     },
     {
@@ -7279,9 +7108,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": "2021-11-10T17:10:43+05:30",
-      "detail_checked_at": "2026-12-29T15:31:49Z",
+      "detail_checked_at": "2026-12-29T15:35:24Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T15:31:49Z",
+      "last_changed_at": "2026-12-29T15:35:24Z",
       "discovery_status": "archive",
       "archive_reason": "Source publication date is over one year old"
     },
@@ -7366,9 +7195,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T19:07:11+05:30",
-      "detail_checked_at": "2026-12-29T15:31:49Z",
+      "detail_checked_at": "2026-12-29T15:35:24Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T15:31:49Z",
+      "last_changed_at": "2026-12-29T15:35:24Z",
       "discovery_status": "recent"
     },
     {
