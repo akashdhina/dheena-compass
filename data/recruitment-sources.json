@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "policy": "Official recruitment websites are monitored directly where permitted. Job aggregators are discovery-only sources. Their entries must be checked against the issuing organisation's own notification before publication. Discovery never means an application is open.",
   "sources": [
     {
@@ -132,9 +132,35 @@
     },
     {
       "id": "agg-freejobalert-home",
-      "name": "FreeJobAlert — Latest Government Jobs",
+      "name": "FreeJobAlert — RSS Feed",
       "region": "All India",
-      "url": "https://www.freejobalert.com/",
+      "url": "https://www.freejobalert.com/feed/",
+      "source_type": "aggregator",
+      "enabled": true,
+      "feed_format": "rss"
+    },
+    {
+      "id": "agg-sarkariresult-rss",
+      "name": "SarkariResult — RSS Feed",
+      "region": "All India",
+      "url": "https://www.sarkariresult.com/feed_rss.xml",
+      "source_type": "aggregator",
+      "feed_format": "rss",
+      "enabled": true
+    },
+    {
+      "id": "agg-jobrojgar-latest",
+      "name": "JobRojgar — Latest Government Jobs",
+      "region": "All India",
+      "url": "https://jobrojgar.com/latestjob",
+      "source_type": "aggregator",
+      "enabled": true
+    },
+    {
+      "id": "agg-rojgarwithankit-sitemap",
+      "name": "Rojgar With Ankit — Latest Updates",
+      "region": "All India",
+      "url": "https://rojgarwithankit.com/sitemap/",
       "source_type": "aggregator",
       "enabled": true
     }
