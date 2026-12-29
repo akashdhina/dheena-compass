@@ -1,6 +1,10 @@
 import unittest
 
-from scripts.discover_recruitment import classify_notice, extract_notices, notice_date_from_title
+from scripts.discover_recruitment import (
+    classify_notice,
+    extract_notices,
+    notice_date_from_title,
+)
 
 
 class DiscoveryTests(unittest.TestCase):
@@ -22,9 +26,7 @@ class DiscoveryTests(unittest.TestCase):
         </tr></table>
         """
         source = {
-            "id": "test-source",
-            "name": "Test Commission",
-            "region": "Tamil Nadu",
+            "id": "test-source", "name": "Test Commission", "region": "Tamil Nadu",
             "url": "https://example.gov.in/notices",
         }
         results = extract_notices(html, source, source["url"], "2026-12-29T00:00:00Z")
@@ -59,6 +61,63 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(results[1]["notice_type"], "Recruitment notice")
         self.assertEqual(results[2]["notice_type"], "Exam-stage update")
         self.assertEqual(results[0]["notice_date"], "2026-12-24")
+
+    def test_isro_uses_post_column_and_extracts_source_dates(self):
+        html = """
+        <table>
+          <tr><th>Location</th><th>Post</th><th>Advertisement Number</th><th>Opening Date</th><th>Last Date of Submission</th><th>More Details</th></tr>
+          <tr><td>Department of Space</td><td>Project Scientist-C and Junior Research Fellow</td>
+          <td>NESAC/RMT/03/2026</td><td>December 15, 2026</td><td>January 15, 2027</td>
+          <td><a href="/careers/nesac-2026.pdf">More Details</a></td></tr>
+        </table>
+        """
+        source = {
+            "id": "isro-current-opportunities", "name": "ISRO", "region": "All India",
+            "url": "https://www.isro.gov.in/ViewAllOpportunities.html",
+        }
+        results = extract_notices(html, source, source["url"], "2026-12-29T00:00:00Z")
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0]["title"], "Project Scientist-C and Junior Research Fellow")
+        self.assertEqual(results[0]["notice_type"], "Recruitment notice")
+        self.assertEqual(results[0]["notice_date"], "2026-12-15")
+        self.assertEqual(results[0]["source_last_date"], "2027-01-15")
+
+    def test_india_post_extracts_card_title_and_publication_date(self):
+        html = """
+        <div class="recruitment-card">
+          <div>Title: Recruitment of 24 posts of Staff Car Driver in Tamilnadu Circle</div>
+          <div>Published: 29-10-2026</div><div>Type/Size: 4.1 MB</div>
+          <div class="action"><a href="/documents/staff-car.pdf">View</a></div>
+        </div>
+        """
+        source = {
+            "id": "indiapost-recruitments", "name": "India Post", "region": "India",
+            "url": "https://www.indiapost.gov.in/vacancies/recruitments",
+        }
+        results = extract_notices(html, source, source["url"], "2026-12-29T00:00:00Z")
+        self.assertEqual(len(results), 1)
+        self.assertIn("Recruitment of 24 posts", results[0]["title"])
+        self.assertEqual(results[0]["notice_type"], "Recruitment notice")
+        self.assertEqual(results[0]["notice_date"], "2026-10-29")
+
+    def test_mha_extracts_publish_and_last_dates(self):
+        html = """
+        <div class="vacancy-card">
+          <div>Advertisement for filling up one post of Assistant Advisor (Information Technology) on deputation basis in NDMA.</div>
+          <div>Publish Date 10.12.2026</div><div>Last Date 10.02.2027</div>
+          <a href="/documents/assistant-advisor.pdf">Download 368 KB</a>
+        </div>
+        """
+        source = {
+            "id": "mha-vacancies", "name": "MHA", "region": "All India",
+            "url": "https://www.mha.gov.in/vacancies?page=0",
+        }
+        results = extract_notices(html, source, source["url"], "2026-12-29T00:00:00Z")
+        self.assertEqual(len(results), 1)
+        self.assertIn("Assistant Advisor", results[0]["title"])
+        self.assertEqual(results[0]["notice_type"], "Recruitment notice")
+        self.assertEqual(results[0]["notice_date"], "2026-12-10")
+        self.assertEqual(results[0]["source_last_date"], "2027-02-10")
 
     def test_parses_date_from_ibps_notice_title(self):
         self.assertEqual(notice_date_from_title("24 Dec 26 Corrigendum"), "2026-12-24")
