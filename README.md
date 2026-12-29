@@ -19,9 +19,11 @@ GitHub Actions attempts a scan daily at **07:00 India time** and can also be sta
 The source network has two layers:
 
 - **Issuing organisations:** TNPSC, Tamil Nadu TRB, UPSC, SSC, IBPS, ISRO, India Post, MHA, RRB Chennai and DRDO.
-- **Discovery aggregators:** Jagran Josh, Adda247, SarkariJobs (India-wide and Tamil Nadu), FreeJobAlert RSS, SarkariResult RSS, JobRojgar, Rojgar With Ankit, TamilanJobs and TamilanGuide (including its dedicated Tamil Nadu jobs page).
+- **Discovery aggregators:** Jagran Josh, Adda247, SarkariJobs (India-wide and Tamil Nadu), FreeJobAlert RSS, SarkariResult RSS, JobRojgar, TamilanJobs and TamilanGuide (including its public Telegram jobs-alert channel).
 
 Aggregator records are stored with `source_type: "aggregator"` and a `source_article_url`. RSS and Atom feeds are supported. For a limited number of the newest aggregator entries, the collector follows the article page only when that page is permitted by `robots.txt`. It extracts candidate outbound links to government, education and selected public-sector recruitment domains. Those links are marked unverified; a domain match is not proof that a particular vacancy or application link is genuine.
+
+TamilanGuide's website pages returned HTTP 403 from the GitHub Actions runner. Those pages remain available as human reference links; automated discovery is switched to the site's public Telegram jobs-alert channel instead. The Rojgar With Ankit sitemap source was disabled after a live scan returned thousands of historical/unrelated links; it is not suitable as a latest-jobs feed.
 
 The scanner checks `robots.txt` before reading any source page or aggregator article. It uses public pages and feeds only. It does not log in, bypass CAPTCHAs, evade access controls or ignore a source site's robots rules. If an aggregator or official site blocks or times out the collector, that source is shown as unavailable and retried on the next run.
 
