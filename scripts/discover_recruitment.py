@@ -30,7 +30,8 @@ MAX_NOTICES = 1200
 REQUEST_DELAY_SECONDS = 0.6
 
 MATCH_RE = re.compile(
-    r"\b(recruitment|notification|advertisement|vacanc(?:y|ies)|direct recruitment|"
+    r"\b(recruitment|notification|advertisement|vacanc(?:y|ies)|vacant posts?|"
+    r"direct recruitment|filling up|appointment to the post|deputation basis|"
     r"exam(?:ination)?|tntet|posts? of|engagement|selection|admit card|hall ticket|"
     r"answer key|result|corrigendum|addendum|allotment|application|notice|"
     r"updated vacancies|scores? of|window notification)\b",
@@ -185,31 +186,31 @@ def row_context(anchor, source_id: str) -> tuple[str, str]:
     row = anchor.find_parent("tr")
 
     if row:
-        cells = [
+        raw_cells = [
             clean_text(cell.get_text(" ", strip=True))
             for cell in row.find_all(["td", "th"], recursive=False)
         ]
-        cells = [cell for cell in cells if cell]
 
-        if source_id == "isro-current-opportunities" and cells:
-            headers = []
+        if source_id == "isro-current-opportunities" and raw_cells:
             table = row.find_parent("table")
             header_row = table.find("tr") if table else None
-            if header_row:
-                headers = [
-                    clean_text(cell.get_text(" ", strip=True)).lower()
-                    for cell in header_row.find_all(["th", "td"], recursive=False)
-                ]
+            headers = [
+                clean_text(cell.get_text(" ", strip=True)).lower()
+                for cell in header_row.find_all(["th", "td"], recursive=False)
+            ] if header_row else []
             post_index = next((i for i, name in enumerate(headers) if name == "post"), None)
-            title = cells[post_index] if post_index is not None and post_index < len(cells) else ""
+            title = raw_cells[post_index] if post_index is not None and post_index < len(raw_cells) else ""
             if not title:
-                title = next((cell for cell in cells if len(cell) > 12 and MATCH_RE.search(cell)), linked_title)
+                title = next((cell for cell in raw_cells if len(cell) > 12 and MATCH_RE.search(cell)), linked_title)
             context_parts = []
-            for index, cell in enumerate(cells):
+            for index, cell in enumerate(raw_cells):
+                if not cell:
+                    continue
                 label = headers[index].title() if index < len(headers) and headers[index] else f"Column {index + 1}"
                 context_parts.append(f"{label}: {cell}")
             return clean_text(title), clean_text(" | ".join(context_parts))[:900]
 
+        cells = [cell for cell in raw_cells if cell]
         context = clean_text(" | ".join(cells))
         if 0 < len(context) <= 650:
             if len(linked_title) < 10 or linked_title.lower() in NOISE_TITLES:
@@ -248,7 +249,7 @@ def row_context(anchor, source_id: str) -> tuple[str, str]:
                     midpoint = len(words) // 2
                     if words[:midpoint] == words[midpoint:]:
                         title = " ".join(words[:midpoint])
-            if len(title) > 10 and MATCH_RE.search(title):
+            if len(title) > 10 and (MATCH_RE.search(title) or source_id == "isro-current-opportunities"):
                 return clean_text(title), context[:900]
 
     if len(linked_title) >= 10 and linked_title.lower() not in NOISE_TITLES:
