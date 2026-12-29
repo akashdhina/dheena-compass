@@ -1120,9 +1120,9 @@ def main() -> int:
                         time.sleep(REQUEST_DELAY_SECONDS)
             detail_checked = 0
             detail_failures = 0
-            if source.get("source_type") == "aggregator":
-                # Preserve the page's own ordering; most aggregator listing pages
-                # put the newest article first. Do not reorder by headline text.
+            if source.get("source_type") == "aggregator" and source["id"] != "agg-tamilanguide-telegram":
+                # Telegram messages already include summaries and candidate official links.
+                # Do not refetch blocked TamilanGuide article pages from this channel.
                 detail_checked, detail_failures = enrich_aggregator_items(found, detected_at)
             source_added = 0
             for item in found:
