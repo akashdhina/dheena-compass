@@ -1,6 +1,10 @@
 import unittest
+from datetime import date
 
 from scripts.discover_recruitment import (
+    classify_notice,
+    discovery_archive_state,
+    infer_region,
     classify_notice,
     extract_notices,
     notice_date_from_title,
@@ -469,6 +473,63 @@ class DiscoveryTests(unittest.TestCase):
         self.assertIn("page=2", pages[0])
         self.assertIn("page=4", pages[-1])
         self.assertFalse(any("page=5" in page or "page=6" in page for page in pages))
+
+
+    def test_tamilanguide_tamil_job_posts_are_classified_as_recruitment(self):
+        self.assertEqual(
+            classify_notice(
+                "விருதுநகர் மாவட்ட சுகாதாரத்துறையில் வேலை;",
+                "agg-tamilanguide-telegram",
+                "காலி இடங்கள்: 29 | கல்வி தகுதி: 8th, 12th | இறுதி நாள்: 05.01.2027",
+            ),
+            "Recruitment notice",
+        )
+        self.assertEqual(
+            classify_notice("Today Govt Jobs 2026", "agg-tamilanguide-telegram"),
+            "Recruitment notice",
+        )
+
+    def test_aggregator_region_comes_from_notice_not_feed_default(self):
+        self.assertEqual(
+            infer_region("விருதுநகர் மாவட்ட சுகாதாரத்துறையில் வேலை;", "", "aggregator", "Tamil Nadu"),
+            "Tamil Nadu",
+        )
+        self.assertEqual(
+            infer_region("CRPF Recruitment 2027", "", "aggregator", "Tamil Nadu"),
+            "All India",
+        )
+        self.assertEqual(
+            infer_region("WBPRB Police Recruitment 2027", "", "aggregator", "Tamil Nadu"),
+            "Other state",
+        )
+        self.assertEqual(
+            infer_region("Recruitment Notification 2027", "", "aggregator", "Tamil Nadu"),
+            "Not specified",
+        )
+
+    def test_stale_aggregator_notices_are_archived_not_deleted(self):
+        as_of = date(2026, 12, 29)
+        self.assertEqual(
+            discovery_archive_state(
+                {"source_type": "aggregator", "title": "UPSC NDA 1 Recruitment Online Form 2020"},
+                as_of,
+            )[0],
+            "archive",
+        )
+        self.assertEqual(
+            discovery_archive_state(
+                {"source_type": "aggregator", "title": "Virudhunagar DHS Recruitment 2027", "source_last_date": "2026-12-28"},
+                as_of,
+            )[0],
+            "archive",
+        )
+        self.assertEqual(
+            discovery_archive_state(
+                {"source_type": "aggregator", "title": "Virudhunagar DHS Recruitment 2027", "source_last_date": "2027-01-05"},
+                as_of,
+            )[0],
+            "recent",
+        )
 
     def test_parses_date_from_ibps_notice_title(self):
         self.assertEqual(notice_date_from_title("24 Dec 26 Corrigendum"), "2026-12-24")
