@@ -43,11 +43,14 @@ jobs:
       - name: Scan official and aggregator sources
         run: python scripts/discover_recruitment.py
 
-      - name: Commit new or changed discoveries
+      - name: Verify discovered leads against official notices
+        run: python scripts/verify_recruitment.py
+
+      - name: Commit discovery and verification feeds
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/discovered-notices.json
+          git add data/discovered-notices.json data/verified-vacancies.json data/verification-review.json
           if git diff --cached --quiet; then
             echo "No notice-feed changes to commit."
             exit 0
@@ -63,7 +66,8 @@ jobs:
               git rebase --abort || true
               git reset --hard origin/main
               python scripts/discover_recruitment.py
-              git add data/discovered-notices.json
+              python scripts/verify_recruitment.py
+              git add data/discovered-notices.json data/verified-vacancies.json data/verification-review.json
               if ! git diff --cached --quiet; then
                 git commit -m "chore: refresh official notice discovery feed"
               fi
