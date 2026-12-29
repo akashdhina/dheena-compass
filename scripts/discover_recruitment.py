@@ -922,9 +922,9 @@ def extract_tamilanguide_telegram(html: str, source: dict, page_url: str, detect
             continue
 
         segments = [
-            clean_text(segment)
+            segment.strip()
             for segment in re.split(r"(?m)^\s*(?:-{3,}|—{3,}|–{3,})\s*$", full_text)
-            if clean_text(segment)
+            if segment.strip()
         ]
         anchors = text_node.select("a[href]")
         for anchor in anchors:
