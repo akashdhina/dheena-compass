@@ -95,9 +95,14 @@ def clean_text(value: str) -> str:
     return re.sub(r"\s+", " ", value or "").strip()
 
 
+def official_host_root(host: str) -> str:
+    host = (host or "").lower().strip(".")
+    return host[4:] if host.startswith("www.") else host
+
+
 def same_official_host(url: str, source_url: str) -> bool:
-    host = (urlparse(url).hostname or "").lower()
-    source_host = (urlparse(source_url).hostname or "").lower()
+    host = official_host_root(urlparse(url).hostname or "")
+    source_host = official_host_root(urlparse(source_url).hostname or "")
     return bool(host and source_host and (host == source_host or host.endswith("." + source_host)))
 
 
@@ -344,8 +349,15 @@ def extract_notices(html: str, source: dict, page_url: str, detected_at: str) ->
         if absolute.rstrip("/") == page_url.rstrip("/"):
             continue
 
-        notice_id = stable_id(source["id"], absolute)
         source_dates = extract_source_dates(context)
+        # India Post's page contains a navigation menu and a dated notice list.
+        # Only retain card entries with an explicit source publication date.
+        if source["id"] == "indiapost-recruitments":
+            if not source_dates["source_published_date"]:
+                continue
+            if re.search(r"\\bHindi Version\\b", title, re.I):
+                continue
+        notice_id = stable_id(source["id"], absolute)
         notice_date = notice_date_from_title(title) or source_dates["source_published_date"] or source_dates["source_opening_date"]
         notices[notice_id] = {
             "id": notice_id,
@@ -382,6 +394,10 @@ def main() -> int:
     seen_urls = set()
     for item in previous.get("notices", []):
         if not item.get("id") or not is_relevant_notice(item.get("source_id", ""), item.get("title", "")):
+            continue
+        if item.get("source_id") == "indiapost-recruitments" and not item.get("source_published_date"):
+            continue
+        if re.search(r"\\bHindi Version\\b", item.get("title", ""), re.I):
             continue
         url_key = item.get("official_url", "").split("#", 1)[0].rstrip("/")
         if not url_key or url_key in seen_urls:
