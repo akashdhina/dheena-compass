@@ -137,6 +137,46 @@ class DiscoveryTests(unittest.TestCase):
         }
         self.assertEqual(extract_notices(html, source, source["url"], "2026-12-29T00:00:00Z"), [])
 
+
+    def test_isro_parses_multiple_centre_tables_without_notice_links(self):
+        html = """
+        <table>
+          <tr><th>Slno</th><th>Post</th><th>Advertisement Number</th><th>Opening Date</th><th>Last Date of Submission</th><th>More Details</th></tr>
+          <tr><td>1</td><td>Recruitment to the post of Accounts Officer (Finance)</td><td>A.26012/1/2023-I (Vol.II)</td><td>October 26, 2026</td><td></td><td></td></tr>
+          <tr><td>2</td><td>Recruitment to the posts of Technician B and Assistant</td><td>URSC:04:2026</td><td>Oct 24, 2026</td><td>Nov 13, 2026</td><td></td></tr>
+        </table>
+        """
+        source = {
+            "id": "isro-current-opportunities", "name": "ISRO — Current Opportunities",
+            "region": "All India", "url": "https://www.isro.gov.in/CurrentOpportunities.html",
+        }
+        results = extract_notices(html, source, source["url"], "2026-12-29T00:00:00Z")
+        self.assertEqual(len(results), 2)
+        self.assertEqual(results[0]["notice_type"], "Recruitment notice")
+        self.assertEqual(results[0]["source_opening_date"], "2026-10-26")
+        self.assertEqual(results[1]["source_last_date"], "2026-11-13")
+
+    def test_drdo_parses_dated_vacancy_card(self):
+        html = """
+        <div class="vacancy-card">
+          <h3>DRDE, Gwalior invites applications for paid internship scheme of DRDO</h3>
+          <div>Advertisement No: DRDE/HRD/Paid Intern/2026/03</div>
+          <div>Published Date: 18/10/2026</div>
+          <div>Start Date: 18/10/2026</div>
+          <div>End Date: 14/11/2026</div>
+          <a href="/drdo/careers/internship.pdf">View More</a>
+        </div>
+        """
+        source = {
+            "id": "drdo-vacancies", "name": "DRDO — Vacancies", "region": "All India",
+            "url": "https://drdo.gov.in/drdo/offerings/vacancies",
+        }
+        results = extract_notices(html, source, source["url"], "2026-12-29T00:00:00Z")
+        self.assertEqual(len(results), 1)
+        self.assertIn("paid internship", results[0]["title"])
+        self.assertEqual(results[0]["notice_date"], "2026-10-18")
+        self.assertEqual(results[0]["source_last_date"], "2026-11-14")
+
     def test_parses_date_from_ibps_notice_title(self):
         self.assertEqual(notice_date_from_title("24 Dec 26 Corrigendum"), "2026-12-24")
         self.assertIsNone(notice_date_from_title("Corrigendum without a date"))
