@@ -159,9 +159,19 @@ def match_identity(item: dict, official_text: str) -> tuple[bool, list[str], str
     title = (item.get("title") or "").lower()
     group_match = re.search(r"\b(group|tier|level)\s*[-/]?\s*(\d+)\b", title)
     if group_match:
-        phrase = f"{group_match.group(1)} {group_match.group(2)}"
-        if phrase not in text and f"{group_match.group(1)}-{group_match.group(2)}" not in text:
-            return False, matched, f"Official notice does not confirm the identifier {phrase.title()}."
+        kind = group_match.group(1)
+        number = int(group_match.group(2))
+        roman = {1: "i", 2: "ii", 3: "iii", 4: "iv", 5: "v", 6: "vi", 7: "vii", 8: "viii", 9: "ix", 10: "x"}.get(number)
+        numeric_present = bool(re.search(rf"\b{kind}\s*[-/]?\s*{number}\b", text))
+        roman_present = bool(roman and re.search(rf"\b{kind}\s*[-/]?\s*{roman}\b", text))
+        tnpsc_group_four_present = (
+            number == 4
+            and "tnpsc" in title
+            and bool(re.search(r"combined civil services examination\s*[-–:]?\s*iv\b", text))
+        )
+        if not (numeric_present or roman_present or tnpsc_group_four_present):
+            phrase = f"{kind.title()} {number}"
+            return False, matched, f"Official notice does not confirm the identifier {phrase}."
     if len(matched) < required:
         return False, matched, "Official document does not sufficiently match the discovered post/organisation."
     return True, matched, "Official document identity matched."
