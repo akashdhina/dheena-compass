@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generated_at": "2026-12-29T14:41:18Z",
-  "last_attempt_at": "2026-12-29T14:41:18Z",
-  "last_successful_scan_at": "2026-12-29T14:41:18Z",
+  "generated_at": "2026-12-29T14:43:55Z",
+  "last_attempt_at": "2026-12-29T14:43:55Z",
+  "last_successful_scan_at": "2026-12-29T14:43:55Z",
   "scan_status": "partial",
   "source_status": [
     {
@@ -74,7 +74,7 @@
       "name": "Department of Posts — Recruitments",
       "status": "ok",
       "found": 5,
-      "new": 5,
+      "new": 4,
       "note": "Source page scanned successfully."
     },
     {
@@ -233,7 +233,7 @@
       "source_published_date": "2026-10-29",
       "source_opening_date": null,
       "source_last_date": null,
-      "detected_at": "2026-12-29T14:41:18Z",
+      "detected_at": "2026-12-29T14:43:55Z",
       "verification_status": "unverified"
     },
     {
@@ -250,7 +250,7 @@
       "source_published_date": "2026-10-29",
       "source_opening_date": null,
       "source_last_date": null,
-      "detected_at": "2026-12-29T14:41:18Z",
+      "detected_at": "2026-12-29T14:43:55Z",
       "verification_status": "unverified"
     },
     {
@@ -267,7 +267,7 @@
       "source_published_date": "2026-10-15",
       "source_opening_date": null,
       "source_last_date": null,
-      "detected_at": "2026-12-29T14:41:18Z",
+      "detected_at": "2026-12-29T14:43:55Z",
       "verification_status": "unverified"
     },
     {
@@ -284,7 +284,7 @@
       "source_published_date": "2026-08-01",
       "source_opening_date": null,
       "source_last_date": null,
-      "detected_at": "2026-12-29T14:41:18Z",
+      "detected_at": "2026-12-29T14:43:55Z",
       "verification_status": "unverified"
     },
     {
