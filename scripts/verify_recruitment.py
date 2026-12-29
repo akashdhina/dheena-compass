@@ -360,6 +360,95 @@ def extract_official_document(url: str) -> tuple[str, str, str, str | None, str 
     return page_text[:180000], final_url, "official_notice_page", apply_url, page_title
 
 
+
+OFFICIAL_LINK_KEYWORDS = re.compile(
+    r"\b(recruitment|recruit|notification|advertisement|advt|vacanc(?:y|ies)|"
+    r"career|careers|job|jobs|notice|announcements?|circular|employment|"
+    r"apply|application|posts?|download)\b",
+    re.I,
+)
+
+
+def relevant_official_links_from_html(html: str, page_url: str, item: dict) -> list[dict]:
+    """Identify notice links in a same-host official page using nearby job context."""
+    soup = BeautifulSoup(html, "html.parser")
+    tokens = identity_tokens(item)
+    candidates: dict[str, dict] = {}
+
+    for anchor in soup.select("a[href]"):
+        href = anchor.get("href", "").strip()
+        if not href or href.startswith(("#", "javascript:", "mailto:", "tel:")):
+            continue
+        candidate_url = urljoin(page_url, href)
+        parsed = urlparse(candidate_url)
+        if parsed.scheme != "https" or not parsed.hostname:
+            continue
+        if not same_official_host(candidate_url, page_url):
+            continue
+        if not looks_like_recruiter_host(parsed.hostname):
+            continue
+
+        label = clean_text(anchor.get_text(" ", strip=True))
+        parent_context = label
+        for parent in anchor.parents:
+            if getattr(parent, "name", None) in {"tr", "li", "article"}:
+                text = clean_text(parent.get_text(" ", strip=True))
+                if 20 <= len(text) <= 1800:
+                    parent_context = text
+                    break
+        if parent_context == label:
+            for parent in anchor.parents:
+                if getattr(parent, "name", None) in {"div", "section"}:
+                    text = clean_text(parent.get_text(" ", strip=True))
+                    if 40 <= len(text) <= 900:
+                        parent_context = text
+                        break
+
+        path_text = re.sub(r"[-_/]+", " ", parsed.path.lower())
+        evidence_text = f"{label} {path_text} {parent_context}".lower()
+        matched = [token for token in tokens if token in evidence_text]
+        # Requiring title-specific terms prevents generic "careers" links from
+        # being attached to unrelated vacancies on a large notice directory.
+        required = 1 if len(tokens) <= 2 else 2
+        if len(set(matched)) < required:
+            continue
+        if not OFFICIAL_LINK_KEYWORDS.search(f"{label} {parsed.path}") and not parsed.path.lower().endswith(".pdf"):
+            continue
+
+        score = len(set(matched)) * 3
+        if parsed.path.lower().endswith(".pdf"):
+            score += 5
+        if re.search(r"notification|advertisement|advt|recruitment|vacancy", f"{label} {parsed.path}", re.I):
+            score += 3
+        if re.search(r"apply online|online application|register", label, re.I):
+            score -= 3
+
+        candidates[candidate_url] = {
+            "url": candidate_url,
+            "label": label or parsed.path.rsplit("/", 1)[-1] or "Official notice link",
+            "host": parsed.hostname,
+            "score": score,
+            "matchedContextTerms": sorted(set(matched)),
+            "parentContext": parent_context[:260],
+        }
+
+    return sorted(candidates.values(), key=lambda x: x["score"], reverse=True)[:6]
+
+
+def discover_same_host_notice_links(url: str, item: dict) -> tuple[list[dict], str | None]:
+    """Read a permitted official landing/list page and locate job-specific links."""
+    allowed, note = robots_check(url)
+    if not allowed:
+        raise PermissionError(note)
+    raw, final_url, content_type = fetch_limited(url)
+    if not looks_like_recruiter_host(urlparse(final_url).hostname or ""):
+        raise ValueError("Official link redirected outside an approved issuing-organisation domain.")
+    if "html" not in content_type and "xhtml" not in content_type:
+        raise ValueError("Link is not an HTML listing page for further same-host discovery.")
+    links = relevant_official_links_from_html(raw.decode("utf-8", errors="replace"), final_url, item)
+    return links, final_url
+
+
 def validate_document(item: dict, document_text: str, document_url: str) -> tuple[dict | None, str]:
     matched, matched_tokens, reason = match_identity(item, document_text)
     if not matched:
@@ -456,31 +545,84 @@ def evaluate_lead(item: dict) -> tuple[dict | None, dict]:
         if parsed.scheme != "https" or not looks_like_recruiter_host(parsed.hostname or ""):
             candidate_results.append({"url": url, "status": "rejected", "reason": "Not an approved HTTPS public-sector domain."})
             continue
-        # A root/homepage is not a notification. Do not promote from it.
-        if parsed.path in ("", "/") and not parsed.query:
-            candidate_results.append({"url": url, "status": "skipped", "reason": "Generic homepage is not a recruitment notification."})
-            continue
+
+        candidate_urls = [url]
+        nested_discoveries = []
+        # First try the exact candidate. If it is only a landing/list page,
+        # inspect relevant links on that same host, obeying robots.txt at each hop.
         try:
-            text, document_url, method, apply_url, page_title = extract_official_document(url)
-            vacancy, reason = validate_document(item, text, document_url)
-            if not vacancy:
-                candidate_results.append({"url": url, "status": "pending_review", "reason": reason})
+            direct_document = extract_official_document(url)
+        except (ValueError, requests.RequestException) as direct_error:
+            direct_document = None
+            try:
+                nested_discoveries, listing_url = discover_same_host_notice_links(url, item)
+                candidate_urls.extend(x["url"] for x in nested_discoveries)
+            except PermissionError as exc:
+                candidate_results.append({"url": url, "status": "pending_review", "reason": str(exc)})
                 continue
-            vacancy["applicationUrl"] = apply_url
-            vacancy["verificationEvidence"]["documentMethod"] = method
-            vacancy["verificationEvidence"]["officialPageTitle"] = page_title
-            candidate_results.append({"url": url, "status": "verified", "documentUrl": document_url, "reason": reason})
-            return vacancy, {
-                "id": item.get("id"), "title": item.get("title"),
-                "sourceName": item.get("source_name"), "status": "verified",
-                "reason": reason, "checkedAt": now_utc(),
-                "candidateChecks": candidate_results,
-            }
+            except (ValueError, requests.RequestException) as exc:
+                candidate_results.append({
+                    "url": url,
+                    "status": "pending_review",
+                    "reason": f"{type(exc).__name__}: {str(exc)[:160]}",
+                    "directCheck": f"{type(direct_error).__name__}: {str(direct_error)[:120]}",
+                })
+                continue
         except PermissionError as exc:
             candidate_results.append({"url": url, "status": "pending_review", "reason": str(exc)})
-        except (requests.RequestException, ValueError, Exception) as exc:
-            candidate_results.append({"url": url, "status": "pending_review", "reason": f"{type(exc).__name__}: {str(exc)[:180]}"})
-        time.sleep(REQUEST_DELAY_SECONDS)
+            continue
+
+        documents_to_check = []
+        if direct_document:
+            documents_to_check.append((url, direct_document, None))
+        else:
+            nested_by_url = {x["url"]: x for x in nested_discoveries}
+            for nested_url in candidate_urls[1:]:
+                documents_to_check.append((nested_url, None, nested_by_url.get(nested_url)))
+
+        for document_candidate_url, preloaded, link_metadata in documents_to_check[:6]:
+            try:
+                document = preloaded or extract_official_document(document_candidate_url)
+                text, document_url, method, apply_url, page_title = document
+                vacancy, reason = validate_document(item, text, document_url)
+                if not vacancy:
+                    candidate_results.append({
+                        "url": document_candidate_url,
+                        "status": "pending_review",
+                        "reason": reason,
+                        "discoveredFrom": url if document_candidate_url != url else None,
+                        "linkEvidence": link_metadata,
+                    })
+                    continue
+                vacancy["applicationUrl"] = apply_url
+                vacancy["verificationEvidence"]["documentMethod"] = method
+                vacancy["verificationEvidence"]["officialPageTitle"] = page_title
+                candidate_results.append({
+                    "url": document_candidate_url,
+                    "status": "verified",
+                    "documentUrl": document_url,
+                    "reason": reason,
+                    "discoveredFrom": url if document_candidate_url != url else None,
+                })
+                return vacancy, {
+                    "id": item.get("id"), "title": item.get("title"),
+                    "sourceName": item.get("source_name"),
+                    "sourceType": item.get("source_type"),
+                    "sourceArticleUrl": item.get("source_article_url") or item.get("official_url"),
+                    "status": "verified",
+                    "reason": reason, "checkedAt": now_utc(),
+                    "candidateChecks": candidate_results,
+                }
+            except PermissionError as exc:
+                candidate_results.append({"url": document_candidate_url, "status": "pending_review", "reason": str(exc)})
+            except Exception as exc:
+                candidate_results.append({
+                    "url": document_candidate_url,
+                    "status": "pending_review",
+                    "reason": f"{type(exc).__name__}: {str(exc)[:160]}",
+                    "discoveredFrom": url if document_candidate_url != url else None,
+                })
+            time.sleep(REQUEST_DELAY_SECONDS)
 
     final_status = "rejected" if candidate_results and all(x["status"] == "rejected" for x in candidate_results) else "pending_review"
     return None, {
