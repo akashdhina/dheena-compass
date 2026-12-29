@@ -15,7 +15,7 @@ An English-first information portal for government recruitment, official notices
 ## Automatic official-source discovery
 GitHub Actions attempts a scan daily at **07:00 India time** and can also be started manually from the repository's Actions tab.
 
-The first configured sources are TNPSC, Tamil Nadu TRB, UPSC examinations/recruitment, SSC and IBPS. Automated access is conditional: the collector first checks `robots.txt`, then reads only publicly accessible HTML pages. It does not log in, bypass CAPTCHAs, evade access controls or override a source site's access policy.
+The configured sources include TNPSC, Tamil Nadu TRB, UPSC examinations/recruitment, SSC, IBPS, ISRO, India Post, MHA and RRB Chennai. The Employment News and National Career Service official directories are linked as additional discovery references, not scraped as vacancy feeds. Automated access is conditional: the collector first checks `robots.txt`, then reads only publicly accessible HTML pages. It does not log in, bypass CAPTCHAs, evade access controls or override a source site's access policy.
 
 **Source coverage is currently incomplete.** The first live test could read the IBPS public notice page; the next run encountered timeouts or access-denied/TLS responses on all configured sites. The latest status is recorded in the notice feed and shown on `notices.html`. These failures do not mean the official websites are down; they mean the scheduled runner could not access them at that time. The collector preserves its last stored results and retries on the next schedule.
 
@@ -27,7 +27,7 @@ The first configured sources are TNPSC, Tamil Nadu TRB, UPSC examinations/recrui
 5. Deduplicates identical official URLs and retains source/date metadata.
 6. Records source availability and warnings for each run.
 
-The current implementation has regression tests for link extraction, off-domain filtering, notice classification, IBPS navigation false positives and dates.
+The current implementation has regression tests for link extraction, off-domain filtering, notice classification, IBPS navigation false positives, ISRO table rows, India Post vacancy cards, MHA vacancy cards and date extraction.
 
 ## Editorial safeguards
 **Discovery is not verification.** A notice link is not automatically an open vacancy. The collector does not infer vacancy counts, eligibility, age, salary, fees, application dates or active/closed status.
