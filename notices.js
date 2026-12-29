@@ -6,6 +6,7 @@ function dateTime(value) {
   const parsed = new Date(value);
   if (Number.isNaN(parsed.getTime())) return "Not available";
   return parsed.toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
     day: "numeric", month: "short", year: "numeric",
     hour: "2-digit", minute: "2-digit"
   });
@@ -116,54 +117,40 @@ function renderNotices() {
   $("notice-empty").hidden = items.length > 0;
 
   for (const item of items) {
+    const isAggregator = item.source_type === "aggregator";
     const card = element("article", "notice-card");
     const top = element("div", "notice-card-top");
-    top.append(element("span", "notice-type", item.notice_type || "Official notice"));
+    top.append(element("span", "notice-type", item.notice_type || "Notice"));
     top.append(element("span", "notice-region", item.region || "India"));
     card.append(top);
-    card.append(element("h2", "", item.title || "Untitled official notice"));
-    card.append(element("p", "notice-source", item.source_name || "Official source"));
-    if (item.source_context && item.source_context !== item.title) {
-      card.append(element("p", "notice-context", item.source_context));
-    }
-    const bottom = element("div", "notice-card-bottom");
-    const dateLabel = item.notice_date
-      ? `Notice dated ${dateOnly(item.notice_date)} · Detected ${dateTime(item.detected_at)}`
-      : `Detected ${dateTime(item.detected_at)} · Source date not extracted`;
-    bottom.append(element("span", "", dateLabel));
-    const sourceDates = [];
-    if (item.source_opening_date) sourceDates.push(`Source opening date: ${dateOnly(item.source_opening_date)}`);
-    if (item.source_last_date) sourceDates.push(`Source last date: ${dateOnly(item.source_last_date)}`);
-    if (sourceDates.length) {
-      card.append(element("p", "notice-context", sourceDates.join(" · ") + " (as displayed by the source page; verify in the original notice)"));
-    }
-    if (item.aggregator_vacancy_count || item.aggregator_qualification) {
-      const details = [];
-      if (item.aggregator_vacancy_count) details.push("Aggregator-listed vacancies: " + item.aggregator_vacancy_count);
-      if (item.aggregator_qualification) details.push("Aggregator-listed qualification: " + item.aggregator_qualification);
-      card.append(element("p", "notice-context", details.join(" · ") + " (unverified)"));
-    }
-    if (item.article_published_at) {
-      card.append(element("p", "notice-context", "Aggregator article date: " + item.article_published_at));
-    }
-    const candidateLinks = Array.isArray(item.candidate_issuing_links) ? item.candidate_issuing_links : [];
-    if (candidateLinks.length) {
-      const section = element("div", "candidate-link-section");
-      section.append(element("p", "candidate-link-heading", "Possible issuing-organisation links · verify before use"));
-      for (const candidate of candidateLinks.slice(0, 4)) {
-        const candidateLink = element("a", "candidate-link", candidate.label || candidate.host || "Open linked source");
-        candidateLink.href = safeExternalHttpsUrl(candidate.url);
-        candidateLink.target = "_blank";
-        candidateLink.rel = "noopener noreferrer";
-        if (candidateLink.href) section.append(candidateLink);
-      }
-      card.append(section);
-    }
-    const isAggregator = item.source_type === "aggregator";
+
+    card.append(element("h2", "", item.title || "Untitled notice"));
+    card.append(element(
+      "p",
+      "notice-source",
+      `${item.source_name || "Unknown source"} · ${isAggregator ? "Aggregator lead · Unverified" : "Issuing-organisation source"}`
+    ));
+
+    const details = [];
     if (isAggregator) {
-      card.append(element("p", "notice-source-warning", "Aggregator discovery · not independently verified"));
+      if (item.aggregator_vacancy_count) details.push(`${item.aggregator_vacancy_count} vacancies`);
+      if (item.aggregator_qualification) {
+        const qualification = String(item.aggregator_qualification).replace(/[,;|\\s]+$/, "");
+        if (qualification) details.push(qualification);
+      }
+      if (item.source_last_date) details.push(`Last date: ${dateOnly(item.source_last_date)}`);
+    } else {
+      if (item.source_opening_date) details.push(`Opens: ${dateOnly(item.source_opening_date)}`);
+      if (item.source_last_date) details.push(`Last date: ${dateOnly(item.source_last_date)}`);
+      if (!item.source_opening_date && !item.source_last_date && item.notice_date) {
+        details.push(`Notice date: ${dateOnly(item.notice_date)}`);
+      }
     }
-    const link = element("a", "notice-open", isAggregator ? "Read aggregator summary ↗" : "Open issuing-organisation page ↗");
+    if (details.length) card.append(element("p", "notice-context notice-key-data", details.join(" · ")));
+
+    const bottom = element("div", "notice-card-bottom");
+    bottom.append(element("span", "", `Detected ${dateTime(item.detected_at)}`));
+    const link = element("a", "notice-open", "View source ↗");
     link.href = safeOfficialUrl(isAggregator ? item.source_article_url : item.official_url);
     link.target = "_blank";
     link.rel = "noopener noreferrer";
