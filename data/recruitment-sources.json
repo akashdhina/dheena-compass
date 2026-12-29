@@ -52,10 +52,31 @@
       "enabled": true
     },
     {
-      "id": "ibps-ongoing-recruitments",
-      "name": "Institute of Banking Personnel Selection — Other Ongoing Recruitments",
+      "id": "isro-current-opportunities",
+      "name": "ISRO — All Current Opportunities",
       "region": "All India",
-      "url": "https://www.ibps.in/index.php/recruitment/",
+      "url": "https://www.isro.gov.in/ViewAllOpportunities.html",
+      "enabled": true
+    },
+    {
+      "id": "indiapost-recruitments",
+      "name": "Department of Posts — Recruitments",
+      "region": "India",
+      "url": "https://www.indiapost.gov.in/vacancies/recruitments",
+      "enabled": true
+    },
+    {
+      "id": "mha-vacancies",
+      "name": "Ministry of Home Affairs — Vacancies",
+      "region": "All India",
+      "url": "https://www.mha.gov.in/vacancies?page=0",
+      "enabled": true
+    },
+    {
+      "id": "rrb-chennai",
+      "name": "Railway Recruitment Board, Chennai",
+      "region": "Tamil Nadu / Southern Railway",
+      "url": "https://www.rrbchennai.gov.in/",
       "enabled": true
     }
   ]
