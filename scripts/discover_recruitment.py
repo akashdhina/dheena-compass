@@ -129,23 +129,49 @@ def fetch_page(url: str) -> tuple[str, str]:
 
 
 def row_context(anchor) -> tuple[str, str]:
+    # Always keep the clickable anchor text as the title. Some official CMS pages
+    # place many notices in one large table cell; using that parent text mixes rows.
+    title = clean_text(anchor.get_text(" ", strip=True))
     row = anchor.find_parent("tr")
     if row:
-        cells = [clean_text(cell.get_text(" ", strip=True)) for cell in row.find_all(["td", "th"], recursive=False)]
+        cells = [
+            clean_text(cell.get_text(" ", strip=True))
+            for cell in row.find_all(["td", "th"], recursive=False)
+        ]
         cells = [cell for cell in cells if cell]
-        if cells:
-            useful = [cell for cell in cells if cell.lower() not in NOISE_TITLES and len(cell) > 8]
-            title = max(useful, key=len) if useful else clean_text(anchor.get_text(" ", strip=True))
-            return title, clean_text(" | ".join(cells))[:650]
+        context = clean_text(" | ".join(cells))
+        if 0 < len(context) <= 350:
+            return title, context
 
-    title = clean_text(anchor.get_text(" ", strip=True))
-    context_node = anchor.find_parent(["li", "article"])
-    if context_node:
-        context = clean_text(context_node.get_text(" ", strip=True))
-    else:
-        parent = anchor.parent
-        context = clean_text(parent.get_text(" ", strip=True)) if parent else title
-    return title, context[:650]
+    for node in anchor.parents:
+        if getattr(node, "name", None) in ("li", "article", "p"):
+            context = clean_text(node.get_text(" ", strip=True))
+            if 0 < len(context) <= 350:
+                return title, context
+    return title, title
+
+
+def notice_date_from_title(title: str) -> str | None:
+    match = DATE_PREFIX_RE.match(title)
+    if not match:
+        return None
+    day = int(match.group("day"))
+    month = MONTHS[match.group("month").lower()]
+    year = int(match.group("year"))
+    if year < 100:
+        year += 2000
+    try:
+        return f"{year:04d}-{month:02d}-{day:02d}"
+    except ValueError:
+        return None
+
+
+def is_relevant_notice(source_id: str, title: str) -> bool:
+    if not MATCH_RE.search(title) or EXCLUDE_RE.search(title):
+        return False
+    if source_id.startswith("ibps-"):
+        return bool(IBPS_NOTICE_RE.search(title))
+    return True
 
 
 def classify_notice(text: str) -> str:
@@ -184,10 +210,11 @@ def extract_notices(html: str, source: dict, page_url: str, detected_at: str) ->
 
         title, context = row_context(anchor)
         title = clean_text(title)
-        evidence = clean_text(f"{title} {label} {context}")
+        # The source anchor must itself name a notice. Do not classify an item
+        # from unrelated keywords elsewhere on the same page.
         if len(title) < 10 or title.lower() in NOISE_TITLES:
             continue
-        if EXCLUDE_RE.search(evidence) or not MATCH_RE.search(evidence):
+        if not is_relevant_notice(source["id"], title):
             continue
         if absolute.rstrip("/") == page_url.rstrip("/"):
             continue
@@ -202,7 +229,8 @@ def extract_notices(html: str, source: dict, page_url: str, detected_at: str) ->
             "region": source.get("region", "India"),
             "official_url": absolute,
             "source_page": page_url,
-            "source_context": context[:500],
+            "source_context": context[:350],
+            "notice_date": notice_date_from_title(title),
             "detected_at": detected_at,
             "verification_status": "unverified",
         }
@@ -220,7 +248,19 @@ def load_json(path: Path, fallback):
 def main() -> int:
     config = load_json(SOURCES_FILE, {"sources": []})
     previous = load_json(OUTPUT_FILE, {"version": 1, "notices": []})
-    existing = {item["id"]: item for item in previous.get("notices", []) if item.get("id")}
+    # Clean previously stored false positives and duplicate cross-page links.
+    existing = {}
+    seen_urls = set()
+    for item in previous.get("notices", []):
+        if not item.get("id") or not is_relevant_notice(item.get("source_id", ""), item.get("title", "")):
+            continue
+        url_key = item.get("official_url", "").split("#", 1)[0].rstrip("/")
+        if not url_key or url_key in seen_urls:
+            continue
+        seen_urls.add(url_key)
+        item["notice_type"] = classify_notice(item.get("title", ""))
+        item.setdefault("notice_date", notice_date_from_title(item.get("title", "")))
+        existing[item["id"]] = item
     detected_at = utc_now()
     source_results = []
     added = 0
@@ -232,7 +272,7 @@ def main() -> int:
         url = source["url"]
         try:
             if not robots_allow(url):
-                raise PermissionError("robots.txt disallows access or could not be checked")
+                raise PermissionError("robots.txt denied the automated access check; source skipped")
             html, final_url = fetch_page(url)
             found = extract_notices(html, source, final_url, detected_at)
             source_added = 0
