@@ -1,8 +1,8 @@
 {
   "version": 1,
   "generated_at": "2026-12-29T14:33:23Z",
-  "last_attempt_at": "2026-12-29T14:33:23Z",
-  "last_successful_scan_at": "2026-12-29T14:33:23Z",
+  "last_attempt_at": "2026-12-29T14:35:55Z",
+  "last_successful_scan_at": "2026-12-29T14:35:55Z",
   "scan_status": "partial",
   "source_status": [
     {
@@ -63,7 +63,7 @@
     },
     {
       "id": "isro-current-opportunities",
-      "name": "ISRO — All Current Opportunities",
+      "name": "ISRO — Current Opportunities",
       "status": "ok",
       "found": 0,
       "new": 0,
@@ -72,10 +72,10 @@
     {
       "id": "indiapost-recruitments",
       "name": "Department of Posts — Recruitments",
-      "status": "warning",
+      "status": "ok",
       "found": 0,
       "new": 0,
-      "note": "robots.txt check failed: ReadTimeout"
+      "note": "Source page scanned successfully."
     },
     {
       "id": "mha-vacancies",
@@ -92,6 +92,14 @@
       "found": 0,
       "new": 0,
       "note": "robots.txt check failed: ConnectTimeout"
+    },
+    {
+      "id": "drdo-vacancies",
+      "name": "Defence Research and Development Organisation — Vacancies",
+      "status": "warning",
+      "found": 0,
+      "new": 0,
+      "note": "robots.txt check failed: ConnectionError"
     }
   ],
   "notice_count": 16,
