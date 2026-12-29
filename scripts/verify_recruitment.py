@@ -1,0 +1,534 @@
+#!/usr/bin/env python3
+"""Conservative automated verification of recruitment leads against official notices.
+
+Only readable, matching, robots-permitted issuing-organisation notices with
+explicit application dates and corroborated qualification may be published.
+Everything else remains in data/verification-review.json.
+"""
+from __future__ import annotations
+
+import hashlib
+import io
+import json
+import re
+import time
+from datetime import date, datetime, timezone
+from pathlib import Path
+from urllib.parse import urljoin, urlparse
+
+import requests
+from bs4 import BeautifulSoup
+from pypdf import PdfReader
+
+from scripts.discover_recruitment import (
+    MAX_RESPONSE_BYTES,
+    SESSION,
+    clean_text,
+    looks_like_recruiter_host,
+    robots_check,
+    same_official_host,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+DISCOVERED_FILE = ROOT / "data" / "discovered-notices.json"
+VERIFIED_FILE = ROOT / "data" / "verified-vacancies.json"
+REVIEW_FILE = ROOT / "data" / "verification-review.json"
+MAX_LEADS_PER_RUN = 30
+MAX_CANDIDATES_PER_LEAD = 6
+MAX_PDF_PAGES = 30
+REQUEST_DELAY_SECONDS = 0.35
+TIMEOUT = 15
+
+STOPWORDS = {
+    "recruitment", "notification", "advertisement", "vacancy", "vacancies",
+    "government", "govt", "jobs", "job", "apply", "online", "form", "posts",
+    "post", "official", "career", "careers", "application", "applications",
+    "announced", "announcement", "latest", "now", "more", "and", "for", "the",
+    "of", "in", "to", "at", "with", "2020", "2021", "2022", "2023", "2024",
+    "2025", "2026", "2027", "2028", "2029",
+}
+
+RECRUITMENT_DOC_RE = re.compile(
+    r"\b(recruitment|advertisement|notification|applications are invited|"
+    r"invites applications|appointment to the post|engagement of|vacant posts?)\b",
+    re.I,
+)
+QUALIFICATION_RE = re.compile(
+    r"(?:educational|education|essential|minimum|prescribed)\s+qualification"
+    r"|qualification\s* required|academic qualification",
+    re.I,
+)
+ORG_PATTERNS = [
+    (re.compile(r"\bTNPSC\b|Tamil Nadu Public Service Commission", re.I), "Tamil Nadu Public Service Commission"),
+    (re.compile(r"\bRRB\b|Railway Recruitment Board|Indian Railways", re.I), "Railway Recruitment Board / Indian Railways"),
+    (re.compile(r"\bHAL\b|Hindustan Aeronautics Limited", re.I), "Hindustan Aeronautics Limited"),
+    (re.compile(r"\bIBPS\b|Institute of Banking Personnel Selection", re.I), "Institute of Banking Personnel Selection"),
+    (re.compile(r"IISER\s+Bhopal|Indian Institute of Science Education and Research\s*,?\s*Bhopal", re.I), "Indian Institute of Science Education and Research Bhopal"),
+    (re.compile(r"\bSJHIFM\b|State Institute of Health and Family Welfare", re.I), "State Institute of Health and Family Welfare"),
+    (re.compile(r"\bTNJFU\b|Tamil Nadu Dr\.?\s*J\.?\s*Jayalalithaa Fisheries University", re.I), "Tamil Nadu Dr. J. Jayalalithaa Fisheries University"),
+    (re.compile(r"\bGUDM\b|Gujarat Urban Development Mission", re.I), "Gujarat Urban Development Mission"),
+    (re.compile(r"\bNCS\b|National Career Service", re.I), "National Career Service"),
+    (re.compile(r"\bCMO\b|Chief Medical Officer", re.I), "Chief Medical Officer / District Health Office"),
+    (re.compile(r"\bCRPF\b|Central Reserve Police Force", re.I), "Central Reserve Police Force"),
+    (re.compile(r"\bSEBI\b|Securities and Exchange Board of India", re.I), "Securities and Exchange Board of India"),
+    (re.compile(r"\bNABARD\b|National Bank for Agriculture and Rural Development", re.I), "National Bank for Agriculture and Rural Development"),
+    (re.compile(r"\bNPCIL\b|Nuclear Power Corporation of India", re.I), "Nuclear Power Corporation of India"),
+    (re.compile(r"\bNLC\b|Neyveli Lignite Corporation", re.I), "NLC India Limited"),
+    (re.compile(r"\bBHEL\b|Bharat Heavy Electricals Limited", re.I), "Bharat Heavy Electricals Limited"),
+    (re.compile(r"\bPGIMER\b|Postgraduate Institute of Medical Education", re.I), "Postgraduate Institute of Medical Education and Research"),
+]
+
+
+def now_utc() -> str:
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def parse_date(value: str | None) -> str | None:
+    if not value:
+        return None
+    value = clean_text(value)
+    numeric = re.search(r"\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b", value)
+    if numeric:
+        day, month, year = map(int, numeric.groups())
+        try:
+            return date(year, month, day).isoformat()
+        except ValueError:
+            return None
+    patterns = [
+        (r"\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?,?\s+(\d{4})\b", "%d %b %Y"),
+        (r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})\b", "%b %d %Y"),
+    ]
+    for pattern, fmt in patterns:
+        match = re.search(pattern, value, re.I)
+        if match:
+            raw = " ".join(match.groups()).replace("Sept", "Sep")
+            try:
+                return datetime.strptime(raw, fmt).date().isoformat()
+            except ValueError:
+                continue
+    return None
+
+
+def labelled_date(text: str, labels: str) -> str | None:
+    date_token = (
+        r"(\d{1,2}[./-]\d{1,2}[./-]\d{4}|"
+        r"\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?,?\s+\d{4}|"
+        r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2},?\s+\d{4})"
+    )
+    match = re.search(rf"(?:{labels})\s*(?:is|:|-|on)?\s*{date_token}", text, re.I)
+    return parse_date(match.group(1)) if match else None
+
+
+def extract_application_dates(text: str) -> tuple[str | None, str | None]:
+    start = labelled_date(
+        text,
+        r"opening date|application start date|start date(?: for online applications?)?|"
+        r"date of commencement(?: of online application)?|online application(?:s)? start(?:s)?|"
+        r"applications? open from|commencement of submission",
+    )
+    end = labelled_date(
+        text,
+        r"last date(?: for (?:submission|receipt|online submission) of applications?)?|"
+        r"closing date|application end date|end date(?: for applications?)?|"
+        r"date of closure|last date for applying|applications? close(?: on)?|"
+        r"last date of submission",
+    )
+    return start, end
+
+
+def identity_tokens(item: dict) -> list[str]:
+    combined = " ".join((item.get("title") or "", item.get("source_article_url") or "")).lower()
+    tokens = re.findall(r"[a-z]{3,}|[a-z]+\d+|\d+[a-z]+", combined)
+    result = []
+    for token in tokens:
+        if token in STOPWORDS or token.isdigit() or token in result:
+            continue
+        result.append(token)
+    return result[:14]
+
+
+def match_identity(item: dict, official_text: str) -> tuple[bool, list[str], str]:
+    text = clean_text(official_text).lower()
+    tokens = identity_tokens(item)
+    matched = [token for token in tokens if token in text]
+    if len(tokens) <= 1:
+        required = 1
+    else:
+        required = max(2, (len(tokens) + 2) // 3)
+    # Keep numbered examination identifiers intact (e.g. Group 2 vs Group 4).
+    title = (item.get("title") or "").lower()
+    group_match = re.search(r"\b(group|tier|level)\s*[-/]?\s*(\d+)\b", title)
+    if group_match:
+        phrase = f"{group_match.group(1)} {group_match.group(2)}"
+        if phrase not in text and f"{group_match.group(1)}-{group_match.group(2)}" not in text:
+            return False, matched, f"Official notice does not confirm the identifier {phrase}."
+    if len(matched) < required:
+        return False, matched, "Official document does not sufficiently match the discovered post/organisation."
+    return True, matched, "Official document identity matched."
+
+
+def extract_organisation(text: str, host: str, item: dict) -> str | None:
+    for pattern, organisation in ORG_PATTERNS:
+        if pattern.search(text):
+            return organisation
+    # Fallback only if the issuing body is explicitly named in the official PDF/page.
+    for line in text.splitlines()[:80]:
+        candidate = clean_text(line)
+        if (
+            8 <= len(candidate) <= 130
+            and re.search(r"(department|commission|board|university|institute|corporation|authority|office|mission)", candidate, re.I)
+        ):
+            return candidate
+    return None
+
+
+def extract_qualification(text: str, aggregator_qualification: str | None = None) -> str | None:
+    lines = [clean_text(line) for line in text.splitlines() if clean_text(line)]
+    for index, line in enumerate(lines):
+        if QUALIFICATION_RE.search(line):
+            value = line
+            if ":" in value:
+                value = value.split(":", 1)[1].strip()
+            if len(value) < 20 and index + 1 < len(lines):
+                value = f"{value} {lines[index + 1]}".strip()
+            value = clean_text(value)
+            if 10 <= len(value) <= 260:
+                return value
+    if aggregator_qualification:
+        # Aggregator wording is only used when its material qualification terms
+        # are corroborated in the issuing organisation's document.
+        tokens = [
+            token.lower() for token in re.findall(r"[A-Za-z][A-Za-z0-9.+/-]{1,}", aggregator_qualification)
+            if token.lower() not in {"and", "or", "in", "of", "any"}
+        ]
+        haystack = clean_text(text).lower()
+        meaningful = [token for token in tokens if len(token) >= 3]
+        if meaningful and sum(token in haystack for token in meaningful) / len(meaningful) >= 0.6:
+            return clean_text(aggregator_qualification)[:260]
+    return None
+
+
+def extract_vacancy_count(text: str) -> str | None:
+    patterns = [
+        r"(?:total\s+)?(?:number|no\.?)\s+of\s+vacancies\s*[:\-]?\s*([\d,]+)",
+        r"total\s+vacancies\s*[:\-]?\s*([\d,]+)",
+        r"total\s+number\s+of\s+posts\s*[:\-]?\s*([\d,]+)",
+        r"number\s+of\s+posts\s*[:\-]?\s*([\d,]+)",
+    ]
+    for pattern in patterns:
+        match = re.search(pattern, text, re.I)
+        if match:
+            return match.group(1).replace(",", "")
+    return None
+
+
+def extract_notification_number(text: str) -> str | None:
+    match = re.search(
+        r"(?:notification|advertisement|advt\.?|employment)\s*(?:no\.?|number|#)?\s*[:\-]?\s*([A-Z0-9][A-Z0-9./()_-]{2,35})",
+        text,
+        re.I,
+    )
+    return match.group(1).strip(" .") if match else None
+
+
+def classify_sector(text: str, region: str) -> str:
+    lower = text.lower()
+    if re.search(r"teacher|assistant professor|professor|lecturer|school education|university", lower):
+        return "Teaching"
+    if re.search(r"\bbank\b|\bibps\b|insurance|probationary officer", lower):
+        return "Banking"
+    if re.search(r"police|constable|crpf|army|navy|air force|cisf|bsf", lower):
+        return "Uniformed Services"
+    return "State Government" if region == "Tamil Nadu" else "Central Government"
+
+
+def fetch_limited(url: str) -> tuple[bytes, str, str]:
+    response = SESSION.get(url, timeout=TIMEOUT, allow_redirects=True, stream=True)
+    response.raise_for_status()
+    content_type = response.headers.get("Content-Type", "").lower()
+    chunks = []
+    total = 0
+    for chunk in response.iter_content(chunk_size=65536):
+        if not chunk:
+            continue
+        total += len(chunk)
+        if total > MAX_RESPONSE_BYTES:
+            raise ValueError("Official document exceeded 8 MiB size limit.")
+        chunks.append(chunk)
+    return b"".join(chunks), response.url, content_type
+
+
+def pdf_text(raw: bytes) -> tuple[str, str | None]:
+    reader = PdfReader(io.BytesIO(raw), strict=False)
+    if reader.is_encrypted:
+        try:
+            reader.decrypt("")
+        except Exception as exc:
+            raise ValueError("Official PDF is encrypted and cannot be read automatically.") from exc
+    page_text = []
+    for page in reader.pages[:MAX_PDF_PAGES]:
+        page_text.append(page.extract_text() or "")
+    text = "\n".join(page_text)
+    if len(clean_text(text)) < 220:
+        raise ValueError("PDF has insufficient machine-readable text; manual review required.")
+    title = None
+    try:
+        title = clean_text(reader.metadata.title or "") or None
+    except Exception:
+        pass
+    return text[:180000], title
+
+
+def extract_official_document(url: str) -> tuple[str, str, str, str | None, str | None]:
+    """Return readable text, final notification URL, method, apply URL, page title."""
+    allowed, note = robots_check(url)
+    if not allowed:
+        raise PermissionError(note)
+    raw, final_url, content_type = fetch_limited(url)
+    if not looks_like_recruiter_host(urlparse(final_url).hostname or ""):
+        raise ValueError("Redirect left an approved public-sector issuing domain.")
+
+    if "pdf" in content_type or final_url.lower().endswith(".pdf") or raw.startswith(b"%PDF"):
+        text, title = pdf_text(raw)
+        return text, final_url, "official_pdf", None, title
+
+    if "html" not in content_type and "xhtml" not in content_type:
+        raise ValueError(f"Unsupported official content type: {content_type or 'unknown'}.")
+
+    soup = BeautifulSoup(raw, "html.parser")
+    for node in soup(["script", "style", "nav", "footer", "header"]):
+        node.decompose()
+    title_node = soup.find("title")
+    page_title = clean_text(title_node.get_text(" ", strip=True)) if title_node else None
+    page_text = soup.get_text("\n", strip=True)
+
+    apply_url = None
+    notification_pdfs = []
+    for anchor in soup.select("a[href]"):
+        href = anchor.get("href", "").strip()
+        candidate = urljoin(final_url, href)
+        parsed = urlparse(candidate)
+        label = clean_text(anchor.get_text(" ", strip=True))
+        if parsed.scheme != "https" or not looks_like_recruiter_host(parsed.hostname or ""):
+            continue
+        if not same_official_host(candidate, final_url):
+            continue
+        if not robots_check(candidate)[0]:
+            continue
+        if re.search(r"apply online|online application|register|application portal", label, re.I):
+            apply_url = candidate
+        if parsed.path.lower().endswith(".pdf") and re.search(r"notification|advertisement|recruitment|vacancy|career|advt", f"{label} {parsed.path}", re.I):
+            notification_pdfs.append(candidate)
+
+    # If the official HTML page links to a specific notification PDF, the PDF
+    # is the primary evidence; do not verify from a generic career landing page.
+    if notification_pdfs:
+        last_error = None
+        for pdf_url in notification_pdfs[:3]:
+            try:
+                pdf_allowed, reason = robots_check(pdf_url)
+                if not pdf_allowed:
+                    last_error = PermissionError(reason)
+                    continue
+                pdf_raw, pdf_final, pdf_type = fetch_limited(pdf_url)
+                if "pdf" not in pdf_type and not pdf_final.lower().endswith(".pdf") and not pdf_raw.startswith(b"%PDF"):
+                    continue
+                if not looks_like_recruiter_host(urlparse(pdf_final).hostname or ""):
+                    continue
+                text, pdf_title = pdf_text(pdf_raw)
+                return text, pdf_final, "official_pdf_linked_from_official_page", apply_url, pdf_title or page_title
+            except Exception as exc:
+                last_error = exc
+        if last_error:
+            raise last_error
+
+    if len(clean_text(page_text)) < 300 or not RECRUITMENT_DOC_RE.search(page_text):
+        raise ValueError("Official page is not a readable, specific recruitment notification.")
+    return page_text[:180000], final_url, "official_notice_page", apply_url, page_title
+
+
+def validate_document(item: dict, document_text: str, document_url: str) -> tuple[dict | None, str]:
+    matched, matched_tokens, reason = match_identity(item, document_text)
+    if not matched:
+        return None, reason
+    if not RECRUITMENT_DOC_RE.search(document_text):
+        return None, "Official document does not contain recruitment/advertisement wording."
+
+    start, end = extract_application_dates(document_text)
+    if not start or not end:
+        return None, "Official notification does not expose both application opening and closing dates."
+    if start > end:
+        return None, "Official notification has an invalid application date range."
+
+    qualification = extract_qualification(document_text, item.get("aggregator_qualification"))
+    if not qualification:
+        return None, "Qualification could not be corroborated from the official notification."
+
+    region = item.get("region") or "Not specified"
+    if region == "Not specified":
+        region = "All India" if re.search(r"all india|anywhere in india|across india", document_text, re.I) else "Not specified"
+    if region == "Not specified":
+        return None, "Recruitment location could not be established from the notice."
+
+    organisation = extract_organisation(document_text, urlparse(document_url).hostname or "", item)
+    if not organisation:
+        return None, "Issuing organisation could not be identified in the official document."
+
+    vacancy_count = extract_vacancy_count(document_text)
+    notification_number = extract_notification_number(document_text)
+    return {
+        "id": hashlib.sha256(document_url.encode("utf-8")).hexdigest()[:20],
+        "title": clean_text(item.get("title") or "")[:180],
+        "organisation": organisation,
+        "sector": classify_sector(document_text, region),
+        "location": region,
+        "qualification": qualification,
+        "vacancyCount": vacancy_count,
+        "salary": None,
+        "notificationNumber": notification_number,
+        "applicationStart": start,
+        "applicationEnd": end,
+        "publishedDate": None,
+        "officialNotificationUrl": document_url,
+        "applicationUrl": None,
+        "verificationStatus": "verified",
+        "verifiedAt": now_utc(),
+        "verificationMethod": "Automated check of issuing-organisation notification",
+        "verificationEvidence": {
+            "matchedTitleTerms": matched_tokens,
+            "applicationDatesSource": "official_notification",
+            "qualificationSource": "official_notification_or_cross_checked_source_value",
+            "documentMethod": None,
+        },
+        "sourceDiscoveryId": item.get("id"),
+        "discoverySourceUrl": item.get("source_article_url"),
+    }, "Official notice matched and required fields were corroborated."
+
+
+def evaluate_lead(item: dict) -> tuple[dict | None, dict]:
+    candidate_results = []
+    candidates = item.get("candidate_issuing_links") or []
+    if not candidates:
+        return None, {
+            "id": item.get("id"), "title": item.get("title"),
+            "sourceName": item.get("source_name"), "status": "pending_review",
+            "reason": "No candidate issuing-organisation link was extracted.",
+            "checkedAt": now_utc(), "candidateChecks": [],
+        }
+
+    for candidate in candidates[:MAX_CANDIDATES_PER_LEAD]:
+        url = candidate.get("url", "")
+        parsed = urlparse(url)
+        if parsed.scheme != "https" or not looks_like_recruiter_host(parsed.hostname or ""):
+            candidate_results.append({"url": url, "status": "rejected", "reason": "Not an approved HTTPS public-sector domain."})
+            continue
+        # A root/homepage is not a notification. Do not promote from it.
+        if parsed.path in ("", "/") and not parsed.query:
+            candidate_results.append({"url": url, "status": "skipped", "reason": "Generic homepage is not a recruitment notification."})
+            continue
+        try:
+            text, document_url, method, apply_url, page_title = extract_official_document(url)
+            vacancy, reason = validate_document(item, text, document_url)
+            if not vacancy:
+                candidate_results.append({"url": url, "status": "pending_review", "reason": reason})
+                continue
+            vacancy["applicationUrl"] = apply_url
+            vacancy["verificationEvidence"]["documentMethod"] = method
+            vacancy["verificationEvidence"]["officialPageTitle"] = page_title
+            candidate_results.append({"url": url, "status": "verified", "documentUrl": document_url, "reason": reason})
+            return vacancy, {
+                "id": item.get("id"), "title": item.get("title"),
+                "sourceName": item.get("source_name"), "status": "verified",
+                "reason": reason, "checkedAt": now_utc(),
+                "candidateChecks": candidate_results,
+            }
+        except PermissionError as exc:
+            candidate_results.append({"url": url, "status": "pending_review", "reason": str(exc)})
+        except (requests.RequestException, ValueError, Exception) as exc:
+            candidate_results.append({"url": url, "status": "pending_review", "reason": f"{type(exc).__name__}: {str(exc)[:180]}"})
+        time.sleep(REQUEST_DELAY_SECONDS)
+
+    final_status = "rejected" if candidate_results and all(x["status"] == "rejected" for x in candidate_results) else "pending_review"
+    return None, {
+        "id": item.get("id"), "title": item.get("title"),
+        "sourceName": item.get("source_name"), "status": final_status,
+        "reason": "No candidate passed the automatic verification threshold.",
+        "checkedAt": now_utc(), "candidateChecks": candidate_results,
+    }
+
+
+def load_json(path: Path, fallback):
+    if not path.exists():
+        return fallback
+    with path.open("r", encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def main() -> int:
+    discovered = load_json(DISCOVERED_FILE, {"notices": []})
+    previous_verified = load_json(VERIFIED_FILE, {"version": 1, "vacancies": []})
+    leads = [
+        item for item in discovered.get("notices", [])
+        if item.get("source_type") == "aggregator"
+        and item.get("notice_type") == "Recruitment notice"
+        and item.get("discovery_status", "recent") != "archive"
+    ]
+    leads.sort(key=lambda item: item.get("detected_at", ""), reverse=True)
+    leads = leads[:MAX_LEADS_PER_RUN]
+
+    verified_by_id = {
+        item["id"]: item for item in previous_verified.get("vacancies", [])
+        if item.get("id") and item.get("verificationStatus") == "verified"
+    }
+    review_entries = []
+    newly_verified = 0
+    for item in leads:
+        vacancy, review = evaluate_lead(item)
+        review_entries.append(review)
+        if vacancy:
+            existing = verified_by_id.get(vacancy["id"])
+            if existing:
+                vacancy["verifiedAt"] = existing.get("verifiedAt") or vacancy["verifiedAt"]
+            verified_by_id[vacancy["id"]] = vacancy
+            newly_verified += 1
+
+    # Keep previously verified records in the closed tab after their deadline;
+    # never delete a formerly valid record solely because a source is unavailable.
+    vacancies = sorted(
+        verified_by_id.values(),
+        key=lambda item: (item.get("applicationEnd", ""), item.get("title", "")),
+        reverse=True,
+    )
+    generated = now_utc()
+    verified_output = {
+        "version": 1,
+        "generated_at": generated,
+        "policy": "Automatically published only after a readable, matching issuing-organisation notification corroborates identity, qualification and both application dates. Unclear or blocked records remain in the review queue.",
+        "verification_run": {
+            "checked_at": generated,
+            "leads_checked": len(review_entries),
+            "newly_verified": newly_verified,
+            "pending_review": sum(x["status"] == "pending_review" for x in review_entries),
+            "rejected": sum(x["status"] == "rejected" for x in review_entries),
+        },
+        "vacancies": vacancies,
+    }
+    REVIEW_FILE.write_text(json.dumps({
+        "version": 1,
+        "generated_at": generated,
+        "summary": verified_output["verification_run"],
+        "entries": review_entries,
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    VERIFIED_FILE.write_text(json.dumps(verified_output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    print("## Dheena's Compass — automated verification")
+    print(f"- Recruitment leads checked: **{len(review_entries)}**")
+    print(f"- Newly verified: **{newly_verified}**")
+    print(f"- Pending review: **{verified_output['verification_run']['pending_review']}**")
+    print(f"- Rejected candidate groups: **{verified_output['verification_run']['rejected']}**")
+    print(f"- Verified vacancies on home board: **{len(vacancies)}**")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
