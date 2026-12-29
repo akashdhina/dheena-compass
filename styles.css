@@ -106,3 +106,80 @@ footer{font-size:12px}
   .notice-card-bottom{font-size:12px}
   footer{font-size:12px}
 }
+
+
+/* Vacancy cards and dynamic vacancy detail page */
+.vacancy-card{padding:0;overflow:hidden;transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.vacancy-card:hover{border-color:#aeb8d8;box-shadow:0 10px 28px #2025210c;transform:translateY(-2px)}
+.vacancy-card-top{padding:19px 20px 0}
+.vacancy-card-main{display:block;padding:0 20px 18px;color:inherit;text-decoration:none;outline-offset:-3px}
+.vacancy-card-main h3{font:700 20px/1.3 Manrope,sans-serif;margin:15px 0 7px;letter-spacing:-.02em}
+.vacancy-card-main:hover h3{color:var(--blue)}
+.vacancy-card-main:focus-visible,.vacancy-details-link:focus-visible,.action-link:focus-visible{outline:3px solid #8da0ef;outline-offset:3px}
+.vacancy-facts{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:18px}
+.vacancy-facts span{display:flex;flex-direction:column;gap:3px;min-width:90px;font-size:13px;color:var(--ink)}
+.vacancy-facts small,.vacancy-closing small{font-size:11px;color:var(--muted);font-weight:500}
+.vacancy-facts b,.vacancy-closing b{font-size:14px;font-weight:700}
+.vacancy-card-footer{border-top:1px solid #eceee8;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fdfdfa}
+.vacancy-closing{display:flex;flex-direction:column;gap:2px;color:var(--ink)}
+.vacancy-details-link{display:inline-flex;align-items:center;gap:9px;color:var(--blue);text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
+.vacancy-details-link span{font-size:17px}
+.muted-link{color:var(--muted);font-weight:500}
+.vacancy-shell{max-width:1100px;margin:0 auto;padding:38px 0 90px;min-height:65vh}
+.vacancy-breadcrumb{display:flex;flex-wrap:wrap;gap:9px;align-items:center;font-size:12px;color:var(--muted);margin-bottom:35px}
+.vacancy-breadcrumb a{color:var(--blue);text-decoration:none}
+.vacancy-heading{max-width:850px;padding-bottom:30px}
+.vacancy-heading-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.vacancy-kicker{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--blue)}
+.vacancy-title{font:700 clamp(34px,5vw,52px)/1.13 Manrope,sans-serif;letter-spacing:-.045em;margin:0}
+.vacancy-organisation{font-size:18px;color:#5f695f;margin:15px 0 5px}
+.vacancy-reference{font-size:13px;color:var(--muted);margin:8px 0 0}
+.vacancy-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.75fr);gap:22px;align-items:start}
+.vacancy-main{min-width:0}
+.detail-section{background:#fff;border:1px solid var(--line);padding:22px;margin-bottom:14px}
+.detail-section-title{font:700 20px/1.3 Manrope,sans-serif;margin:0 0 19px}
+.overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0}
+.overview-cell{padding:13px 12px 13px 0;border-top:1px solid #eceee8;min-width:0}
+.overview-cell dt{font-size:12px;color:var(--muted);margin-bottom:5px}
+.overview-cell dd{font-size:15px;font-weight:700;overflow-wrap:anywhere;margin:0}
+.date-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.date-cell{background:#f5f6f2;border:1px solid #eceee8;padding:14px;display:flex;flex-direction:column;gap:6px}
+.date-cell span{font-size:12px;color:var(--muted)}
+.date-cell strong{font:700 15px Manrope,sans-serif;line-height:1.35}
+.detail-field{border-top:1px solid #eceee8;padding:13px 0}
+.detail-field-label{font:700 14px Manrope,sans-serif;margin:0 0 6px}
+.detail-field-value{font-size:14px;color:#4f5a50}
+.detail-copy{font-size:14px;color:#4f5a50;line-height:1.7;margin:0;white-space:pre-line}
+.detail-list{font-size:14px;color:#4f5a50;line-height:1.7;margin:0;padding-left:20px}
+.detail-list li+li{margin-top:5px}
+.vacancy-aside{position:sticky;top:18px}
+.official-links-card,.applicant-reminder{background:#fff;border:1px solid var(--line);padding:20px;margin-bottom:13px}
+.official-links-card h2,.applicant-reminder h2{font:700 18px Manrope,sans-serif;margin:0 0 15px}
+.action-link{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);padding:13px 14px;color:var(--blue);text-decoration:none;font-size:14px;font-weight:700;margin-top:9px;text-align:center}
+.action-link.primary-action{background:var(--blue);border-color:var(--blue);color:#fff}
+.action-link:hover{filter:brightness(.96)}
+.official-links-note{font-size:12px;line-height:1.6;color:var(--muted);margin:15px 0 0}
+.applicant-reminder{background:#eef0e9;border-color:#e0e4dc}
+.applicant-reminder .detail-list{font-size:13px}
+.back-to-jobs{display:inline-block;margin-top:20px;color:var(--blue);text-decoration:none;font-size:14px;font-weight:700}
+.vacancy-shell .empty-state{max-width:650px;margin:25px auto}
+.vacancy-shell .empty-state .text-link{margin-top:10px}
+@media(max-width:1220px){.vacancy-shell{margin-left:5.5%;margin-right:5.5%}}
+@media(max-width:800px){.vacancy-layout{grid-template-columns:1fr}.vacancy-aside{position:static;grid-row:1}.vacancy-main{grid-row:2}.vacancy-shell{padding-top:28px}}
+@media(max-width:700px){
+  .vacancy-card-top{padding:16px 16px 0;align-items:flex-start;flex-direction:column}
+  .vacancy-card-main{padding:0 16px 15px}
+  .vacancy-card-main h3{font-size:19px}
+  .vacancy-card-footer{padding:12px 16px;align-items:flex-start;flex-direction:column}
+  .vacancy-details-link{font-size:14px}
+  .vacancy-title{font-size:35px}
+  .vacancy-organisation{font-size:16px}
+  .detail-section{padding:17px}
+  .detail-section-title{font-size:18px}
+  .overview-grid,.date-grid{grid-template-columns:1fr 1fr}
+  .overview-cell dd{font-size:14px}
+  .date-cell{padding:11px}
+  .date-cell strong{font-size:14px}
+  .official-links-card,.applicant-reminder{padding:17px}
+}
+@media(max-width:390px){.overview-grid,.date-grid{grid-template-columns:1fr}}
