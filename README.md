@@ -12,22 +12,29 @@ An English-first information portal for government recruitment, official notices
 - `data/discovered-notices.json` — source links discovered by automation
 - `data/verified-vacancies.json` — manually verified vacancies eligible for the main job board
 
-## Automatic official-source discovery
+## Multi-source recruitment discovery
+
 GitHub Actions attempts a scan daily at **07:00 India time** and can also be started manually from the repository's Actions tab.
 
-The configured sources include TNPSC, Tamil Nadu TRB, UPSC examinations/recruitment, SSC, IBPS, ISRO, India Post, MHA, RRB Chennai and DRDO. The Employment News and National Career Service official directories are linked as additional discovery references, not scraped as vacancy feeds. Automated access is conditional: the collector first checks `robots.txt`, then reads only publicly accessible HTML pages. It does not log in, bypass CAPTCHAs, evade access controls or override a source site's access policy.
+The source network has two layers:
 
-**Source coverage is currently incomplete.** The first live test could read the IBPS public notice page; the next run encountered timeouts or access-denied/TLS responses on all configured sites. The latest status is recorded in the notice feed and shown on `notices.html`. These failures do not mean the official websites are down; they mean the scheduled runner could not access them at that time. The collector preserves its last stored results and retries on the next schedule.
+- **Issuing organisations:** TNPSC, Tamil Nadu TRB, UPSC, SSC, IBPS, ISRO, India Post, MHA, RRB Chennai and DRDO.
+- **Discovery aggregators:** Jagran Josh, Adda247, SarkariJobs (India-wide and Tamil Nadu), FreeJobAlert RSS, SarkariResult RSS, JobRojgar and Rojgar With Ankit.
+
+Aggregator records are stored with `source_type: "aggregator"` and a `source_article_url`. RSS and Atom feeds are supported. For a limited number of the newest aggregator entries, the collector follows the article page only when that page is permitted by `robots.txt`. It extracts candidate outbound links to government, education and selected public-sector recruitment domains. Those links are marked unverified; a domain match is not proof that a particular vacancy or application link is genuine.
+
+The scanner checks `robots.txt` before reading any source page or aggregator article. It uses public pages and feeds only. It does not log in, bypass CAPTCHAs, evade access controls or ignore a source site's robots rules. If an aggregator or official site blocks or times out the collector, that source is shown as unavailable and retried on the next run.
 
 ## What the collector does
-1. Checks source access rules.
-2. Reads permitted public HTML pages only.
-3. Extracts links whose own titles resemble recruitment or examination notices.
-4. Separates recruitment notices, corrections, results and exam-stage updates.
-5. Deduplicates identical official URLs and retains source/date metadata.
-6. Records source availability and warnings for each run.
 
-The current implementation has regression tests for link extraction, off-domain filtering, notice classification, IBPS navigation false positives, ISRO table rows, India Post vacancy cards, MHA vacancy cards and date extraction.
+1. Reads permitted official and aggregator HTML/RSS/Atom pages.
+2. Collects short notice headlines, publication dates where exposed, and source article links.
+3. Classifies recruitment notifications, examination notices, results, corrigenda and exam-stage updates separately.
+4. Follows a small number of newest aggregator articles to record possible issuing-organisation links.
+5. Deduplicates repeated links from the same source and records source availability.
+6. Keeps aggregator-discovered notices separate from the verified vacancy database.
+
+The collector stores headlines, dates and URLs only. It does **not** copy the body of an aggregator article onto Dheena's Compass.
 
 ## Editorial safeguards
 **Discovery is not verification.** Aggregator pages are discovery leads only. Dheena's Compass stores their headline and source link, not copied article text. A notice link is not automatically an open vacancy. The collector does not infer vacancy counts, eligibility, age, salary, fees, application dates or active/closed status.
