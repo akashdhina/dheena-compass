@@ -278,6 +278,7 @@ class DiscoveryTests(unittest.TestCase):
           <body>
             <a href="https://jkssb.nic.in/Notifications/15of2026.pdf">Official Notification PDF</a>
             <a href="https://jkssb.nic.in/">Official website</a>
+            <a href="https://coimbatore.nic.in/">Website Link</a>
             <a href="https://www.jagranjosh.com/other-story">Related story</a>
             <a href="https://facebook.com/example">Share</a>
             <a href="http://jkssb.nic.in/old.pdf">HTTP link</a>
@@ -288,7 +289,9 @@ class DiscoveryTests(unittest.TestCase):
             html,
             "https://www.jagranjosh.com/articles/sample-recruitment",
         )
-        self.assertEqual(len(links), 2)
+        self.assertEqual(len(links), 3)
+        district_site = next(item for item in links if item["host"] == "coimbatore.nic.in")
+        self.assertEqual(district_site["verification_status"], "unverified")
         pdf_link = next(item for item in links if item["url"].endswith(".pdf"))
         self.assertEqual(pdf_link["host"], "jkssb.nic.in")
         self.assertEqual(pdf_link["verification_status"], "unverified")
