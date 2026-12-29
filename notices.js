@@ -28,7 +28,7 @@ function safeOfficialUrl(value) {
       "isro.gov.in", "indiapost.gov.in", "mha.gov.in", "rrbchennai.gov.in", "drdo.gov.in",
       "jagranjosh.com", "adda247.com", "sarkarijobs.com", "freejobalert.com",
       "sarkariresult.com", "jobrojgar.com", "rojgarwithankit.com",
-      "tamilanjobs.com", "tamilanguide.in"
+      "tamilanjobs.com", "tamilanguide.in", "t.me"
     ];
     return allowedHosts.some(domain => host === domain || host.endsWith("." + domain)) ? url.href : "";
   } catch {
