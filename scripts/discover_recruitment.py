@@ -671,6 +671,147 @@ def normalize_discovery_item(item: dict, as_of: date) -> None:
         item.pop("archive_reason", None)
 
 
+
+DUPLICATE_SLUG_STOPWORDS = {
+    "recruitment", "recruit", "notification", "notifications", "vacancy", "vacancies",
+    "job", "jobs", "government", "govt", "latest", "apply", "online", "form",
+    "posts", "post", "announced", "announcement", "official", "opening",
+    "career", "careers", "employment", "opportunity", "opportunities",
+    "2020", "2021", "2022", "2023", "2024", "2025", "2026", "2027", "2028", "2029",
+    "tamil", "nadu", "india", "the", "for", "and", "of", "in", "at", "to",
+}
+
+
+def canonical_notice_identity(item: dict) -> tuple[str, ...]:
+    """Use the aggregator article slug as a language-neutral notice identity.
+
+    Tamil and English Telegram titles can differ while both link to an English
+    article slug. Strip generic recruitment wording and year suffixes, but keep
+    employer, district and role tokens to avoid merging unrelated posts.
+    """
+    article_url = item.get("source_article_url") or item.get("official_url") or ""
+    slug = urlparse(article_url).path.rstrip("/").split("/")[-1].lower()
+    slug = slug.replace("district-health-services", "dhs")
+    slug = slug.replace("district-health-department", "dhs")
+    slug = slug.replace("health-department", "dhs")
+    slug = slug.replace("tamil-nadu-public-service-commission", "tnpsc")
+    tokens = re.findall(r"[a-z]+", slug)
+    meaningful = sorted({
+        token for token in tokens
+        if len(token) > 1 and token not in DUPLICATE_SLUG_STOPWORDS
+    })
+    return tuple(meaningful) if len(meaningful) >= 2 else ()
+
+
+def _listing_snapshot(item: dict) -> dict:
+    return {
+        "source_id": item.get("source_id"),
+        "source_name": item.get("source_name"),
+        "title": item.get("title"),
+        "source_article_url": item.get("source_article_url"),
+        "vacancy_count": item.get("aggregator_vacancy_count"),
+        "qualification": item.get("aggregator_qualification"),
+        "last_date": item.get("source_last_date"),
+        "article_published_at": item.get("article_published_at"),
+    }
+
+
+def _notice_detail_score(item: dict) -> tuple[int, int, str]:
+    populated = sum(bool(item.get(key)) for key in (
+        "aggregator_vacancy_count", "aggregator_qualification",
+        "source_last_date", "article_published_at",
+    ))
+    title_is_english = bool(re.search(r"[A-Za-z]", item.get("title", "")))
+    return populated, int(title_is_english), item.get("article_published_at") or ""
+
+
+def deduplicate_discovery_notices(notices: list[dict]) -> list[dict]:
+    """Collapse language/source variants into one card while retaining provenance.
+
+    Merge only aggregator recruitment leads with the same normalized article
+    slug identity, compatible region and compatible deadline. Distinct role
+    slugs or conflicting deadlines remain separate records.
+    """
+    groups: list[list[dict]] = []
+    group_keys: list[tuple[tuple[str, ...], str, str | None]] = []
+
+    for item in notices:
+        identity = canonical_notice_identity(item)
+        if item.get("source_type") != "aggregator" or item.get("notice_type") != "Recruitment notice" or not identity:
+            groups.append([item])
+            group_keys.append(((), "", None))
+            continue
+
+        region = item.get("region") or "Not specified"
+        deadline = item.get("source_last_date")
+        match_index = None
+        for index, (known_identity, known_region, known_deadline) in enumerate(group_keys):
+            if known_identity != identity:
+                continue
+            if not groups[index] or groups[index][0].get("source_type") != "aggregator":
+                continue
+            if groups[index][0].get("notice_type") != "Recruitment notice":
+                continue
+            if known_region != region and "Not specified" not in {known_region, region}:
+                continue
+            if known_deadline and deadline and known_deadline != deadline:
+                continue
+            match_index = index
+            break
+
+        if match_index is None:
+            groups.append([item])
+            group_keys.append((identity, region, deadline))
+        else:
+            groups[match_index].append(item)
+            old_identity, old_region, old_deadline = group_keys[match_index]
+            group_keys[match_index] = (
+                old_identity,
+                region if old_region == "Not specified" else old_region,
+                old_deadline or deadline,
+            )
+
+    output = []
+    for group in groups:
+        if len(group) == 1:
+            output.append(group[0])
+            continue
+
+        ordered = sorted(group, key=_notice_detail_score, reverse=True)
+        primary = dict(ordered[0])
+        all_listings = [_listing_snapshot(item) for item in ordered]
+        primary["listing_count"] = len(ordered)
+        primary["duplicate_listings"] = all_listings[1:]
+
+        vacancy_values = []
+        for listing in all_listings:
+            value = listing.get("vacancy_count")
+            if value and value not in vacancy_values:
+                vacancy_values.append(value)
+        if vacancy_values:
+            primary["reported_vacancy_counts"] = vacancy_values
+
+        qualification_values = []
+        for listing in all_listings:
+            value = clean_text(listing.get("qualification") or "")
+            if value and value not in qualification_values:
+                qualification_values.append(value)
+        if qualification_values:
+            primary["reported_qualifications"] = qualification_values
+
+        deadline_values = []
+        for listing in all_listings:
+            value = listing.get("last_date")
+            if value and value not in deadline_values:
+                deadline_values.append(value)
+        if deadline_values:
+            primary["reported_last_dates"] = deadline_values
+
+        output.append(primary)
+
+    return output
+
+
 def stable_id(source_id: str, url: str) -> str:
     digest = hashlib.sha256(f"{source_id}|{url}".encode("utf-8")).hexdigest()[:16]
     return f"{source_id}-{digest}"
@@ -1227,7 +1368,6 @@ def main() -> int:
     detected_at = utc_now()
     as_of = datetime.now(ZoneInfo("Asia/Kolkata")).date()
     existing = {}
-    seen_urls = set()
     for item in previous.get("notices", []):
         if not item.get("id") or not is_relevant_notice(item.get("source_id", ""), item.get("title", "")):
             continue
@@ -1237,9 +1377,8 @@ def main() -> int:
             continue
         item.setdefault("source_type", "official")
         url_key = (item.get("official_url") or item.get("source_article_url") or "").split("#", 1)[0].rstrip("/")
-        if not url_key or url_key in seen_urls:
+        if not url_key:
             continue
-        seen_urls.add(url_key)
         item.setdefault("source_context", "")
         item["notice_date"] = item.get("notice_date") or notice_date_from_title(item.get("title", ""))
         normalize_discovery_item(item, as_of)
@@ -1314,7 +1453,8 @@ def main() -> int:
         existing.values(),
         key=lambda item: (item.get("detected_at", ""), item.get("title", "")),
         reverse=True,
-    )[:MAX_NOTICES]
+    )
+    notices = deduplicate_discovery_notices(notices)[:MAX_NOTICES]
 
     previous_notices = previous.get("notices", [])
     changed = notices != previous_notices
