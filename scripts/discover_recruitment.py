@@ -298,19 +298,34 @@ def extract_isro_table_rows(html: str, source: dict, page_url: str, detected_at:
         rows = table.find_all("tr")
         if len(rows) < 2:
             continue
-        headers = [
-            clean_text(cell.get_text(" ", strip=True)).lower()
-            for cell in rows[0].find_all(["th", "td"], recursive=False)
-        ]
-        post_index = next((i for i, value in enumerate(headers) if value == "post"), None)
-        if post_index is None:
+
+        header_position = None
+        headers = []
+        post_index = None
+        for row_position, row in enumerate(rows):
+            candidate_headers = [
+                clean_text(cell.get_text(" ", strip=True)).lower()
+                for cell in row.find_all(["th", "td"], recursive=False)
+            ]
+            candidate_post_index = next(
+                (i for i, value in enumerate(candidate_headers) if value == "post"),
+                None,
+            )
+            if candidate_post_index is not None:
+                header_position = row_position
+                headers = candidate_headers
+                post_index = candidate_post_index
+                break
+
+        if header_position is None or post_index is None:
             continue
+
         ad_index = next((i for i, value in enumerate(headers) if "advertisement number" in value), None)
         opening_index = next((i for i, value in enumerate(headers) if "opening date" in value), None)
         closing_index = next((i for i, value in enumerate(headers) if "last date" in value), None)
         location_index = next((i for i, value in enumerate(headers) if value == "location"), None)
 
-        for row in rows[1:]:
+        for row in rows[header_position + 1:]:
             cells = [
                 clean_text(cell.get_text(" ", strip=True))
                 for cell in row.find_all(["td", "th"], recursive=False)
@@ -318,7 +333,7 @@ def extract_isro_table_rows(html: str, source: dict, page_url: str, detected_at:
             if post_index >= len(cells):
                 continue
             title = cells[post_index]
-            if len(title) < 10:
+            if len(title) < 10 or title.lower() in NOISE_TITLES:
                 continue
 
             def value_at(index):
@@ -347,7 +362,7 @@ def extract_isro_table_rows(html: str, source: dict, page_url: str, detected_at:
 
             identity = f"{advertisement}|{title}|{location}" if advertisement else f"{title}|{location}"
             notice_id = stable_id(source["id"], page_url + "#" + identity)
-            item = {
+            found[notice_id] = {
                 "id": notice_id,
                 "title": title[:240],
                 "notice_type": "Recruitment notice",
@@ -364,7 +379,72 @@ def extract_isro_table_rows(html: str, source: dict, page_url: str, detected_at:
                 "detected_at": detected_at,
                 "verification_status": "unverified",
             }
-            found[notice_id] = item
+
+    return list(found.values())
+
+
+def extract_indiapost_cards(html: str, source: dict, page_url: str, detected_at: str) -> list[dict]:
+    soup = BeautifulSoup(html, "html.parser")
+    found = {}
+
+    for node in soup.find_all(["div", "li", "article", "section"]):
+        context = clean_text(node.get_text(" ", strip=True))
+        if not (25 <= len(context) <= 1600):
+            continue
+        if not re.search(r"\bPublished\s*:?\s*", context, re.I):
+            continue
+
+        source_dates = extract_source_dates(context)
+        published = source_dates["source_published_date"]
+        if not published:
+            continue
+
+        title = ""
+        for heading in node.find_all(["h2", "h3", "h4", "h5"]):
+            candidate = clean_text(heading.get_text(" ", strip=True))
+            if len(candidate) > 10:
+                title = candidate
+                break
+
+        if not title:
+            title_match = re.search(
+                r"\bTitle\s*:?\s*(.*?)\s+\bPublished\s*:?",
+                context,
+                re.IGNORECASE,
+            )
+            if title_match:
+                title = clean_text(title_match.group(1))
+
+        title = re.sub(r"\s+English Version$", "", title, flags=re.I).strip()
+        if not title or len(title) < 10 or not is_relevant_notice(source["id"], title):
+            continue
+        if re.search(r"Hindi Version", title, re.I):
+            continue
+
+        official_url = page_url
+        for anchor in node.select("a[href]"):
+            candidate = urldefrag(urljoin(page_url, anchor.get("href", "").strip()))[0]
+            if urlparse(candidate).scheme in ("http", "https") and same_official_host(candidate, source["url"]):
+                official_url = candidate
+                break
+
+        identity = f"{title}|{published}"
+        notice_id = stable_id(source["id"], official_url + "#" + identity)
+        found[notice_id] = {
+            "id": notice_id,
+            "title": title[:240],
+            "notice_type": classify_notice(title, source["id"]),
+            "source_id": source["id"],
+            "source_name": source["name"],
+            "region": source.get("region", "India"),
+            "official_url": official_url,
+            "source_page": page_url,
+            "source_context": context[:900],
+            "notice_date": published,
+            **source_dates,
+            "detected_at": detected_at,
+            "verification_status": "unverified",
+        }
 
     return list(found.values())
 
@@ -409,6 +489,8 @@ def stable_id(source_id: str, url: str) -> str:
 def extract_notices(html: str, source: dict, page_url: str, detected_at: str) -> list[dict]:
     if source["id"] == "isro-current-opportunities":
         return extract_isro_table_rows(html, source, page_url, detected_at)
+    if source["id"] == "indiapost-recruitments":
+        return extract_indiapost_cards(html, source, page_url, detected_at)
 
     soup = BeautifulSoup(html, "html.parser")
     notices: dict[str, dict] = {}
