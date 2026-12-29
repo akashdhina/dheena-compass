@@ -25,10 +25,13 @@ from bs4 import BeautifulSoup
 from pypdf import PdfReader
 
 from scripts.discover_recruitment import (
+    AGGREGATOR_HOSTS,
     MAX_RESPONSE_BYTES,
     SESSION,
     clean_text,
+    extract_article_candidates,
     looks_like_recruiter_host,
+    official_host_root,
     robots_check,
     same_official_host,
 )
@@ -516,6 +519,32 @@ def verification_candidates(item: dict) -> list[dict]:
     return item.get("candidate_issuing_links") or []
 
 
+def recover_article_candidates(item: dict) -> tuple[list[dict], str | None]:
+    """Recover missing official links from a known aggregator article, safely."""
+    article_url = item.get("source_article_url") or ""
+    parsed = urlparse(article_url)
+    host = official_host_root(parsed.hostname or "")
+    allowed_hosts = tuple(official_host_root(value) for value in AGGREGATOR_HOSTS)
+    if parsed.scheme != "https" or not host or not any(
+        host == allowed or host.endswith("." + allowed) for allowed in allowed_hosts
+    ):
+        return [], "No trusted aggregator article URL was available for candidate recovery."
+    allowed, note = robots_check(article_url)
+    if not allowed:
+        return [], f"Aggregator article access not permitted: {note}"
+    try:
+        raw, final_url, content_type = fetch_limited(article_url)
+        final_host = official_host_root(urlparse(final_url).hostname or "")
+        if final_host != host and not final_host.endswith("." + host):
+            return [], "Aggregator article redirected to a different host; recovery stopped."
+        if "html" not in content_type and "xhtml" not in content_type:
+            return [], f"Aggregator article is not HTML ({content_type or 'unknown content type'})."
+        candidates, _ = extract_article_candidates(raw.decode("utf-8", errors="replace"), final_url)
+        return candidates, None if candidates else "No issuing-organisation links found in the aggregator article."
+    except Exception as exc:
+        return [], f"Article candidate recovery failed: {type(exc).__name__}: {str(exc)[:140]}"
+
+
 def pending_review_entry(item: dict, reason: str, status: str = "pending_review") -> dict:
     return {
         "id": item.get("id"),
@@ -533,11 +562,17 @@ def pending_review_entry(item: dict, reason: str, status: str = "pending_review"
 def evaluate_lead(item: dict) -> tuple[dict | None, dict]:
     candidate_results = []
     candidates = verification_candidates(item)
+    recovery_note = None
+    if not candidates and item.get("source_type") == "aggregator":
+        candidates, recovery_note = recover_article_candidates(item)
     if not candidates:
-        return None, pending_review_entry(
+        review = pending_review_entry(
             item,
-            "No candidate issuing-organisation link was extracted.",
+            recovery_note or "No candidate issuing-organisation link was extracted.",
         )
+        if recovery_note:
+            review["candidateRecovery"] = recovery_note
+        return None, review
 
     for candidate in candidates[:MAX_CANDIDATES_PER_LEAD]:
         url = candidate.get("url", "")
@@ -721,14 +756,14 @@ def main() -> int:
         and item.get("source_type") in {"official", "aggregator"}
     ]
 
-    # Process records with a direct issuing-organisation URL first. Records
-    # lacking candidates are still listed in the review file but do not consume
-    # the network-check budget.
+    # Every active recruitment lead gets a fair turn, including records whose
+    # aggregator article did not yield an official URL during discovery. The
+    # verifier attempts safe article-level link recovery before leaving it pending.
     candidate_leads = [item for item in all_leads if verification_candidates(item)]
     no_candidate_leads = [item for item in all_leads if not verification_candidates(item)]
-    candidate_leads.sort(key=lambda item: item.get("detected_at", ""), reverse=True)
-    leads_to_check = candidate_leads[:MAX_LEADS_PER_RUN]
-    queued_leads = candidate_leads[MAX_LEADS_PER_RUN:]
+    all_leads.sort(key=lambda item: item.get("detected_at", ""), reverse=True)
+    leads_to_check = all_leads[:MAX_LEADS_PER_RUN]
+    queued_leads = all_leads[MAX_LEADS_PER_RUN:]
 
     verified_by_id = {
         item["id"]: item for item in previous_verified.get("vacancies", [])
@@ -754,12 +789,6 @@ def main() -> int:
             "Verification queue limit reached; this lead will be checked in a later run.",
         ))
 
-    for item in no_candidate_leads:
-        review_entries.append(pending_review_entry(
-            item,
-            "No candidate issuing-organisation link was extracted.",
-        ))
-
     # Keep previously verified records in the closed tab after their deadline;
     # never delete a formerly valid record solely because a source is unavailable.
     vacancies = sorted(
@@ -772,7 +801,9 @@ def main() -> int:
         "checked_at": generated,
         "leads_checked": len(leads_to_check),
         "leads_with_candidates": len(candidate_leads),
-        "leads_without_candidates": len(no_candidate_leads),
+        "leads_without_candidates": sum(
+            not verification_candidates(item) for item in leads_to_check
+        ),
         "queued_not_checked": len(queued_leads),
         "newly_verified": newly_verified,
         "pending_review": sum(x["status"] == "pending_review" for x in review_entries),
@@ -796,7 +827,7 @@ def main() -> int:
     print("## Dheena's Compass — automated verification")
     print(f"- Candidate notices checked: **{len(leads_to_check)}**")
     print(f"- Official/aggregator recruitment leads with candidates: **{len(candidate_leads)}**")
-    print(f"- Leads without candidate issuing links: **{len(no_candidate_leads)}**")
+    print(f"- Leads without candidate issuing links before recovery: **{len(no_candidate_leads)}**")
     print(f"- Newly verified: **{newly_verified}**")
     print(f"- Pending review: **{verified_run['pending_review']}**")
     print(f"- Rejected candidate groups: **{verified_run['rejected']}**")
