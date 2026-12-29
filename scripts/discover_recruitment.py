@@ -97,6 +97,20 @@ SESSION.headers.update({
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "en-IN,en;q=0.9",
 })
+# Public recruitment sites are intermittently slow. Retry safe GET requests on
+# transient network/server failures; never retry or bypass robots.txt denials.
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+
+_retry = Retry(
+    total=3, connect=3, read=2, status=3,
+    backoff_factor=0.6,
+    status_forcelist=(429, 500, 502, 503, 504),
+    allowed_methods=frozenset({"GET"}),
+    respect_retry_after_header=True,
+)
+SESSION.mount("https://", HTTPAdapter(max_retries=_retry))
+SESSION.mount("http://", HTTPAdapter(max_retries=_retry))
 _robots_cache: dict[str, tuple[RobotFileParser | None, str]] = {}
 
 
