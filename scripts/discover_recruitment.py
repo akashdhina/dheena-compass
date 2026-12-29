@@ -1239,6 +1239,91 @@ def extract_article_candidates(html: str, article_url: str) -> tuple[list[dict],
     return list(candidates.values())[:12], published_at
 
 
+
+def telegram_text_and_anchors(node) -> tuple[str, list[tuple[int, int, object]]]:
+    """Flatten Telegram rich text while preserving each anchor's text position."""
+    parts: list[str] = []
+    anchors: list[tuple[int, int, object]] = []
+    offset = 0
+
+    def append(value: str) -> None:
+        nonlocal offset
+        parts.append(value)
+        offset += len(value)
+
+    def walk(parent) -> None:
+        for child in parent.children:
+            if getattr(child, "name", None) is None:
+                append(str(child))
+            elif child.name == "br":
+                append("\n")
+            elif child.name == "a":
+                label = clean_text(child.get_text(" ", strip=True))
+                start = offset
+                append(label)
+                anchors.append((start, offset, child))
+            else:
+                walk(child)
+
+    walk(node)
+    return "".join(parts), anchors
+
+
+def telegram_segment_ranges(text: str) -> list[tuple[int, int, str]]:
+    ranges = []
+    start = 0
+    for match in re.finditer(r"(?m)^\s*(?:-{3,}|—{3,}|–{3,})\s*$", text):
+        segment = text[start:match.start()]
+        if segment.strip():
+            ranges.append((start, match.start(), segment.strip()))
+        start = match.end()
+    segment = text[start:]
+    if segment.strip():
+        ranges.append((start, len(text), segment.strip()))
+    return ranges
+
+
+def telegram_candidate_links(
+    page_url: str,
+    segment_anchor_entries: list[tuple[int, int, object]],
+    segment_index: int,
+    article_anchor,
+) -> list[dict]:
+    article_entries = [
+        (start, end, anchor)
+        for start, end, anchor in segment_anchor_entries
+        if same_official_host(
+            urldefrag(urljoin(page_url, anchor.get("href", "").strip()))[0],
+            "https://tamilanguide.in/",
+        )
+    ]
+    # If a message section contains multiple TamilanGuide article links and no
+    # reliable visual separator, the official links cannot safely be assigned.
+    if len(article_entries) != 1 or article_entries[0][2] is not article_anchor:
+        return []
+
+    candidates = {}
+    for _, _, anchor in segment_anchor_entries:
+        if anchor is article_anchor:
+            continue
+        candidate_url = urldefrag(urljoin(page_url, anchor.get("href", "").strip()))[0]
+        parsed = urlparse(candidate_url)
+        host = parsed.hostname or ""
+        if parsed.scheme != "https" or not looks_like_recruiter_host(host):
+            continue
+        if same_official_host(candidate_url, "https://tamilanguide.in/"):
+            continue
+        label = clean_text(anchor.get_text(" ", strip=True)) or "Official recruitment link"
+        candidates[candidate_url] = {
+            "label": label[:100],
+            "url": candidate_url,
+            "host": official_host_root(host),
+            "verification_status": "unverified",
+            "association": "same Telegram message segment as this job link",
+        }
+    return list(candidates.values())[:8]
+
+
 def extract_tamilanguide_telegram(html: str, source: dict, page_url: str, detected_at: str) -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
     notices = {}
@@ -1247,33 +1332,29 @@ def extract_tamilanguide_telegram(html: str, source: dict, page_url: str, detect
         text_node = message.select_one(".tgme_widget_message_text")
         if not text_node:
             continue
-        full_text = text_node.get_text("\n", strip=True)
+        full_text, anchor_entries = telegram_text_and_anchors(text_node)
         if not full_text:
             continue
 
-        segments = [
-            segment.strip()
-            for segment in re.split(r"(?m)^\s*(?:-{3,}|—{3,}|–{3,})\s*$", full_text)
-            if segment.strip()
-        ]
-        anchors = text_node.select("a[href]")
-        for anchor in anchors:
+        segment_ranges = telegram_segment_ranges(full_text)
+        for anchor_start, anchor_end, anchor in anchor_entries:
             article_url = urldefrag(urljoin(page_url, anchor.get("href", "").strip()))[0]
             if urlparse(article_url).scheme != "https" or not same_official_host(article_url, "https://tamilanguide.in/"):
                 continue
 
-            anchor_text = clean_text(anchor.get_text(" ", strip=True))
+            segment_index = next(
+                (index for index, (start, end, _) in enumerate(segment_ranges) if start <= anchor_start <= end),
+                -1,
+            )
+            if segment_index < 0:
+                continue
+            segment_start, segment_end, segment = segment_ranges[segment_index]
             parsed_path = urlparse(article_url).path.strip("/")
             slug_title = re.sub(r"[-_]+", " ", parsed_path.split("/")[-1]).strip().title()
-
-            segment = ""
-            lookup_values = [value for value in (anchor_text, parsed_path) if value]
-            for candidate_segment in segments:
-                if any(value in candidate_segment for value in lookup_values):
-                    segment = candidate_segment
-                    break
-            if not segment:
-                segment = full_text
+            entries_for_segment = [
+                entry for entry in anchor_entries
+                if segment_start <= entry[0] <= segment_end
+            ]
 
             lines = [clean_text(line) for line in segment.splitlines() if clean_text(line)]
             title = ""
@@ -1310,9 +1391,13 @@ def extract_tamilanguide_telegram(html: str, source: dict, page_url: str, detect
             time_node = message.select_one(".tgme_widget_message_date time[datetime]")
             published_at = clean_text(time_node.get("datetime", "")) if time_node else None
 
-            # Telegram messages can contain several job links in one batch post.
-            # Do not assign every outbound link to every item; that causes false matches.
-            candidate_links = {}
+            # Assign only official links from the same unambiguous message segment.
+            candidate_links = {
+                item["url"]: item
+                for item in telegram_candidate_links(
+                    page_url, entries_for_segment, segment_index, anchor
+                )
+            }
 
             context_parts = []
             if vacancy_count:
