@@ -1,4 +1,4 @@
-name: Official recruitment notice discovery
+name: Multi-source recruitment discovery
 
 on:
   schedule:
@@ -18,7 +18,7 @@ permissions:
 
 concurrency:
   group: recruitment-discovery
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   discover:
@@ -40,7 +40,7 @@ jobs:
       - name: Run parser tests
         run: python -m unittest discover -s tests -v
 
-      - name: Scan official source pages
+      - name: Scan official and aggregator sources
         run: python scripts/discover_recruitment.py
 
       - name: Commit new or changed discoveries
