@@ -765,6 +765,11 @@ class DiscoveryTests(unittest.TestCase):
             "Tamil Nadu Public Service Commission Group 4 Services Recruitment Notification",
         )
         self.assertTrue(valid, reason)
+        roman_valid, _, roman_reason = match_identity(
+            item,
+            "Tamil Nadu Public Service Commission Combined Civil Services Examination - IV Notification",
+        )
+        self.assertTrue(roman_valid, roman_reason)
         invalid, _, reason = match_identity(
             item,
             "Tamil Nadu Public Service Commission Group 2 Services Recruitment Notification",
