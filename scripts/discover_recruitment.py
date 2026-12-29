@@ -283,7 +283,7 @@ def notice_date_from_title(title: str) -> str | None:
 
 def extract_source_dates(context: str) -> dict:
     return {
-        "source_published_date": labeled_date(context, r"Published Date|Published|Publish Date|Issued Date"),
+        "source_published_date": labeled_date(context, r"Published Date|Publish Date|Published|Issued Date"),
         "source_opening_date": labeled_date(context, r"Opening Date|Start Date"),
         "source_last_date": labeled_date(context, r"Last Date of Submission|Last Date|End Date"),
     }
