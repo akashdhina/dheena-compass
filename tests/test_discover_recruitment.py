@@ -1,6 +1,13 @@
 import unittest
 from datetime import date
 
+from scripts.verify_recruitment import (
+    extract_application_dates,
+    extract_qualification,
+    match_identity,
+    validate_document,
+)
+
 from scripts.discover_recruitment import (
     classify_notice,
     discovery_archive_state,
@@ -737,6 +744,77 @@ class DiscoveryTests(unittest.TestCase):
             ),
             "Correction / addendum",
         )
+
+
+
+    def test_verifier_extracts_both_official_application_dates(self):
+        start, end = extract_application_dates(
+            "Opening Date: 29 December 2026\n"
+            "Last Date for Submission of Applications: 12 January 2027"
+        )
+        self.assertEqual(start, "2026-12-29")
+        self.assertEqual(end, "2027-01-12")
+
+    def test_verifier_requires_identity_and_does_not_confuse_group_numbers(self):
+        item = {
+            "title": "TNPSC Group 4 Recruitment 2026",
+            "source_article_url": "https://tamilanjobs.com/tamil-nadu-public-service-commission-group-4-exam-2025",
+        }
+        valid, matches, reason = match_identity(
+            item,
+            "Tamil Nadu Public Service Commission Group 4 Services Recruitment Notification",
+        )
+        self.assertTrue(valid, reason)
+        invalid, _, reason = match_identity(
+            item,
+            "Tamil Nadu Public Service Commission Group 2 Services Recruitment Notification",
+        )
+        self.assertFalse(invalid)
+        self.assertIn("Group 4", reason)
+
+    def test_verifier_promotes_only_when_qualification_and_dates_are_official(self):
+        item = {
+            "id": "test-lead",
+            "title": "TNPSC Group 4 Recruitment 2026",
+            "source_article_url": "https://tamilanjobs.com/tamil-nadu-public-service-commission-group-4-exam-2025",
+            "region": "Tamil Nadu",
+            "aggregator_qualification": None,
+        }
+        text = (
+            "Tamil Nadu Public Service Commission\n"
+            "Group 4 Services Recruitment Notification\n"
+            "Opening Date: 29 December 2026\n"
+            "Last Date for Submission of Applications: 12 January 2027\n"
+            "Educational Qualification:\n"
+            "Any Degree from a recognised university.\n"
+            "Recruitment Notification No. 01/2026"
+        )
+        vacancy, reason = validate_document(
+            item, text, "https://tnpsc.gov.in/notification/group4.pdf"
+        )
+        self.assertIsNotNone(vacancy, reason)
+        self.assertEqual(vacancy["verificationStatus"], "verified")
+        self.assertEqual(vacancy["applicationStart"], "2026-12-29")
+        self.assertEqual(vacancy["applicationEnd"], "2027-01-12")
+        self.assertEqual(vacancy["qualification"], "Any Degree from a recognised university.")
+
+    def test_verifier_does_not_promote_without_official_qualification(self):
+        item = {
+            "id": "test-lead",
+            "title": "TNPSC Group 4 Recruitment 2026",
+            "source_article_url": "https://tamilanjobs.com/tamil-nadu-public-service-commission-group-4-exam-2025",
+            "region": "Tamil Nadu",
+        }
+        text = (
+            "Tamil Nadu Public Service Commission Group 4 Recruitment Notification\n"
+            "Opening Date: 29 December 2026\n"
+            "Last Date: 12 January 2027"
+        )
+        vacancy, reason = validate_document(
+            item, text, "https://tnpsc.gov.in/notification/group4.pdf"
+        )
+        self.assertIsNone(vacancy)
+        self.assertIn("Qualification", reason)
 
 
     def test_parses_date_from_ibps_notice_title(self):
