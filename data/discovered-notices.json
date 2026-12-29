@@ -1,9 +1,9 @@
 {
   "version": 1,
   "generated_at": "2026-12-29T14:15:23Z",
-  "last_attempt_at": "2026-12-29T14:20:51Z",
-  "last_successful_scan_at": "2026-12-29T14:15:23Z",
-  "scan_status": "unavailable",
+  "last_attempt_at": "2026-12-29T14:27:00Z",
+  "last_successful_scan_at": "2026-12-29T14:27:00Z",
+  "scan_status": "partial",
   "source_status": [
     {
       "id": "tnpsc-notifications",
@@ -56,18 +56,18 @@
     {
       "id": "ibps-recent-updates",
       "name": "Institute of Banking Personnel Selection — Recent Updates",
-      "status": "warning",
-      "found": 0,
+      "status": "ok",
+      "found": 16,
       "new": 0,
-      "note": "robots.txt check failed: SSLError"
+      "note": "Source page scanned successfully."
     },
     {
       "id": "ibps-ongoing-recruitments",
       "name": "Institute of Banking Personnel Selection — Other Ongoing Recruitments",
-      "status": "warning",
+      "status": "ok",
       "found": 0,
       "new": 0,
-      "note": "robots.txt check failed: SSLError"
+      "note": "Source page scanned successfully."
     }
   ],
   "notice_count": 16,
