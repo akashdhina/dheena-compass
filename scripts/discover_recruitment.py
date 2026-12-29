@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from datetime import date, datetime, timezone
 from pathlib import Path
-from urllib.parse import urldefrag, urljoin, urlparse
+from urllib.parse import parse_qsl, urldefrag, urljoin, urlparse
 from urllib.robotparser import RobotFileParser
 
 import requests
@@ -643,7 +643,7 @@ def extract_tamilanjobs_pagination(html: str, page_url: str) -> list[str]:
             continue
         if parsed.path.rstrip("/") != parsed_base.path.rstrip("/"):
             continue
-        query = dict(__import__("urllib.parse", fromlist=["parse_qsl"]).parse_qsl(parsed.query))
+        query = dict(parse_qsl(parsed.query))
         page_value = query.get("page")
         if not page_value or not page_value.isdigit():
             continue
