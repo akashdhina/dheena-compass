@@ -7,6 +7,7 @@ from scripts.discover_recruitment import (
     infer_region,
     merge_notice_item,
     deduplicate_discovery_notices,
+    expand_duplicate_listings,
     extract_notices,
     notice_date_from_title,
     same_official_host,
@@ -620,6 +621,35 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(combined["listing_count"], 2)
         self.assertEqual(set(combined["reported_vacancy_counts"]), {"29", "15"})
         self.assertEqual(len(combined["duplicate_listings"]), 1)
+
+    def test_previous_combined_listings_are_restored_before_rescanning(self):
+        stored = {
+            "id": "group-4",
+            "title": "TNPSC Group 4 Recruitment",
+            "notice_type": "Recruitment notice",
+            "source_type": "aggregator",
+            "source_id": "agg-tamilanjobs-government-jobs",
+            "source_name": "TamilanJobs — Government Jobs",
+            "region": "Tamil Nadu",
+            "source_article_url": "https://tamilanjobs.com/tamil-nadu-public-service-commission-group-4-exam-2025/",
+            "listing_count": 2,
+            "duplicate_listings": [
+                {
+                    "source_id": "agg-tamilanjobs-latest",
+                    "source_name": "TamilanJobs — Latest Updates",
+                    "title": "TNPSC Group 2 Recruitment",
+                    "source_article_url": "https://tamilanjobs.com/tamil-nadu-public-service-commission-group-2-2a-exam-2026/",
+                    "vacancy_count": "800",
+                    "qualification": "Any Degree",
+                    "last_date": "2027-01-10",
+                }
+            ],
+        }
+        restored = expand_duplicate_listings(stored)
+        self.assertEqual(len(restored), 2)
+        self.assertEqual(restored[1]["title"], "TNPSC Group 2 Recruitment")
+        self.assertNotIn("duplicate_listings", restored[1])
+        self.assertEqual(len(deduplicate_discovery_notices(restored)), 2)
 
     def test_deduplication_preserves_exam_group_numbers(self):
         base = {
