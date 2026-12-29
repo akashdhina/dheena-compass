@@ -3,56 +3,45 @@
 An English-first information portal for government recruitment, official notices, exam updates and preparation resources.
 
 ## Current website
-
-- `index.html` — homepage and recruitment search interface
-- `notices.html` / `notices.js` — searchable official notice tracker
+- `index.html` — verified vacancy search interface
+- `notices.html` / `notices.js` — searchable official notice discovery feed and source-health report
 - `styles.css` — responsive design system
-- `app.js` — current sample-data search, filters and status calculation
+- `app.js` — verified vacancy search, filters and status calculation
 - `editorial-policy.html` — editorial and verification policy
-- `data/recruitment-sources.json` — monitored official source pages
-- `data/discovered-notices.json` — machine-discovered source links shown on the notice tracker
+- `data/recruitment-sources.json` — configured official source pages
+- `data/discovered-notices.json` — source links discovered by automation
+- `data/verified-vacancies.json` — manually verified vacancies eligible for the main job board
 
 ## Automatic official-source discovery
+GitHub Actions attempts a scan daily at **07:00 India time** and can also be started manually from the repository's Actions tab.
 
-A GitHub Actions workflow runs daily at **07:00 India time** and can also be started manually from the repository's Actions tab.
+The first configured sources are TNPSC, Tamil Nadu TRB, UPSC examinations/recruitment, SSC and IBPS. Automated access is conditional: the collector first checks `robots.txt`, then reads only publicly accessible HTML pages. It does not log in, bypass CAPTCHAs, evade access controls or override a source site's access policy.
 
-The first release monitors public notice pages for:
-- Tamil Nadu Public Service Commission (TNPSC)
-- Teachers Recruitment Board, Tamil Nadu (TRB)
-- Union Public Service Commission (UPSC): active examinations, recruitment advertisements and recruitment-test notices
-- Staff Selection Commission (SSC)
-- Institute of Banking Personnel Selection (IBPS): recent updates and ongoing recruitments
+**Source coverage is currently incomplete.** The first live test could read the IBPS public notice page; the next run encountered timeouts or access-denied/TLS responses on all configured sites. The latest status is recorded in the notice feed and shown on `notices.html`. These failures do not mean the official websites are down; they mean the scheduled runner could not access them at that time. The collector preserves its last stored results and retries on the next schedule.
 
-The collector:
-1. Checks the source site's `robots.txt` before fetching a page.
-2. Reads public HTML pages only; it does not log in, bypass CAPTCHAs or evade access controls.
-3. Finds likely recruitment, examination, correction, result and exam-stage notice links.
-4. Stores the official link and limited surrounding page text, with a detection timestamp.
-5. Retains previously discovered records if one source is unavailable.
-6. Runs parser tests before the scheduled scan.
+## What the collector does
+1. Checks source access rules.
+2. Reads permitted public HTML pages only.
+3. Extracts links whose own titles resemble recruitment or examination notices.
+4. Separates recruitment notices, corrections, results and exam-stage updates.
+5. Deduplicates identical official URLs and retains source/date metadata.
+6. Records source availability and warnings for each run.
 
-## Editorial and accuracy safeguards
+The current implementation has regression tests for link extraction, off-domain filtering, notice classification, IBPS navigation false positives and dates.
 
-**Discovery is not verification.** A result on `notices.html` is a link detected on an official source page. It is not automatically an open vacancy, and the collector does not invent or infer vacancy counts, qualifications, age limits, salary, fees or application dates.
+## Editorial safeguards
+**Discovery is not verification.** A notice link is not automatically an open vacancy. The collector does not infer vacancy counts, eligibility, age, salary, fees, application dates or active/closed status.
 
-Before a notice is promoted to the main vacancy board, a person must inspect the original notification and addenda, verify eligibility and application dates, record the official application link, and set the correct status. Results, corrigenda, admit cards and examination notices must not be presented as fresh vacancies.
-
-Expired vacancy records should be retained in the archive rather than deleted.
+Only human-verified entries belong in `data/verified-vacancies.json`. Before publication, inspect the original notification and any corrigenda; verify posts, vacancies, qualification, age, salary, application window and official application URL; then set `verificationStatus` to `verified`. Results, corrigenda and exam-stage notices must not be passed off as fresh vacancies. Expired listings should remain in the archive.
 
 ## Run locally
-
-Install the collector dependencies and run:
-
 ```bash
-python -m pip install requests beautifulsoup4
+python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python scripts/discover_recruitment.py
 ```
 
-Then open `index.html` or `notices.html` in a local static web server. The notice tracker fetches `/data/discovered-notices.json`, so it should be served over HTTP rather than opened as a `file://` URL.
+Serve the repository root over HTTP to test `notices.html`; its JavaScript fetches the JSON feed.
 
 ## Hosting
-
-The current preview is deployed as a Cloudflare static-assets Worker. Do not change the production DNS for `dheena.in` until the complete website and deployment workflow have been tested.
-
-No paid AI API or third-party job aggregator is required for this first discovery system. Source monitoring is automated; editorial verification remains a deliberate human step.
+The current preview is a Cloudflare static-assets Worker at `dheena-compass.akashdhina.workers.dev`. Do not change production DNS for `dheena.in` until the current build and domain migration plan have been checked.
