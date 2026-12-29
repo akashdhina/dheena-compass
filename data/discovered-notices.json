@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generated_at": "2026-12-29T15:55:17Z",
-  "last_attempt_at": "2026-12-29T15:55:17Z",
-  "last_successful_scan_at": "2026-12-29T15:55:17Z",
+  "generated_at": "2026-12-29T16:01:14Z",
+  "last_attempt_at": "2026-12-29T16:01:14Z",
+  "last_successful_scan_at": "2026-12-29T16:01:14Z",
   "scan_status": "partial",
   "source_status": [
     {
@@ -135,10 +135,10 @@
       "id": "agg-sarkarijobs-all-india",
       "name": "SarkariJobs — Recruitment Alerts",
       "source_type": "aggregator",
-      "status": "warning",
-      "found": 0,
-      "new": 0,
-      "note": "robots.txt returned HTTP 406"
+      "status": "ok",
+      "found": 40,
+      "new": 11,
+      "note": "Source page scanned successfully. Checked 3 article pages for candidate issuing-organisation links."
     },
     {
       "id": "agg-sarkarijobs-tamil-nadu",
@@ -204,7 +204,7 @@
       "note": "Source page scanned successfully. Checked 0 article pages for candidate issuing-organisation links."
     }
   ],
-  "notice_count": 327,
+  "notice_count": 338,
   "notices": [
     {
       "id": "agg-tamilanguide-telegram-55cbb4b841b69e04",
@@ -235,9 +235,10 @@
           "title": "விருதுநகர் மாவட்ட சுகாதாரத்துறையில் வேலை;",
           "source_article_url": "https://tamilanguide.in/virudhunagar-dhs-recruitment-2026/",
           "vacancy_count": "29",
-          "qualification": "8th, 12th + Health Inspector, BDS,",
+          "qualification": "8th, 12th + Health Inspector, BDS, B.Com, MBBS, B.S.M.S, B.N.Y.S, M.D (S)",
           "last_date": "2027-01-05",
-          "article_published_at": "2026-12-27T14:45:53+00:00"
+          "article_published_at": "2026-12-27T14:45:53+00:00",
+          "candidate_issuing_links": []
         }
       ],
       "reported_vacancy_counts": [
@@ -246,7 +247,7 @@
       ],
       "reported_qualifications": [
         "8th Std, Diploma in Nursing Therapy",
-        "8th, 12th + Health Inspector, BDS,"
+        "8th, 12th + Health Inspector, BDS, B.Com, MBBS, B.S.M.S, B.N.Y.S, M.D (S)"
       ],
       "reported_last_dates": [
         "2027-01-05"
@@ -263,14 +264,14 @@
       "official_url": null,
       "source_article_url": "https://tamilanguide.in/crpf-recruitment-2027/",
       "source_page": "https://t.me/s/ta453",
-      "source_context": "Aggregator-listed vacancies: 502 | Aggregator-listed qualification: 10th, 12th, GNM, Diploma in Paramedical Course, Diploma in Engg, | Aggregator-listed last date: 30.01.2027",
+      "source_context": "Aggregator-listed vacancies: 502 | Aggregator-listed qualification: 10th, 12th, GNM, Diploma in Paramedical Course, Diploma in Engg, B.Sc | Aggregator-listed last date: 30.01.2027",
       "notice_date": null,
       "source_last_date": "2027-01-30",
       "aggregator_vacancy_count": "502",
-      "aggregator_qualification": "10th, 12th, GNM, Diploma in Paramedical Course, Diploma in Engg,",
+      "aggregator_qualification": "10th, 12th, GNM, Diploma in Paramedical Course, Diploma in Engg, B.Sc",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T15:55:17Z",
+      "detected_at": "2026-12-29T16:01:14Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -285,14 +286,14 @@
       "official_url": null,
       "source_article_url": "https://tamilanguide.in/nabard-bank-recruitment-2027/",
       "source_page": "https://t.me/s/ta453",
-      "source_context": "Aggregator-listed vacancies: 158 | Aggregator-listed qualification: Any Degree, B.E/ | Aggregator-listed last date: 11.01.2027",
+      "source_context": "Aggregator-listed vacancies: 158 | Aggregator-listed qualification: Any Degree, B.E/B.Tech, Bachelor Degree in Agriculture/Horticulture, BBA / BMS, MBA/PGDM, Post Graduate degree in Agriculture/Agriculture/Horticulture, CA/ CS/CMA/ICWA, ICAI, Ph.D, | Aggregator-listed last date: 11.01.2027",
       "notice_date": null,
       "source_last_date": "2027-01-11",
       "aggregator_vacancy_count": "158",
-      "aggregator_qualification": "Any Degree, B.E/",
+      "aggregator_qualification": "Any Degree, B.E/B.Tech, Bachelor Degree in Agriculture/Horticulture, BBA / BMS, MBA/PGDM, Post Graduate degree in Agriculture/Agriculture/Horticulture, CA/ CS/CMA/ICWA, ICAI, Ph.D,",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T15:55:17Z",
+      "detected_at": "2026-12-29T16:01:14Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -307,14 +308,14 @@
       "official_url": null,
       "source_article_url": "https://tamilanguide.in/nlc-recruitment-2027/",
       "source_page": "https://t.me/s/ta453",
-      "source_context": "Aggregator-listed vacancies: 56 | Aggregator-listed qualification: ANM, DGNM/ | Aggregator-listed last date: 04.01.2027",
+      "source_context": "Aggregator-listed vacancies: 56 | Aggregator-listed qualification: ANM, DGNM/B.Sc Nursing, B.Sc, 10th/12th + One Year Nursing Assistant/Multipurpose Hospital Worker Certificate Course, B.Sc MLT, BPT/MPT, B.Sc degree in Emergency Care Technology/Emergency Medicine Technology/Accident & Emergency Care Technology/Critical Care Technology, B.Sc in Radiology & Imaging Science Technology/B.Sc in Medical Radiology & Imaging Technology/B.Sc in Radiology & Imaging Technology/B.S c in Medical Technology (Radio D iagnosis & Imaging)/B.Sc in Medical Technology (Radiology & Imaging)/Bachelor of Medical Rad",
       "notice_date": null,
       "source_last_date": "2027-01-04",
       "aggregator_vacancy_count": "56",
-      "aggregator_qualification": "ANM, DGNM/",
+      "aggregator_qualification": "ANM, DGNM/B.Sc Nursing, B.Sc, 10th/12th + One Year Nursing Assistant/Multipurpose Hospital Worker Certificate Course, B.Sc MLT, BPT/MPT, B.Sc degree in Emergency Care Technology/Emergency Medicine Technology/Accident & Emergency Care Technology/Critical Care Technology, B.Sc in Radiology & Imaging Science Technology/B.Sc in Medical Radiology & Imaging Technology/B.Sc in Radiology & Imaging Technology/B.S c in Medical Technology (Radio D iagnosis & Imaging)/B.Sc in Medical Technology (Radiology & Imaging)/Bachelor of Medical Radiology & Imaging Technology/B.Sc in Radiography/B.Sc in Medical Technology in Radiography, B.Sc Degree in Dialysis Technology/Renal Dialysis Technology/Dialysis Therapy/B.Voc (Renal Dialysis Technology",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T15:55:17Z",
+      "detected_at": "2026-12-29T16:01:14Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -329,14 +330,14 @@
       "official_url": null,
       "source_article_url": "https://tamilanguide.in/thoothukudi-dhs-recruitment-2027/",
       "source_page": "https://t.me/s/ta453",
-      "source_context": "Aggregator-listed vacancies: 36 | Aggregator-listed qualification: 8th, 12th, DGNM/ | Aggregator-listed last date: 04.01.2027",
+      "source_context": "Aggregator-listed vacancies: 36 | Aggregator-listed qualification: 8th, 12th, DGNM/B.Sc Nursing, Diploma in Nursing Therapy, Any Degree, MBBS, BNYS, B.Com, B.A, BCS, MD (Siddha) PG | Aggregator-listed last date: 04.01.2027",
       "notice_date": null,
       "source_last_date": "2027-01-04",
       "aggregator_vacancy_count": "36",
-      "aggregator_qualification": "8th, 12th, DGNM/",
+      "aggregator_qualification": "8th, 12th, DGNM/B.Sc Nursing, Diploma in Nursing Therapy, Any Degree, MBBS, BNYS, B.Com, B.A, BCS, MD (Siddha) PG",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:45:53+00:00",
-      "detected_at": "2026-12-29T15:55:17Z",
+      "detected_at": "2026-12-29T16:01:14Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -351,14 +352,14 @@
       "official_url": null,
       "source_article_url": "https://tamilanguide.in/tn-forest-department-recruitment-2027/",
       "source_page": "https://t.me/s/ta453",
-      "source_context": "Aggregator-listed qualification: B.E/ | Aggregator-listed last date: 31.12.2026",
+      "source_context": "Aggregator-listed qualification: B.E/B.Tech, M.Tech | Aggregator-listed last date: 31.12.2026",
       "notice_date": null,
       "source_last_date": "2026-12-31",
       "aggregator_vacancy_count": null,
-      "aggregator_qualification": "B.E/",
+      "aggregator_qualification": "B.E/B.Tech, M.Tech",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:45:53+00:00",
-      "detected_at": "2026-12-29T15:55:17Z",
+      "detected_at": "2026-12-29T16:01:14Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -373,14 +374,14 @@
       "official_url": null,
       "source_article_url": "https://tamilanguide.in/tnpsc-ctse-recruitment-2027/",
       "source_page": "https://t.me/s/ta453",
-      "source_context": "Aggregator-listed vacancies: 1166 | Aggregator-listed qualification: B.E/ | Aggregator-listed last date: 06.01.2027",
+      "source_context": "Aggregator-listed vacancies: 1166 | Aggregator-listed qualification: B.E/B.Tech , B.Sc, B.F.Sc., MSW, MBA, MA, M.Sc | Aggregator-listed last date: 06.01.2027",
       "notice_date": null,
       "source_last_date": "2027-01-06",
       "aggregator_vacancy_count": "1166",
-      "aggregator_qualification": "B.E/",
+      "aggregator_qualification": "B.E/B.Tech , B.Sc, B.F.Sc., MSW, MBA, MA, M.Sc",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:45:53+00:00",
-      "detected_at": "2026-12-29T15:55:17Z",
+      "detected_at": "2026-12-29T16:01:14Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -395,14 +396,14 @@
       "official_url": null,
       "source_article_url": "https://tamilanguide.in/tmc-recruitment-2027/",
       "source_page": "https://t.me/s/ta453",
-      "source_context": "Aggregator-listed vacancies: 48 | Aggregator-listed qualification: 12th, D.Pharm/B.Pharm, DMLT/ | Aggregator-listed last date: 08.01.2027",
+      "source_context": "Aggregator-listed vacancies: 48 | Aggregator-listed qualification: 12th, D.Pharm/B.Pharm, DMLT/B.Sc MLT, Diploma, B.Sc, B.E/B.Tech, BCA, M.D. / D.N.B., M.S./D.N.B., M.Ch. /D.N.B. | Aggregator-listed last date: 08.01.2027",
       "notice_date": null,
       "source_last_date": "2027-01-08",
       "aggregator_vacancy_count": "48",
-      "aggregator_qualification": "12th, D.Pharm/B.Pharm, DMLT/",
+      "aggregator_qualification": "12th, D.Pharm/B.Pharm, DMLT/B.Sc MLT, Diploma, B.Sc, B.E/B.Tech, BCA, M.D. / D.N.B., M.S./D.N.B., M.Ch. /D.N.B.",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T06:55:18+00:00",
-      "detected_at": "2026-12-29T15:55:17Z",
+      "detected_at": "2026-12-29T16:01:14Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -417,14 +418,14 @@
       "official_url": null,
       "source_article_url": "https://tamilanguide.in/tifr-recruitment-2027/",
       "source_page": "https://t.me/s/ta453",
-      "source_context": "Aggregator-listed vacancies: 25 | Aggregator-listed qualification: 10th, ITI, Diploma, Any Degree, B.E// | Aggregator-listed last date: 01.01.2027",
+      "source_context": "Aggregator-listed vacancies: 25 | Aggregator-listed qualification: 10th, ITI, Diploma, Any Degree, B.E//B.Tech, M.Sc, MCA M.E/M.Tech, Ph.D | Aggregator-listed last date: 01.01.2027",
       "notice_date": null,
       "source_last_date": "2027-01-01",
       "aggregator_vacancy_count": "25",
-      "aggregator_qualification": "10th, ITI, Diploma, Any Degree, B.E//",
+      "aggregator_qualification": "10th, ITI, Diploma, Any Degree, B.E//B.Tech, M.Sc, MCA M.E/M.Tech, Ph.D",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T15:55:17Z",
+      "detected_at": "2026-12-29T16:01:14Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -439,14 +440,14 @@
       "official_url": null,
       "source_article_url": "https://tamilanguide.in/npcil-maps-kalpakkam-recruitment-2027/",
       "source_page": "https://t.me/s/ta453",
-      "source_context": "Aggregator-listed vacancies: 68 | Aggregator-listed qualification: 12th, ITI, Diploma, | Aggregator-listed last date: 18.01.2027",
+      "source_context": "Aggregator-listed vacancies: 68 | Aggregator-listed qualification: 12th, ITI, Diploma, B.Sc, Any Degree, GNM/BSc. (Nursing) | Aggregator-listed last date: 18.01.2027",
       "notice_date": null,
       "source_last_date": "2027-01-18",
       "aggregator_vacancy_count": "68",
-      "aggregator_qualification": "12th, ITI, Diploma,",
+      "aggregator_qualification": "12th, ITI, Diploma, B.Sc, Any Degree, GNM/BSc. (Nursing)",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T02:26:50+00:00",
-      "detected_at": "2026-12-29T15:55:17Z",
+      "detected_at": "2026-12-29T16:01:14Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -461,14 +462,14 @@
       "official_url": null,
       "source_article_url": "https://tamilanguide.in/sebi-recruitment-2027/",
       "source_page": "https://t.me/s/ta453",
-      "source_context": "Aggregator-listed vacancies: 184 | Aggregator-listed qualification: Any Degree, B.E/",
+      "source_context": "Aggregator-listed vacancies: 184 | Aggregator-listed qualification: Any Degree, B.E/B.Tech, Master’s Degree, CA/CFA/CS (Freshers)",
       "notice_date": null,
       "source_last_date": null,
       "aggregator_vacancy_count": "184",
-      "aggregator_qualification": "Any Degree, B.E/",
+      "aggregator_qualification": "Any Degree, B.E/B.Tech, Master’s Degree, CA/CFA/CS (Freshers)",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T15:55:17Z",
+      "detected_at": "2026-12-29T16:01:14Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -490,7 +491,7 @@
       "aggregator_qualification": "Diploma in Engineering",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T15:55:17Z",
+      "detected_at": "2026-12-29T16:01:14Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -512,7 +513,7 @@
       "aggregator_qualification": "10th, ITI",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-28T16:03:34+00:00",
-      "detected_at": "2026-12-29T15:55:17Z",
+      "detected_at": "2026-12-29T16:01:14Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -527,14 +528,14 @@
       "official_url": null,
       "source_article_url": "https://tamilanguide.in/tnrd-panchayat-secretary-2026/",
       "source_page": "https://t.me/s/ta453",
-      "source_context": "✅\nTNRD Panchayat Secretary 2026 Application Correction window Link\nவெளியானது\n✅\nவிண்ணப்பத்தைத் திருத்துவதற்கான காலம்: 28.12.2026 முதல் 29.12.2026 வரை\n✅\nApplication Correction window Link\nLink\n:\nhttps://tamilanguide.in/tnrd-panchayat-secretary-2026/",
+      "source_context": "✅TNRD Panchayat Secretary 2026 Application Correction window Link  வெளியானது\n✅விண்ணப்பத்தைத் திருத்துவதற்கான காலம்: 28.12.2026 முதல் 29.12.2026 வரை\n✅Application Correction window Link Link:  https://tamilanguide.in/tnrd-panchayat-secretary-2026/",
       "notice_date": null,
       "source_last_date": null,
       "aggregator_vacancy_count": null,
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-28T08:51:58+00:00",
-      "detected_at": "2026-12-29T15:55:17Z",
+      "detected_at": "2026-12-29T16:01:14Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -549,14 +550,14 @@
       "official_url": null,
       "source_article_url": "https://tamilanguide.in/tn-nhm-staff-nurse-2026/",
       "source_page": "https://t.me/s/ta453",
-      "source_context": "✅\nTN NHM Staff Nurse 2026 Result வெளியானது\n✅\nResult Link:\nhttps://tamilanguide.in/tn-nhm-staff-nurse-2026/\n✅\nResult வெளியான மாவட்டங்கள்: திருவாரூர், மயிலாடுதுறை, கோவை, விருதுநகர், கரூர், தூத்துக்குடி, திருச்சி, கள்ளக்குறிச்சி, நீலகிரி, பெரம்பலூர், ராமநாதபுரம் மற்றும் தேனி உள்ளிட்ட மாவட்டங்கள்.\n✅\nமற்ற மாவட்டங்களுக்கான Result விரைவில் வெளியாகும்",
+      "source_context": "✅TN NHM Staff Nurse 2026 Result வெளியானது \n✅Result Link: https://tamilanguide.in/tn-nhm-staff-nurse-2026/ \n✅Result வெளியான மாவட்டங்கள்: திருவாரூர், மயிலாடுதுறை, கோவை, விருதுநகர், கரூர், தூத்துக்குடி, திருச்சி, கள்ளக்குறிச்சி, நீலகிரி, பெரம்பலூர், ராமநாதபுரம் மற்றும் தேனி உள்ளிட்ட மாவட்டங்கள். \n✅மற்ற மாவட்டங்களுக்கான Result விரைவில் வெளியாகும்",
       "notice_date": null,
       "source_last_date": null,
       "aggregator_vacancy_count": null,
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-28T09:40:23+00:00",
-      "detected_at": "2026-12-29T15:55:17Z",
+      "detected_at": "2026-12-29T16:01:14Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -571,14 +572,14 @@
       "official_url": null,
       "source_article_url": "https://tamilanguide.in/rrb-technician-2026/",
       "source_page": "https://t.me/s/ta453",
-      "source_context": "✅\nRRB Technician Grade-I 2026 CBT 1 Result\nவெளியானது\n✅\nResult\nLink:\nhttps://tamilanguide.in/rrb-technician-2026/",
+      "source_context": "✅RRB Technician Grade-I 2026 CBT 1 Result  வெளியானது \n✅Result Link: https://tamilanguide.in/rrb-technician-2026/",
       "notice_date": null,
       "source_last_date": null,
       "aggregator_vacancy_count": null,
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T13:47:26+00:00",
-      "detected_at": "2026-12-29T15:55:17Z",
+      "detected_at": "2026-12-29T16:01:14Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -593,14 +594,234 @@
       "official_url": null,
       "source_article_url": "https://tamilanguide.in/rrb-ntpc-under-graduate-level-2026/",
       "source_page": "https://t.me/s/ta453",
-      "source_context": "✅\nRRB NTPC (Under Graduate Level) 2026 Admit Card வெளியானது\n✅\nAdmit Card Out For 2nd January 2026 Examination\n✅\nExam City Intimation Out For 2nd, 4th, 5th & 6th, 7th, 8th, 9th January 2026 Examination\n✅\nAdmit Card & City Intimation Link:\nhttps://tamilanguide.in/rrb-ntpc-under-graduate-level-2026/",
+      "source_context": "✅RRB NTPC (Under Graduate Level) 2026 Admit Card வெளியானது \n✅Admit Card Out For 2nd January 2026 Examination\n✅Exam City Intimation Out For 2nd, 4th, 5th & 6th, 7th, 8th, 9th January 2026 Examination\n✅Admit Card & City Intimation Link: https://tamilanguide.in/rrb-ntpc-under-graduate-level-2026/",
       "notice_date": null,
       "source_last_date": null,
       "aggregator_vacancy_count": null,
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T13:58:25+00:00",
-      "detected_at": "2026-12-29T15:55:17Z",
+      "detected_at": "2026-12-29T16:01:14Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-sarkarijobs-all-india-05f08ac04dd87253",
+      "title": "Result Surguja NHM Merit List 2026 Out for 11 Post Groups, Objections Open Until 4 January 2027",
+      "notice_type": "Result / selection update",
+      "source_id": "agg-sarkarijobs-all-india",
+      "source_name": "SarkariJobs — Recruitment Alerts",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.sarkarijobs.com/news/surguja-nhm-provisional-merit-selection-list-december-29-2026/",
+      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
+      "source_context": "Result Surguja NHM Merit List 2026 Out for 11 Post Groups, Objections Open Until 4 January 2027",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-29T16:01:14Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-sarkarijobs-all-india-aff592788edad157",
+      "title": "Result SBI PO final result 2026 released for 1,500 vacancies, check provisional selection list",
+      "notice_type": "Result / selection update",
+      "source_id": "agg-sarkarijobs-all-india",
+      "source_name": "SarkariJobs — Recruitment Alerts",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.sarkarijobs.com/news/sbi-po-final-result-2026/",
+      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
+      "source_context": "Result SBI PO final result 2026 released for 1,500 vacancies, check provisional selection list",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-29T16:01:14Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-sarkarijobs-all-india-1729a64a4254e1e6",
+      "title": "Result RVUNL releases JE-I Electrical result after Mechanical and Civil lists, check verification call letters",
+      "notice_type": "Result / selection update",
+      "source_id": "agg-sarkarijobs-all-india",
+      "source_name": "SarkariJobs — Recruitment Alerts",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.sarkarijobs.com/news/rvunl-je-electrical-mechanical-civil-result-2026/",
+      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
+      "source_context": "Result RVUNL releases JE-I Electrical result after Mechanical and Civil lists, check verification call letters",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-29T16:01:14Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-sarkarijobs-all-india-724af22545da29a5",
+      "title": "Result RRB Technician Grade I Signal result out for CEN 02/2026, check regional cut-offs and scorecard",
+      "notice_type": "Result / selection update",
+      "source_id": "agg-sarkarijobs-all-india",
+      "source_name": "SarkariJobs — Recruitment Alerts",
+      "source_type": "aggregator",
+      "region": "All India",
+      "official_url": null,
+      "source_article_url": "https://www.sarkarijobs.com/news/rrb-technician-grade-1-signal-result-02-2026/",
+      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
+      "source_context": "Result RRB Technician Grade I Signal result out for CEN 02/2026, check regional cut-offs and scorecard",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-29T16:01:14Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-sarkarijobs-all-india-79ed24cc94920ecb",
+      "title": "Result RRB ALP CBT 1 results begin for CEN 01/2026, check regional cut-offs and CBT 2 shortlists",
+      "notice_type": "Result / selection update",
+      "source_id": "agg-sarkarijobs-all-india",
+      "source_name": "SarkariJobs — Recruitment Alerts",
+      "source_type": "aggregator",
+      "region": "All India",
+      "official_url": null,
+      "source_article_url": "https://www.sarkarijobs.com/news/rrb-alp-cbt-1-result-cut-off-01-2026/",
+      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
+      "source_context": "Result RRB ALP CBT 1 results begin for CEN 01/2026, check regional cut-offs and CBT 2 shortlists",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-29T16:01:14Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-sarkarijobs-all-india-1d4a72ee594d5f81",
+      "title": "Result JCECEB Para-Medical Counselling Result 2026: First Round Provisional Lists Released for Matric and Intermediate Courses",
+      "notice_type": "Result / selection update",
+      "source_id": "agg-sarkarijobs-all-india",
+      "source_name": "SarkariJobs — Recruitment Alerts",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.sarkarijobs.com/news/jceceb-para-medical-first-round-counselling-result-2026/",
+      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
+      "source_context": "Result JCECEB Para-Medical Counselling Result 2026: First Round Provisional Lists Released for Matric and Intermediate Courses",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-29T16:01:14Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-sarkarijobs-all-india-674185f488bd59c7",
+      "title": "Result DSSSB Assistant Manager (General) Tier-I Result 2026: 133 Shortlisted for Tier-II, Cutoff Released",
+      "notice_type": "Result / selection update",
+      "source_id": "agg-sarkarijobs-all-india",
+      "source_name": "SarkariJobs — Recruitment Alerts",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.sarkarijobs.com/news/dsssb-assistant-manager-general-tier-1-result-02-26/",
+      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
+      "source_context": "Result DSSSB Assistant Manager (General) Tier-I Result 2026: 133 Shortlisted for Tier-II, Cutoff Released",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-29T16:01:14Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-sarkarijobs-all-india-1d26025571c7908a",
+      "title": "Result BSF declares CAPF ASI Stenographer result, 4,534 candidates shortlisted for skill test",
+      "notice_type": "Result / selection update",
+      "source_id": "agg-sarkarijobs-all-india",
+      "source_name": "SarkariJobs — Recruitment Alerts",
+      "source_type": "aggregator",
+      "region": "All India",
+      "official_url": null,
+      "source_article_url": "https://www.sarkarijobs.com/news/bsf-capf-asi-steno-result-2026/",
+      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
+      "source_context": "Result BSF declares CAPF ASI Stenographer result, 4,534 candidates shortlisted for skill test",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-29T16:01:14Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-sarkarijobs-all-india-7d6d1ca97a48ab1f",
+      "title": "Admit Card TG TET January 2027 Hall Tickets Released, Paper-Wise Exams from 3 to 7 January",
+      "notice_type": "Exam-stage update",
+      "source_id": "agg-sarkarijobs-all-india",
+      "source_name": "SarkariJobs — Recruitment Alerts",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.sarkarijobs.com/news/tg-tet-january-2027-hall-ticket-exam-schedule/",
+      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
+      "source_context": "Admit Card TG TET January 2027 Hall Tickets Released, Paper-Wise Exams from 3 to 7 January",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-29T16:01:14Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-sarkarijobs-all-india-dd52dad59d32c40e",
+      "title": "Admit Card Kerala PSC Assistant Director of National Savings Admit Card Released for 12 January 2027 Mains",
+      "notice_type": "Exam-stage update",
+      "source_id": "agg-sarkarijobs-all-india",
+      "source_name": "SarkariJobs — Recruitment Alerts",
+      "source_type": "aggregator",
+      "region": "Other state",
+      "official_url": null,
+      "source_article_url": "https://www.sarkarijobs.com/news/kerala-psc-assistant-director-national-savings-admit-card-2027/",
+      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
+      "source_context": "Admit Card Kerala PSC Assistant Director of National Savings Admit Card Released for 12 January 2027 Mains",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-29T16:01:14Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-sarkarijobs-all-india-b6ce61becbdf058f",
+      "title": "Admit Card ISRO URSC releases admit cards for 61 Technician B and Driver A posts for 31 December CBT",
+      "notice_type": "Exam-stage update",
+      "source_id": "agg-sarkarijobs-all-india",
+      "source_name": "SarkariJobs — Recruitment Alerts",
+      "source_type": "aggregator",
+      "region": "All India",
+      "official_url": null,
+      "source_article_url": "https://www.sarkarijobs.com/news/isro-ursc-technician-driver-admit-card-2026/",
+      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
+      "source_context": "Admit Card ISRO URSC releases admit cards for 61 Technician B and Driver A posts for 31 December CBT",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-29T16:01:14Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -638,7 +859,8 @@
           "vacancy_count": null,
           "qualification": null,
           "last_date": null,
-          "article_published_at": null
+          "article_published_at": null,
+          "candidate_issuing_links": []
         }
       ]
     },
@@ -681,12 +903,12 @@
         }
       ],
       "article_published_at": "2026-10-07T06:21:24.875Z",
-      "detail_checked_at": "2026-12-29T15:55:17Z",
+      "detail_checked_at": "2026-12-29T16:01:14Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
       "aggregator_vacancy_count": null,
       "aggregator_qualification": null,
-      "last_changed_at": "2026-12-29T15:55:17Z",
+      "last_changed_at": "2026-12-29T16:01:14Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -697,7 +919,27 @@
           "vacancy_count": null,
           "qualification": null,
           "last_date": null,
-          "article_published_at": "2026-10-07T06:21:24.875Z"
+          "article_published_at": "2026-10-07T06:21:24.875Z",
+          "candidate_issuing_links": [
+            {
+              "label": "Official Website tnpsc.gov.in",
+              "url": "https://tnpsc.gov.in",
+              "host": "tnpsc.gov.in",
+              "verification_status": "unverified"
+            },
+            {
+              "label": "Career Page tnpsc.gov.in",
+              "url": "https://tnpsc.gov.in/web/examdashboard/index.aspx?notid=b152731b-9a03-4a94-8737-b49d4cc2336a",
+              "host": "tnpsc.gov.in",
+              "verification_status": "unverified"
+            },
+            {
+              "label": "Apply Online tnpsc.gov.in",
+              "url": "https://tnpsc.gov.in/web/examdashboard/index.aspx?notid=7a880763-80dc-4c3a-bbbe-81b6a3a75a87",
+              "host": "tnpsc.gov.in",
+              "verification_status": "unverified"
+            }
+          ]
         }
       ]
     },
@@ -726,7 +968,7 @@
       "discovery_status": "recent",
       "aggregator_vacancy_count": null,
       "aggregator_qualification": null,
-      "last_changed_at": "2026-12-29T15:55:17Z"
+      "last_changed_at": "2026-12-29T16:01:14Z"
     },
     {
       "id": "agg-tamilanjobs-latest-90fa8d55cbaee8dd",
@@ -762,7 +1004,8 @@
           "vacancy_count": null,
           "qualification": null,
           "last_date": null,
-          "article_published_at": null
+          "article_published_at": null,
+          "candidate_issuing_links": []
         }
       ]
     },
@@ -800,7 +1043,8 @@
           "vacancy_count": null,
           "qualification": null,
           "last_date": null,
-          "article_published_at": null
+          "article_published_at": null,
+          "candidate_issuing_links": []
         }
       ]
     },
@@ -838,7 +1082,8 @@
           "vacancy_count": null,
           "qualification": null,
           "last_date": null,
-          "article_published_at": null
+          "article_published_at": null,
+          "candidate_issuing_links": []
         }
       ]
     },
@@ -871,7 +1116,8 @@
           "vacancy_count": null,
           "qualification": null,
           "last_date": null,
-          "article_published_at": null
+          "article_published_at": null,
+          "candidate_issuing_links": []
         }
       ]
     },
@@ -904,7 +1150,8 @@
           "vacancy_count": null,
           "qualification": null,
           "last_date": null,
-          "article_published_at": null
+          "article_published_at": null,
+          "candidate_issuing_links": []
         }
       ]
     },
@@ -937,7 +1184,8 @@
           "vacancy_count": null,
           "qualification": null,
           "last_date": null,
-          "article_published_at": null
+          "article_published_at": null,
+          "candidate_issuing_links": []
         }
       ]
     },
@@ -970,7 +1218,8 @@
           "vacancy_count": null,
           "qualification": null,
           "last_date": null,
-          "article_published_at": null
+          "article_published_at": null,
+          "candidate_issuing_links": []
         }
       ]
     },
@@ -1003,7 +1252,8 @@
           "vacancy_count": null,
           "qualification": null,
           "last_date": null,
-          "article_published_at": null
+          "article_published_at": null,
+          "candidate_issuing_links": []
         }
       ]
     },
@@ -1036,12 +1286,13 @@
         {
           "source_id": "agg-sarkarijobs-all-india",
           "source_name": "SarkariJobs — Recruitment Alerts",
-          "title": "Job Karur DCPU Recruitment 2027 for 20 Support Persons Posts, Apply by 13 January",
+          "title": "Karur DCPU Recruitment 2027 for 20 Support Persons Posts, Apply by 13 January",
           "source_article_url": "https://www.sarkarijobs.com/karur-dcpu-support-person-recruitment-2027/",
           "vacancy_count": null,
           "qualification": null,
           "last_date": null,
-          "article_published_at": null
+          "article_published_at": null,
+          "candidate_issuing_links": []
         }
       ]
     },
@@ -1079,7 +1330,8 @@
           "vacancy_count": null,
           "qualification": null,
           "last_date": null,
-          "article_published_at": null
+          "article_published_at": null,
+          "candidate_issuing_links": []
         }
       ]
     },
@@ -1117,7 +1369,8 @@
           "vacancy_count": null,
           "qualification": null,
           "last_date": null,
-          "article_published_at": null
+          "article_published_at": null,
+          "candidate_issuing_links": []
         }
       ]
     },
@@ -1155,7 +1408,8 @@
           "vacancy_count": null,
           "qualification": null,
           "last_date": null,
-          "article_published_at": null
+          "article_published_at": null,
+          "candidate_issuing_links": []
         }
       ]
     },
@@ -1193,7 +1447,8 @@
           "vacancy_count": null,
           "qualification": null,
           "last_date": null,
-          "article_published_at": null
+          "article_published_at": null,
+          "candidate_issuing_links": []
         }
       ]
     },
@@ -1231,7 +1486,8 @@
           "vacancy_count": null,
           "qualification": null,
           "last_date": null,
-          "article_published_at": null
+          "article_published_at": null,
+          "candidate_issuing_links": []
         }
       ]
     },
@@ -1269,7 +1525,8 @@
           "vacancy_count": null,
           "qualification": null,
           "last_date": null,
-          "article_published_at": null
+          "article_published_at": null,
+          "candidate_issuing_links": []
         }
       ]
     },
@@ -1306,10 +1563,10 @@
         }
       ],
       "article_published_at": "2026-10-05T04:52:19.805Z",
-      "detail_checked_at": "2026-12-29T15:55:17Z",
+      "detail_checked_at": "2026-12-29T16:01:14Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:55:17Z",
+      "last_changed_at": "2026-12-29T16:01:14Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -1320,7 +1577,8 @@
           "vacancy_count": null,
           "qualification": null,
           "last_date": null,
-          "article_published_at": null
+          "article_published_at": null,
+          "candidate_issuing_links": []
         }
       ]
     },
@@ -1414,10 +1672,10 @@
         }
       ],
       "article_published_at": "2026-10-08T05:55:19.231Z",
-      "detail_checked_at": "2026-12-29T15:55:17Z",
+      "detail_checked_at": "2026-12-29T16:01:14Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:55:17Z",
+      "last_changed_at": "2026-12-29T16:01:14Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -1428,7 +1686,8 @@
           "vacancy_count": null,
           "qualification": null,
           "last_date": null,
-          "article_published_at": null
+          "article_published_at": null,
+          "candidate_issuing_links": []
         }
       ]
     },
@@ -1471,10 +1730,10 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": "2026-10-05T05:07:35.693Z",
-      "detail_checked_at": "2026-12-29T15:55:17Z",
+      "detail_checked_at": "2026-12-29T16:01:14Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:55:17Z",
+      "last_changed_at": "2026-12-29T16:01:14Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -1485,7 +1744,8 @@
           "vacancy_count": null,
           "qualification": null,
           "last_date": null,
-          "article_published_at": null
+          "article_published_at": null,
+          "candidate_issuing_links": []
         }
       ]
     },
@@ -1519,10 +1779,10 @@
           "verification_status": "unverified"
         }
       ],
-      "detail_checked_at": "2026-12-29T15:55:17Z",
+      "detail_checked_at": "2026-12-29T16:01:14Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:55:17Z"
+      "last_changed_at": "2026-12-29T16:01:14Z"
     },
     {
       "id": "agg-freejobalert-home-913bdd24329cbcb1",
@@ -1608,10 +1868,10 @@
           "verification_status": "unverified"
         }
       ],
-      "detail_checked_at": "2026-12-29T15:55:17Z",
+      "detail_checked_at": "2026-12-29T16:01:14Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:55:17Z"
+      "last_changed_at": "2026-12-29T16:01:14Z"
     },
     {
       "id": "agg-freejobalert-home-82a7594fdfa59bd4",
@@ -1688,10 +1948,10 @@
         }
       ],
       "article_published_at": "2026-07-22T04:48:05.309Z",
-      "detail_checked_at": "2026-12-29T15:55:17Z",
+      "detail_checked_at": "2026-12-29T16:01:14Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:55:17Z",
+      "last_changed_at": "2026-12-29T16:01:14Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -1702,7 +1962,8 @@
           "vacancy_count": null,
           "qualification": null,
           "last_date": null,
-          "article_published_at": null
+          "article_published_at": null,
+          "candidate_issuing_links": []
         }
       ]
     },
@@ -1736,10 +1997,10 @@
           "verification_status": "unverified"
         }
       ],
-      "detail_checked_at": "2026-12-29T15:55:17Z",
+      "detail_checked_at": "2026-12-29T16:01:14Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:55:17Z"
+      "last_changed_at": "2026-12-29T16:01:14Z"
     },
     {
       "id": "agg-sarkarijobs-tamil-nadu-3e209268f516ba1b",
@@ -2303,6 +2564,27 @@
       "discovery_status": "recent"
     },
     {
+      "id": "agg-sarkarijobs-all-india-f963146fbb1f3d9d",
+      "title": "University of Kerala Recruitment 2027 for 6 Assistant Engineers, Overseer, Work Superintendent and Other Posts",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-sarkarijobs-all-india",
+      "source_name": "SarkariJobs — Recruitment Alerts",
+      "source_type": "aggregator",
+      "region": "Other state",
+      "official_url": null,
+      "source_article_url": "https://www.sarkarijobs.com/university-of-kerala-engineering-unit-recruitment-2027/",
+      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
+      "source_context": "University of Kerala Recruitment 2027 for 6 Assistant Engineers, Overseer, Work Superintendent and Other Posts December 29, 2026",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-29T15:05:06Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent",
+      "last_changed_at": "2026-12-29T16:01:14Z"
+    },
+    {
       "id": "agg-tamilanguide-telegram-e2c837e55e9da974",
       "title": "United India Insurance Company (UIIC) Recruitment 2027",
       "notice_type": "Recruitment notice",
@@ -2614,9 +2896,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-29T15:55:17Z",
+      "detail_checked_at": "2026-12-29T16:01:14Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T15:55:17Z",
+      "last_changed_at": "2026-12-29T16:01:14Z",
       "discovery_status": "recent"
     },
     {
@@ -2659,9 +2941,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-29T15:55:17Z",
+      "detail_checked_at": "2026-12-29T16:01:14Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T15:55:17Z",
+      "last_changed_at": "2026-12-29T16:01:14Z",
       "discovery_status": "recent"
     },
     {
@@ -2786,6 +3068,27 @@
       "detail_fetch_status": "checked",
       "last_changed_at": "2026-12-29T15:29:29Z",
       "discovery_status": "recent"
+    },
+    {
+      "id": "agg-sarkarijobs-all-india-e055e88bf636fea2",
+      "title": "Ri Bhoi District Recruitment 2027 for 104 Civilian Grade IV, Lower Division Assistant, Sericulture Demonstrator and Other Posts",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-sarkarijobs-all-india",
+      "source_name": "SarkariJobs — Recruitment Alerts",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.sarkarijobs.com/ri-bhoi-district-civilian-recruitment-2027/",
+      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
+      "source_context": "Ri Bhoi District Recruitment 2027 for 104 Civilian Grade IV, Lower Division Assistant, Sericulture Demonstrator and Other Posts December 29, 2026",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-29T15:05:06Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent",
+      "last_changed_at": "2026-12-29T16:01:14Z"
     },
     {
       "id": "agg-freejobalert-home-b983d7974b41c4db",
@@ -3267,6 +3570,27 @@
       "discovery_status": "recent"
     },
     {
+      "id": "agg-sarkarijobs-all-india-2aab599544f72b90",
+      "title": "Maharajganj NRLM Recruitment 2027 for 6 Cluster Accountant and MIS Assistant Posts",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-sarkarijobs-all-india",
+      "source_name": "SarkariJobs — Recruitment Alerts",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.sarkarijobs.com/maharajganj-nrlm-recruitment-2027-accountant-mis-assistant/",
+      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
+      "source_context": "Maharajganj NRLM Recruitment 2027 for 6 Cluster Accountant and MIS Assistant Posts December 29, 2026",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-29T15:05:06Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent",
+      "last_changed_at": "2026-12-29T16:01:14Z"
+    },
+    {
       "id": "agg-tamilanguide-telegram-c9e5417aa1620dae",
       "title": "Madras High Court Recruitment 2027",
       "notice_type": "Recruitment notice",
@@ -3395,6 +3719,48 @@
       "detected_at": "2026-12-29T15:05:06Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
+    },
+    {
+      "id": "agg-sarkarijobs-all-india-fecc839386a7b01c",
+      "title": "Latehar Forest Division Recruitment 2027 for 5 Team Leader, RS-GIS Expert, Statistics Expert and Field Data Collectors Posts, Walk-in on 4 January",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-sarkarijobs-all-india",
+      "source_name": "SarkariJobs — Recruitment Alerts",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.sarkarijobs.com/latehar-forest-division-recruitment-2027-technical-team/",
+      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
+      "source_context": "Latehar Forest Division Recruitment 2027 for 5 Team Leader, RS-GIS Expert, Statistics Expert and Field Data Collectors Posts, Walk-in on 4 January December 29, 2026",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-29T15:05:06Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent",
+      "last_changed_at": "2026-12-29T16:01:14Z"
+    },
+    {
+      "id": "agg-sarkarijobs-all-india-3b026bed0e2dfaef",
+      "title": "Latehar Forest Division Recruitment 2027 for 3 Senior and Junior Research Fellows Posts, Walk-in on 4 January",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-sarkarijobs-all-india",
+      "source_name": "SarkariJobs — Recruitment Alerts",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.sarkarijobs.com/latehar-forest-division-recruitment-2027-research-fellows/",
+      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
+      "source_context": "Latehar Forest Division Recruitment 2027 for 3 Senior and Junior Research Fellows Posts, Walk-in on 4 January December 29, 2026",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-29T15:05:06Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent",
+      "last_changed_at": "2026-12-29T16:01:14Z"
     },
     {
       "id": "agg-freejobalert-home-2e50c7c7c8d57a9c",
@@ -3567,46 +3933,6 @@
       "discovery_status": "recent"
     },
     {
-      "id": "agg-sarkarijobs-all-india-f963146fbb1f3d9d",
-      "title": "Job University of Kerala Recruitment 2027 for 6 Assistant Engineers, Overseer, Work Superintendent and Other Posts",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-sarkarijobs-all-india",
-      "source_name": "SarkariJobs — Recruitment Alerts",
-      "source_type": "aggregator",
-      "region": "Other state",
-      "official_url": null,
-      "source_article_url": "https://www.sarkarijobs.com/university-of-kerala-engineering-unit-recruitment-2027/",
-      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
-      "source_context": "Job University of Kerala Recruitment 2027 for 6 Assistant Engineers, Overseer, Work Superintendent and Other Posts",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:05:06Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-sarkarijobs-all-india-e055e88bf636fea2",
-      "title": "Job Ri Bhoi District Recruitment 2027 for 104 Civilian Grade IV, Lower Division Assistant, Sericulture Demonstrator and Other Posts",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-sarkarijobs-all-india",
-      "source_name": "SarkariJobs — Recruitment Alerts",
-      "source_type": "aggregator",
-      "region": "Not specified",
-      "official_url": null,
-      "source_article_url": "https://www.sarkarijobs.com/ri-bhoi-district-civilian-recruitment-2027/",
-      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
-      "source_context": "Job Ri Bhoi District Recruitment 2027 for 104 Civilian Grade IV, Lower Division Assistant, Sericulture Demonstrator and Other Posts",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:05:06Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
       "id": "agg-sarkarijobs-all-india-99b9738b28c2a15f",
       "title": "Job Pondicherry University Recruitment 2027 for 5 Controller of Examinations and Registrar Posts, Apply by 25 January",
       "notice_type": "Recruitment notice",
@@ -3627,68 +3953,8 @@
       "discovery_status": "recent"
     },
     {
-      "id": "agg-sarkarijobs-all-india-2aab599544f72b90",
-      "title": "Job Maharajganj NRLM Recruitment 2027 for 6 Cluster Accountant and MIS Assistant Posts",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-sarkarijobs-all-india",
-      "source_name": "SarkariJobs — Recruitment Alerts",
-      "source_type": "aggregator",
-      "region": "Not specified",
-      "official_url": null,
-      "source_article_url": "https://www.sarkarijobs.com/maharajganj-nrlm-recruitment-2027-accountant-mis-assistant/",
-      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
-      "source_context": "Job Maharajganj NRLM Recruitment 2027 for 6 Cluster Accountant and MIS Assistant Posts",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:05:06Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-sarkarijobs-all-india-fecc839386a7b01c",
-      "title": "Job Latehar Forest Division Recruitment 2027 for 5 Team Leader, RS-GIS Expert, Statistics Expert and Field Data Collectors Posts, Walk-in on 4 January",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-sarkarijobs-all-india",
-      "source_name": "SarkariJobs — Recruitment Alerts",
-      "source_type": "aggregator",
-      "region": "Not specified",
-      "official_url": null,
-      "source_article_url": "https://www.sarkarijobs.com/latehar-forest-division-recruitment-2027-technical-team/",
-      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
-      "source_context": "Job Latehar Forest Division Recruitment 2027 for 5 Team Leader, RS-GIS Expert, Statistics Expert and Field Data Collectors Posts, Walk-in on 4 January",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:05:06Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-sarkarijobs-all-india-3b026bed0e2dfaef",
-      "title": "Job Latehar Forest Division Recruitment 2027 for 3 Senior and Junior Research Fellows Posts, Walk-in on 4 January",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-sarkarijobs-all-india",
-      "source_name": "SarkariJobs — Recruitment Alerts",
-      "source_type": "aggregator",
-      "region": "Not specified",
-      "official_url": null,
-      "source_article_url": "https://www.sarkarijobs.com/latehar-forest-division-recruitment-2027-research-fellows/",
-      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
-      "source_context": "Job Latehar Forest Division Recruitment 2027 for 3 Senior and Junior Research Fellows Posts, Walk-in on 4 January",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:05:06Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
       "id": "agg-sarkarijobs-all-india-558cdf4c47e1f034",
-      "title": "Job Jagtial District Recruitment 2027 for 18 Office Subordinate, Cook, Kamati and Other Civilian Posts",
+      "title": "Jagtial District Recruitment 2027 for 18 Office Subordinate, Cook, Kamati and Other Civilian Posts",
       "notice_type": "Recruitment notice",
       "source_id": "agg-sarkarijobs-all-india",
       "source_name": "SarkariJobs — Recruitment Alerts",
@@ -3697,74 +3963,15 @@
       "official_url": null,
       "source_article_url": "https://www.sarkarijobs.com/jagtial-district-pwd-backlog-recruitment-2027/",
       "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
-      "source_context": "Job Jagtial District Recruitment 2027 for 18 Office Subordinate, Cook, Kamati and Other Civilian Posts",
+      "source_context": "Jagtial District Recruitment 2027 for 18 Office Subordinate, Cook, Kamati and Other Civilian Posts December 29, 2026",
       "notice_date": null,
       "source_published_date": null,
       "source_opening_date": null,
       "source_last_date": null,
       "detected_at": "2026-12-29T15:05:06Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-sarkarijobs-all-india-6609c57ce98b3f68",
-      "title": "Job Guwahati Municipal Corporation Recruitment 2027 for 15 Office Assistant Posts, Apply by 11 January",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-sarkarijobs-all-india",
-      "source_name": "SarkariJobs — Recruitment Alerts",
-      "source_type": "aggregator",
-      "region": "Not specified",
-      "official_url": null,
-      "source_article_url": "https://www.sarkarijobs.com/guwahati-municipal-corporation-office-assistant-recruitment-2027/",
-      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
-      "source_context": "Job Guwahati Municipal Corporation Recruitment 2027 for 15 Office Assistant Posts, Apply by 11 January",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:05:06Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-sarkarijobs-all-india-92735d9cb5fc0497",
-      "title": "Job Deoria KGBV Recruitment 2027 for 23 Teachers, PGTs, Cooks and Peon Posts",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-sarkarijobs-all-india",
-      "source_name": "SarkariJobs — Recruitment Alerts",
-      "source_type": "aggregator",
-      "region": "Not specified",
-      "official_url": null,
-      "source_article_url": "https://www.sarkarijobs.com/deoria-kgbv-recruitment-2027-23-teaching-non-teaching-posts/",
-      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
-      "source_context": "Job Deoria KGBV Recruitment 2027 for 23 Teachers, PGTs, Cooks and Peon Posts",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:05:06Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-sarkarijobs-all-india-618719254b897864",
-      "title": "Job DGE NCS Young Professional Recruitment 2027 for 140 Posts, Apply Online by 25 January",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-sarkarijobs-all-india",
-      "source_name": "SarkariJobs — Recruitment Alerts",
-      "source_type": "aggregator",
-      "region": "Not specified",
-      "official_url": null,
-      "source_article_url": "https://www.sarkarijobs.com/dge-ncs-young-professional-recruitment-2027-140-posts/",
-      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
-      "source_context": "Job DGE NCS Young Professional Recruitment 2027 for 140 Posts, Apply Online by 25 January",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T15:05:06Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "last_changed_at": "2026-12-29T16:01:14Z"
     },
     {
       "id": "agg-jagran-government-jobs-2e8f858ae5cf83a3",
@@ -3874,16 +4081,17 @@
       "official_url": null,
       "source_article_url": "https://tamilanguide.in/indian-navy-recruitment-2027-2/",
       "source_page": "https://t.me/s/ta453",
-      "source_context": "Aggregator-listed vacancies: 270 | Aggregator-listed qualification: B.E/ | Aggregator-listed last date: 04.02.2027",
+      "source_context": "Aggregator-listed vacancies: 270 | Aggregator-listed qualification: B.E/B.Tech, B.Sc, B.Com, M.Sc, MCA, MBA, M.E/M.Tech (Freshers) | Aggregator-listed last date: 04.02.2027",
       "notice_date": null,
       "source_last_date": "2027-02-04",
       "aggregator_vacancy_count": "270",
-      "aggregator_qualification": "B.E/",
+      "aggregator_qualification": "B.E/B.Tech, B.Sc, B.Com, M.Sc, MCA, MBA, M.E/M.Tech (Freshers)",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-28T16:03:34+00:00",
       "detected_at": "2026-12-29T15:05:06Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "last_changed_at": "2026-12-29T16:01:14Z"
     },
     {
       "id": "agg-tamilanguide-telegram-19998811b89ca2df",
@@ -4294,6 +4502,27 @@
       "discovery_status": "recent"
     },
     {
+      "id": "agg-sarkarijobs-all-india-6609c57ce98b3f68",
+      "title": "Guwahati Municipal Corporation Recruitment 2027 for 15 Office Assistant Posts, Apply by 11 January",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-sarkarijobs-all-india",
+      "source_name": "SarkariJobs — Recruitment Alerts",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.sarkarijobs.com/guwahati-municipal-corporation-office-assistant-recruitment-2027/",
+      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
+      "source_context": "Guwahati Municipal Corporation Recruitment 2027 for 15 Office Assistant Posts, Apply by 11 January December 29, 2026",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-29T15:05:06Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent",
+      "last_changed_at": "2026-12-29T16:01:14Z"
+    },
+    {
       "id": "agg-jobrojgar-latest-c9e7a8b5d651fbeb",
       "title": "Government Jobs Sarkari Result & Govt Notifications",
       "notice_type": "Result / selection update",
@@ -4553,6 +4782,27 @@
       "discovery_status": "recent"
     },
     {
+      "id": "agg-sarkarijobs-all-india-92735d9cb5fc0497",
+      "title": "Deoria KGBV Recruitment 2027 for 23 Teachers, PGTs, Cooks and Peon Posts",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-sarkarijobs-all-india",
+      "source_name": "SarkariJobs — Recruitment Alerts",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.sarkarijobs.com/deoria-kgbv-recruitment-2027-23-teaching-non-teaching-posts/",
+      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
+      "source_context": "Deoria KGBV Recruitment 2027 for 23 Teachers, PGTs, Cooks and Peon Posts December 29, 2026",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-29T15:05:06Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent",
+      "last_changed_at": "2026-12-29T16:01:14Z"
+    },
+    {
       "id": "agg-sarkarijobs-all-india-a6965fb38a8d79f8",
       "title": "Defence Jobs / Recruitment",
       "notice_type": "Recruitment notice",
@@ -4703,6 +4953,27 @@
       "detected_at": "2026-12-29T15:05:06Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
+    },
+    {
+      "id": "agg-sarkarijobs-all-india-618719254b897864",
+      "title": "DGE NCS Young Professional Recruitment 2027 for 140 Posts, Apply Online by 25 January",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-sarkarijobs-all-india",
+      "source_name": "SarkariJobs — Recruitment Alerts",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.sarkarijobs.com/dge-ncs-young-professional-recruitment-2027-140-posts/",
+      "source_page": "https://www.sarkarijobs.com/recruitmentalerts/",
+      "source_context": "DGE NCS Young Professional Recruitment 2027 for 140 Posts, Apply Online by 25 January December 29, 2026",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-29T15:05:06Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent",
+      "last_changed_at": "2026-12-29T16:01:14Z"
     },
     {
       "id": "agg-freejobalert-home-267a839bfa47ee1a",
@@ -5252,9 +5523,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-22T09:29:12+05:30",
-      "detail_checked_at": "2026-12-29T15:55:17Z",
+      "detail_checked_at": "2026-12-29T16:01:14Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T15:55:17Z",
+      "last_changed_at": "2026-12-29T16:01:14Z",
       "discovery_status": "recent"
     },
     {
@@ -5268,17 +5539,18 @@
       "official_url": null,
       "source_article_url": "https://tamilanguide.in/bhel-recruitment-2026-2/",
       "source_page": "https://t.me/s/ta453",
-      "source_context": "Aggregator-listed vacancies: 415 | Aggregator-listed qualification: Diploma, B.E/ | Aggregator-listed last date: 28.12.2026",
+      "source_context": "Aggregator-listed vacancies: 415 | Aggregator-listed qualification: Diploma, B.E/B.Tech, MBA, CA/CMA | Aggregator-listed last date: 28.12.2026",
       "notice_date": null,
       "source_last_date": "2026-12-28",
       "aggregator_vacancy_count": "415",
-      "aggregator_qualification": "Diploma, B.E/",
+      "aggregator_qualification": "Diploma, B.E/B.Tech, MBA, CA/CMA",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-28T02:25:47+00:00",
       "detected_at": "2026-12-29T15:05:06Z",
       "verification_status": "unverified",
       "discovery_status": "archive",
-      "archive_reason": "Aggregator-listed deadline has passed"
+      "archive_reason": "Aggregator-listed deadline has passed",
+      "last_changed_at": "2026-12-29T16:01:14Z"
     },
     {
       "id": "agg-sarkarijobs-all-india-894bab0578c8baf4",
@@ -5311,17 +5583,18 @@
       "official_url": null,
       "source_article_url": "https://tamilanguide.in/bank-of-baroda-recruitment-2026-2/",
       "source_page": "https://t.me/s/ta453",
-      "source_context": "Aggregator-listed vacancies: 105 | Aggregator-listed qualification: B.E/ | Aggregator-listed last date: 28.12.2026",
+      "source_context": "Aggregator-listed vacancies: 105 | Aggregator-listed qualification: B.E/B.Tech, M.E/M.Tech, MCA, ACS + Experience | Aggregator-listed last date: 28.12.2026",
       "notice_date": null,
       "source_last_date": "2026-12-28",
       "aggregator_vacancy_count": "105",
-      "aggregator_qualification": "B.E/",
+      "aggregator_qualification": "B.E/B.Tech, M.E/M.Tech, MCA, ACS + Experience",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-28T02:25:47+00:00",
       "detected_at": "2026-12-29T15:05:06Z",
       "verification_status": "unverified",
       "discovery_status": "archive",
-      "archive_reason": "Aggregator-listed deadline has passed"
+      "archive_reason": "Aggregator-listed deadline has passed",
+      "last_changed_at": "2026-12-29T16:01:14Z"
     },
     {
       "id": "agg-tamilanjobs-government-jobs-dde9068f37ba7d81",
@@ -5538,8 +5811,8 @@
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
       "candidate_issuing_links": [],
-      "detail_checked_at": "2026-12-29T15:41:07Z",
-      "last_changed_at": "2026-12-29T15:41:07Z"
+      "detail_checked_at": "2026-12-29T16:01:14Z",
+      "last_changed_at": "2026-12-29T16:01:14Z"
     },
     {
       "id": "agg-jobrojgar-latest-b273a9047029ac5f",
@@ -5561,9 +5834,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-29T15:55:17Z",
+      "detail_checked_at": "2026-12-29T16:01:14Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T15:55:17Z",
+      "last_changed_at": "2026-12-29T16:01:14Z",
       "discovery_status": "recent"
     },
     {
@@ -5586,10 +5859,10 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-29T15:41:07Z",
+      "detail_checked_at": "2026-12-29T16:01:14Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T15:41:07Z"
+      "last_changed_at": "2026-12-29T16:01:14Z"
     },
     {
       "id": "agg-sarkarijobs-all-india-8e43977e1ce2faa4",
@@ -5631,9 +5904,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-29T15:55:17Z",
+      "detail_checked_at": "2026-12-29T16:01:14Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T15:55:17Z",
+      "last_changed_at": "2026-12-29T16:01:14Z",
       "discovery_status": "recent"
     },
     {
@@ -7183,9 +7456,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": "2021-11-10T17:10:43+05:30",
-      "detail_checked_at": "2026-12-29T15:41:07Z",
+      "detail_checked_at": "2026-12-29T16:01:14Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T15:41:07Z",
+      "last_changed_at": "2026-12-29T16:01:14Z",
       "discovery_status": "archive",
       "archive_reason": "Source publication date is over one year old"
     },
@@ -7270,9 +7543,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T19:07:11+05:30",
-      "detail_checked_at": "2026-12-29T15:55:17Z",
+      "detail_checked_at": "2026-12-29T16:01:14Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T15:55:17Z",
+      "last_changed_at": "2026-12-29T16:01:14Z",
       "discovery_status": "recent"
     },
     {
