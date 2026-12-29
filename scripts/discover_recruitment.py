@@ -27,6 +27,7 @@ USER_AGENT = "DheenasCompassBot/1.0 (+https://dheena.in; public recruitment noti
 TIMEOUT = 12
 MAX_RESPONSE_BYTES = 8 * 1024 * 1024
 MAX_NOTICES = 1200
+MAX_AGGREGATOR_DETAIL_PAGES = 8
 REQUEST_DELAY_SECONDS = 0.6
 
 MATCH_RE = re.compile(
@@ -85,7 +86,7 @@ SESSION.headers.update({
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "en-IN,en;q=0.9",
 })
-_robots_cache: dict[str, tuple[bool, str]] = {}
+_robots_cache: dict[str, tuple[RobotFileParser | None, str]] = {}
 
 
 def utc_now() -> str:
@@ -116,21 +117,23 @@ def robots_check(url: str) -> tuple[bool, str]:
         try:
             response = SESSION.get(robots_url, timeout=TIMEOUT)
             if response.status_code in (401, 403):
-                _robots_cache[root] = (False, f"robots.txt returned HTTP {response.status_code}")
+                _robots_cache[root] = (None, f"robots.txt returned HTTP {response.status_code}")
             elif response.status_code == 404:
                 parser.parse([])
-                _robots_cache[root] = (True, "robots.txt not found (404)")
+                _robots_cache[root] = (parser, "robots.txt not found (404)")
             elif response.ok:
                 parser.parse(response.text.splitlines())
-                _robots_cache[root] = (
-                    parser.can_fetch(USER_AGENT, url),
-                    "allowed by robots.txt" if parser.can_fetch(USER_AGENT, url) else "disallowed by robots.txt",
-                )
+                _robots_cache[root] = (parser, "robots.txt checked")
             else:
-                _robots_cache[root] = (False, f"robots.txt returned HTTP {response.status_code}")
+                _robots_cache[root] = (None, f"robots.txt returned HTTP {response.status_code}")
         except requests.RequestException as exc:
-            _robots_cache[root] = (False, f"robots.txt check failed: {type(exc).__name__}")
-    return _robots_cache[root]
+            _robots_cache[root] = (None, f"robots.txt check failed: {type(exc).__name__}")
+
+    parser, note = _robots_cache[root]
+    if parser is None:
+        return False, note
+    allowed = parser.can_fetch(USER_AGENT, url)
+    return allowed, note if allowed else "disallowed by robots.txt"
 
 
 def fetch_page(url: str) -> tuple[str, str]:
@@ -546,6 +549,111 @@ def extract_notices(html: str, source: dict, page_url: str, detected_at: str) ->
     return list(notices.values())
 
 
+AGGREGATOR_HOSTS = (
+    "jagranjosh.com", "adda247.com", "sarkarijobs.com", "freejobalert.com",
+)
+KNOWN_PUBLIC_RECRUITER_HOSTS = (
+    "ibps.in", "sbi.co.in", "sbi.bank.in", "orientalinsurance.org.in",
+    "licindia.in", "bharatpetroleum.com", "iocl.com", "ongcindia.com",
+    "gailonline.com", "bel-india.in", "hal-india.co.in", "cochinshipyard.in",
+    "nmdc.co.in", "ecil.co.in", "careerpower.in",
+)
+CANDIDATE_LINK_RE = re.compile(
+    r"\b(official|notification|advertisement|recruitment|career|careers|"
+    r"vacancy|vacancies|apply|application|job|jobs|download)\b",
+    re.IGNORECASE,
+)
+
+
+def looks_like_recruiter_host(host: str) -> bool:
+    host = official_host_root(host)
+    return (
+        host.endswith(".gov.in")
+        or host.endswith(".nic.in")
+        or host.endswith(".ac.in")
+        or host.endswith(".edu.in")
+        or any(host == item or host.endswith("." + item) for item in KNOWN_PUBLIC_RECRUITER_HOSTS)
+    )
+
+
+def extract_article_candidates(html: str, article_url: str) -> tuple[list[dict], str | None]:
+    soup = BeautifulSoup(html, "html.parser")
+    article_host = official_host_root(urlparse(article_url).hostname or "")
+    candidates = {}
+
+    for anchor in soup.select("a[href]"):
+        raw_href = anchor.get("href", "").strip()
+        if not raw_href or raw_href.startswith(("#", "javascript:", "mailto:", "tel:")):
+            continue
+
+        absolute = urldefrag(urljoin(article_url, raw_href))[0]
+        parsed = urlparse(absolute)
+        if parsed.scheme != "https" or not parsed.hostname:
+            continue
+
+        host = official_host_root(parsed.hostname)
+        if host == article_host or any(host == item or host.endswith("." + item) for item in AGGREGATOR_HOSTS):
+            continue
+        if not looks_like_recruiter_host(host):
+            continue
+
+        label = clean_text(anchor.get_text(" ", strip=True)) or "External recruitment link"
+        path_and_label = f"{parsed.path} {label}"
+        if not CANDIDATE_LINK_RE.search(path_and_label) and not parsed.path.lower().endswith(".pdf"):
+            continue
+
+        candidates[absolute] = {
+            "label": label[:100],
+            "url": absolute,
+            "host": host,
+            "verification_status": "unverified",
+        }
+
+    published_at = None
+    meta = soup.find("meta", attrs={"property": "article:published_time"})
+    if meta and meta.get("content"):
+        published_at = clean_text(meta["content"])[:60]
+    if not published_at:
+        meta = soup.find("meta", attrs={"name": "date"})
+        if meta and meta.get("content"):
+            published_at = clean_text(meta["content"])[:60]
+    if not published_at:
+        time_node = soup.find("time", attrs={"datetime": True})
+        if time_node:
+            published_at = clean_text(time_node.get("datetime", ""))[:60]
+
+    return list(candidates.values())[:12], published_at
+
+
+def enrich_aggregator_items(items: list[dict], detected_at: str) -> tuple[int, int]:
+    checked = 0
+    failed = 0
+    for item in items[:MAX_AGGREGATOR_DETAIL_PAGES]:
+        article_url = item.get("source_article_url")
+        if not article_url:
+            continue
+        allowed, note = robots_check(article_url)
+        if not allowed:
+            item["detail_fetch_status"] = "not_allowed"
+            continue
+        try:
+            html, final_url = fetch_page(article_url)
+            if not same_official_host(final_url, article_url):
+                raise ValueError("article redirected outside aggregator host")
+            candidates, published_at = extract_article_candidates(html, final_url)
+            item["candidate_issuing_links"] = candidates
+            item["article_published_at"] = published_at
+            item["detail_checked_at"] = detected_at
+            item["detail_fetch_status"] = "checked"
+            checked += 1
+        except Exception as exc:
+            item["detail_fetch_status"] = "warning"
+            item["detail_fetch_note"] = str(exc)[:160]
+            failed += 1
+        time.sleep(0.25)
+    return checked, failed
+
+
 def load_json(path: Path, fallback):
     if not path.exists():
         return fallback
@@ -592,6 +700,11 @@ def main() -> int:
                 raise PermissionError(robots_note)
             html, final_url = fetch_page(url)
             found = extract_notices(html, source, final_url, detected_at)
+            detail_checked = 0
+            detail_failures = 0
+            if source.get("source_type") == "aggregator":
+                found.sort(key=lambda item: item.get("notice_date") or item.get("title", ""), reverse=True)
+                detail_checked, detail_failures = enrich_aggregator_items(found, detected_at)
             source_added = 0
             for item in found:
                 old = existing.get(item["id"])
@@ -604,6 +717,8 @@ def main() -> int:
                         "title", "notice_type", "source_context", "official_url",
                         "source_page", "notice_date", "source_published_date",
                         "source_opening_date", "source_last_date",
+                        "candidate_issuing_links", "article_published_at",
+                        "detail_checked_at", "detail_fetch_status", "detail_fetch_note",
                     ):
                         if old.get(key) != item.get(key):
                             old[key] = item[key]
@@ -612,11 +727,16 @@ def main() -> int:
                         old["last_changed_at"] = detected_at
             added += source_added
             successful_sources += 1
+            note = "Source page scanned successfully."
+            if source.get("source_type") == "aggregator":
+                note += f" Checked {detail_checked} article pages for candidate issuing-organisation links."
+                if detail_failures:
+                    note += f" {detail_failures} article detail fetches had warnings."
             source_results.append({
                 "id": source["id"], "name": source["name"],
                 "source_type": source.get("source_type", "official"),
                 "status": "ok", "found": len(found), "new": source_added,
-                "note": "Source page scanned successfully."
+                "note": note
             })
         except Exception as exc:
             failures += 1
