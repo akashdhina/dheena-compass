@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generated_at": "2026-12-29T16:07:40Z",
-  "last_attempt_at": "2026-12-29T16:07:40Z",
-  "last_successful_scan_at": "2026-12-29T16:07:40Z",
+  "generated_at": "2026-12-29T16:24:38Z",
+  "last_attempt_at": "2026-12-29T16:24:38Z",
+  "last_successful_scan_at": "2026-12-29T16:24:38Z",
   "scan_status": "partial",
   "source_status": [
     {
@@ -63,10 +63,10 @@
       "id": "ibps-recent-updates",
       "name": "Institute of Banking Personnel Selection — Recent Updates",
       "source_type": "official",
-      "status": "warning",
-      "found": 0,
+      "status": "ok",
+      "found": 16,
       "new": 0,
-      "note": "robots.txt check failed: SSLError"
+      "note": "Source page scanned successfully."
     },
     {
       "id": "isro-current-opportunities",
@@ -81,10 +81,10 @@
       "id": "indiapost-recruitments",
       "name": "Department of Posts — Recruitments",
       "source_type": "official",
-      "status": "warning",
-      "found": 0,
+      "status": "ok",
+      "found": 5,
       "new": 0,
-      "note": "robots.txt check failed: ReadTimeout"
+      "note": "Source page scanned successfully."
     },
     {
       "id": "mha-vacancies",
@@ -147,7 +147,7 @@
       "status": "warning",
       "found": 0,
       "new": 0,
-      "note": "406 Client Error: Not Acceptable for url: https://tn.sarkarijobs.com/"
+      "note": "robots.txt returned HTTP 406"
     },
     {
       "id": "agg-freejobalert-home",
@@ -199,12 +199,12 @@
       "name": "TamilanGuide — Public Telegram Jobs Alert",
       "source_type": "aggregator",
       "status": "ok",
-      "found": 30,
-      "new": 17,
+      "found": 24,
+      "new": 14,
       "note": "Source page scanned successfully. Checked 0 article pages for candidate issuing-organisation links."
     }
   ],
-  "notice_count": 338,
+  "notice_count": 335,
   "notices": [
     {
       "id": "agg-tamilanguide-telegram-55cbb4b841b69e04",
@@ -254,72 +254,6 @@
       ]
     },
     {
-      "id": "agg-tamilanguide-telegram-1ac56cbd68568891",
-      "title": "மத்திய ரிசர்வ் காவல் படையில் வேலை!",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanguide-telegram",
-      "source_name": "TamilanGuide — Public Telegram Jobs Alert",
-      "source_type": "aggregator",
-      "region": "All India",
-      "official_url": null,
-      "source_article_url": "https://tamilanguide.in/crpf-recruitment-2027/",
-      "source_page": "https://t.me/s/ta453",
-      "source_context": "Aggregator-listed vacancies: 502 | Aggregator-listed qualification: 10th, 12th, GNM, Diploma in Paramedical Course, Diploma in Engg, B.Sc | Aggregator-listed last date: 30.01.2027",
-      "notice_date": null,
-      "source_last_date": "2027-01-30",
-      "aggregator_vacancy_count": "502",
-      "aggregator_qualification": "10th, 12th, GNM, Diploma in Paramedical Course, Diploma in Engg, B.Sc",
-      "candidate_issuing_links": [],
-      "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T16:07:40Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanguide-telegram-b1a7b1283972aad4",
-      "title": "மத்திய அரசு வேலை வாய்ப்புகள் இந்த வாரத்தில் (List 3)",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanguide-telegram",
-      "source_name": "TamilanGuide — Public Telegram Jobs Alert",
-      "source_type": "aggregator",
-      "region": "All India",
-      "official_url": null,
-      "source_article_url": "https://tamilanguide.in/nabard-bank-recruitment-2027/",
-      "source_page": "https://t.me/s/ta453",
-      "source_context": "Aggregator-listed vacancies: 158 | Aggregator-listed qualification: Any Degree, B.E/B.Tech, Bachelor Degree in Agriculture/Horticulture, BBA / BMS, MBA/PGDM, Post Graduate degree in Agriculture/Agriculture/Horticulture, CA/ CS/CMA/ICWA, ICAI, Ph.D, | Aggregator-listed last date: 11.01.2027",
-      "notice_date": null,
-      "source_last_date": "2027-01-11",
-      "aggregator_vacancy_count": "158",
-      "aggregator_qualification": "Any Degree, B.E/B.Tech, Bachelor Degree in Agriculture/Horticulture, BBA / BMS, MBA/PGDM, Post Graduate degree in Agriculture/Agriculture/Horticulture, CA/ CS/CMA/ICWA, ICAI, Ph.D,",
-      "candidate_issuing_links": [],
-      "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T16:07:40Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanguide-telegram-02c67a39c5119296",
-      "title": "நெய்வேலி பழுப்பு நிலக்கரி நிறுவனத்தில் வேலை",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanguide-telegram",
-      "source_name": "TamilanGuide — Public Telegram Jobs Alert",
-      "source_type": "aggregator",
-      "region": "Tamil Nadu",
-      "official_url": null,
-      "source_article_url": "https://tamilanguide.in/nlc-recruitment-2027/",
-      "source_page": "https://t.me/s/ta453",
-      "source_context": "Aggregator-listed vacancies: 56 | Aggregator-listed qualification: ANM, DGNM/B.Sc Nursing, B.Sc, 10th/12th + One Year Nursing Assistant/Multipurpose Hospital Worker Certificate Course, B.Sc MLT, BPT/MPT, B.Sc degree in Emergency Care Technology/Emergency Medicine Technology/Accident & Emergency Care Technology/Critical Care Technology, B.Sc in Radiology & Imaging Science Technology/B.Sc in Medical Radiology & Imaging Technology/B.Sc in Radiology & Imaging Technology/B.S c in Medical Technology (Radio D iagnosis & Imaging)/B.Sc in Medical Technology (Radiology & Imaging)/Bachelor of Medical Rad",
-      "notice_date": null,
-      "source_last_date": "2027-01-04",
-      "aggregator_vacancy_count": "56",
-      "aggregator_qualification": "ANM, DGNM/B.Sc Nursing, B.Sc, 10th/12th + One Year Nursing Assistant/Multipurpose Hospital Worker Certificate Course, B.Sc MLT, BPT/MPT, B.Sc degree in Emergency Care Technology/Emergency Medicine Technology/Accident & Emergency Care Technology/Critical Care Technology, B.Sc in Radiology & Imaging Science Technology/B.Sc in Medical Radiology & Imaging Technology/B.Sc in Radiology & Imaging Technology/B.S c in Medical Technology (Radio D iagnosis & Imaging)/B.Sc in Medical Technology (Radiology & Imaging)/Bachelor of Medical Radiology & Imaging Technology/B.Sc in Radiography/B.Sc in Medical Technology in Radiography, B.Sc Degree in Dialysis Technology/Renal Dialysis Technology/Dialysis Therapy/B.Voc (Renal Dialysis Technology",
-      "candidate_issuing_links": [],
-      "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T16:07:40Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
       "id": "agg-tamilanguide-telegram-2ded538f5590441c",
       "title": "தூத்துக்குடி மாவட்ட சுகாதாரத்துறையில் வேலை;",
       "notice_type": "Recruitment notice",
@@ -337,7 +271,7 @@
       "aggregator_qualification": "8th, 12th, DGNM/B.Sc Nursing, Diploma in Nursing Therapy, Any Degree, MBBS, BNYS, B.Com, B.A, BCS, MD (Siddha) PG",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:45:53+00:00",
-      "detected_at": "2026-12-29T16:07:40Z",
+      "detected_at": "2026-12-29T16:24:38Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -359,7 +293,7 @@
       "aggregator_qualification": "B.E/B.Tech, M.Tech",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:45:53+00:00",
-      "detected_at": "2026-12-29T16:07:40Z",
+      "detected_at": "2026-12-29T16:24:38Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -381,57 +315,35 @@
       "aggregator_qualification": "B.E/B.Tech , B.Sc, B.F.Sc., MSW, MBA, MA, M.Sc",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-27T14:45:53+00:00",
-      "detected_at": "2026-12-29T16:07:40Z",
+      "detected_at": "2026-12-29T16:24:38Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
     {
-      "id": "agg-tamilanguide-telegram-7779ee8eac363de5",
-      "title": "டாடா நினைவு மையத்தில் வேலை!",
+      "id": "agg-tamilanguide-telegram-6795806f730319c6",
+      "title": "Union Public Service Commission (UPSC) Recruitment 2027",
       "notice_type": "Recruitment notice",
       "source_id": "agg-tamilanguide-telegram",
       "source_name": "TamilanGuide — Public Telegram Jobs Alert",
       "source_type": "aggregator",
-      "region": "Not specified",
+      "region": "All India",
       "official_url": null,
-      "source_article_url": "https://tamilanguide.in/tmc-recruitment-2027/",
+      "source_article_url": "https://tamilanguide.in/upsc-recruitment-2027-2/",
       "source_page": "https://t.me/s/ta453",
-      "source_context": "Aggregator-listed vacancies: 48 | Aggregator-listed qualification: 12th, D.Pharm/B.Pharm, DMLT/B.Sc MLT, Diploma, B.Sc, B.E/B.Tech, BCA, M.D. / D.N.B., M.S./D.N.B., M.Ch. /D.N.B. | Aggregator-listed last date: 08.01.2027",
+      "source_context": "Aggregator-listed vacancies: 14 | Aggregator-listed qualification: Bachelor of Veterinary Science & Animal Husbandry, Master’s degree in Psychology | Aggregator-listed last date: 03.02.2027",
       "notice_date": null,
-      "source_last_date": "2027-01-08",
-      "aggregator_vacancy_count": "48",
-      "aggregator_qualification": "12th, D.Pharm/B.Pharm, DMLT/B.Sc MLT, Diploma, B.Sc, B.E/B.Tech, BCA, M.D. / D.N.B., M.S./D.N.B., M.Ch. /D.N.B.",
+      "source_last_date": "2027-02-03",
+      "aggregator_vacancy_count": "14",
+      "aggregator_qualification": "Bachelor of Veterinary Science & Animal Husbandry, Master’s degree in Psychology",
       "candidate_issuing_links": [],
-      "article_published_at": "2026-12-29T06:55:18+00:00",
-      "detected_at": "2026-12-29T16:07:40Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanguide-telegram-3396e3b85ae3d3c9",
-      "title": "டாடா அடிப்படை ஆராய்ச்சி நிறுவனத்தில் வேலை",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanguide-telegram",
-      "source_name": "TamilanGuide — Public Telegram Jobs Alert",
-      "source_type": "aggregator",
-      "region": "Not specified",
-      "official_url": null,
-      "source_article_url": "https://tamilanguide.in/tifr-recruitment-2027/",
-      "source_page": "https://t.me/s/ta453",
-      "source_context": "Aggregator-listed vacancies: 25 | Aggregator-listed qualification: 10th, ITI, Diploma, Any Degree, B.E//B.Tech, M.Sc, MCA M.E/M.Tech, Ph.D | Aggregator-listed last date: 01.01.2027",
-      "notice_date": null,
-      "source_last_date": "2027-01-01",
-      "aggregator_vacancy_count": "25",
-      "aggregator_qualification": "10th, ITI, Diploma, Any Degree, B.E//B.Tech, M.Sc, MCA M.E/M.Tech, Ph.D",
-      "candidate_issuing_links": [],
-      "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T16:07:40Z",
+      "article_published_at": "2026-12-29T16:21:58+00:00",
+      "detected_at": "2026-12-29T16:24:38Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
     {
       "id": "agg-tamilanguide-telegram-315f0747804a0cf2",
-      "title": "கல்பாக்கம் அணுமின் நிலையத்தில்த்தில் வேலை;",
+      "title": "Today Govt Jobs 2026 (29.12.2026)",
       "notice_type": "Recruitment notice",
       "source_id": "agg-tamilanguide-telegram",
       "source_name": "TamilanGuide — Public Telegram Jobs Alert",
@@ -446,52 +358,8 @@
       "aggregator_vacancy_count": "68",
       "aggregator_qualification": "12th, ITI, Diploma, B.Sc, Any Degree, GNM/BSc. (Nursing)",
       "candidate_issuing_links": [],
-      "article_published_at": "2026-12-29T02:26:50+00:00",
-      "detected_at": "2026-12-29T16:07:40Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanguide-telegram-989e3c82246113e2",
-      "title": "இந்தியப் பங்க மற்றும் பரிவர்த்தனை வாரியம் (SEBI) யில் வேலை!",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanguide-telegram",
-      "source_name": "TamilanGuide — Public Telegram Jobs Alert",
-      "source_type": "aggregator",
-      "region": "All India",
-      "official_url": null,
-      "source_article_url": "https://tamilanguide.in/sebi-recruitment-2027/",
-      "source_page": "https://t.me/s/ta453",
-      "source_context": "Aggregator-listed vacancies: 184 | Aggregator-listed qualification: Any Degree, B.E/B.Tech, Master’s Degree, CA/CFA/CS (Freshers)",
-      "notice_date": null,
-      "source_last_date": null,
-      "aggregator_vacancy_count": "184",
-      "aggregator_qualification": "Any Degree, B.E/B.Tech, Master’s Degree, CA/CFA/CS (Freshers)",
-      "candidate_issuing_links": [],
-      "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T16:07:40Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanguide-telegram-5d3f41fc23eddf05",
-      "title": "இந்தியத் துறைமுகங்கள் சங்கம் வேலை!",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanguide-telegram",
-      "source_name": "TamilanGuide — Public Telegram Jobs Alert",
-      "source_type": "aggregator",
-      "region": "Not specified",
-      "official_url": null,
-      "source_article_url": "https://tamilanguide.in/ipa-recruitment-2027/",
-      "source_page": "https://t.me/s/ta453",
-      "source_context": "Aggregator-listed vacancies: 28 | Aggregator-listed qualification: Diploma in Engineering | Aggregator-listed last date: 07.01.2027",
-      "notice_date": null,
-      "source_last_date": "2027-01-07",
-      "aggregator_vacancy_count": "28",
-      "aggregator_qualification": "Diploma in Engineering",
-      "candidate_issuing_links": [],
-      "article_published_at": "2026-12-27T14:44:46+00:00",
-      "detected_at": "2026-12-29T16:07:40Z",
+      "article_published_at": "2026-12-29T16:21:58+00:00",
+      "detected_at": "2026-12-29T16:24:38Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -513,7 +381,7 @@
       "aggregator_qualification": "10th, ITI",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-28T16:03:34+00:00",
-      "detected_at": "2026-12-29T16:07:40Z",
+      "detected_at": "2026-12-29T16:24:38Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -535,7 +403,7 @@
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-28T08:51:58+00:00",
-      "detected_at": "2026-12-29T16:07:40Z",
+      "detected_at": "2026-12-29T16:24:38Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -557,7 +425,29 @@
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-28T09:40:23+00:00",
-      "detected_at": "2026-12-29T16:07:40Z",
+      "detected_at": "2026-12-29T16:24:38Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-tamilanguide-telegram-7779ee8eac363de5",
+      "title": "Tata Memorial Centre (TMC) Recruitment 2027",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-tamilanguide-telegram",
+      "source_name": "TamilanGuide — Public Telegram Jobs Alert",
+      "source_type": "aggregator",
+      "region": "All India",
+      "official_url": null,
+      "source_article_url": "https://tamilanguide.in/tmc-recruitment-2027/",
+      "source_page": "https://t.me/s/ta453",
+      "source_context": "Aggregator-listed vacancies: 48 | Aggregator-listed qualification: 12th, D.Pharm/B.Pharm, DMLT/B.Sc MLT, Diploma, B.Sc, B.E/B.Tech, BCA, M.D. / D.N.B., M.S./D.N.B., M.Ch. /D.N.B. | Aggregator-listed last date: 08.01.2027",
+      "notice_date": null,
+      "source_last_date": "2027-01-08",
+      "aggregator_vacancy_count": "48",
+      "aggregator_qualification": "12th, D.Pharm/B.Pharm, DMLT/B.Sc MLT, Diploma, B.Sc, B.E/B.Tech, BCA, M.D. / D.N.B., M.S./D.N.B., M.Ch. /D.N.B.",
+      "candidate_issuing_links": [],
+      "article_published_at": "2026-12-29T16:21:58+00:00",
+      "detected_at": "2026-12-29T16:24:38Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -579,7 +469,7 @@
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T13:47:26+00:00",
-      "detected_at": "2026-12-29T16:07:40Z",
+      "detected_at": "2026-12-29T16:24:38Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -601,7 +491,51 @@
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T13:58:25+00:00",
-      "detected_at": "2026-12-29T16:07:40Z",
+      "detected_at": "2026-12-29T16:24:38Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-tamilanguide-telegram-ce08da0fc46f66fb",
+      "title": "Rashtriya Chemicals and Fertilizers Limited (RCFL) Recruitment 2027",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-tamilanguide-telegram",
+      "source_name": "TamilanGuide — Public Telegram Jobs Alert",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://tamilanguide.in/rcfl-recruitment-2027-2/",
+      "source_page": "https://t.me/s/ta453",
+      "source_context": "Aggregator-listed vacancies: 10 | Aggregator-listed qualification: MBA, MMS, CA/CMA | Aggregator-listed last date: 09.01.2027",
+      "notice_date": null,
+      "source_last_date": "2027-01-09",
+      "aggregator_vacancy_count": "10",
+      "aggregator_qualification": "MBA, MMS, CA/CMA",
+      "candidate_issuing_links": [],
+      "article_published_at": "2026-12-29T16:21:58+00:00",
+      "detected_at": "2026-12-29T16:24:38Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-tamilanguide-telegram-ea91fd338dec5593",
+      "title": "Mayiladuturai DHS Recruitment 2027",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-tamilanguide-telegram",
+      "source_name": "TamilanGuide — Public Telegram Jobs Alert",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://tamilanguide.in/mayiladuturai-dhs-recruitment-2027/",
+      "source_page": "https://t.me/s/ta453",
+      "source_context": "Aggregator-listed vacancies: 08 | Aggregator-listed qualification: DMLT/B.Sc MLT, Bachelor of Naturopathy and Sciences, Diploma in Nursing Therapy | Aggregator-listed last date: 11.01.2027",
+      "notice_date": null,
+      "source_last_date": "2027-01-11",
+      "aggregator_vacancy_count": "08",
+      "aggregator_qualification": "DMLT/B.Sc MLT, Bachelor of Naturopathy and Sciences, Diploma in Nursing Therapy",
+      "candidate_issuing_links": [],
+      "article_published_at": "2026-12-29T16:21:58+00:00",
+      "detected_at": "2026-12-29T16:24:38Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -903,12 +837,12 @@
         }
       ],
       "article_published_at": "2026-10-07T06:21:24.875Z",
-      "detail_checked_at": "2026-12-29T16:07:40Z",
+      "detail_checked_at": "2026-12-29T16:24:38Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
       "aggregator_vacancy_count": null,
       "aggregator_qualification": null,
-      "last_changed_at": "2026-12-29T16:07:40Z",
+      "last_changed_at": "2026-12-29T16:24:38Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -968,7 +902,7 @@
       "discovery_status": "recent",
       "aggregator_vacancy_count": null,
       "aggregator_qualification": null,
-      "last_changed_at": "2026-12-29T16:07:40Z"
+      "last_changed_at": "2026-12-29T16:24:38Z"
     },
     {
       "id": "agg-tamilanjobs-latest-90fa8d55cbaee8dd",
@@ -1563,10 +1497,10 @@
         }
       ],
       "article_published_at": "2026-10-05T04:52:19.805Z",
-      "detail_checked_at": "2026-12-29T16:07:40Z",
+      "detail_checked_at": "2026-12-29T16:24:38Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T16:07:40Z",
+      "last_changed_at": "2026-12-29T16:24:38Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -1672,10 +1606,10 @@
         }
       ],
       "article_published_at": "2026-10-08T05:55:19.231Z",
-      "detail_checked_at": "2026-12-29T16:07:40Z",
+      "detail_checked_at": "2026-12-29T16:24:38Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T16:07:40Z",
+      "last_changed_at": "2026-12-29T16:24:38Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -1730,10 +1664,10 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": "2026-10-05T05:07:35.693Z",
-      "detail_checked_at": "2026-12-29T16:07:40Z",
+      "detail_checked_at": "2026-12-29T16:24:38Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T16:07:40Z",
+      "last_changed_at": "2026-12-29T16:24:38Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -1779,10 +1713,10 @@
           "verification_status": "unverified"
         }
       ],
-      "detail_checked_at": "2026-12-29T16:07:40Z",
+      "detail_checked_at": "2026-12-29T16:24:38Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T16:07:40Z"
+      "last_changed_at": "2026-12-29T16:24:38Z"
     },
     {
       "id": "agg-freejobalert-home-913bdd24329cbcb1",
@@ -1868,10 +1802,10 @@
           "verification_status": "unverified"
         }
       ],
-      "detail_checked_at": "2026-12-29T16:07:40Z",
+      "detail_checked_at": "2026-12-29T16:24:38Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T16:07:40Z"
+      "last_changed_at": "2026-12-29T16:24:38Z"
     },
     {
       "id": "agg-freejobalert-home-82a7594fdfa59bd4",
@@ -1948,10 +1882,10 @@
         }
       ],
       "article_published_at": "2026-07-22T04:48:05.309Z",
-      "detail_checked_at": "2026-12-29T16:07:40Z",
+      "detail_checked_at": "2026-12-29T16:24:38Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T16:07:40Z",
+      "last_changed_at": "2026-12-29T16:24:38Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -1997,10 +1931,10 @@
           "verification_status": "unverified"
         }
       ],
-      "detail_checked_at": "2026-12-29T16:07:40Z",
+      "detail_checked_at": "2026-12-29T16:24:38Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-29T16:07:40Z"
+      "last_changed_at": "2026-12-29T16:24:38Z"
     },
     {
       "id": "agg-sarkarijobs-tamil-nadu-3e209268f516ba1b",
@@ -2897,9 +2831,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-29T16:07:40Z",
+      "detail_checked_at": "2026-12-29T16:24:38Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T16:07:40Z",
+      "last_changed_at": "2026-12-29T16:24:38Z",
       "discovery_status": "recent"
     },
     {
@@ -2942,9 +2876,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-29T16:07:40Z",
+      "detail_checked_at": "2026-12-29T16:24:38Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T16:07:40Z",
+      "last_changed_at": "2026-12-29T16:24:38Z",
       "discovery_status": "recent"
     },
     {
@@ -3798,10 +3732,11 @@
       "aggregator_vacancy_count": "16",
       "aggregator_qualification": "Any Degree",
       "candidate_issuing_links": [],
-      "article_published_at": "2026-12-29T06:52:21+00:00",
+      "article_published_at": "2026-12-29T16:21:58+00:00",
       "detected_at": "2026-12-29T15:05:06Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "last_changed_at": "2026-12-29T16:24:38Z"
     },
     {
       "id": "agg-freejobalert-home-da560a70280d61b0",
@@ -5524,9 +5459,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-22T09:29:12+05:30",
-      "detail_checked_at": "2026-12-29T16:07:40Z",
+      "detail_checked_at": "2026-12-29T16:24:38Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T16:07:40Z",
+      "last_changed_at": "2026-12-29T16:24:38Z",
       "discovery_status": "recent"
     },
     {
@@ -5837,9 +5772,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-29T16:07:40Z",
+      "detail_checked_at": "2026-12-29T16:24:38Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T16:07:40Z",
+      "last_changed_at": "2026-12-29T16:24:38Z",
       "discovery_status": "recent"
     },
     {
@@ -5908,9 +5843,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-29T16:07:40Z",
+      "detail_checked_at": "2026-12-29T16:24:38Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T16:07:40Z",
+      "last_changed_at": "2026-12-29T16:24:38Z",
       "discovery_status": "recent"
     },
     {
@@ -7461,9 +7396,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": "2021-11-10T17:10:43+05:30",
-      "detail_checked_at": "2026-12-29T16:07:40Z",
+      "detail_checked_at": "2026-12-29T16:24:38Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T16:07:40Z",
+      "last_changed_at": "2026-12-29T16:24:38Z",
       "discovery_status": "archive",
       "archive_reason": "Source publication date is over one year old"
     },
@@ -7548,9 +7483,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T19:07:11+05:30",
-      "detail_checked_at": "2026-12-29T16:07:40Z",
+      "detail_checked_at": "2026-12-29T16:24:38Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-29T16:07:40Z",
+      "last_changed_at": "2026-12-29T16:24:38Z",
       "discovery_status": "recent"
     },
     {

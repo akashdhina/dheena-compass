@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "generated_at": "2026-12-29T16:12:19Z",
+  "generated_at": "2026-12-29T16:37:02Z",
   "policy": "Automatically published only after a readable, matching issuing-organisation notification corroborates identity, qualification and both application dates. Unclear or blocked records remain in the review queue.",
   "verification_run": {
-    "checked_at": "2026-12-29T16:12:19Z",
-    "leads_checked": 23,
+    "checked_at": "2026-12-29T16:37:02Z",
+    "leads_checked": 30,
     "leads_with_candidates": 23,
-    "leads_without_candidates": 208,
-    "queued_not_checked": 0,
+    "leads_without_candidates": 5,
+    "queued_not_checked": 198,
     "newly_verified": 0,
-    "pending_review": 231,
+    "pending_review": 228,
     "rejected": 0
   },
   "vacancies": []
