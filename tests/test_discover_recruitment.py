@@ -621,6 +621,31 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(set(combined["reported_vacancy_counts"]), {"29", "15"})
         self.assertEqual(len(combined["duplicate_listings"]), 1)
 
+    def test_tamil_and_english_exam_updates_are_also_deduplicated(self):
+        notices = [
+            {
+                "id": "result-ta",
+                "title": "TNPSC Group 4 Result",
+                "notice_type": "Result / selection update",
+                "source_type": "aggregator",
+                "region": "Tamil Nadu",
+                "source_article_url": "https://tamilanguide.in/tnpsc-group-4-result-2026/",
+                "source_name": "TamilanGuide",
+            },
+            {
+                "id": "result-en",
+                "title": "TNPSC Group 4 Results 2027",
+                "notice_type": "Result / selection update",
+                "source_type": "aggregator",
+                "region": "Tamil Nadu",
+                "source_article_url": "https://tamilanguide.in/tnpsc-group-4-result-2027/",
+                "source_name": "TamilanGuide",
+            },
+        ]
+        combined = deduplicate_discovery_notices(notices)
+        self.assertEqual(len(combined), 1)
+        self.assertEqual(combined[0]["listing_count"], 2)
+
     def test_deduplication_does_not_merge_different_roles_or_deadlines(self):
         base = {
             "notice_type": "Recruitment notice",
