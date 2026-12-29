@@ -23,7 +23,7 @@ function safeOfficialUrl(value) {
     const url = new URL(value);
     if (url.protocol !== "https:") return "";
     const host = url.hostname.toLowerCase();
-    const allowedHosts = ["ibps.in", "tnpsc.gov.in", "trb.tn.gov.in", "upsc.gov.in", "ssc.gov.in", "isro.gov.in", "indiapost.gov.in", "mha.gov.in", "rrbchennai.gov.in"];
+    const allowedHosts = ["ibps.in", "tnpsc.gov.in", "trb.tn.gov.in", "upsc.gov.in", "ssc.gov.in", "isro.gov.in", "indiapost.gov.in", "mha.gov.in", "rrbchennai.gov.in", "drdo.gov.in"];
     return allowedHosts.some(domain => host === domain || host.endsWith("." + domain)) ? url.href : "";
   } catch {
     return "";
