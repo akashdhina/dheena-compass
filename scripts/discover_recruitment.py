@@ -65,7 +65,7 @@ NOISE_TITLES = {
     "apply online", "home", "recruitment", "examination", "results", "result",
     "archives", "view all", "download", "more",
 }
-CORRECTION_RE = re.compile(r"\b(corrigendum|addendum|amendment|revised|revision)\b", re.I)
+CORRECTION_RE = re.compile(r"\b(corrigendum|addendum|amendment|revised|revision)\b|திருத்த(?:ம்|ுவதற்கான)?", re.I)
 RESULT_RE = re.compile(
     r"\b(result|merit list|selection list|provisional allotment|allotment)\b", re.I
 )
@@ -557,7 +557,7 @@ TN_DISTRICT_RE = re.compile(
     re.I,
 )
 TN_SCOPE_RE = re.compile(
-    r"\b(tamil\s*nadu|tamilnadu|tnpsc|tn trb|tamil nadu government|"
+    r"\b(tamil\s*nadu|tamilnadu|tnpsc|tn trb|tnrd|tamil nadu government|"
     r"tamil nadu state|madras high court|tn health|tn forest department)\b|தமிழ்நாடு|தமிழக அரசு",
     re.I,
 )
