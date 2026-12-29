@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.discover_recruitment import classify_notice, extract_notices
+from scripts.discover_recruitment import classify_notice, extract_notices, notice_date_from_title
 
 
 class DiscoveryTests(unittest.TestCase):
@@ -10,6 +10,8 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(classify_notice("Admit card download and exam date"), "Exam-stage update")
         self.assertEqual(classify_notice("Direct recruitment to Assistant Professor posts"), "Recruitment notice")
         self.assertEqual(classify_notice("Combined Civil Services Examination notification"), "Examination notice")
+        self.assertEqual(classify_notice("23 Dec 26 Updated Vacancies as on 23.12.2026"), "Recruitment notice")
+        self.assertEqual(classify_notice("23 Dec 26 Scores of Online Preliminary Examination"), "Exam-stage update")
 
     def test_extracts_official_link_with_table_context(self):
         html = """
@@ -41,10 +43,13 @@ class DiscoveryTests(unittest.TestCase):
         html = """
         <main>
           <nav><a href="/index.php/recruitment/">RECRUITMENT EXAMS</a>
-          <a href="/index.php/services">Personnel Selection Services for Recruitment, Promotion and Placement</a></nav>
-          <table><tr><td><a href="/notice/1">24 Dec 26 Corrigendum dated 24.12.2026 in connection with CRP-PO/MTs-XVI</a></td></tr>
-          <tr><td><a href="/notice/2">23 Dec 26 Updated Vacancies as on 23.12.2026 for CRP-CSA-XVI</a></td></tr>
-          <tr><td><a href="/notice/3">23 Dec 26 Scores of Online Preliminary Examination for CRP-CSA-XVI</a></td></tr></table>
+          <a href="/index.php/services">Personnel Selection Services for Recruitment, Promotion and Placement</a>
+          <a href="/index.php/specialist-officers">CRP Specialist Officer</a></nav>
+          <table>
+            <tr><td><a href="/notice/1">24 Dec 26 Corrigendum dated 24.12.2026 in connection with CRP-PO/MTs-XVI</a></td></tr>
+            <tr><td><a href="/notice/2">23 Dec 26 Updated Vacancies as on 23.12.2026 for CRP-CSA-XVI</a></td></tr>
+            <tr><td><a href="/notice/3">23 Dec 26 Scores of Online Preliminary Examination for CRP-CSA-XVI</a></td></tr>
+          </table>
         </main>
         """
         source = {"id": "ibps-recent-updates", "name": "IBPS", "region": "All India", "url": "https://www.ibps.in/index.php/crp-updates/"}
@@ -54,6 +59,10 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(results[1]["notice_type"], "Recruitment notice")
         self.assertEqual(results[2]["notice_type"], "Exam-stage update")
         self.assertEqual(results[0]["notice_date"], "2026-12-24")
+
+    def test_parses_date_from_ibps_notice_title(self):
+        self.assertEqual(notice_date_from_title("24 Dec 26 Corrigendum"), "2026-12-24")
+        self.assertIsNone(notice_date_from_title("Corrigendum without a date"))
 
 
 if __name__ == "__main__":
