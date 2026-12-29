@@ -116,12 +116,6 @@ async function loadVerifiedVacancies() {
     const response = await fetch("/data/verified-vacancies.json", { cache: "no-store" });
     if (!response.ok) throw new Error(`Vacancy feed returned HTTP ${response.status}`);
     const data = await response.json();
-    const run = data.verification_run || {};
-    const summary = $("verification-summary");
-    if (summary && Number.isFinite(run.leads_checked)) {
-      summary.hidden = false;
-      summary.textContent = `Automatic verification: checked ${run.leads_checked} recruitment leads · ${run.newly_verified || 0} newly verified · ${run.pending_review || 0} pending review · ${run.leads_without_candidates || 0} leads had no official link to check. Only notices corroborated by an issuing-organisation document, qualification and application dates are published here.`;
-    }
     vacancies = Array.isArray(data.vacancies)
       ? data.vacancies.filter(item =>
           item && item.verificationStatus === "verified"
