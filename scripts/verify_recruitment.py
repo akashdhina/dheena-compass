@@ -418,16 +418,37 @@ def validate_document(item: dict, document_text: str, document_url: str) -> tupl
     }, "Official notice matched and required fields were corroborated."
 
 
+
+def verification_candidates(item: dict) -> list[dict]:
+    """Return candidate official links from an aggregator or direct official notice."""
+    if item.get("source_type") == "official":
+        url = item.get("official_url")
+        return [{"label": "Issuing-organisation notice", "url": url}] if url else []
+    return item.get("candidate_issuing_links") or []
+
+
+def pending_review_entry(item: dict, reason: str, status: str = "pending_review") -> dict:
+    return {
+        "id": item.get("id"),
+        "title": item.get("title"),
+        "sourceName": item.get("source_name"),
+        "sourceType": item.get("source_type"),
+        "sourceArticleUrl": item.get("source_article_url") or item.get("official_url"),
+        "status": status,
+        "reason": reason,
+        "checkedAt": now_utc(),
+        "candidateChecks": [],
+    }
+
+
 def evaluate_lead(item: dict) -> tuple[dict | None, dict]:
     candidate_results = []
-    candidates = item.get("candidate_issuing_links") or []
+    candidates = verification_candidates(item)
     if not candidates:
-        return None, {
-            "id": item.get("id"), "title": item.get("title"),
-            "sourceName": item.get("source_name"), "status": "pending_review",
-            "reason": "No candidate issuing-organisation link was extracted.",
-            "checkedAt": now_utc(), "candidateChecks": [],
-        }
+        return None, pending_review_entry(
+            item,
+            "No candidate issuing-organisation link was extracted.",
+        )
 
     for candidate in candidates[:MAX_CANDIDATES_PER_LEAD]:
         url = candidate.get("url", "")
@@ -464,7 +485,10 @@ def evaluate_lead(item: dict) -> tuple[dict | None, dict]:
     final_status = "rejected" if candidate_results and all(x["status"] == "rejected" for x in candidate_results) else "pending_review"
     return None, {
         "id": item.get("id"), "title": item.get("title"),
-        "sourceName": item.get("source_name"), "status": final_status,
+        "sourceName": item.get("source_name"),
+        "sourceType": item.get("source_type"),
+        "sourceArticleUrl": item.get("source_article_url") or item.get("official_url"),
+        "status": final_status,
         "reason": "No candidate passed the automatic verification threshold.",
         "checkedAt": now_utc(), "candidateChecks": candidate_results,
     }
@@ -480,22 +504,21 @@ def load_json(path: Path, fallback):
 def main() -> int:
     discovered = load_json(DISCOVERED_FILE, {"notices": []})
     previous_verified = load_json(VERIFIED_FILE, {"version": 1, "vacancies": []})
-    leads = [
+    all_leads = [
         item for item in discovered.get("notices", [])
-        if item.get("source_type") == "aggregator"
-        and item.get("notice_type") == "Recruitment notice"
+        if item.get("notice_type") == "Recruitment notice"
         and item.get("discovery_status", "recent") != "archive"
+        and item.get("source_type") in {"official", "aggregator"}
     ]
-    # Attempt leads with candidate issuing-organisation links first; entries
-    # without candidates remain reviewable but should not crowd out verifiable leads.
-    leads.sort(
-        key=lambda item: (
-            bool(item.get("candidate_issuing_links")),
-            item.get("detected_at", ""),
-        ),
-        reverse=True,
-    )
-    leads = leads[:MAX_LEADS_PER_RUN]
+
+    # Process records with a direct issuing-organisation URL first. Records
+    # lacking candidates are still listed in the review file but do not consume
+    # the network-check budget.
+    candidate_leads = [item for item in all_leads if verification_candidates(item)]
+    no_candidate_leads = [item for item in all_leads if not verification_candidates(item)]
+    candidate_leads.sort(key=lambda item: item.get("detected_at", ""), reverse=True)
+    leads_to_check = candidate_leads[:MAX_LEADS_PER_RUN]
+    queued_leads = candidate_leads[MAX_LEADS_PER_RUN:]
 
     verified_by_id = {
         item["id"]: item for item in previous_verified.get("vacancies", [])
@@ -503,7 +526,8 @@ def main() -> int:
     }
     review_entries = []
     newly_verified = 0
-    for item in leads:
+
+    for item in leads_to_check:
         vacancy, review = evaluate_lead(item)
         review_entries.append(review)
         if vacancy:
@@ -514,6 +538,18 @@ def main() -> int:
                 newly_verified += 1
             verified_by_id[vacancy["id"]] = vacancy
 
+    for item in queued_leads:
+        review_entries.append(pending_review_entry(
+            item,
+            "Verification queue limit reached; this lead will be checked in a later run.",
+        ))
+
+    for item in no_candidate_leads:
+        review_entries.append(pending_review_entry(
+            item,
+            "No candidate issuing-organisation link was extracted.",
+        ))
+
     # Keep previously verified records in the closed tab after their deadline;
     # never delete a formerly valid record solely because a source is unavailable.
     vacancies = sorted(
@@ -522,32 +558,38 @@ def main() -> int:
         reverse=True,
     )
     generated = now_utc()
+    verified_run = {
+        "checked_at": generated,
+        "leads_checked": len(leads_to_check),
+        "leads_with_candidates": len(candidate_leads),
+        "leads_without_candidates": len(no_candidate_leads),
+        "queued_not_checked": len(queued_leads),
+        "newly_verified": newly_verified,
+        "pending_review": sum(x["status"] == "pending_review" for x in review_entries),
+        "rejected": sum(x["status"] == "rejected" for x in review_entries),
+    }
     verified_output = {
         "version": 1,
         "generated_at": generated,
         "policy": "Automatically published only after a readable, matching issuing-organisation notification corroborates identity, qualification and both application dates. Unclear or blocked records remain in the review queue.",
-        "verification_run": {
-            "checked_at": generated,
-            "leads_checked": len(review_entries),
-            "newly_verified": newly_verified,
-            "pending_review": sum(x["status"] == "pending_review" for x in review_entries),
-            "rejected": sum(x["status"] == "rejected" for x in review_entries),
-        },
+        "verification_run": verified_run,
         "vacancies": vacancies,
     }
     REVIEW_FILE.write_text(json.dumps({
         "version": 1,
         "generated_at": generated,
-        "summary": verified_output["verification_run"],
+        "summary": verified_run,
         "entries": review_entries,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     VERIFIED_FILE.write_text(json.dumps(verified_output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print("## Dheena's Compass — automated verification")
-    print(f"- Recruitment leads checked: **{len(review_entries)}**")
+    print(f"- Candidate notices checked: **{len(leads_to_check)}**")
+    print(f"- Official/aggregator recruitment leads with candidates: **{len(candidate_leads)}**")
+    print(f"- Leads without candidate issuing links: **{len(no_candidate_leads)}**")
     print(f"- Newly verified: **{newly_verified}**")
-    print(f"- Pending review: **{verified_output['verification_run']['pending_review']}**")
-    print(f"- Rejected candidate groups: **{verified_output['verification_run']['rejected']}**")
+    print(f"- Pending review: **{verified_run['pending_review']}**")
+    print(f"- Rejected candidate groups: **{verified_run['rejected']}**")
     print(f"- Verified vacancies on home board: **{len(vacancies)}**")
     return 0
 
