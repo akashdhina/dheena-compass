@@ -624,6 +624,74 @@ def evaluate_lead(item: dict) -> tuple[dict | None, dict]:
                 })
             time.sleep(REQUEST_DELAY_SECONDS)
 
+        # A direct official HTML/career/listing page may link to several PDFs.
+        # If its first linked PDF did not match this lead, still inspect other
+        # matching same-host links discovered from the official page.
+        if direct_document and direct_document[2] in {
+            "official_notice_page",
+            "official_pdf_linked_from_official_page",
+        }:
+            try:
+                nested_discoveries, _ = discover_same_host_notice_links(url, item)
+            except PermissionError as exc:
+                candidate_results.append({
+                    "url": url,
+                    "status": "pending_review",
+                    "reason": f"Could not expand official page: {exc}",
+                })
+                nested_discoveries = []
+            except Exception as exc:
+                candidate_results.append({
+                    "url": url,
+                    "status": "pending_review",
+                    "reason": f"Could not expand official page: {type(exc).__name__}: {str(exc)[:140]}",
+                })
+                nested_discoveries = []
+
+            for nested in nested_discoveries[:5]:
+                nested_url = nested["url"]
+                try:
+                    document = extract_official_document(nested_url)
+                    text, document_url, method, apply_url, page_title = document
+                    vacancy, reason = validate_document(item, text, document_url)
+                    if not vacancy:
+                        candidate_results.append({
+                            "url": nested_url,
+                            "status": "pending_review",
+                            "reason": reason,
+                            "discoveredFrom": url,
+                            "linkEvidence": nested,
+                        })
+                        continue
+                    vacancy["applicationUrl"] = apply_url
+                    vacancy["verificationEvidence"]["documentMethod"] = method
+                    vacancy["verificationEvidence"]["officialPageTitle"] = page_title
+                    candidate_results.append({
+                        "url": nested_url,
+                        "status": "verified",
+                        "documentUrl": document_url,
+                        "reason": reason,
+                        "discoveredFrom": url,
+                    })
+                    return vacancy, {
+                        "id": item.get("id"), "title": item.get("title"),
+                        "sourceName": item.get("source_name"),
+                        "sourceType": item.get("source_type"),
+                        "sourceArticleUrl": item.get("source_article_url") or item.get("official_url"),
+                        "status": "verified",
+                        "reason": reason,
+                        "checkedAt": now_utc(),
+                        "candidateChecks": candidate_results,
+                    }
+                except Exception as exc:
+                    candidate_results.append({
+                        "url": nested_url,
+                        "status": "pending_review",
+                        "reason": f"{type(exc).__name__}: {str(exc)[:140]}",
+                        "discoveredFrom": url,
+                    })
+                time.sleep(REQUEST_DELAY_SECONDS)
+
     final_status = "rejected" if candidate_results and all(x["status"] == "rejected" for x in candidate_results) else "pending_review"
     return None, {
         "id": item.get("id"), "title": item.get("title"),
