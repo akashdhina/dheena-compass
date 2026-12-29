@@ -29,7 +29,7 @@ USER_AGENT = "DheenasCompassBot/1.0 (+https://dheena.in; public recruitment noti
 TIMEOUT = 12
 MAX_RESPONSE_BYTES = 8 * 1024 * 1024
 MAX_NOTICES = 1200
-MAX_AGGREGATOR_DETAIL_PAGES = 5
+MAX_AGGREGATOR_DETAIL_PAGES = 3
 REQUEST_DELAY_SECONDS = 0.6
 
 MATCH_RE = re.compile(
