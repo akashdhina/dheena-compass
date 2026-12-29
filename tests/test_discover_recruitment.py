@@ -621,6 +621,29 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(set(combined["reported_vacancy_counts"]), {"29", "15"})
         self.assertEqual(len(combined["duplicate_listings"]), 1)
 
+    def test_deduplication_preserves_exam_group_numbers(self):
+        base = {
+            "notice_type": "Recruitment notice",
+            "source_type": "aggregator",
+            "region": "Tamil Nadu",
+            "source_name": "TamilanJobs",
+        }
+        records = [
+            {
+                **base,
+                "id": "group-4",
+                "title": "TNPSC Group 4 Recruitment",
+                "source_article_url": "https://tamilanjobs.com/tamil-nadu-public-service-commission-group-4-exam-2025/",
+            },
+            {
+                **base,
+                "id": "group-2",
+                "title": "TNPSC Group 2 Recruitment",
+                "source_article_url": "https://tamilanjobs.com/tamil-nadu-public-service-commission-group-2-2a-exam-2026/",
+            },
+        ]
+        self.assertEqual(len(deduplicate_discovery_notices(records)), 2)
+
     def test_tamil_and_english_exam_updates_are_also_deduplicated(self):
         notices = [
             {
