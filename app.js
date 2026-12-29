@@ -104,7 +104,7 @@ function render() {
   empty.hidden = list.length > 0;
   if (vacancies.length === 0) {
     $("empty-title").textContent = "No verified vacancy listings have been published yet.";
-    $("empty-description").textContent = "The verification bot checks discovered leads against issuing-organisation notifications. Unclear, blocked or incomplete records remain under review and are not published as vacancies.";
+    $("empty-description").textContent = "New listings will appear here when the relevant details are available. You can also check the recruitment updates page for source notices.";
   } else {
     $("empty-title").textContent = "No matching opportunities.";
     $("empty-description").textContent = "Try removing a filter or changing your search.";
