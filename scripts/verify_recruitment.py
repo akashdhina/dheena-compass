@@ -810,12 +810,15 @@ def main() -> int:
         reverse=True,
     )
     generated = now_utc()
+    review_by_id = {entry.get("id"): entry for entry in review_entries if entry.get("id")}
     verified_run = {
         "checked_at": generated,
         "leads_checked": len(leads_to_check),
         "leads_with_candidates": len(candidate_leads),
         "leads_without_candidates": sum(
-            not verification_candidates(item) for item in leads_to_check
+            not verification_candidates(item)
+            and not review_by_id.get(item.get("id"), {}).get("candidateChecks")
+            for item in leads_to_check
         ),
         "queued_not_checked": len(queued_leads),
         "newly_verified": newly_verified,
