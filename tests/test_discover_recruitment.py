@@ -5,6 +5,7 @@ from scripts.discover_recruitment import (
     extract_notices,
     notice_date_from_title,
     same_official_host,
+    extract_article_candidates,
 )
 
 
@@ -265,6 +266,42 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(results[0]["official_url"], None)
         self.assertEqual(results[0]["source_article_url"], "https://www.adda247.com/jobs/oicl-ao-recruitment")
         self.assertIn("596", results[0]["source_context"])
+
+    def test_aggregator_article_extracts_candidate_issuing_organisation_links_only(self):
+        html = """
+        <html>
+          <head><meta property="article:published_time" content="2026-12-29T10:15:00+05:30"></head>
+          <body>
+            <a href="https://jkssb.nic.in/Notifications/15of2026.pdf">Official Notification PDF</a>
+            <a href="https://jkssb.nic.in/">Official website</a>
+            <a href="https://www.jagranjosh.com/other-story">Related story</a>
+            <a href="https://facebook.com/example">Share</a>
+            <a href="http://jkssb.nic.in/old.pdf">HTTP link</a>
+          </body>
+        </html>
+        """
+        links, published = extract_article_candidates(
+            html,
+            "https://www.jagranjosh.com/articles/sample-recruitment",
+        )
+        self.assertEqual(len(links), 1)
+        self.assertEqual(links[0]["host"], "jkssb.nic.in")
+        self.assertEqual(links[0]["verification_status"], "unverified")
+        self.assertEqual(published, "2026-12-29T10:15:00+05:30")
+
+    def test_aggregator_article_can_find_known_public_sector_domains(self):
+        html = """
+        <html><body>
+          <a href="https://ibpsonline.ibps.in/oiclao2026/">Apply Online</a>
+          <a href="https://www.orientalinsurance.org.in/">Official website</a>
+        </body></html>
+        """
+        links, _ = extract_article_candidates(
+            html,
+            "https://www.adda247.com/jobs/oicl-ao-recruitment/",
+        )
+        self.assertEqual(len(links), 2)
+        self.assertTrue(all(item["verification_status"] == "unverified" for item in links))
 
     def test_parses_date_from_ibps_notice_title(self):
         self.assertEqual(notice_date_from_title("24 Dec 26 Corrigendum"), "2026-12-24")
