@@ -6,6 +6,7 @@ from scripts.discover_recruitment import (
     notice_date_from_title,
     same_official_host,
     extract_article_candidates,
+    extract_rss_notices,
 )
 
 
@@ -302,6 +303,57 @@ class DiscoveryTests(unittest.TestCase):
         )
         self.assertEqual(len(links), 2)
         self.assertTrue(all(item["verification_status"] == "unverified" for item in links))
+
+    def test_rss_feed_items_become_unverified_aggregator_leads(self):
+        xml = b"""<?xml version="1.0"?>
+        <rss version="2.0"><channel>
+          <item>
+            <title>AIIMS Nagpur Bio Medical Engineer Recruitment 2026 - Apply Online</title>
+            <link>https://www.freejobalert.com/articles/aiims-nagpur-engineer</link>
+            <pubDate>Tue, 29 Dec 2026 10:30:00 +0530</pubDate>
+          </item>
+          <item>
+            <title>SSC CGL Answer Key 2026 Released</title>
+            <link>https://www.freejobalert.com/articles/ssc-cgl-answer-key</link>
+            <pubDate>Tue, 29 Dec 2026 11:00:00 +0530</pubDate>
+          </item>
+          <item>
+            <title>General Knowledge Daily Quiz</title>
+            <link>https://www.freejobalert.com/articles/gk-quiz</link>
+          </item>
+        </channel></rss>"""
+        source = {
+            "id": "agg-freejobalert-home", "name": "FreeJobAlert RSS",
+            "region": "All India", "url": "https://www.freejobalert.com/feed/",
+            "source_type": "aggregator", "feed_format": "rss",
+        }
+        results = extract_rss_notices(xml, source, source["url"], "2026-12-29T00:00:00Z")
+        self.assertEqual(len(results), 2)
+        recruitment = next(item for item in results if "AIIMS Nagpur" in item["title"])
+        self.assertEqual(recruitment["source_type"], "aggregator")
+        self.assertIsNone(recruitment["official_url"])
+        self.assertTrue(recruitment["source_article_url"].endswith("/aiims-nagpur-engineer"))
+        self.assertEqual(recruitment["notice_date"], "2026-12-29")
+        self.assertEqual(recruitment["verification_status"], "unverified")
+
+    def test_atom_feed_entries_are_supported(self):
+        xml = b"""<?xml version="1.0"?>
+        <feed xmlns="http://www.w3.org/2005/Atom">
+          <entry>
+            <title>Madras High Court Recruitment 2026 Notification for 143 Posts</title>
+            <link href="https://rojgarwithankit.com/madras-high-court-recruitment/"/>
+            <updated>2026-12-29T09:00:00+05:30</updated>
+          </entry>
+        </feed>"""
+        source = {
+            "id": "agg-rojgarwithankit-sitemap", "name": "Rojgar With Ankit",
+            "region": "All India", "url": "https://rojgarwithankit.com/feed/",
+            "source_type": "aggregator", "feed_format": "rss",
+        }
+        results = extract_rss_notices(xml, source, source["url"], "2026-12-29T00:00:00Z")
+        self.assertEqual(len(results), 1)
+        self.assertIn("Madras High Court", results[0]["title"])
+        self.assertEqual(results[0]["article_published_at"], "2026-12-29T09:00:00+05:30")
 
     def test_parses_date_from_ibps_notice_title(self):
         self.assertEqual(notice_date_from_title("24 Dec 26 Corrigendum"), "2026-12-24")
