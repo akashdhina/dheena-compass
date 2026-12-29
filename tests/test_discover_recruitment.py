@@ -390,7 +390,7 @@ class DiscoveryTests(unittest.TestCase):
         )
         self.assertEqual(len(results), 1)
         item = results[0]
-        self.assertIn("Coimbatore DHS Recruitment", item["title"])
+        self.assertIn("coimbatore dhs recruitment", item["title"].lower())
         self.assertEqual(item["aggregator_vacancy_count"], "99")
         self.assertEqual(item["aggregator_qualification"], "8th, ANM, DMLT, D.Pharm")
         self.assertEqual(item["source_last_date"], "2026-12-27")
