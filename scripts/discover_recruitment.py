@@ -281,6 +281,7 @@ def main() -> int:
     source_results = []
     added = 0
     failures = 0
+    successful_sources = 0
 
     for source in config.get("sources", []):
         if not source.get("enabled", False):
@@ -310,10 +311,17 @@ def main() -> int:
                     if changed:
                         old["last_changed_at"] = detected_at
             added += source_added
-            source_results.append((source["name"], "OK", len(found), source_added, ""))
+            successful_sources += 1
+            source_results.append({
+                "id": source["id"], "name": source["name"], "status": "ok",
+                "found": len(found), "new": source_added, "note": "Source page scanned successfully."
+            })
         except Exception as exc:
             failures += 1
-            source_results.append((source["name"], "WARN", 0, 0, str(exc)[:220]))
+            source_results.append({
+                "id": source["id"], "name": source["name"], "status": "warning",
+                "found": 0, "new": 0, "note": str(exc)[:220]
+            })
         time.sleep(REQUEST_DELAY_SECONDS)
 
     notices = sorted(
@@ -324,38 +332,60 @@ def main() -> int:
 
     previous_notices = previous.get("notices", [])
     changed = notices != previous_notices
+
+    if successful_sources == 0 and source_results:
+        scan_status = "unavailable"
+    elif failures:
+        scan_status = "partial"
+    else:
+        scan_status = "success"
+
     output = {
         "version": 1,
         "generated_at": detected_at if changed else previous.get("generated_at"),
+        "last_attempt_at": detected_at,
+        "last_successful_scan_at": detected_at if successful_sources else previous.get("last_successful_scan_at"),
+        "scan_status": scan_status,
+        "source_status": source_results,
         "notice_count": len(notices),
         "notices": notices,
     }
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_FILE.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    OUTPUT_FILE.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
 
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     lines = [
         "## Dheena's Compass — official notice discovery",
-        f"- Sources configured: {len([s for s in config.get('sources', []) if s.get('enabled')])}",
+        f"- Sources configured: **{len(source_results)}**",
+        f"- Successful sources this run: **{successful_sources}**",
+        f"- Sources with warnings: **{failures}**",
         f"- New notice links discovered this run: **{added}**",
         f"- Notices retained in discovery feed: **{len(notices)}**",
-        f"- Sources with warnings: **{failures}**",
+        f"- Scan status: **{scan_status.upper()}**",
         "",
         "| Official source | Result | Links found | New links | Note |",
         "|---|---:|---:|---:|---|",
     ]
-    for name, status, found_count, new_count, note in source_results:
-        safe_name = name.replace("|", "\|")
-        safe_note = note.replace("|", "\|")
-        lines.append(f"| {safe_name} | {status} | {found_count} | {new_count} | {safe_note} |")
+    for result in source_results:
+        safe_name = result["name"].replace("|", "\\|")
+        safe_note = result["note"].replace("|", "\\|")
+        lines.append(
+            f"| {safe_name} | {result['status'].upper()} | {result['found']} | "
+            f"{result['new']} | {safe_note} |"
+        )
+
+    if scan_status == "unavailable":
+        lines += ["", "**No configured source was accessible.** The previous discovery feed was preserved; no new notices were asserted."]
+    elif scan_status == "partial":
+        lines += ["", "Some official sources were unavailable. Results from successful sources were retained; warnings are recorded above."]
+
     if summary_path:
         with open(summary_path, "a", encoding="utf-8") as handle:
-            handle.write("\n".join(lines) + "\n")
+            handle.write("\\n".join(lines) + "\\n")
 
-    print("\n".join(lines))
-    if failures == len(source_results) and failures:
-        print("All configured sources failed; retained the previous notice records.", file=sys.stderr)
-        return 1
+    print("\\n".join(lines))
+    # Network/source failures are operational warnings, not parser failures.
+    # Keep the previous feed and let the next scheduled run retry.
     return 0
 
 
