@@ -7,6 +7,7 @@ from scripts.verify_recruitment import (
     match_identity,
     validate_document,
     verification_candidates,
+    relevant_official_links_from_html,
 )
 
 from scripts.discover_recruitment import (
@@ -803,6 +804,57 @@ class DiscoveryTests(unittest.TestCase):
         )
 
 
+
+
+
+    def test_official_landing_page_crawler_selects_only_same_host_relevant_notice_links(self):
+        html = """
+        <html><body>
+          <table>
+            <tr>
+              <td>TNPSC Group 4 Combined Civil Services Examination</td>
+              <td><a href="/documents/tnpsc-group-4-notification.pdf">Download Notification PDF</a></td>
+            </tr>
+            <tr>
+              <td>TNPSC Group 2 Combined Civil Services Examination</td>
+              <td><a href="/documents/tnpsc-group-2-notification.pdf">Download Notification PDF</a></td>
+            </tr>
+            <tr>
+              <td>General recruitment page</td>
+              <td><a href="https://unrelated.example/tnpsc-group-4-notification.pdf">External PDF</a></td>
+            </tr>
+          </table>
+        </body></html>
+        """
+        item = {
+            "title": "TNPSC Group 4 Recruitment 2026",
+            "source_article_url": "https://tamilanjobs.com/tamil-nadu-public-service-commission-group-4-exam-2025",
+        }
+        links = relevant_official_links_from_html(
+            html, "https://tnpsc.gov.in/careers/", item
+        )
+        urls = [x["url"] for x in links]
+        self.assertIn("https://tnpsc.gov.in/documents/tnpsc-group-4-notification.pdf", urls)
+        self.assertIn("https://tnpsc.gov.in/documents/tnpsc-group-2-notification.pdf", urls)
+        self.assertFalse(any("unrelated.example" in x for x in urls))
+        self.assertTrue(all(x["host"] == "tnpsc.gov.in" for x in links))
+
+    def test_official_landing_page_crawler_skips_unrelated_same_host_links(self):
+        html = """
+        <html><body>
+          <a href="/tenders/electrical-maintenance.pdf">Electrical Tender</a>
+          <a href="/results/group4-result.pdf">Group 4 Result</a>
+          <a href="/privacy-policy">Privacy Policy</a>
+        </body></html>
+        """
+        item = {
+            "title": "TNPSC Group 4 Recruitment 2026",
+            "source_article_url": "https://tamilanjobs.com/tamil-nadu-public-service-commission-group-4-exam-2025",
+        }
+        links = relevant_official_links_from_html(
+            html, "https://tnpsc.gov.in/", item
+        )
+        self.assertEqual(links, [])
 
 
     def test_verifier_uses_direct_official_notice_urls_without_aggregator_handoff(self):
