@@ -156,6 +156,39 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(results[0]["source_opening_date"], "2026-10-26")
         self.assertEqual(results[1]["source_last_date"], "2026-11-13")
 
+    def test_isro_finds_header_row_after_an_intro_row(self):
+        html = """
+        <table>
+          <tr><td colspan="5">Centralised Recruitment (ICRB)</td></tr>
+          <tr><th>Slno</th><th>Post</th><th>Advertisement Number</th><th>Opening Date</th><th>Last Date of Submission</th></tr>
+          <tr><td>1</td><td>Recruitment to the post of Scientist/Engineer 'SC'</td><td>ISRO:ICRB:04:2026</td><td>Dec 15, 2026</td><td>Jan 15, 2027</td></tr>
+        </table>
+        """
+        source = {
+            "id": "isro-current-opportunities", "name": "ISRO — Current Opportunities",
+            "region": "All India", "url": "https://www.isro.gov.in/CurrentOpportunities.html",
+        }
+        results = extract_notices(html, source, source["url"], "2026-12-29T00:00:00Z")
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0]["source_last_date"], "2027-01-15")
+
+    def test_india_post_card_without_anchor_still_creates_source_link(self):
+        html = """
+        <div class="recruitment-card">
+          <div>Title: Recruitment of 24 posts of Staff Car Driver in Tamilnadu Circle English Version</div>
+          <div>Published: 29-10-2026</div>
+          <div>Type/Size: 4.1 MB</div>
+        </div>
+        """
+        source = {
+            "id": "indiapost-recruitments", "name": "India Post", "region": "India",
+            "url": "https://www.indiapost.gov.in/vacancies/recruitments?hl=en-US",
+        }
+        results = extract_notices(html, source, source["url"], "2026-12-29T00:00:00Z")
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0]["official_url"], source["url"])
+        self.assertEqual(results[0]["source_published_date"], "2026-10-29")
+
     def test_drdo_parses_dated_vacancy_card(self):
         html = """
         <div class="vacancy-card">
