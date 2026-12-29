@@ -14,9 +14,22 @@ function dateTime(value) {
 
 function dateOnly(value) {
   if (!value) return "Date not stated on source page";
-  const parsed = new Date(value + "T00:00:00");
+  const parsed = new Date(value + "T00:00:00+05:30");
   if (Number.isNaN(parsed.getTime())) return "Date not stated on source page";
-  return parsed.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  return parsed.toLocaleDateString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    day: "numeric", month: "short", year: "numeric"
+  });
+}
+
+function isArchived(item) {
+  if (item.discovery_status) return item.discovery_status === "archive";
+  if (item.source_type !== "aggregator") return false;
+  const currentYear = new Date().getFullYear();
+  const years = (item.title || "").match(/\\b20\\d{2}\\b/g) || [];
+  if (years.some(year => Number(year) < currentYear)) return true;
+  if (item.source_last_date && item.source_last_date < new Date().toISOString().slice(0, 10)) return true;
+  return false;
 }
 
 function safeOfficialUrl(value) {
@@ -94,25 +107,27 @@ function renderNotices() {
   const type = $("notice-type").value;
   const region = $("notice-region").value;
   const sourceType = $("notice-source-type").value;
+  const age = $("notice-age").value;
   const sort = $("notice-sort").value;
 
   const items = state.notices.filter(item => {
     const haystack = [item.title, item.source_name, item.region, item.notice_type, item.source_context].join(" ").toLowerCase();
     return (!query || haystack.includes(query))
       && (!type || item.notice_type === type)
-      && (!region || item.region === region)
-      && (!sourceType || (item.source_type || "official") === sourceType);
+      && (!region || (item.region || "Not specified") === region)
+      && (!sourceType || (item.source_type || "official") === sourceType)
+      && (!age || (age === "archive" ? isArchived(item) : !isArchived(item)));
   });
 
   items.sort((a, b) => {
     if (sort === "title") return (a.title || "").localeCompare(b.title || "");
-    const dateA = a.notice_date || a.detected_at || "";
-    const dateB = b.notice_date || b.detected_at || "";
+    const dateA = a.detected_at || "";
+    const dateB = b.detected_at || "";
     const comparison = dateA.localeCompare(dateB);
     return sort === "oldest" ? comparison : -comparison;
   });
 
-  $("notice-count").textContent = `Showing ${items.length} of ${state.notices.length} detected notices`;
+  $("notice-count").textContent = `Showing ${items.length} of ${state.notices.length} detected entries`;
   $("notice-list").replaceChildren();
   $("notice-empty").hidden = items.length > 0;
 
@@ -121,7 +136,10 @@ function renderNotices() {
     const card = element("article", "notice-card");
     const top = element("div", "notice-card-top");
     top.append(element("span", "notice-type", item.notice_type || "Notice"));
-    top.append(element("span", "notice-region", item.region || "India"));
+    const topMeta = element("span", "notice-card-meta");
+    topMeta.append(element("span", "notice-region", item.region || "Not specified"));
+    if (isArchived(item)) topMeta.append(element("span", "notice-archive-tag", "Archive"));
+    top.append(topMeta);
     card.append(top);
 
     card.append(element("h2", "", item.title || "Untitled notice"));
@@ -149,7 +167,12 @@ function renderNotices() {
     if (details.length) card.append(element("p", "notice-context notice-key-data", details.join(" · ")));
 
     const bottom = element("div", "notice-card-bottom");
-    bottom.append(element("span", "", `Detected ${dateTime(item.detected_at)}`));
+    const sourceDate = item.article_published_at || item.source_published_date;
+    const dateParts = [];
+    if (sourceDate) dateParts.push(`Source posted ${dateTime(sourceDate)}`);
+    else if (item.notice_date) dateParts.push(`Notice date ${dateOnly(item.notice_date)}`);
+    dateParts.push(`Detected ${dateTime(item.detected_at)}`);
+    bottom.append(element("span", "", dateParts.join(" · ")));
     const link = element("a", "notice-open", "View source ↗");
     link.href = safeOfficialUrl(isAggregator ? item.source_article_url : item.official_url);
     link.target = "_blank";
@@ -187,7 +210,7 @@ async function loadNotices() {
   }
 }
 
-["notice-search", "notice-type", "notice-region", "notice-source-type", "notice-sort"].forEach(id => {
+["notice-search", "notice-type", "notice-region", "notice-source-type", "notice-sort", "notice-age"].forEach(id => {
   $(id).addEventListener(id === "notice-search" ? "input" : "change", renderNotices);
 });
 
