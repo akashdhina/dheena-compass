@@ -1183,6 +1183,33 @@ def enrich_aggregator_items(items: list[dict], detected_at: str) -> tuple[int, i
     return checked, failed
 
 
+NOTICE_UPDATE_FIELDS = (
+    "title", "notice_type", "source_context", "official_url",
+    "source_page", "notice_date", "source_published_date",
+    "source_opening_date", "source_last_date", "candidate_issuing_links",
+    "article_published_at", "aggregator_vacancy_count",
+    "aggregator_qualification", "discovery_status", "archive_reason",
+    "region", "detail_checked_at", "detail_fetch_status", "detail_fetch_note",
+)
+
+
+def merge_notice_item(old: dict, new: dict) -> bool:
+    """Merge fields actually present in a fresh scrape without KeyError or data loss."""
+    changed = False
+    for key in NOTICE_UPDATE_FIELDS:
+        if key == "detail_fetch_note" and new.get("detail_fetch_status") != "warning":
+            if key in old:
+                old.pop(key, None)
+                changed = True
+            continue
+        if key not in new:
+            continue
+        if old.get(key) != new[key]:
+            old[key] = new[key]
+            changed = True
+    return changed
+
+
 def load_json(path: Path, fallback):
     if not path.exists():
         return fallback
@@ -1256,19 +1283,7 @@ def main() -> int:
                     existing[item["id"]] = item
                     source_added += 1
                 else:
-                    changed = False
-                    for key in (
-                        "title", "notice_type", "source_context", "official_url",
-                        "source_page", "notice_date", "source_published_date",
-                        "source_opening_date", "source_last_date",
-                        "candidate_issuing_links", "article_published_at",
-                        "aggregator_vacancy_count", "aggregator_qualification",
-                        "discovery_status", "archive_reason", "region",
-                        "detail_checked_at", "detail_fetch_status", "detail_fetch_note",
-                    ):
-                        if old.get(key) != item.get(key):
-                            old[key] = item[key]
-                            changed = True
+                    changed = merge_notice_item(old, item)
                     if changed:
                         old["last_changed_at"] = detected_at
             added += source_added
