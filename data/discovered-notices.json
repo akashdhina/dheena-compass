@@ -1,8 +1,8 @@
 {
   "version": 1,
   "generated_at": "2026-12-29T14:28:57Z",
-  "last_attempt_at": "2026-12-29T14:28:57Z",
-  "last_successful_scan_at": "2026-12-29T14:28:57Z",
+  "last_attempt_at": "2026-12-29T14:31:31Z",
+  "last_successful_scan_at": "2026-12-29T14:31:31Z",
   "scan_status": "partial",
   "source_status": [
     {
@@ -74,7 +74,7 @@
       "name": "Department of Posts — Recruitments",
       "status": "ok",
       "found": 4,
-      "new": 4,
+      "new": 0,
       "note": "Source page scanned successfully."
     },
     {
