@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "policy": "Monitor public official notice pages only. Discovery does not mean a vacancy is verified or applications are open.",
+  "sources": [
+    {
+      "id": "tnpsc-notifications",
+      "name": "Tamil Nadu Public Service Commission",
+      "region": "Tamil Nadu",
+      "url": "https://www.tnpsc.gov.in/English/Notification1.aspx",
+      "enabled": true
+    },
+    {
+      "id": "trb-notifications",
+      "name": "Teachers Recruitment Board, Tamil Nadu",
+      "region": "Tamil Nadu",
+      "url": "https://www.trb.tn.gov.in/notification.php?language=LG-1&status=Active",
+      "enabled": true
+    },
+    {
+      "id": "upsc-active-examinations",
+      "name": "Union Public Service Commission — Active Examinations",
+      "region": "All India",
+      "url": "https://www.upsc.gov.in/active-examinations/",
+      "enabled": true
+    },
+    {
+      "id": "upsc-recruitment-advertisements",
+      "name": "Union Public Service Commission — Recruitment Advertisements",
+      "region": "All India",
+      "url": "https://www.upsc.gov.in/advertisements/",
+      "enabled": true
+    },
+    {
+      "id": "upsc-recruitment-tests",
+      "name": "Union Public Service Commission — Recruitment Test Notices",
+      "region": "All India",
+      "url": "https://www.upsc.gov.in/recruitment-tests/notice/",
+      "enabled": true
+    },
+    {
+      "id": "ssc-notice-board",
+      "name": "Staff Selection Commission — Notice Board",
+      "region": "All India",
+      "url": "https://ssc.gov.in/home/notice-board",
+      "enabled": true
+    },
+    {
+      "id": "ibps-recent-updates",
+      "name": "Institute of Banking Personnel Selection — Recent Updates",
+      "region": "All India",
+      "url": "https://www.ibps.in/index.php/crp-updates/",
+      "enabled": true
+    },
+    {
+      "id": "ibps-ongoing-recruitments",
+      "name": "Institute of Banking Personnel Selection — Other Ongoing Recruitments",
+      "region": "All India",
+      "url": "https://www.ibps.in/index.php/recruitment/",
+      "enabled": true
+    }
+  ]
+}
