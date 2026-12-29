@@ -35,7 +35,7 @@ const dateFmt = value => {
   const date = new Date(value + "T00:00:00");
   return Number.isNaN(date.getTime())
     ? "Date not published"
-    : date.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+    : date.toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric" });
 };
 
 function filtered() {
@@ -172,5 +172,5 @@ document.querySelector(".menu-toggle").addEventListener("click", event => {
   event.currentTarget.setAttribute("aria-expanded", String(open));
 });
 
-$("year").textContent = today.getFullYear();
+$("year").textContent = today.slice(0, 4);
 loadVerifiedVacancies();
