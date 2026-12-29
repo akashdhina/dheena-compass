@@ -770,6 +770,8 @@ def extract_tamilanguide_tables(html: str, source: dict, page_url: str, detected
 
 
 def extract_notices(html: str, source: dict, page_url: str, detected_at: str) -> list[dict]:
+    if source["id"] == "agg-tamilanguide-telegram":
+        return extract_tamilanguide_telegram(html, source, page_url, detected_at)
     if source["id"] in {"agg-tamilanguide-tn-jobs", "agg-tamilanguide-latest"}:
         return extract_tamilanguide_tables(html, source, page_url, detected_at)
     if source["id"] == "isro-current-opportunities":
@@ -905,6 +907,128 @@ def extract_article_candidates(html: str, article_url: str) -> tuple[list[dict],
             published_at = clean_text(time_node.get("datetime", ""))[:60]
 
     return list(candidates.values())[:12], published_at
+
+
+def extract_tamilanguide_telegram(html: str, source: dict, page_url: str, detected_at: str) -> list[dict]:
+    soup = BeautifulSoup(html, "html.parser")
+    notices = {}
+
+    for message in soup.select(".tgme_widget_message"):
+        text_node = message.select_one(".tgme_widget_message_text")
+        if not text_node:
+            continue
+        full_text = text_node.get_text("\n", strip=True)
+        if not full_text:
+            continue
+
+        segments = [
+            clean_text(segment)
+            for segment in re.split(r"(?m)^\s*(?:-{3,}|—{3,}|–{3,})\s*$", full_text)
+            if clean_text(segment)
+        ]
+        anchors = text_node.select("a[href]")
+        for anchor in anchors:
+            article_url = urldefrag(urljoin(page_url, anchor.get("href", "").strip()))[0]
+            if urlparse(article_url).scheme != "https" or not same_official_host(article_url, "https://tamilanguide.in/"):
+                continue
+
+            anchor_text = clean_text(anchor.get_text(" ", strip=True))
+            parsed_path = urlparse(article_url).path.strip("/")
+            slug_title = re.sub(r"[-_]+", " ", parsed_path.split("/")[-1]).strip().title()
+
+            segment = ""
+            lookup_values = [value for value in (anchor_text, parsed_path) if value]
+            for candidate_segment in segments:
+                if any(value in candidate_segment for value in lookup_values):
+                    segment = candidate_segment
+                    break
+            if not segment:
+                segment = full_text
+
+            lines = [clean_text(line) for line in segment.splitlines() if clean_text(line)]
+            title = ""
+            for line in lines:
+                if re.search(r"(?:Recruitment|Notification|Government Jobs?|Govt Jobs?|Vacancies|வேலை|வேலைவாய்ப்பு)", line, re.I):
+                    if not re.search(r"(?:காலி இடங்கள்|Vacancies|Qualification|கல்வி தகுதி|Last Date|இறுதி நாள்|Apply|விண்ணப்பிக்க)", line, re.I):
+                        title = re.sub(r"^[✅•\-\s]+", "", line).strip()
+                        break
+            if not title:
+                title = slug_title
+
+            vacancy_match = re.search(
+                r"(?:vacanc(?:y|ies)|காலி இடங்கள்)\s*[:：]\s*([\d,]+)",
+                segment,
+                re.IGNORECASE,
+            )
+            vacancy_count = vacancy_match.group(1).replace(",", "") if vacancy_match else None
+
+            qualification_match = re.search(
+                r"(?:qualification|கல்வி தகுதி)\s*[:：]\s*([^\n]+)",
+                segment,
+                re.IGNORECASE,
+            )
+            qualification = clean_text(qualification_match.group(1)) if qualification_match else None
+
+            deadline_match = re.search(
+                r"(?:last date|இறுதி நாள்)\s*[:：]\s*([^\n]+)",
+                segment,
+                re.IGNORECASE,
+            )
+            deadline_text = clean_text(deadline_match.group(1)) if deadline_match else ""
+            deadline = parse_date_value(deadline_text) if deadline_text else None
+
+            time_node = message.select_one(".tgme_widget_message_date time[datetime]")
+            published_at = clean_text(time_node.get("datetime", "")) if time_node else None
+
+            candidate_links = {}
+            for candidate_anchor in text_node.select("a[href]"):
+                candidate_url = urldefrag(urljoin(page_url, candidate_anchor.get("href", "").strip()))[0]
+                host = official_host_root(urlparse(candidate_url).hostname or "")
+                if (
+                    urlparse(candidate_url).scheme == "https"
+                    and looks_like_recruiter_host(host)
+                    and not any(host == domain or host.endswith("." + domain) for domain in AGGREGATOR_HOSTS)
+                ):
+                    candidate_links[candidate_url] = {
+                        "label": clean_text(candidate_anchor.get_text(" ", strip=True))[:100] or "Possible issuing-organisation link",
+                        "url": candidate_url,
+                        "host": host,
+                        "verification_status": "unverified",
+                    }
+
+            context_parts = []
+            if vacancy_count:
+                context_parts.append(f"Aggregator-listed vacancies: {vacancy_count}")
+            if qualification:
+                context_parts.append(f"Aggregator-listed qualification: {qualification}")
+            if deadline_text:
+                context_parts.append(f"Aggregator-listed last date: {deadline_text}")
+            context = " | ".join(context_parts) or segment[:600]
+
+            notice_id = stable_id(source["id"], article_url)
+            notices[notice_id] = {
+                "id": notice_id,
+                "title": title[:240],
+                "notice_type": classify_notice(title) or "Recruitment notice",
+                "source_id": source["id"],
+                "source_name": source["name"],
+                "source_type": "aggregator",
+                "region": source.get("region", "Tamil Nadu"),
+                "official_url": None,
+                "source_article_url": article_url,
+                "source_page": page_url,
+                "source_context": context[:600],
+                "notice_date": None,
+                "source_last_date": deadline,
+                "aggregator_vacancy_count": vacancy_count,
+                "aggregator_qualification": qualification,
+                "candidate_issuing_links": list(candidate_links.values())[:8],
+                "article_published_at": published_at,
+                "detected_at": detected_at,
+                "verification_status": "unverified",
+            }
+
+    return list(notices.values())
 
 
 def enrich_aggregator_items(items: list[dict], detected_at: str) -> tuple[int, int]:
