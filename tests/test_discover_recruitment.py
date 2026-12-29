@@ -37,6 +37,24 @@ class DiscoveryTests(unittest.TestCase):
         source = {"id": "test", "name": "Test", "region": "India", "url": "https://example.gov.in"}
         self.assertEqual(extract_notices(html, source, source["url"], "2026-12-29T00:00:00Z"), [])
 
+    def test_ibps_ignores_static_navigation_and_classifies_individual_notices(self):
+        html = """
+        <main>
+          <nav><a href="/index.php/recruitment/">RECRUITMENT EXAMS</a>
+          <a href="/index.php/services">Personnel Selection Services for Recruitment, Promotion and Placement</a></nav>
+          <table><tr><td><a href="/notice/1">24 Dec 26 Corrigendum dated 24.12.2026 in connection with CRP-PO/MTs-XVI</a></td></tr>
+          <tr><td><a href="/notice/2">23 Dec 26 Updated Vacancies as on 23.12.2026 for CRP-CSA-XVI</a></td></tr>
+          <tr><td><a href="/notice/3">23 Dec 26 Scores of Online Preliminary Examination for CRP-CSA-XVI</a></td></tr></table>
+        </main>
+        """
+        source = {"id": "ibps-recent-updates", "name": "IBPS", "region": "All India", "url": "https://www.ibps.in/index.php/crp-updates/"}
+        results = extract_notices(html, source, source["url"], "2026-12-29T00:00:00Z")
+        self.assertEqual(len(results), 3)
+        self.assertEqual(results[0]["notice_type"], "Correction / addendum")
+        self.assertEqual(results[1]["notice_type"], "Recruitment notice")
+        self.assertEqual(results[2]["notice_type"], "Exam-stage update")
+        self.assertEqual(results[0]["notice_date"], "2026-12-24")
+
 
 if __name__ == "__main__":
     unittest.main()
