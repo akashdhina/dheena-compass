@@ -473,7 +473,15 @@ def main() -> int:
         and item.get("notice_type") == "Recruitment notice"
         and item.get("discovery_status", "recent") != "archive"
     ]
-    leads.sort(key=lambda item: item.get("detected_at", ""), reverse=True)
+    # Attempt leads with candidate issuing-organisation links first; entries
+    # without candidates remain reviewable but should not crowd out verifiable leads.
+    leads.sort(
+        key=lambda item: (
+            bool(item.get("candidate_issuing_links")),
+            item.get("detected_at", ""),
+        ),
+        reverse=True,
+    )
     leads = leads[:MAX_LEADS_PER_RUN]
 
     verified_by_id = {
@@ -489,8 +497,9 @@ def main() -> int:
             existing = verified_by_id.get(vacancy["id"])
             if existing:
                 vacancy["verifiedAt"] = existing.get("verifiedAt") or vacancy["verifiedAt"]
+            else:
+                newly_verified += 1
             verified_by_id[vacancy["id"]] = vacancy
-            newly_verified += 1
 
     # Keep previously verified records in the closed tab after their deadline;
     # never delete a formerly valid record solely because a source is unavailable.
