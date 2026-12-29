@@ -7,6 +7,7 @@ from scripts.discover_recruitment import (
     same_official_host,
     extract_article_candidates,
     extract_rss_notices,
+    extract_tamilanguide_telegram,
     extract_tamilanguide_tables,
     extract_tamilanjobs_pagination,
 )
@@ -361,6 +362,42 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(len(results), 1)
         self.assertIn("Madras High Court", results[0]["title"])
         self.assertEqual(results[0]["article_published_at"], "2026-12-29T09:00:00+05:30")
+
+    def test_tamilanguide_telegram_extracts_vacancies_qualification_deadline_and_official_link(self):
+        html = """
+        <div class="tgme_widget_message">
+          <div class="tgme_widget_message_text">
+            ✅Coimbatore DHS Recruitment 2027
+            <br/>✅காலி இடங்கள்: 99 Hospital Worker, Lab Technician Posts
+            <br/>✅Apply Link:
+            <a href="https://tamilanguide.in/coimbatore-dhs-recruitment-2027/">TamilanGuide Coimbatore DHS Recruitment</a>
+            <br/>✅கல்வி தகுதி: 8th, ANM, DMLT, D.Pharm
+            <br/>✅இறுதி நாள்: 27.12.2026
+            <br/><a href="https://coimbatore.nic.in/">Website Link</a>
+          </div>
+          <div class="tgme_widget_message_date"><time datetime="2026-12-29T09:30:00+05:30"></time></div>
+        </div>
+        """
+        source = {
+            "id": "agg-tamilanguide-telegram",
+            "name": "TamilanGuide — Public Telegram Jobs Alert",
+            "region": "Tamil Nadu",
+            "url": "https://t.me/s/ta453",
+            "source_type": "aggregator",
+        }
+        results = extract_tamilanguide_telegram(
+            html, source, source["url"], "2026-12-29T00:00:00Z"
+        )
+        self.assertEqual(len(results), 1)
+        item = results[0]
+        self.assertIn("Coimbatore DHS Recruitment", item["title"])
+        self.assertEqual(item["aggregator_vacancy_count"], "99")
+        self.assertEqual(item["aggregator_qualification"], "8th, ANM, DMLT, D.Pharm")
+        self.assertEqual(item["source_last_date"], "2026-12-27")
+        self.assertIsNone(item["official_url"])
+        self.assertEqual(item["source_type"], "aggregator")
+        self.assertIn("coimbatore.nic.in", [link["host"] for link in item["candidate_issuing_links"]])
+        self.assertEqual(item["article_published_at"], "2026-12-29T09:30:00+05:30")
 
     def test_tamilanguide_tamil_nadu_table_extracts_district_job_fields(self):
         html = """
