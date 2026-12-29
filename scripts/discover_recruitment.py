@@ -203,6 +203,24 @@ def row_context(anchor, source_id: str) -> tuple[str, str]:
     linked_title = clean_text(anchor.get_text(" ", strip=True))
     row = anchor.find_parent("tr")
 
+    if source_id.startswith("agg-tamilanjobs-"):
+        for node in anchor.parents:
+            if getattr(node, "name", None) not in {"div", "li", "article", "section"}:
+                continue
+            context = clean_text(node.get_text(" ", strip=True))
+            if not (25 <= len(context) <= 1600):
+                continue
+            title = ""
+            for heading in node.find_all(["h2", "h3", "h4", "h5"]):
+                candidate = clean_text(heading.get_text(" ", strip=True))
+                if len(candidate) > 10 and AGGREGATOR_HEADLINE_RE.search(candidate):
+                    title = candidate
+                    break
+            if not title and len(linked_title) > 10 and AGGREGATOR_HEADLINE_RE.search(linked_title):
+                title = linked_title
+            if title:
+                return title, context[:900]
+
     if row:
         raw_cells = [
             clean_text(cell.get_text(" ", strip=True))
@@ -613,6 +631,30 @@ def extract_rss_notices(xml_bytes: bytes, source: dict, feed_url: str, detected_
     return list(notices.values())
 
 
+def extract_tamilanjobs_pagination(html: str, page_url: str) -> list[str]:
+    soup = BeautifulSoup(html, "html.parser")
+    parsed_base = urlparse(page_url)
+    candidates = []
+    seen = {page_url}
+    for anchor in soup.select("a[href]"):
+        candidate = urldefrag(urljoin(page_url, anchor.get("href", "").strip()))[0]
+        parsed = urlparse(candidate)
+        if parsed.scheme != "https" or not same_official_host(candidate, page_url):
+            continue
+        if parsed.path.rstrip("/") != parsed_base.path.rstrip("/"):
+            continue
+        query = dict(__import__("urllib.parse", fromlist=["parse_qsl"]).parse_qsl(parsed.query))
+        page_value = query.get("page")
+        if not page_value or not page_value.isdigit():
+            continue
+        page_number = int(page_value)
+        if page_number < 2 or page_number > 5 or candidate in seen:
+            continue
+        seen.add(candidate)
+        candidates.append((page_number, candidate))
+    return [url for _, url in sorted(candidates)[:3]]
+
+
 def extract_notices(html: str, source: dict, page_url: str, detected_at: str) -> list[dict]:
     if source["id"] == "isro-current-opportunities":
         return extract_isro_table_rows(html, source, page_url, detected_at)
@@ -674,7 +716,7 @@ def extract_notices(html: str, source: dict, page_url: str, detected_at: str) ->
 
 
 AGGREGATOR_HOSTS = (
-    "jagranjosh.com", "adda247.com", "sarkarijobs.com", "freejobalert.com",
+    "jagranjosh.com", "adda247.com", "sarkarijobs.com", "freejobalert.com", "tamilanjobs.com",
 )
 KNOWN_PUBLIC_RECRUITER_HOSTS = (
     "ibps.in", "sbi.co.in", "sbi.bank.in", "orientalinsurance.org.in",
@@ -828,6 +870,14 @@ def main() -> int:
             else:
                 html, final_url = fetch_page(url)
                 found = extract_notices(html, source, final_url, detected_at)
+                if source.get("pagination") == "same-path":
+                    for page_url in extract_tamilanjobs_pagination(html, final_url):
+                        page_allowed, _ = robots_check(page_url)
+                        if not page_allowed:
+                            continue
+                        page_html, page_final_url = fetch_page(page_url)
+                        found.extend(extract_notices(page_html, source, page_final_url, detected_at))
+                        time.sleep(REQUEST_DELAY_SECONDS)
             detail_checked = 0
             detail_failures = 0
             if source.get("source_type") == "aggregator":
