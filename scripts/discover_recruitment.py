@@ -351,7 +351,7 @@ def main() -> int:
         "notices": notices,
     }
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_FILE.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUTPUT_FILE.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     lines = [
@@ -381,9 +381,9 @@ def main() -> int:
 
     if summary_path:
         with open(summary_path, "a", encoding="utf-8") as handle:
-            handle.write("\\n".join(lines) + "\\n")
+            handle.write("\n".join(lines) + "\n")
 
-    print("\\n".join(lines))
+    print("\n".join(lines))
     # Network/source failures are operational warnings, not parser failures.
     # Keep the previous feed and let the next scheduled run retry.
     return 0
