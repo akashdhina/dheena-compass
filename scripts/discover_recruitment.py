@@ -656,8 +656,8 @@ def extract_tamilanjobs_pagination(html: str, page_url: str) -> list[str]:
 
 
 TAMILANGUIDE_NON_JOB_ROW_RE = re.compile(
-    r"\\b(quiz|answer key|result|admit card|hall ticket|exam date|"
-    r"syllabus|scholarship|admission|merit list|cut.?off)\\b",
+    r"\b(quiz|answer key|result|admit card|hall ticket|exam date|"
+    r"syllabus|scholarship|admission|merit list|cut.?off)\b",
     re.IGNORECASE,
 )
 
