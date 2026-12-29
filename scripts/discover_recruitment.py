@@ -980,21 +980,9 @@ def extract_tamilanguide_telegram(html: str, source: dict, page_url: str, detect
             time_node = message.select_one(".tgme_widget_message_date time[datetime]")
             published_at = clean_text(time_node.get("datetime", "")) if time_node else None
 
+            # Telegram messages can contain several job links in one batch post.
+            # Do not assign every outbound link to every item; that causes false matches.
             candidate_links = {}
-            for candidate_anchor in text_node.select("a[href]"):
-                candidate_url = urldefrag(urljoin(page_url, candidate_anchor.get("href", "").strip()))[0]
-                host = official_host_root(urlparse(candidate_url).hostname or "")
-                if (
-                    urlparse(candidate_url).scheme == "https"
-                    and looks_like_recruiter_host(host)
-                    and not any(host == domain or host.endswith("." + domain) for domain in AGGREGATOR_HOSTS)
-                ):
-                    candidate_links[candidate_url] = {
-                        "label": clean_text(candidate_anchor.get_text(" ", strip=True))[:100] or "Possible issuing-organisation link",
-                        "url": candidate_url,
-                        "host": host,
-                        "verification_status": "unverified",
-                    }
 
             context_parts = []
             if vacancy_count:
