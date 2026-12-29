@@ -1,16 +1,166 @@
 const today = new Date();
-const sampleJobs = [
- {id:'sample-001',title:'Graduate Assistant',organisation:'Illustrative State Public Service Department',sector:'State Government',location:'Tamil Nadu',qualification:'Any Degree',type:'Full-time',startDate:'2027-01-15',endDate:'2027-02-15',published:'2026-12-20',sample:true},
- {id:'sample-002',title:'Technical Trainee',organisation:'Illustrative Central Technical Board',sector:'Central Government',location:'All India',qualification:'Diploma',type:'Training',startDate:'2027-01-10',endDate:'2027-02-05',published:'2026-12-18',sample:true},
- {id:'sample-003',title:'School Support Staff',organisation:'Illustrative School Education Directorate',sector:'Teaching',location:'Tamil Nadu',qualification:'12th',type:'Contract',startDate:'2026-12-01',endDate:'2027-01-20',published:'2026-12-12',sample:true},
- {id:'sample-004',title:'Office Assistant',organisation:'Illustrative District Administration Office',sector:'State Government',location:'Tamil Nadu',qualification:'10th',type:'Full-time',startDate:'2026-10-01',endDate:'2026-11-15',published:'2026-09-20',sample:true},
- {id:'sample-005',title:'Junior Engineering Trainee',organisation:'Illustrative Public Works Agency',sector:'Central Government',location:'All India',qualification:'Engineering',type:'Apprenticeship',startDate:'2026-12-28',endDate:'2027-01-30',published:'2026-12-22',sample:true},
- {id:'sample-006',title:'Research Project Associate',organisation:'Illustrative Research Institute',sector:'Central Government',location:'All India',qualification:'Postgraduate',type:'Project',startDate:'2026-08-01',endDate:'2026-09-01',published:'2026-07-20',sample:true}
-];
-let activeStatus='all';
-const $=id=>document.getElementById(id);
-const statusOf=job=>{const now=new Date();now.setHours(0,0,0,0);const start=new Date(job.startDate+'T00:00:00');const end=new Date(job.endDate+'T23:59:59');return now<start?'upcoming':now<=end?'open':'closed'};
-const dateFmt=value=>new Date(value+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
-function filtered(){let q=$('search').value.trim().toLowerCase();let list=sampleJobs.filter(j=>(activeStatus==='all'||statusOf(j)===activeStatus)&&(!q||[j.title,j.organisation,j.sector,j.qualification,j.location].join(' ').toLowerCase().includes(q))&&(!$('qualification').value||j.qualification===$('qualification').value)&&(!$('location').value||j.location===$('location').value)&&(!$('sector').value||j.sector===$('sector').value));const sort=$('sort').value;list.sort((a,b)=>sort==='title'?a.title.localeCompare(b.title):sort==='closing'?a.endDate.localeCompare(b.endDate):b.published.localeCompare(a.published));return list}
-function render(){const counts={all:sampleJobs.length,open:0,upcoming:0,closed:0};sampleJobs.forEach(j=>counts[statusOf(j)]++);Object.keys(counts).forEach(k=>$('count-'+k).textContent=counts[k]);const list=filtered();$('results-label').textContent=`Showing ${list.length} illustrative ${list.length===1?'listing':'listings'}`;$('job-list').innerHTML=list.map(j=>{const s=statusOf(j);return `<article class="job-card"><div class="job-top"><span class="job-sector">${j.sector} · ${j.location}</span><span class="status ${s}">${s==='open'?'Open now':s}</span></div><h3>${j.title}</h3><div class="job-org">${j.organisation}</div><div class="job-details"><span>Qualification: <b>${j.qualification}</b></span><span>Type: <b>${j.type}</b></span></div><div class="job-bottom"><span>Application closes <b>${dateFmt(j.endDate)}</b></span><span>Sample record</span></div></article>`}).join('');$('empty').hidden=list.length>0}
-['search','qualification','location','sector','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{activeStatus=tab.dataset.status;document.querySelectorAll('.tab').forEach(t=>{const on=t===tab;t.classList.toggle('selected',on);t.setAttribute('aria-selected',String(on))});render()}));$('reset').addEventListener('click',()=>{$('search').value='';['qualification','location','sector'].forEach(id=>$(id).value='');$('sort').value='recent';activeStatus='all';document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.status==='all';t.classList.toggle('selected',on);t.setAttribute('aria-selected',String(on))});render()});document.querySelector('.menu-toggle').addEventListener('click',e=>{const nav=document.querySelector('.main-nav');const open=nav.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(open))});$('year').textContent=today.getFullYear();render();
+today.setHours(0, 0, 0, 0);
+
+let vacancies = [];
+let activeStatus = "all";
+const $ = id => document.getElementById(id);
+
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[char]));
+
+function safeHttpUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+const statusOf = vacancy => {
+  const start = new Date(vacancy.applicationStart + "T00:00:00");
+  const end = new Date(vacancy.applicationEnd + "T23:59:59");
+  if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) return "unavailable";
+  if (today < start) return "upcoming";
+  if (today <= end) return "open";
+  return "closed";
+};
+
+const dateFmt = value => {
+  const date = new Date(value + "T00:00:00");
+  return Number.isNaN(date.getTime())
+    ? "Date not published"
+    : date.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+};
+
+function filtered() {
+  const query = $("search").value.trim().toLowerCase();
+  const list = vacancies.filter(vacancy =>
+    (activeStatus === "all" || statusOf(vacancy) === activeStatus)
+    && (!query || [
+      vacancy.title, vacancy.organisation, vacancy.sector,
+      vacancy.qualification, vacancy.location, vacancy.notificationNumber
+    ].join(" ").toLowerCase().includes(query))
+    && (!$("qualification").value || vacancy.qualification === $("qualification").value)
+    && (!$("location").value || vacancy.location === $("location").value)
+    && (!$("sector").value || vacancy.sector === $("sector").value)
+  );
+
+  const sort = $("sort").value;
+  list.sort((a, b) => {
+    if (sort === "title") return a.title.localeCompare(b.title);
+    if (sort === "closing") return a.applicationEnd.localeCompare(b.applicationEnd);
+    return (b.publishedDate || "").localeCompare(a.publishedDate || "");
+  });
+  return list;
+}
+
+function render() {
+  const counts = { all: vacancies.length, open: 0, upcoming: 0, closed: 0 };
+  vacancies.forEach(vacancy => {
+    const status = statusOf(vacancy);
+    if (Object.prototype.hasOwnProperty.call(counts, status)) counts[status]++;
+  });
+  Object.keys(counts).forEach(key => {
+    const node = $("count-" + key);
+    if (node) node.textContent = counts[key];
+  });
+
+  const list = filtered();
+  $("results-label").textContent = `Showing ${list.length} of ${vacancies.length} verified vacancy listings`;
+  $("job-list").innerHTML = list.map(vacancy => {
+    const status = statusOf(vacancy);
+    const officialUrl = safeHttpUrl(vacancy.officialNotificationUrl);
+    const applyUrl = safeHttpUrl(vacancy.applicationUrl);
+    const details = [
+      vacancy.qualification ? `Qualification: <b>${escapeHtml(vacancy.qualification)}</b>` : "",
+      vacancy.vacancyCount ? `Posts: <b>${escapeHtml(vacancy.vacancyCount)}</b>` : "",
+      vacancy.salary ? `Pay: <b>${escapeHtml(vacancy.salary)}</b>` : ""
+    ].filter(Boolean).map(value => `<span>${value}</span>`).join("");
+
+    return `
+      <article class="job-card">
+        <div class="job-top">
+          <span class="job-sector">${escapeHtml(vacancy.sector || "Government recruitment")} · ${escapeHtml(vacancy.location || "India")}</span>
+          <span class="status ${status}">${status === "open" ? "Open now" : status}</span>
+        </div>
+        <h3>${escapeHtml(vacancy.title)}</h3>
+        <div class="job-org">${escapeHtml(vacancy.organisation)}</div>
+        <div class="job-details">${details}</div>
+        <div class="job-bottom">
+          <span>Closes <b>${dateFmt(vacancy.applicationEnd)}</b></span>
+          <span>${officialUrl ? `<a href="${officialUrl}" target="_blank" rel="noopener noreferrer">Official notice ↗</a>` : ""}</span>
+        </div>
+        ${applyUrl ? `<p class="job-apply"><a href="${applyUrl}" target="_blank" rel="noopener noreferrer">Apply on official portal ↗</a></p>` : ""}
+      </article>`;
+  }).join("");
+
+  const empty = $("empty");
+  empty.hidden = list.length > 0;
+  if (vacancies.length === 0) {
+    $("empty-title").textContent = "No verified vacancy listings have been published yet.";
+    $("empty-description").textContent = "The official notice tracker is collecting source links. A vacancy will appear here only after its notification and application dates have been checked.";
+  } else {
+    $("empty-title").textContent = "No matching opportunities.";
+    $("empty-description").textContent = "Try removing a filter or changing your search.";
+  }
+}
+
+async function loadVerifiedVacancies() {
+  try {
+    const response = await fetch("/data/verified-vacancies.json", { cache: "no-store" });
+    if (!response.ok) throw new Error(`Vacancy feed returned HTTP ${response.status}`);
+    const data = await response.json();
+    vacancies = Array.isArray(data.vacancies)
+      ? data.vacancies.filter(item =>
+          item && item.verificationStatus === "verified"
+          && item.title && item.organisation
+          && /^\\d{4}-\\d{2}-\\d{2}$/.test(item.applicationStart || "")
+          && /^\\d{4}-\\d{2}-\\d{2}$/.test(item.applicationEnd || "")
+        )
+      : [];
+  } catch (error) {
+    console.error("Unable to load verified vacancy data:", error);
+    vacancies = [];
+  }
+  render();
+}
+
+["search", "qualification", "location", "sector", "sort"].forEach(id => {
+  $(id).addEventListener(id === "search" ? "input" : "change", render);
+});
+
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    activeStatus = tab.dataset.status;
+    document.querySelectorAll(".tab").forEach(item => {
+      const selected = item === tab;
+      item.classList.toggle("selected", selected);
+      item.setAttribute("aria-selected", String(selected));
+    });
+    render();
+  });
+});
+
+$("reset").addEventListener("click", () => {
+  $("search").value = "";
+  ["qualification", "location", "sector"].forEach(id => { $(id).value = ""; });
+  $("sort").value = "recent";
+  activeStatus = "all";
+  document.querySelectorAll(".tab").forEach(tab => {
+    const selected = tab.dataset.status === "all";
+    tab.classList.toggle("selected", selected);
+    tab.setAttribute("aria-selected", String(selected));
+  });
+  render();
+});
+
+document.querySelector(".menu-toggle").addEventListener("click", event => {
+  const nav = document.querySelector(".main-nav");
+  const open = nav.classList.toggle("open");
+  event.currentTarget.setAttribute("aria-expanded", String(open));
+});
+
+$("year").textContent = today.getFullYear();
+loadVerifiedVacancies();
