@@ -15,6 +15,7 @@ import time
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.parse import parse_qsl, urldefrag, urljoin, urlparse
 from urllib.robotparser import RobotFileParser
@@ -1195,7 +1196,7 @@ def main() -> int:
 
     # Reclassify and region-correct retained records, while preserving historical leads.
     detected_at = utc_now()
-    as_of = date.fromisoformat(detected_at[:10])
+    as_of = datetime.now(ZoneInfo("Asia/Kolkata")).date()
     existing = {}
     seen_urls = set()
     for item in previous.get("notices", []):
