@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generated_at": "2026-12-29T14:28:57Z",
-  "last_attempt_at": "2026-12-29T14:31:31Z",
-  "last_successful_scan_at": "2026-12-29T14:31:31Z",
+  "generated_at": "2026-12-29T14:33:23Z",
+  "last_attempt_at": "2026-12-29T14:33:23Z",
+  "last_successful_scan_at": "2026-12-29T14:33:23Z",
   "scan_status": "partial",
   "source_status": [
     {
@@ -72,10 +72,10 @@
     {
       "id": "indiapost-recruitments",
       "name": "Department of Posts — Recruitments",
-      "status": "ok",
-      "found": 4,
+      "status": "warning",
+      "found": 0,
       "new": 0,
-      "note": "Source page scanned successfully."
+      "note": "robots.txt check failed: ReadTimeout"
     },
     {
       "id": "mha-vacancies",
@@ -94,76 +94,8 @@
       "note": "robots.txt check failed: ConnectTimeout"
     }
   ],
-  "notice_count": 20,
+  "notice_count": 16,
   "notices": [
-    {
-      "id": "indiapost-recruitments-50184179136c8631",
-      "title": "Vacancies Vacancies",
-      "notice_type": "Recruitment notice",
-      "source_id": "indiapost-recruitments",
-      "source_name": "Department of Posts — Recruitments",
-      "region": "India",
-      "official_url": "https://www.indiapost.gov.in/vacancies",
-      "source_page": "https://www.indiapost.gov.in/vacancies/recruitments",
-      "source_context": "Vacancies Vacancies",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T14:28:57Z",
-      "verification_status": "unverified"
-    },
-    {
-      "id": "indiapost-recruitments-0e07e3ace5fd5180",
-      "title": "Recruitment Rules Recruitment Rules",
-      "notice_type": "Recruitment notice",
-      "source_id": "indiapost-recruitments",
-      "source_name": "Department of Posts — Recruitments",
-      "region": "India",
-      "official_url": "https://www.indiapost.gov.in/documents/recruitmentrules",
-      "source_page": "https://www.indiapost.gov.in/vacancies/recruitments",
-      "source_context": "Recruitment Rules Recruitment Rules",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T14:28:57Z",
-      "verification_status": "unverified"
-    },
-    {
-      "id": "indiapost-recruitments-d0c50f2b97ff6c8e",
-      "title": "Online GDS Recruitment",
-      "notice_type": "Recruitment notice",
-      "source_id": "indiapost-recruitments",
-      "source_name": "Department of Posts — Recruitments",
-      "region": "India",
-      "official_url": "https://www.indiapost.gov.in/vacancies/online-gds",
-      "source_page": "https://www.indiapost.gov.in/vacancies/recruitments",
-      "source_context": "Online GDS Recruitment",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T14:28:57Z",
-      "verification_status": "unverified"
-    },
-    {
-      "id": "indiapost-recruitments-df7f675fcc41fe13",
-      "title": "Application Security Audit Report (PDF, opens in a new tab)",
-      "notice_type": "Recruitment notice",
-      "source_id": "indiapost-recruitments",
-      "source_name": "Department of Posts — Recruitments",
-      "region": "India",
-      "official_url": "https://www.indiapost.gov.in/documents/Indiapost%20Website%20Security%20Certificate.pdf",
-      "source_page": "https://www.indiapost.gov.in/vacancies/recruitments",
-      "source_context": "Application Security Audit Report (PDF, opens in a new tab)",
-      "notice_date": null,
-      "source_published_date": null,
-      "source_opening_date": null,
-      "source_last_date": null,
-      "detected_at": "2026-12-29T14:28:57Z",
-      "verification_status": "unverified"
-    },
     {
       "id": "ibps-recent-updates-8109cfa7e2fb5c6f",
       "title": "24 Dec 26 Corrigendum dated 24.12.2026 in connection with CRP-SPL-XVI",
