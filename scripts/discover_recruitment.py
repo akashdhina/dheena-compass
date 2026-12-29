@@ -81,6 +81,7 @@ SESSION = requests.Session()
 SESSION.headers.update({
     "User-Agent": USER_AGENT,
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-IN,en;q=0.9",
 })
 _robots_cache: dict[str, tuple[bool, str]] = {}
 
@@ -283,7 +284,13 @@ def extract_source_dates(context: str) -> dict:
 
 
 def is_relevant_notice(source_id: str, title: str) -> bool:
-    if not title or not MATCH_RE.search(title) or EXCLUDE_RE.search(title):
+    if not title or EXCLUDE_RE.search(title):
+        return False
+    # ISRO's official current-opportunities table is already recruitment-specific;
+    # some valid research/apprentice posts do not contain generic job keywords.
+    if source_id == "isro-current-opportunities":
+        return len(title) > 10
+    if not MATCH_RE.search(title):
         return False
     # IBPS has a large static navigation tree on the Recent Updates page.
     # Only retain links whose own label describes a dated recruitment/exam update.
@@ -292,14 +299,16 @@ def is_relevant_notice(source_id: str, title: str) -> bool:
     return True
 
 
-def classify_notice(title: str) -> str:
+def classify_notice(title: str, source_id: str = "") -> str:
     if CORRECTION_RE.search(title):
         return "Correction / addendum"
     if RESULT_RE.search(title):
         return "Result / selection update"
     if EXAM_UPDATE_RE.search(title):
         return "Exam-stage update"
-    if RECRUITMENT_RE.search(title):
+    if RECRUITMENT_RE.search(title) or source_id in {
+        "isro-current-opportunities", "indiapost-recruitments", "mha-vacancies"
+    }:
         return "Recruitment notice"
     if EXAM_RE.search(title):
         return "Examination notice"
@@ -340,7 +349,7 @@ def extract_notices(html: str, source: dict, page_url: str, detected_at: str) ->
         notices[notice_id] = {
             "id": notice_id,
             "title": title[:240],
-            "notice_type": classify_notice(title),
+            "notice_type": classify_notice(title, source["id"]),
             "source_id": source["id"],
             "source_name": source["name"],
             "region": source.get("region", "India"),
@@ -377,7 +386,7 @@ def main() -> int:
         if not url_key or url_key in seen_urls:
             continue
         seen_urls.add(url_key)
-        item["notice_type"] = classify_notice(item.get("title", ""))
+        item["notice_type"] = classify_notice(item.get("title", ""), item.get("source_id", ""))
         item.setdefault("notice_date", notice_date_from_title(item.get("title", "")))
         existing[item["id"]] = item
 
