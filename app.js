@@ -1,5 +1,9 @@
-const today = new Date();
-today.setHours(0, 0, 0, 0);
+const today = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Kolkata",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit"
+}).format(new Date());
 
 let vacancies = [];
 let activeStatus = "all";
@@ -19,9 +23,9 @@ function safeHttpUrl(value) {
 }
 
 const statusOf = vacancy => {
-  const start = new Date(vacancy.applicationStart + "T00:00:00");
-  const end = new Date(vacancy.applicationEnd + "T23:59:59");
-  if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) return "unavailable";
+  const start = vacancy.applicationStart || "";
+  const end = vacancy.applicationEnd || "";
+  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(start) || !/^\\d{4}-\\d{2}-\\d{2}$/.test(end)) return "unavailable";
   if (today < start) return "upcoming";
   if (today <= end) return "open";
   return "closed";
@@ -42,7 +46,7 @@ function filtered() {
       vacancy.title, vacancy.organisation, vacancy.sector,
       vacancy.qualification, vacancy.location, vacancy.notificationNumber
     ].join(" ").toLowerCase().includes(query))
-    && (!$("qualification").value || vacancy.qualification === $("qualification").value)
+    && (!$("qualification").value || String(vacancy.qualification || "").toLowerCase().includes($("qualification").value.toLowerCase()))
     && (!$("location").value || vacancy.location === $("location").value)
     && (!$("sector").value || vacancy.sector === $("sector").value)
   );
@@ -100,7 +104,7 @@ function render() {
   empty.hidden = list.length > 0;
   if (vacancies.length === 0) {
     $("empty-title").textContent = "No verified vacancy listings have been published yet.";
-    $("empty-description").textContent = "The official notice tracker is collecting source links. A vacancy will appear here only after its notification and application dates have been checked.";
+    $("empty-description").textContent = "The verification bot checks discovered leads against issuing-organisation notifications. Unclear, blocked or incomplete records remain under review and are not published as vacancies.";
   } else {
     $("empty-title").textContent = "No matching opportunities.";
     $("empty-description").textContent = "Try removing a filter or changing your search.";
@@ -112,6 +116,12 @@ async function loadVerifiedVacancies() {
     const response = await fetch("/data/verified-vacancies.json", { cache: "no-store" });
     if (!response.ok) throw new Error(`Vacancy feed returned HTTP ${response.status}`);
     const data = await response.json();
+    const run = data.verification_run || {};
+    const summary = $("verification-summary");
+    if (summary && Number.isFinite(run.leads_checked)) {
+      summary.hidden = false;
+      summary.textContent = `Automatic verification: checked ${run.leads_checked} leads · ${run.newly_verified || 0} newly verified · ${run.pending_review || 0} pending review. Only notices corroborated by an issuing-organisation document, qualification and application dates are published here.`;
+    }
     vacancies = Array.isArray(data.vacancies)
       ? data.vacancies.filter(item =>
           item && item.verificationStatus === "verified"
