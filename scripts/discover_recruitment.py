@@ -14,7 +14,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import parse_qsl, urldefrag, urljoin, urlparse
 from urllib.robotparser import RobotFileParser
@@ -76,7 +76,8 @@ EXAM_UPDATE_RE = re.compile(
 )
 RECRUITMENT_RE = re.compile(
     r"\b(recruitment|vacanc(?:y|ies)|direct recruitment|posts? of|engagement to|"
-    r"common recruitment process|updated vacancies|window notification)\b",
+    r"common recruitment process|updated vacancies|window notification|"
+    r"government jobs?|govt jobs?|job vacancies|jobs alert)\b",
     re.I,
 )
 EXAM_RE = re.compile(r"\b(exam(?:ination)?|tntet|eligibility test|annual planner)\b", re.I)
@@ -419,7 +420,7 @@ def extract_isro_table_rows(html: str, source: dict, page_url: str, detected_at:
                 "notice_type": "Recruitment notice",
                 "source_id": source["id"],
                 "source_name": source["name"],
-                "region": source.get("region", "All India"),
+                "region": infer_region(title, "", "aggregator", source.get("region"), article_url),
                 "official_url": detail_url,
                 "source_page": page_url,
                 "source_context": context,
@@ -484,10 +485,10 @@ def extract_indiapost_cards(html: str, source: dict, page_url: str, detected_at:
         found[notice_id] = {
             "id": notice_id,
             "title": title[:240],
-            "notice_type": classify_notice(title, source["id"]),
+            "notice_type": classify_notice(title, source["id"], context),
             "source_id": source["id"],
             "source_name": source["name"],
-            "region": source.get("region", "India"),
+            "region": infer_region(title, context, "aggregator" if is_aggregator else "official", source.get("region"), absolute),
             "official_url": official_url,
             "source_page": page_url,
             "source_context": context[:900],
@@ -518,20 +519,153 @@ def is_relevant_notice(source_id: str, title: str) -> bool:
     return True
 
 
-def classify_notice(title: str, source_id: str = "") -> str:
-    if CORRECTION_RE.search(title):
+def classify_notice(title: str, source_id: str = "", context: str = "") -> str:
+    searchable = " ".join((title or "", context or ""))
+    if CORRECTION_RE.search(searchable):
         return "Correction / addendum"
-    if RESULT_RE.search(title):
+    if RESULT_RE.search(searchable):
         return "Result / selection update"
-    if EXAM_UPDATE_RE.search(title):
+    if EXAM_UPDATE_RE.search(searchable):
         return "Exam-stage update"
-    if RECRUITMENT_RE.search(title) or source_id in {
-        "isro-current-opportunities", "indiapost-recruitments", "mha-vacancies", "drdo-vacancies"
-    }:
+    if (
+        RECRUITMENT_RE.search(searchable)
+        or source_id in {
+            "isro-current-opportunities", "indiapost-recruitments", "mha-vacancies", "drdo-vacancies"
+        }
+        or (
+            source_id.startswith("agg-tamilanguide")
+            and re.search(r"வேலைவாய்ப்பு|வேலை|காலி இடங்கள்|கல்வி தகுதி", searchable)
+        )
+    ):
         return "Recruitment notice"
-    if EXAM_RE.search(title):
+    if EXAM_RE.search(searchable):
         return "Examination notice"
     return "Official notice"
+
+
+
+TN_DISTRICT_RE = re.compile(
+    r"\b(ariyalur|chengalpattu|chennai|coimbatore|cuddalore|dharmapuri|"
+    r"dindigul|erode|kallakurichi|kancheepuram|kanchipuram|karur|krishnagiri|"
+    r"madurai|mayiladuthurai|nagapattinam|namakkal|nilgiris|ooty|perambalur|"
+    r"pudukkottai|ramanathapuram|ranipet|salem|sivaganga|tenkasi|thanjavur|"
+    r"theni|thoothukudi|tuticorin|tiruchirappalli|trichy|tirunelveli|tiruppur|"
+    r"tiruvallur|tiruvannamalai|tiruvarur|vellore|viluppuram|virudhunagar|"
+    r"madras|kalpakkam)\b|தமிழ்நாடு|தமிழக|விருதுநகர்|தூத்துக்குடி|கோயம்புத்தூர்|"
+    r"திருப்பூர்|சென்னை|மதுரை|நெய்வேலி",
+    re.I,
+)
+TN_SCOPE_RE = re.compile(
+    r"\b(tamil\s*nadu|tamilnadu|tnpsc|tn trb|tamil nadu government|"
+    r"tamil nadu state|madras high court|tn health|tn forest department)\b|தமிழ்நாடு|தமிழக அரசு",
+    re.I,
+)
+NATIONAL_SCOPE_RE = re.compile(
+    r"\b(all india|central government|central govt|pan india|national level|"
+    r"crpf|capf|bsf|cisf|itbp|ssb|sebi|nabard|upsc|ssc|ibps|rrb|railway recruitment|"
+    r"indian army|indian navy|indian air force|indian coast guard|"
+    r"tata memorial|barc|npcil|isro|drdo|esic|pfrda|lic housing finance|"
+    r"union bank|bank of baroda|bank of india|oil india|bharat electronics|"
+    r"hindustan aeronautics|nml|national metallurgical|cpri|cpcb|pgimer)\b|மத்திய அரசு",
+    re.I,
+)
+OTHER_STATE_RE = re.compile(
+    r"\b(west bengal|wbprb|uttar pradesh|uppsc|upsssc|bihar|rajasthan|"
+    r"madhya pradesh|gujarat|maharashtra|odisha|orissa|karnataka|kerala|"
+    r"andhra pradesh|telangana|punjab|haryana|himachal pradesh|"
+    r"uttarakhand|jharkhand|assam|manipur|meghalaya|mizoram|nagaland|"
+    r"tripura|goa|sikkim|chhattisgarh|jammu and kashmir|ladakh|delhi|"
+    r"puducherry)\b",
+    re.I,
+)
+
+
+def infer_region(
+    title: str,
+    context: str = "",
+    source_type: str = "official",
+    fallback_region: str | None = None,
+    source_url: str = "",
+) -> str:
+    """Infer region from the notice itself, never from an aggregator's feed scope."""
+    if source_type != "aggregator":
+        return fallback_region or "Not specified"
+
+    text = " ".join((title or "", context or "", source_url or ""))
+    # Explicit Tamil Nadu employer/state and district references are specific.
+    if TN_SCOPE_RE.search(text) or TN_DISTRICT_RE.search(text):
+        return "Tamil Nadu"
+    if NATIONAL_SCOPE_RE.search(text):
+        return "All India"
+    if OTHER_STATE_RE.search(text):
+        return "Other state"
+    return "Not specified"
+
+
+def classify_discovery_item(item: dict) -> str:
+    title = item.get("title", "")
+    context = item.get("source_context", "")
+    source_id = item.get("source_id", "")
+    category = classify_notice(title, source_id, context)
+    if (
+        item.get("source_type") == "aggregator"
+        and category == "Official notice"
+        and (
+            item.get("aggregator_vacancy_count")
+            or item.get("aggregator_qualification")
+            or item.get("source_last_date")
+            or re.search(r"வேலைவாய்ப்பு|வேலை|காலி இடங்கள்|கல்வி தகுதி", context)
+        )
+    ):
+        return "Recruitment notice"
+    return category
+
+
+def discovery_archive_state(item: dict, as_of: date) -> tuple[str, str | None]:
+    """Archive stale aggregator leads without deleting their source records."""
+    if item.get("source_type") != "aggregator":
+        return "recent", None
+
+    title_years = [int(value) for value in re.findall(r"\b(20\d{2})\b", item.get("title", ""))]
+    old_years = [year for year in title_years if year < as_of.year]
+    if old_years:
+        return "archive", f"Recruitment year {min(old_years)}"
+
+    last_date = item.get("source_last_date")
+    if last_date:
+        try:
+            if date.fromisoformat(str(last_date)[:10]) < as_of:
+                return "archive", "Aggregator-listed deadline has passed"
+        except ValueError:
+            pass
+
+    published = item.get("article_published_at") or item.get("source_published_date")
+    if published:
+        try:
+            published_date = datetime.fromisoformat(str(published).replace("Z", "+00:00")).date()
+            if published_date < as_of - timedelta(days=365):
+                return "archive", "Source publication date is over one year old"
+        except (TypeError, ValueError):
+            pass
+
+    return "recent", None
+
+
+def normalize_discovery_item(item: dict, as_of: date) -> None:
+    item["notice_type"] = classify_discovery_item(item)
+    item["region"] = infer_region(
+        item.get("title", ""),
+        item.get("source_context", ""),
+        item.get("source_type", "official"),
+        item.get("region"),
+        item.get("source_article_url") or item.get("official_url") or "",
+    )
+    status, reason = discovery_archive_state(item, as_of)
+    item["discovery_status"] = status
+    if reason:
+        item["archive_reason"] = reason
+    else:
+        item.pop("archive_reason", None)
 
 
 def stable_id(source_id: str, url: str) -> str:
@@ -753,7 +887,7 @@ def extract_tamilanguide_tables(html: str, source: dict, page_url: str, detected
                 "source_id": source["id"],
                 "source_name": source["name"],
                 "source_type": "aggregator",
-                "region": source.get("region", "Tamil Nadu"),
+                "region": infer_region(title, context, "aggregator", source.get("region"), article_url),
                 "official_url": None,
                 "source_article_url": article_url,
                 "source_page": page_url,
@@ -997,7 +1131,7 @@ def extract_tamilanguide_telegram(html: str, source: dict, page_url: str, detect
             notices[notice_id] = {
                 "id": notice_id,
                 "title": title[:240],
-                "notice_type": classify_notice(title) or "Recruitment notice",
+                "notice_type": classify_notice(title, source["id"], segment),
                 "source_id": source["id"],
                 "source_name": source["name"],
                 "source_type": "aggregator",
@@ -1059,7 +1193,9 @@ def main() -> int:
     config = load_json(SOURCES_FILE, {"sources": []})
     previous = load_json(OUTPUT_FILE, {"version": 1, "notices": []})
 
-    # Remove navigation false positives and duplicate links already present.
+    # Reclassify and region-correct retained records, while preserving historical leads.
+    detected_at = utc_now()
+    as_of = date.fromisoformat(detected_at[:10])
     existing = {}
     seen_urls = set()
     for item in previous.get("notices", []):
@@ -1074,11 +1210,10 @@ def main() -> int:
         if not url_key or url_key in seen_urls:
             continue
         seen_urls.add(url_key)
-        item["notice_type"] = classify_notice(item.get("title", ""), item.get("source_id", ""))
-        item.setdefault("notice_date", notice_date_from_title(item.get("title", "")))
+        item.setdefault("source_context", "")
+        item["notice_date"] = item.get("notice_date") or notice_date_from_title(item.get("title", ""))
+        normalize_discovery_item(item, as_of)
         existing[item["id"]] = item
-
-    detected_at = utc_now()
     source_results = []
     added = 0
     failures = 0
@@ -1114,6 +1249,7 @@ def main() -> int:
                 detail_checked, detail_failures = enrich_aggregator_items(found, detected_at)
             source_added = 0
             for item in found:
+                normalize_discovery_item(item, as_of)
                 old = existing.get(item["id"])
                 if old is None:
                     existing[item["id"]] = item
@@ -1125,6 +1261,8 @@ def main() -> int:
                         "source_page", "notice_date", "source_published_date",
                         "source_opening_date", "source_last_date",
                         "candidate_issuing_links", "article_published_at",
+                        "aggregator_vacancy_count", "aggregator_qualification",
+                        "discovery_status", "archive_reason", "region",
                         "detail_checked_at", "detail_fetch_status", "detail_fetch_note",
                     ):
                         if old.get(key) != item.get(key):
@@ -1156,7 +1294,7 @@ def main() -> int:
 
     notices = sorted(
         existing.values(),
-        key=lambda item: (item.get("notice_date") or item.get("detected_at", ""), item.get("title", "")),
+        key=lambda item: (item.get("detected_at", ""), item.get("title", "")),
         reverse=True,
     )[:MAX_NOTICES]
 
