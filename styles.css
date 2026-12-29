@@ -21,3 +21,5 @@
 @media(max-width:700px){.tracker-filters{grid-template-columns:1fr}.notice-card-meta{justify-content:flex-start}}
 
 .tracker-archive-note{font-size:10px;color:var(--muted);line-height:1.5;margin:10px 0 0}
+
+.notice-duplicate-sources{display:flex;flex-wrap:wrap;gap:7px 12px;align-items:center;padding-top:9px;margin-top:8px;border-top:1px solid #eceee8}.notice-duplicate-label{font-size:9px;color:var(--muted)}.notice-duplicate-sources a{font-size:9px;color:var(--blue);text-decoration:underline}
