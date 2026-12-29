@@ -103,6 +103,16 @@ function renderSourceStatus(data) {
   }
 }
 
+
+function renderVerificationStatus(data) {
+  const node = $("verification-status");
+  if (!node || !data || !data.summary) return;
+  const summary = data.summary;
+  node.hidden = false;
+  node.textContent =
+    `Verification bot: ${summary.leads_checked || 0} leads checked · ${summary.newly_verified || 0} published to the Opportunity Board · ${summary.pending_review || 0} awaiting review · ${summary.rejected || 0} rejected.`;
+}
+
 function renderNotices() {
   const query = $("notice-search").value.trim().toLowerCase();
   const type = $("notice-type").value;
@@ -217,6 +227,10 @@ async function loadNotices() {
     if (!response.ok) throw new Error(`Feed request failed with HTTP ${response.status}`);
     const data = await response.json();
     state.notices = Array.isArray(data.notices) ? data.notices : [];
+    const verificationResponse = await fetch("/data/verification-review.json", { cache: "no-store" }).catch(() => null);
+    if (verificationResponse && verificationResponse.ok) {
+      renderVerificationStatus(await verificationResponse.json());
+    }
     $("notice-loading").hidden = true;
     if (data.generated_at) {
       $("notice-updated").textContent = `Feed last changed ${dateTime(data.generated_at)}`;
