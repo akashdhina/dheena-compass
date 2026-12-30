@@ -513,6 +513,43 @@
       "selectionProcess": "Temporary contractual appointment under NHM norms; interview. The recruiting authority may call suitable candidates for certificate verification/interview.",
       "howToApply": "Download the application form from the Tiruppur District recruitment page, attach self-attested copies of the relevant certificates and submit in person or by post to the Administrative Secretary / District Health Officer, District Health Society, 147-B, Pooluvapatti Pirivu, Nerupperichal Road, Tiruppur – 641602, by 30 December 2026 at 5:00 PM.",
       "additionalInstructions": "All six roles are purely temporary. The notice states that the number of vacancies is tentative and subject to change. Occupational Therapist service has a minimum period of two years."
+    },
+    {
+      "id": "tn-district-kancheepuram-b716b571ded2f40f",
+      "title": "Support Persons under the POCSO Act, 2012 — District Child Protection Unit, Kancheepuram (6 Vacancies)",
+      "organisation": "District Child Protection Unit, Kancheepuram",
+      "sector": "Child Protection",
+      "location": "Kancheepuram, Tamil Nadu",
+      "qualification": "Persons or organisations working in child rights or child protection; or candidates with a postgraduate degree in Social Work, Sociology, Law, Psychology, Child Development, Health or Education; or graduates with 3 years of experience in child protection/development. Persons with child-rights violations or other criminal cases are ineligible.",
+      "vacancyCount": "6",
+      "salary": "₹10,000 per case, released in 4 instalments of ₹2,500 each",
+      "notificationNumber": "518/DCPUKPM/2026",
+      "applicationStart": "2027-01-02",
+      "applicationEnd": "2027-01-16",
+      "publishedDate": "2026-12-28",
+      "officialNotificationUrl": "https://cdn.s3waas.gov.in/s31543843a4723ed2ab08e18053ae6dc5b/uploads/2026/12/17984486048310.pdf",
+      "applicationUrl": null,
+      "applicationFormUrl": "https://cdn.s3waas.gov.in/s31543843a4723ed2ab08e18053ae6dc5b/uploads/2026/12/17984486876224.pdf",
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-12-30T00:00:00Z",
+      "verificationMethod": "Official Kancheepuram District recruitment listing, press release and application form checked",
+      "verificationEvidence": {
+        "matchedTitleTerms": [
+          "Support Persons",
+          "POCSO Act 2012",
+          "District Child Protection Unit",
+          "Kancheepuram"
+        ],
+        "applicationDatesSource": "official_district_listing_and_tamil_press_release",
+        "qualificationSource": "official_press_release",
+        "vacancyCountSource": "official_press_release",
+        "salarySource": "official_press_release",
+        "documentMethod": "official_pdf_and_application_form",
+        "officialPageTitle": "Kanchipuram, District Child Protection Unit – Support Persons under the POCSO Act, 2012 – Notification for 6 Vacancies",
+        "dateDiscrepancy": "English text in PDF page 2 prints 16.01.2026; official district listing and Tamil press release show 16.01.2027. Use 16.01.2027."
+      },
+      "sourceDiscoveryId": "tn-district-kancheepuram-b716b571ded2f40f",
+      "discoverySourceUrl": "https://kancheepuram.nic.in/notice_category/recruitment/"
     }
   ]
 }
