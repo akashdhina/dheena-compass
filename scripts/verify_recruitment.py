@@ -676,7 +676,7 @@ def validate_document(item: dict, document_text: str, document_url: str) -> tupl
     if start and start > end:
         return None, "Official notice has an invalid application date range."
 
-    qualification = extract_qualification(document_text, item.get("aggregator_qualification"))
+    qualification = extract_qualification(document_text)
     if not qualification:
         return None, "Qualification could not be corroborated from the official notification."
     if not is_substantive_qualification(qualification):
