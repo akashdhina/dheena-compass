@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "generated_at": "2026-12-30T09:12:03Z",
+  "generated_at": "2026-12-30T09:44:16Z",
   "policy": "Published only after a matching official issuing-organisation notification or official district listing corroborates the recruitment, qualification and application closing date. Each record identifies whether it was checked automatically or manually. Aggregator-only claims are never treated as verification.",
   "verification_run": {
-    "checked_at": "2026-12-30T09:12:03Z",
-    "leads_checked": 75,
-    "leads_with_candidates": 536,
+    "checked_at": "2026-12-30T09:44:16Z",
+    "leads_checked": 100,
+    "leads_with_candidates": 1064,
     "leads_without_candidates": 0,
-    "queued_not_checked": 770,
-    "newly_verified": 3,
-    "pending_review": 52,
-    "rejected": 18,
-    "removed_by_data_quality_gate": 6
+    "queued_not_checked": 972,
+    "newly_verified": 1,
+    "pending_review": 99,
+    "rejected": 0,
+    "removed_by_data_quality_gate": 0
   },
   "vacancies": [
     {
@@ -1088,6 +1088,103 @@
       "selectionProcess": "Temporary contractual appointment under NHM norms; interview. The recruiting authority may call suitable candidates for certificate verification/interview.",
       "howToApply": "Download the application form from the Tiruppur District recruitment page, attach self-attested copies of the relevant certificates and submit in person or by post to the Administrative Secretary / District Health Officer, District Health Society, 147-B, Pooluvapatti Pirivu, Nerupperichal Road, Tiruppur – 641602, by 30 December 2026 at 5:00 PM.",
       "additionalInstructions": "All six roles are purely temporary. The notice states that the number of vacancies is tentative and subject to change. Occupational Therapist service has a minimum period of two years."
+    },
+    {
+      "id": "348a97134b896ee596a1",
+      "title": "Wanted Matron / Hostel Manager/ Hostel Assistant Manager (on Temporary basis) for Hostel Office, April 1, 2025",
+      "organisation": "National Institute of Technology Tiruchirappalli",
+      "sector": "Teaching",
+      "location": "Tiruchirappalli, Tamil Nadu",
+      "district": "Tiruchirappalli",
+      "qualification": "Masters degree in Sociology or Psychology or Social Works or public Administration",
+      "vacancyCount": "2025",
+      "salary": null,
+      "notificationNumber": "Advt",
+      "applicationStart": "2025-03-21",
+      "applicationEnd": "2025-04-01",
+      "publishedDate": null,
+      "officialNotificationUrl": "https://www.nitt.edu/home/other/jobs/Hostel_Advertisement_TempPost.pdf",
+      "applicationUrl": null,
+      "applicationFormUrl": null,
+      "verificationStatus": "verified",
+      "qualityStatus": "passed",
+      "fieldEvidence": {
+        "title": {
+          "status": "confirmed",
+          "sourceType": "official_district_listing",
+          "sourceUrl": "https://www.nitt.edu/home/other/jobs/",
+          "section": "Official recruitment listing/title",
+          "value": "Wanted Matron / Hostel Manager/ Hostel Assistant Manager (on Temporary basis) for Hostel Office, April 1, 2025",
+          "excerpt": "Wanted Matron / Hostel Manager/ Hostel Assistant Manager (on Temporary basis) for Hostel Office, April 1, 2025"
+        },
+        "organisation": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://www.nitt.edu/home/other/jobs/Hostel_Advertisement_TempPost.pdf",
+          "section": "Issuing authority",
+          "value": "National Institute of Technology Tiruchirappalli",
+          "excerpt": "National Institute of Technology Tiruchirappalli"
+        },
+        "location": {
+          "status": "confirmed",
+          "sourceType": "official_district_listing",
+          "sourceUrl": "https://www.nitt.edu/home/other/jobs/",
+          "section": "District recruitment listing",
+          "value": "Tiruchirappalli, Tamil Nadu",
+          "excerpt": "Tiruchirappalli, Tamil Nadu"
+        },
+        "vacancyCount": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://www.nitt.edu/home/other/jobs/Hostel_Advertisement_TempPost.pdf",
+          "section": "Vacancy details",
+          "value": "2025",
+          "excerpt": "ostel Assistant Manager (on Temporary basis) Advt. NO.: NITTH/REC/Temp/2025/1 dated: 20.3.2025 Post Applied for : ……………………………………………………… 1. Name : 2. Gender : 3. Father’s Name : 4. Date of B"
+        },
+        "qualification": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://www.nitt.edu/home/other/jobs/Hostel_Advertisement_TempPost.pdf",
+          "section": "Eligibility / educational qualification",
+          "value": "Masters degree in Sociology or Psychology or Social Works or public Administration",
+          "excerpt": "Masters degree in Sociology or Psychology or Social Works or public Administration"
+        },
+        "applicationEnd": {
+          "status": "confirmed",
+          "sourceType": "official_notification_and_listing",
+          "sourceUrl": "https://www.nitt.edu/home/other/jobs/",
+          "section": "Application closing date",
+          "value": "2025-04-01",
+          "excerpt": "2025-04-01"
+        },
+        "officialNotificationUrl": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://www.nitt.edu/home/other/jobs/Hostel_Advertisement_TempPost.pdf",
+          "section": "Recruitment notification document",
+          "value": "https://www.nitt.edu/home/other/jobs/Hostel_Advertisement_TempPost.pdf",
+          "excerpt": "https://www.nitt.edu/home/other/jobs/Hostel_Advertisement_TempPost.pdf"
+        }
+      },
+      "verifiedAt": "2026-12-30T09:38:15Z",
+      "verificationMethod": "Automated check of issuing-organisation notification",
+      "verificationEvidence": {
+        "matchedTitleTerms": [
+          "matron",
+          "hostel",
+          "manager",
+          "assistant",
+          "temporary",
+          "basis",
+          "office"
+        ],
+        "applicationDatesSource": "official_notification_and_official_listing",
+        "qualificationSource": "official_notification_or_cross_checked_source_value",
+        "documentMethod": "official_pdf",
+        "officialPageTitle": null
+      },
+      "sourceDiscoveryId": "nitt-job-opportunities-2e8c5455b855cfa4",
+      "discoverySourceUrl": null
     }
   ]
 }
