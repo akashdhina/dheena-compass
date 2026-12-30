@@ -91,6 +91,23 @@ class QualityManagerTests(unittest.TestCase):
         )
         self.assertEqual(selected[0]["id"], "published-lead")
 
+    def test_manual_reviewed_legacy_record_gets_explicit_manual_provenance(self):
+        record = {
+            "id": "manual-legacy",
+            "title": "Occupational Therapist — District Health Society, Tiruchirappalli",
+            "organisation": "District Health Society, Tiruchirappalli",
+            "location": "Tiruchirappalli, Tamil Nadu",
+            "qualification": "Bachelor’s or Master’s Degree in Occupational Therapy from a recognised university.",
+            "vacancyCount": "1",
+            "applicationEnd": "2027-01-12",
+            "officialNotificationUrl": "https://cdn.s3waas.gov.in/sample/notification.pdf",
+            "verificationMethod": "Manual visual review of the official district recruitment notice",
+        }
+        upgraded = quality.backfill_manual_review_evidence(record)
+        self.assertEqual(upgraded["qualityStatus"], "manual-approved")
+        self.assertEqual(upgraded["fieldEvidence"]["qualification"]["status"], "manual_review")
+        self.assertTrue(quality.validate_record(upgraded, require_evidence=True)[0])
+
     def test_legacy_record_without_field_evidence_is_quarantined(self):
         record = {
             "id": "legacy",
