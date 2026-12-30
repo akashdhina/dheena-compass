@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-30T03:23:16Z",
+  "generated_at": "2026-12-30T03:23:42Z",
   "policy": "Published records are verified against official issuing-organisation notifications and, where applicable, official district recruitment listings. Manual verification is identified separately from automated verification. Aggregator-only claims are never treated as verified.",
   "verification_run": {
     "checked_at": "2026-12-29T16:37:02Z",
@@ -52,8 +52,8 @@
         "documentMethod": "manual_visual_and_text_review",
         "sourcePage": "https://coimbatore.nic.in/notice_category/recruitment/?sortby=end_date"
       },
-      "sourceDiscoveryId": "manual-coimbatore-one-stop",
-      "discoverySourceUrl": "https://coimbatore.nic.in/notice_category/recruitment/?sortby=end_date"
+      "sourceDiscoveryId": "tn-district-coimbatore-be46454ce647c765",
+      "discoverySourceUrl": "https://coimbatore.nic.in/notice_category/recruitment/"
     },
     {
       "id": "529f2b596da4442f8405",
@@ -93,7 +93,7 @@
         "documentMethod": "manual_text_review",
         "sourcePage": "https://tiruppur.nic.in/notice_category/recruitment/"
       },
-      "sourceDiscoveryId": "manual-tiruppur-dhs",
+      "sourceDiscoveryId": "tn-district-tiruppur-fbc1442e40253cf3",
       "discoverySourceUrl": "https://tiruppur.nic.in/notice_category/recruitment/"
     },
     {
@@ -112,7 +112,7 @@
       "applicationEndTime": "17:45",
       "officialNotificationUrl": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17980130542130.pdf",
       "applicationUrl": null,
-      "applicationFormUrl": "https://cdn.s3waas.gov.in/s3d9fc5b73a3cef72e03aa9d980c7eca/uploads/2026/12/17980130729280.pdf",
+      "applicationFormUrl": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17980130729280.pdf",
       "ageLimit": "Not above 42 years as on 1 January 2027.",
       "applicationMode": "Offline",
       "selectionProcess": "Contractual appointment through interview under the Mission Vatsalya Scheme.",
@@ -127,8 +127,8 @@
         "documentMethod": "manual_text_review",
         "sourcePage": "https://coimbatore.nic.in/notice/case-worker-recruitment-child-helpline-1098-district-child-protection-unit-coimbatore/"
       },
-      "sourceDiscoveryId": "manual-coimbatore-case-worker",
-      "discoverySourceUrl": "https://coimbatore.nic.in/notice/case-worker-recruitment-child-1098-district-child-protection-unit-coimbatore/"
+      "sourceDiscoveryId": "tn-district-coimbatore-53c1b5bc6c6b3b3c",
+      "discoverySourceUrl": "https://coimbatore.nic.in/notice_category/recruitment/"
     },
     {
       "id": "3fdc2e0d07f5968a5aad",
@@ -161,8 +161,8 @@
         "documentMethod": "manual_visual_review",
         "sourcePage": "https://salem.nic.in/notice/post-for-which-applications-are-invited-social-worker-1-vacancy-28-12-2026/"
       },
-      "sourceDiscoveryId": "manual-salem-social-worker",
-      "discoverySourceUrl": "https://salem.nic.in/notice/post-for-which-applications-are-invited-social-worker-1-vacancy-28-12-2026/"
+      "sourceDiscoveryId": "tn-district-salem-f097dee09ee849cb",
+      "discoverySourceUrl": "https://salem.nic.in/notice_category/recruitment/"
     }
   ]
 }
