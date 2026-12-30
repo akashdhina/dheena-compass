@@ -183,3 +183,6 @@ footer{font-size:12px}
   .official-links-card,.applicant-reminder{padding:17px}
 }
 @media(max-width:390px){.overview-grid,.date-grid{grid-template-columns:1fr}}
+
+/* Confirm the application opening date in the original notice when the source omits it. */
+.status.check { background: #fff3d6; color: #79520b; }
