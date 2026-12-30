@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-30T04:11:22Z",
+  "generated_at": "2026-12-30T07:50:00Z",
   "policy": "Published only after a matching official issuing-organisation notification or official district listing corroborates the recruitment, qualification and application closing date. Each record identifies whether it was checked automatically or manually. Aggregator-only claims are never treated as verification.",
   "verification_run": {
     "checked_at": "2026-12-30T04:11:22Z",
@@ -234,13 +234,13 @@
     },
     {
       "id": "52cc0f8403f3ac4294a6",
-      "title": "Recruitment Notification – District Forest Office, Perambalur",
-      "organisation": "birth, mark sheets of all examinations, community certificate (if seeking relaxation as per",
+      "title": "Intern Naturalist — District Forest Office, Perambalur (1 Post)",
+      "organisation": "District Forest Office, Perambalur",
       "sector": "State Government",
-      "location": "Tamil Nadu",
-      "qualification": "accompanied by self-attested copies of documents on educational qualifications, research",
-      "vacancyCount": null,
-      "salary": null,
+      "location": "Perambalur, Tamil Nadu",
+      "qualification": "M.Sc. in Wildlife Biology, Botany, Zoology, Ecology, Forestry, Environmental Sciences, Biodiversity and Conservation, or an equivalent degree, with at least 60% aggregate marks from a recognised university.",
+      "vacancyCount": "1",
+      "salary": "₹31,100 per month (consolidated fellowship)",
       "notificationNumber": null,
       "applicationStart": "2026-12-23",
       "applicationEnd": "2027-01-06",
@@ -249,22 +249,26 @@
       "applicationUrl": null,
       "applicationFormUrl": null,
       "verificationStatus": "verified",
-      "verifiedAt": "2026-12-30T04:08:50Z",
-      "verificationMethod": "Automated check of issuing-organisation notification",
+      "verifiedAt": "2026-12-30T07:50:00Z",
+      "verificationMethod": "Manual review of the official Perambalur District recruitment notice and linked notification PDF",
       "verificationEvidence": {
-        "matchedTitleTerms": [
-          "district",
-          "forest",
-          "office",
-          "perambalur"
-        ],
-        "applicationDatesSource": "official_district_listing",
-        "qualificationSource": "official_notification_or_cross_checked_source_value",
-        "documentMethod": "official_pdf",
-        "officialPageTitle": null
+        "applicationDatesSource": "official_district_listing_and_notification_pdf",
+        "qualificationSource": "official_notification_pdf_annexure_I",
+        "vacancyCountSource": "official_district_listing_and_notification_pdf",
+        "salarySource": "official_notification_pdf_annexure_I",
+        "documentMethod": "manual_text_review",
+        "sourcePage": "https://perambalur.nic.in/notice/recruitment-notification-district-forest-office-perambalur/"
       },
       "sourceDiscoveryId": "tn-district-perambalur-0d0879cd64e676c3",
-      "discoverySourceUrl": null
+      "discoverySourceUrl": "https://perambalur.nic.in/notice/recruitment-notification-district-forest-office-perambalur/",
+      "eligibilityDetails": "Candidates should have a good understanding of biodiversity, conservation and natural history. Good written and spoken Tamil and English are required; Tamil must have been studied as a subject/language in Class 10. Basic computer skills for reports, project planning, budgeting and resource allocation are required.",
+      "ageLimit": "30 years.",
+      "ageRelaxation": "Upper-age relaxation up to 5 years for SC/ST, women, BC, MBC and persons with disabilities, as specified in the notification.",
+      "experience": "Desirable experience includes biodiversity surveys, species identification, ecological monitoring, nature education and environmental awareness activities. GIS, GPS, mapping and statistical software skills are desirable.",
+      "applicationMode": "Offline",
+      "selectionProcess": "Written test and personal interview, as specified in the notification. Interview may be conducted online or in person; shortlisted candidates will be informed by email.",
+      "howToApply": "Submit the prescribed application form with self-attested supporting documents to the District Forest Office, District Collectorate Campus, Perambalur – 621212, on or before 6 January 2027.",
+      "additionalInstructions": "The engagement is contractual for two years. Intensive and long-duration field work across Perambalur district is mandatory. Only travel expenditure for project field work is borne under the project; no accommodation or additional allowance is provided. No TA/DA is payable for attending the written test/interview."
     },
     {
       "id": "3fab36f453eea39f257b",
