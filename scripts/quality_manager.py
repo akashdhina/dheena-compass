@@ -320,7 +320,7 @@ def backfill_manual_review_evidence(record: dict) -> dict:
             "manual_review", url,
             "Manually reviewed against the official notification",
             "Human-reviewed record value: " + clean(value),
-            value=value,
+            status="manual_review", value=value,
         )
     count = parse_count_token(clean(record.get("vacancyCount")))
     evidence["vacancyCount"] = (
@@ -328,7 +328,7 @@ def backfill_manual_review_evidence(record: dict) -> dict:
             "manual_review", url,
             "Manually reviewed vacancy count",
             "Total number of posts: " + count,
-            value=count,
+            status="manual_review", value=count,
         ) if count else _evidence(
             "official_notification_checked", url,
             "Vacancy details",
