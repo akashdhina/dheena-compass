@@ -25,15 +25,17 @@ function safeHttpUrl(value) {
 const statusOf = vacancy => {
   const start = vacancy.applicationStart || "";
   const end = vacancy.applicationEnd || "";
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(start) || !/^\d{4}-\d{2}-\d{2}$/.test(end)) return "unavailable";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(end)) return "unavailable";
+  if (today > end) return "closed";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(start)) return "check";
   if (today < start) return "upcoming";
-  if (today <= end) return "open";
-  return "closed";
+  return "open";
 };
 
 const statusLabel = status => ({
   open: "Applications open",
   upcoming: "Upcoming",
+  check: "Confirm dates in notice",
   closed: "Applications closed",
   unavailable: "Dates unavailable"
 }[status] || "Status unavailable");
@@ -69,7 +71,7 @@ function filtered() {
 }
 
 function render() {
-  const counts = { all: vacancies.length, open: 0, upcoming: 0, closed: 0 };
+  const counts = { all: vacancies.length, open: 0, upcoming: 0, check: 0, closed: 0 };
   vacancies.forEach(vacancy => {
     const status = statusOf(vacancy);
     if (Object.prototype.hasOwnProperty.call(counts, status)) counts[status]++;
@@ -137,7 +139,6 @@ async function loadVerifiedVacancies() {
       ? data.vacancies.filter(item =>
           item && item.verificationStatus === "verified"
           && item.id && item.title && item.organisation
-          && /^\d{4}-\d{2}-\d{2}$/.test(item.applicationStart || "")
           && /^\d{4}-\d{2}-\d{2}$/.test(item.applicationEnd || "")
         )
       : [];
