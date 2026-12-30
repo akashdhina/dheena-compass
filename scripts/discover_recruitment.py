@@ -1181,9 +1181,14 @@ def extract_tn_district_notice_rows(html: str, source: dict, page_url: str, dete
                 label = clean_text(anchor.get_text(" ", strip=True)) or "Official document"
                 path_label = (label + " " + parsed.path).lower()
                 if parsed.path.lower().endswith(".pdf") or re.search(r"\b(view|download|notification|application)\b", label, re.I):
-                    rank = 0 if re.search(r"\b(view|notification)\b", label, re.I) or "notification" in path_label else 2
+                    if re.search(r"notification|advertisement|recruitment|advt", path_label, re.I):
+                        rank = 0
+                    elif re.search(r"\b(view|download)\b", label, re.I):
+                        rank = 1
+                    else:
+                        rank = 2
                     if re.search(r"application|form|format|proforma", path_label):
-                        rank += 3
+                        rank += 5
                     documents.append({"url": candidate_url, "label": label[:120], "host": parsed.hostname, "rank": rank})
             documents.sort(key=lambda entry: (entry["rank"], entry["url"]))
             if not documents:
@@ -1204,6 +1209,10 @@ def extract_tn_district_notice_rows(html: str, source: dict, page_url: str, dete
                 "source_id": source["id"], "source_name": source["name"],
                 "source_type": "official", "region": "Tamil Nadu",
                 "official_url": documents[0]["url"],
+                "application_form_url": next((
+                    entry["url"] for entry in documents
+                    if re.search(r"application|form|proforma", (entry["label"] + " " + entry["url"]), re.I)
+                ), None),
                 "candidate_issuing_links": [
                     {"url": entry["url"], "label": entry["label"], "host": entry["host"], "verification_status": "unverified"}
                     for entry in documents[:8]
