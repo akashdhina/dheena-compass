@@ -217,7 +217,7 @@ def parse_date_value(value: str) -> str | None:
 
 def labeled_date(context: str, label_pattern: str) -> str | None:
     match = re.search(
-        rf"(?:{label_pattern})\s*:?\s*([A-Za-z]{{3,9}}\.?\s+\d{{1,2}},?\s+\d{{4}}|\d{{1,2}}[./-]\d{{1,2}}[./-]\d{{4}})",
+        rf"(?:{label_pattern})\\s*:?[ ]*(20\\d{{2}}-\\d{{1,2}}-\\d{{1,2}}|[A-Za-z]{{3,9}}\\.?\\s+\\d{{1,2}},?\\s+\\d{{4}}|\\d{{1,2}}[./-]\\d{{1,2}}[./-]\\d{{4}})",
         context,
         re.IGNORECASE,
     )
@@ -1316,6 +1316,13 @@ def extract_notices(html: str, source: dict, page_url: str, detected_at: str) ->
         if not raw_href or raw_href.startswith(("#", "javascript:", "mailto:", "tel:")):
             continue
 
+        if source["id"] in {
+            "tn-state-archaeology-recruitment", "tnjfu-careers",
+            "cmrl-job-notifications", "anna-university-recruitments",
+            "nlc-current-openings", "bharathidasan-university-opportunities",
+            "university-of-madras-appointments",
+        } and re.search(r"\b(apply\s*now|apply\s*online|online application|login|register)\b", clean_text(anchor.get_text(" ", strip=True)), re.I):
+            continue
         absolute = urldefrag(urljoin(page_url, raw_href))[0]
         parsed = urlparse(absolute)
         if parsed.scheme not in ("http", "https") or not same_official_host(absolute, source["url"]):
