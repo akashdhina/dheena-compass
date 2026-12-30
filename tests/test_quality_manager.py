@@ -47,6 +47,25 @@ class QualityManagerTests(unittest.TestCase):
             "View notification",
         ))
 
+    def test_aggregator_qualification_cannot_replace_missing_official_eligibility(self):
+        item = {
+            "id": "aggregator-lead",
+            "source_type": "aggregator",
+            "title": "Support Person Recruitment",
+            "region": "Tamil Nadu",
+            "aggregator_qualification": "Postgraduate degree in Social Work or Psychology from a recognised university.",
+        }
+        document = (
+            "District Child Protection Unit. Support Person recruitment notification. "
+            "Applications are invited for eligible candidates. "
+            "Last date for receipt of applications: 08.01.2027."
+        )
+        vacancy, reason = verifier.validate_document(
+            item, document, "https://cdn.s3waas.gov.in/sample/support-person-notification.pdf"
+        )
+        self.assertIsNone(vacancy)
+        self.assertIn("qualification", reason.lower())
+
     def test_standalone_application_form_text_is_rejected(self):
         text = (
             "APPLICATION FORM FOR SUPPORT PERSON. Name of Applicant: "
