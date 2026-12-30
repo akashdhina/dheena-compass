@@ -9,6 +9,7 @@ on:
     paths:
       - "scripts/discover_recruitment.py"
       - "scripts/verify_recruitment.py"
+      - "scripts/quality_manager.py"
       - "data/recruitment-sources.json"
       - "tests/**"
       - "requirements.txt"
@@ -45,6 +46,9 @@ jobs:
 
       - name: Run parser tests
         run: python -m unittest discover -s tests -v
+
+      - name: Audit currently published vacancy records
+        run: python scripts/quality_manager.py
 
       - name: Scan official and aggregator sources
         run: python scripts/discover_recruitment.py
