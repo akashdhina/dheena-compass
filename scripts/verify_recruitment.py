@@ -1019,9 +1019,11 @@ def select_leads_for_verification(
     all_leads: list[dict],
     previous_review_entries: list[dict],
     limit: int = MAX_LEADS_PER_RUN,
+    priority_ids: set[str] | None = None,
 ) -> tuple[list[dict], list[dict]]:
     """Prioritise unchecked, actionable leads and near deadlines."""
     last_checked = {}
+    priority_ids = priority_ids or set()
     for entry in previous_review_entries:
         lead_id = entry.get("id")
         if not lead_id or entry.get("status") == "queued":
@@ -1053,6 +1055,7 @@ def select_leads_for_verification(
         except (TypeError, ValueError, OverflowError):
             detected_timestamp = 0
         return (
+            0 if item.get("id") in priority_ids else 1,
             1 if checked_at else 0, checked_at, region_rank, candidate_rank,
             source_rank, deadline_rank, deadline or "9999-12-31", -detected_timestamp,
         )
@@ -1074,8 +1077,16 @@ def main() -> int:
     # Queue placeholders have no checkedAt timestamp, so the backlog advances.
     candidate_leads = [item for item in all_leads if verification_candidates(item)]
     no_candidate_leads = [item for item in all_leads if not verification_candidates(item)]
+    previously_published_lead_ids = {
+        str(item.get("sourceDiscoveryId"))
+        for item in previous_verified.get("vacancies", [])
+        if item.get("sourceDiscoveryId")
+    }
     leads_to_check, queued_leads = select_leads_for_verification(
-        all_leads, previous_review.get("entries", []), MAX_LEADS_PER_RUN
+        all_leads,
+        previous_review.get("entries", []),
+        MAX_LEADS_PER_RUN,
+        priority_ids=previously_published_lead_ids,
     )
 
     verified_by_id = {}
