@@ -88,6 +88,20 @@ class VerificationPolicyTests(unittest.TestCase):
         self.assertEqual(vacancy["applicationEnd"], "2027-01-19")
         self.assertEqual(vacancy["verificationEvidence"]["applicationDatesSource"], "official_district_listing")
 
+    def test_application_form_field_is_not_accepted_as_qualification(self):
+        item = {"id": "district-support-person", "title": "Support Person Recruitment",
+                "source_type": "official", "region": "Tamil Nadu"}
+        document = (
+            "District Child Protection Unit. Support Person recruitment notification. "
+            "Educational Qualification (Enclose the copy of supporting documents). "
+            "Last date for receipt of applications: 08.01.2027."
+        )
+        vacancy, reason = verifier.validate_document(
+            item, document, "https://cdn.s3waas.gov.in/test/application-form.pdf"
+        )
+        self.assertIsNone(vacancy)
+        self.assertIn("application-form field", reason)
+
     def test_queued_placeholder_does_not_count_as_a_previous_check(self):
         leads = [
             {"id": "checked", "region": "Tamil Nadu", "source_type": "official", "detected_at": "2026-12-01"},
