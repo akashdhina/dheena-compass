@@ -1298,7 +1298,7 @@ KNOWN_PUBLIC_RECRUITER_HOSTS = (
     "ibps.in", "sbi.co.in", "sbi.bank.in", "orientalinsurance.org.in",
     "licindia.in", "bharatpetroleum.com", "iocl.com", "ongcindia.com",
     "gailonline.com", "bel-india.in", "hal-india.co.in", "cochinshipyard.in",
-    "nmdc.co.in", "ecil.co.in", "careerpower.in",
+    "nmdc.co.in", "ecil.co.in", "careerpower.in", "nlcindia.in", "chennaimetrorail.org",
 )
 CANDIDATE_LINK_RE = re.compile(
     r"\b(official|notification|advertisement|recruitment|career|careers|"
