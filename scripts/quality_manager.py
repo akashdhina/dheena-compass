@@ -322,8 +322,10 @@ def validate_record(record: dict, *, require_evidence: bool = True) -> tuple[boo
     if is_application_form_document(notification_url):
         issues.append("official_notification_url_points_to_application_form")
 
-    title_count = extract_vacancy_count(title)
-    context_count = extract_vacancy_count(record.get("sourceContext"))
+    title_proof = evidence.get("title") if isinstance(evidence.get("title"), dict) else {}
+    title_is_official_listing = title_proof.get("sourceType") in {"official_district_listing", "official_listing"}
+    title_count = extract_vacancy_count(title) if (not require_evidence or title_is_official_listing) else None
+    context_count = extract_vacancy_count(record.get("sourceContext")) if not require_evidence or title_is_official_listing else None
     count_proof = evidence.get("vacancyCount") if isinstance(evidence.get("vacancyCount"), dict) else {}
     official_count = extract_vacancy_count(record.get("notificationText"), count_proof.get("excerpt"))
     displayed_count = parse_count_token(clean(record.get("vacancyCount")))
