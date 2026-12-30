@@ -65,7 +65,8 @@ function filtered() {
       vacancy.qualification, vacancy.location, vacancy.notificationNumber
     ].join(" ").toLowerCase().includes(query))
     && (!$("qualification").value || String(vacancy.qualification || "").toLowerCase().includes($("qualification").value.toLowerCase()))
-    && (!$("location").value || vacancy.location === $("location").value)
+    && (!$("location").value || (String(vacancy.location || "").toLowerCase().includes("tamil nadu") ? $("location").value === "Tamil Nadu" : $("location").value === "All India"))
+    && (!$("district").value || String(vacancy.location || "").toLowerCase().includes($("district").value.toLowerCase()))
     && (!$("sector").value || vacancy.sector === $("sector").value)
   );
 
@@ -110,6 +111,10 @@ function render() {
     const location = escapeHtml(vacancy.location || "India");
     const closingDate = dateFmt(vacancy.applicationEnd)
       + (vacancy.applicationEndTime ? " · " + vacancy.applicationEndTime + " IST" : "");
+    const daysLeft = Math.ceil((new Date(vacancy.applicationEnd + "T23:59:59+05:30").getTime() - Date.now()) / 86400000);
+    const deadlineClass = status === "open" && daysLeft <= 3 ? " deadline-soon" : "";
+    const deadlineHint = status === "open" && daysLeft >= 0 && daysLeft <= 3
+      ? `<span class="deadline-flag">${daysLeft === 0 ? "Closes today" : `${daysLeft} day${daysLeft === 1 ? "" : "s"} left`}</span>` : "";
 
     return '<article class="job-card vacancy-card">' +
       '<div class="job-top vacancy-card-top">' +
@@ -121,8 +126,8 @@ function render() {
         '<div class="job-org">' + organisation + '</div>' +
         (facts ? '<div class="vacancy-facts">' + facts + '</div>' : '') +
       '</a>' +
-      '<div class="vacancy-card-footer">' +
-        '<span class="vacancy-closing"><small>Last date to apply</small><b>' + escapeHtml(closingDate) + '</b></span>' +
+      '<div class="vacancy-card-footer' + deadlineClass + '">' +
+        '<span class="vacancy-closing"><small>Last date to apply</small><b>' + escapeHtml(closingDate) + '</b>' + deadlineHint + '</span>' +
         (detailUrl ? '<a class="vacancy-details-link" href="' + escapeHtml(detailUrl) + '">View full details <span aria-hidden="true">↗</span></a>' : '<span class="vacancy-details-link muted-link">Details unavailable</span>') +
       '</div>' +
     '</article>';
@@ -158,7 +163,7 @@ async function loadVerifiedVacancies() {
   render();
 }
 
-["search", "qualification", "location", "sector", "sort"].forEach(id => {
+["search", "qualification", "location", "district", "sector", "sort"].forEach(id => {
   $(id).addEventListener(id === "search" ? "input" : "change", render);
 });
 
@@ -176,7 +181,7 @@ document.querySelectorAll(".tab").forEach(tab => {
 
 $("reset").addEventListener("click", () => {
   $("search").value = "";
-  ["qualification", "location", "sector"].forEach(id => { $(id).value = ""; });
+  ["qualification", "location", "district", "sector"].forEach(id => { $(id).value = ""; });
   $("sort").value = "recent";
   activeStatus = "all";
   document.querySelectorAll(".tab").forEach(tab => {
