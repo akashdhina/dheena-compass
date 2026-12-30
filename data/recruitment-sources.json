@@ -1,6 +1,6 @@
 {
-  "version": 8,
-  "policy": "Official recruitment websites are monitored where permitted. Aggregators, including Tamil Nadu district-job portals and public Telegram channels, are discovery-only. Verify every vacancy against its issuing organisation before publication.",
+  "version": 9,
+  "policy": "Official recruitment websites, public universities, government employment services and public-sector recruiters are monitored where permitted. Aggregators are discovery-only. Every vacancy must be checked against the issuing organisation or an official government employment-service notice before publication.",
   "sources": [
     {
       "id": "tnpsc-notifications",
@@ -525,6 +525,70 @@
       "name": "Virudhunagar District — Recruitment",
       "region": "Tamil Nadu",
       "url": "https://virudhunagar.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-state-archaeology-recruitment",
+      "name": "Tamil Nadu Department of Archaeology — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://tnarch.tn.gov.in/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tnjfu-careers",
+      "name": "Tamil Nadu Dr. J. Jayalalithaa Fisheries University — Careers",
+      "region": "Tamil Nadu",
+      "url": "https://tnjfu.ac.in/careers",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "cmrl-job-notifications",
+      "name": "Chennai Metro Rail Limited — Job Notifications",
+      "region": "Tamil Nadu",
+      "url": "https://careers.chennaimetrorail.org/addCareer_tab.php",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "anna-university-recruitments",
+      "name": "Anna University — Recruitment Notices",
+      "region": "Tamil Nadu",
+      "url": "https://www.annauniv.edu/events.php",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-career-services-advertised-vacancies",
+      "name": "Tamil Nadu Career Services — Advertised and Apprenticeship Vacancies",
+      "region": "Tamil Nadu",
+      "url": "https://tamilnaducareerservices.tn.gov.in/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "nlc-current-openings",
+      "name": "NLC India Limited — Current Openings",
+      "region": "Tamil Nadu / All India",
+      "url": "https://www.nlcindia.in/website/en/careers/jobs/currentopenings.html",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "bharathidasan-university-opportunities",
+      "name": "Bharathidasan University — Project Positions and Vacancies",
+      "region": "Tamil Nadu",
+      "url": "https://bdu.ac.in/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "university-of-madras-appointments",
+      "name": "University of Madras — Appointments and Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://www.unom.ac.in/",
       "enabled": true,
       "source_type": "official"
     }
