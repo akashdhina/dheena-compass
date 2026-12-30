@@ -35,6 +35,7 @@ REQUEST_DELAY_SECONDS = 0.6
 
 MATCH_RE = re.compile(
     r"\b(recruitment|notification|advertisement|vacanc(?:y|ies)|vacant posts?|"
+    r"applications? (?:are )?invited|invites? applications|application invited|"
     r"direct recruitment|filling up|appointment to the post|deputation basis|"
     r"exam(?:ination)?|tntet|posts? of|engagement|selection|admit card|hall ticket|"
     r"answer key|result|corrigendum|addendum|allotment|application|notice|"
@@ -67,7 +68,7 @@ NOISE_TITLES = {
 }
 CORRECTION_RE = re.compile(r"\b(corrigendum|addendum|amendment|revised|revision)\b|திருத்த(?:ம்|ுவதற்கான)?", re.I)
 RESULT_RE = re.compile(
-    r"\b(result|merit list|selection list|provisional allotment|allotment)\b", re.I
+    r"\b(result|merit list|selection list|selected candidates?|provisional allotment|allotment)\b", re.I
 )
 EXAM_UPDATE_RE = re.compile(
     r"\b(admit card|hall ticket|answer key|response sheet|scores? of|"
@@ -77,6 +78,7 @@ EXAM_UPDATE_RE = re.compile(
 )
 RECRUITMENT_RE = re.compile(
     r"\b(recruitment|vacanc(?:y|ies)|direct recruitment|posts? of|engagement to|"
+    r"applications? (?:are )?invited|invites? applications|application invited|"
     r"common recruitment process|updated vacancies|window notification|"
     r"government jobs?|govt jobs?|job vacancies|jobs alert)\b",
     re.I,
@@ -519,6 +521,13 @@ def extract_indiapost_cards(html: str, source: dict, page_url: str, detected_at:
 def is_relevant_notice(source_id: str, title: str) -> bool:
     if not title or EXCLUDE_RE.search(title):
         return False
+    if source_id.startswith("tn-district-"):
+        return bool(re.search(
+            r"(recruitment|vacanc(?:y|ies)|applications? (?:are )?invited|"
+            r"invites? applications|post for which applications|engagement of|"
+            r"direct recruitment|support person|case worker|social worker)",
+            title, re.I
+        ))
     # ISRO's official current-opportunities table is already recruitment-specific;
     # some valid research/apprentice posts do not contain generic job keywords.
     if source_id in {"isro-current-opportunities", "drdo-vacancies"}:
@@ -547,6 +556,7 @@ def classify_notice(title: str, source_id: str = "", context: str = "") -> str:
         or source_id in {
             "isro-current-opportunities", "indiapost-recruitments", "mha-vacancies", "drdo-vacancies"
         }
+        or source_id.startswith("tn-district-")
         or (
             source_id.startswith("agg-tamilanguide")
             and re.search(r"வேலைவாய்ப்பு|வேலை|காலி இடங்கள்|கல்வி தகுதி", searchable)
@@ -640,6 +650,16 @@ def classify_discovery_item(item: dict) -> str:
 
 def discovery_archive_state(item: dict, as_of: date) -> tuple[str, str | None]:
     """Archive stale aggregator leads without deleting their source records."""
+    if item.get("source_id", "").startswith("tn-district-"):
+        last_date = item.get("source_last_date")
+        if last_date:
+            try:
+                if date.fromisoformat(str(last_date)[:10]) < as_of:
+                    return "archive", "Official district recruitment deadline has passed"
+            except ValueError:
+                pass
+        return "recent", None
+
     if item.get("source_type") != "aggregator":
         return "recent", None
 
@@ -1122,7 +1142,83 @@ def extract_tamilanguide_tables(html: str, source: dict, page_url: str, detected
     return list(notices.values())
 
 
+def extract_tn_district_notice_rows(html: str, source: dict, page_url: str, detected_at: str) -> list[dict]:
+    """Extract recruitment rows from official Tamil Nadu district notice tables."""
+    soup = BeautifulSoup(html, "html.parser")
+    found = {}
+    for table in soup.find_all("table"):
+        rows = table.find_all("tr")
+        header_index, headers = None, []
+        for index, row in enumerate(rows):
+            candidate = [clean_text(cell.get_text(" ", strip=True)).lower() for cell in row.find_all(["th", "td"], recursive=False)]
+            if any(value in {"title", "subject", "notice"} for value in candidate) and any("end date" in value or "last date" in value for value in candidate):
+                header_index, headers = index, candidate
+                break
+        if header_index is None:
+            continue
+        title_index = next((i for i, value in enumerate(headers) if value in {"title", "subject", "notice"}), None)
+        description_index = next((i for i, value in enumerate(headers) if "description" in value or "details" in value), None)
+        start_index = next((i for i, value in enumerate(headers) if "start date" in value or "opening date" in value), None)
+        end_index = next((i for i, value in enumerate(headers) if "end date" in value or "last date" in value), None)
+        if title_index is None or end_index is None:
+            continue
+        for row in rows[header_index + 1:]:
+            cells = [clean_text(cell.get_text(" ", strip=True)) for cell in row.find_all(["td", "th"], recursive=False)]
+            if title_index >= len(cells):
+                continue
+            title = cells[title_index]
+            if len(title) < 8 or not is_relevant_notice(source["id"], title):
+                continue
+            description = cells[description_index] if description_index is not None and description_index < len(cells) else ""
+            opening = parse_date_value(cells[start_index]) if start_index is not None and start_index < len(cells) else None
+            closing = parse_date_value(cells[end_index]) if end_index < len(cells) else None
+            documents = []
+            for anchor in row.select("a[href]"):
+                candidate_url = urldefrag(urljoin(page_url, anchor.get("href", "").strip()))[0]
+                parsed = urlparse(candidate_url)
+                if parsed.scheme != "https" or not parsed.hostname or not looks_like_recruiter_host(parsed.hostname):
+                    continue
+                label = clean_text(anchor.get_text(" ", strip=True)) or "Official document"
+                path_label = (label + " " + parsed.path).lower()
+                if parsed.path.lower().endswith(".pdf") or re.search(r"\b(view|download|notification|application)\b", label, re.I):
+                    rank = 0 if re.search(r"\b(view|notification)\b", label, re.I) or "notification" in path_label else 2
+                    if re.search(r"application|form|format|proforma", path_label):
+                        rank += 3
+                    documents.append({"url": candidate_url, "label": label[:120], "host": parsed.hostname, "rank": rank})
+            documents.sort(key=lambda entry: (entry["rank"], entry["url"]))
+            if not documents:
+                continue
+            context_parts = [f"Title: {title}"]
+            if description:
+                context_parts.append(f"Description: {description}")
+            if opening:
+                context_parts.append(f"Start Date: {opening}")
+            if closing:
+                context_parts.append(f"End Date: {closing}")
+            context = clean_text(" | ".join(context_parts))
+            identity = f"{title}|{opening or ''}|{closing or ''}"
+            notice_id = stable_id(source["id"], page_url + "#" + identity)
+            found[notice_id] = {
+                "id": notice_id, "title": title[:240],
+                "notice_type": classify_notice(title, source["id"], context),
+                "source_id": source["id"], "source_name": source["name"],
+                "source_type": "official", "region": "Tamil Nadu",
+                "official_url": documents[0]["url"],
+                "candidate_issuing_links": [
+                    {"url": entry["url"], "label": entry["label"], "host": entry["host"], "verification_status": "unverified"}
+                    for entry in documents[:8]
+                ],
+                "source_page": page_url, "source_context": context[:1200],
+                "notice_date": opening, "source_published_date": None,
+                "source_opening_date": opening, "source_last_date": closing,
+                "detected_at": detected_at, "verification_status": "unverified",
+            }
+    return list(found.values())
+
+
 def extract_notices(html: str, source: dict, page_url: str, detected_at: str) -> list[dict]:
+    if source["id"].startswith("tn-district-"):
+        return extract_tn_district_notice_rows(html, source, page_url, detected_at)
     if source["id"] == "agg-tamilanguide-telegram":
         return extract_tamilanguide_telegram(html, source, page_url, detected_at)
     if source["id"] in {"agg-tamilanguide-tn-jobs", "agg-tamilanguide-latest"}:
