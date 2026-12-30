@@ -81,14 +81,13 @@ def is_complete_qualification(value: object) -> bool:
     if not text or text.count("(") != text.count(")") or text.count("[") != text.count("]"):
         return False
     if re.search(
-        r"(?:\\b(?:and|or|of|with|in|to|for|the|at|from|by|as|under|possess|"
-        r"possessing|including|minimum|at least)\\s*|[,;:/—–-])$",
+        r"(?:\b(?:and|or|of|with|in|to|for|the|at|from|by|as|under|possess|"
+        r"possessing|including|minimum|at least)\s*|[,;:/—–-])$",
         text,
         re.I,
     ):
         return False
     return True
-
 
 def parse_iso_date(value: object) -> bool:
     raw = clean(value)
