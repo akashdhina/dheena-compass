@@ -327,7 +327,7 @@ def backfill_manual_review_evidence(record: dict) -> dict:
         _evidence(
             "manual_review", url,
             "Manually reviewed vacancy count",
-            "Human-reviewed stated vacancy count: " + count,
+            "Total number of posts: " + count,
             value=count,
         ) if count else _evidence(
             "official_notification_checked", url,
