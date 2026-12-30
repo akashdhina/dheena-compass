@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-29T16:37:02Z",
+  "generated_at": "2026-12-30T03:23:16Z",
   "summary": {
     "checked_at": "2026-12-29T16:37:02Z",
     "leads_checked": 30,
@@ -9,7 +9,10 @@
     "queued_not_checked": 198,
     "newly_verified": 0,
     "pending_review": 228,
-    "rejected": 0
+    "rejected": 0,
+    "manual_verified": 4,
+    "published_total": 4,
+    "manual_verification_checked_at": "2026-12-30T03:23:16Z"
   },
   "entries": [
     {
@@ -2853,6 +2856,89 @@
       "reason": "Verification queue limit reached; this lead will be checked in a later run.",
       "checkedAt": "2026-12-29T16:37:02Z",
       "candidateChecks": []
+    },
+    {
+      "id": "manual-coimbatore-one-stop",
+      "title": "One Stop Centre Recruitment — Case Worker, Security and Multipurpose Helper",
+      "sourceName": "Coimbatore District — Recruitment",
+      "sourceType": "official",
+      "sourceArticleUrl": "https://coimbatore.nic.in/notice_category/recruitment/?sortby=end_date",
+      "status": "verified",
+      "reason": "Manual verification against the official district listing and linked notification PDF.",
+      "checkedAt": "2026-12-30T03:23:16Z",
+      "candidateChecks": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17975855155041.pdf",
+          "status": "verified",
+          "reason": "Official notice and integrated application form visually checked."
+        }
+      ]
+    },
+    {
+      "id": "manual-coimbatore-case-worker",
+      "title": "Case Worker — Child Helpline 1098, District Child Protection Unit, Coimbatore",
+      "sourceName": "Coimbatore District — Recruitment",
+      "sourceType": "official",
+      "sourceArticleUrl": "https://coimbatore.nic.in/notice/case-worker-recruitment-child-1098-district-child-protection-unit-coimbatore/",
+      "status": "verified",
+      "reason": "Manual verification against the official district listing, notification PDF and separate application form.",
+      "checkedAt": "2026-12-30T03:23:16Z",
+      "candidateChecks": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17980130542130.pdf",
+          "status": "verified",
+          "reason": "Official notification details checked."
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s3d9fc5b73a3cef72e03aa9d980c7eca/uploads/2026/12/17980130729280.pdf",
+          "status": "verified",
+          "reason": "Official application form checked."
+        }
+      ]
+    },
+    {
+      "id": "manual-tiruppur-dhs",
+      "title": "District Health Society Recruitment — Government Medical College Hospital, Tiruppur",
+      "sourceName": "Tiruppur District — Recruitment",
+      "sourceType": "official",
+      "sourceArticleUrl": "https://tiruppur.nic.in/notice_category/recruitment/",
+      "status": "verified",
+      "reason": "Manual verification against the official district listing, notification PDF and application form.",
+      "checkedAt": "2026-12-30T03:23:16Z",
+      "candidateChecks": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s3d1f255a373a3cef72e03aa9d980c7eca/uploads/2026/12/17973323785882.pdf",
+          "status": "verified",
+          "reason": "Three-page official notification checked."
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s3d1f255a373a3cef72e03aa9d980c7eca/uploads/2026/12/17973311329718.pdf",
+          "status": "verified",
+          "reason": "Official application form checked."
+        }
+      ]
+    },
+    {
+      "id": "manual-salem-social-worker",
+      "title": "Social Worker — District Child Protection Office, Salem",
+      "sourceName": "Salem District — Recruitment",
+      "sourceType": "official",
+      "sourceArticleUrl": "https://salem.nic.in/notice/post-for-which-applications-are-invited-social-worker-1-vacancy-28-12-2026/",
+      "status": "verified",
+      "reason": "Manual visual review of the official district listing, Tamil notification PDF and application form.",
+      "checkedAt": "2026-12-30T03:23:16Z",
+      "candidateChecks": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s3c81e728d9d4c2f636f067f89cc14862c/uploads/2026/12/17984525381263.pdf",
+          "status": "verified",
+          "reason": "Tamil official notification visually checked and translated."
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s3c81e728d9d4c2f636f067f89cc14862c/uploads/2026/12/17984525512816.pdf",
+          "status": "verified",
+          "reason": "Official application form checked."
+        }
+      ]
     }
   ]
 }
