@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-30T03:23:42Z",
+  "generated_at": "2026-12-30T03:25:17Z",
   "policy": "Published records are verified against official issuing-organisation notifications and, where applicable, official district recruitment listings. Manual verification is identified separately from automated verification. Aggregator-only claims are never treated as verified.",
   "verification_run": {
     "checked_at": "2026-12-29T16:37:02Z",
@@ -11,9 +11,9 @@
     "newly_verified": 0,
     "pending_review": 228,
     "rejected": 0,
-    "manual_verified": 4,
-    "published_total": 4,
-    "manual_verification_checked_at": "2026-12-30T03:23:16Z"
+    "manual_verified": 5,
+    "published_total": 5,
+    "manual_verification_checked_at": "2026-12-30T03:25:17Z"
   },
   "vacancies": [
     {
@@ -95,6 +95,52 @@
       },
       "sourceDiscoveryId": "tn-district-tiruppur-fbc1442e40253cf3",
       "discoverySourceUrl": "https://tiruppur.nic.in/notice_category/recruitment/"
+    },
+    {
+      "id": "3fab36f453eea39f257b",
+      "title": "Combined Technical Services Examination (Non-Interview Posts) — Notification 14/2026",
+      "organisation": "Tamil Nadu Public Service Commission",
+      "sector": "State Government",
+      "location": "Tamil Nadu",
+      "qualification": "Post-specific technical and professional qualifications. The notification includes engineering (civil, mechanical, electrical), hydrogeology/geology, fisheries, chemistry, accountancy and related posts. Candidates must meet the exact qualification for the chosen post code; see the official 77-page notification.",
+      "vacancyCount": "1166",
+      "salary": "Post-specific Tamil Nadu pay scales (Level 2–20 and EPF-linked scales; refer to the notification for each post)",
+      "notificationNumber": "14/2026",
+      "publishedDate": "2026-12-04",
+      "applicationStart": "2026-12-08",
+      "applicationEnd": "2027-01-06",
+      "applicationEndTime": "23:59",
+      "officialNotificationUrl": "https://www.tnpsc.gov.in/Document/english/CTS%20-Non%20Interview-II%20English.pdf",
+      "applicationUrl": "https://tnpscexams.in/",
+      "applicationFormUrl": null,
+      "vacancyBreakdown": [
+        "Assistant Accounts Officer — 3 posts — Tamil Nadu Power Distribution Corporation Limited — Level 2 (₹56,300–₹1,78,000).",
+        "Assistant Engineer (Civil) — 39 posts, Assistant Engineer (Mechanical) — 10 posts, Assistant Hydro Geologist — 5 posts — Tamil Nadu Water Supply and Drainage Board — Level 20.",
+        "Greater Chennai Corporation — Assistant Engineer (Civil) 96 posts, Assistant Engineer (Electrical) 15 posts, Assistant Engineer (Mechanical) 11 posts — Level 20.",
+        "Tamil Nadu Power Distribution Corporation Limited — Assistant Engineer (Mechanical) 206 posts, Assistant Engineer (Civil) 108 posts, Assistant Engineer (Electrical) 539 posts — Level 1 (₹39,800–₹1,26,500).",
+        "Deputy Manager (Fisheries) — 11 posts — Tamil Nadu Fisheries Development Corporation Limited — Level 17 (EPF).",
+        "Assistant Engineer (Electrical) — 1 post — Tamil Nadu Small Industries Development Corporation — Level 17 (EPF).",
+        "Assistant Engineer (Civil) — 26 posts — Tamil Nadu Adi Dravidar Housing and Development Corporation Limited — Level 16 (EPF).",
+        "Tamil Nadu Cements Corporation Limited — Technical Executive (Mechanical) 3 posts and Executive (P&A) 1 post — Level 15 (EPF).",
+        "Tester Chemical — 92 posts — Tamil Nadu Power Distribution Corporation Limited — Level 5 (₹21,100–₹67,100)."
+      ],
+      "applicationMode": "Online",
+      "selectionProcess": "Written examination for non-interview posts. Paper I includes Tamil Eligibility Test, General Studies, Aptitude and Mental Ability; Paper II is the relevant subject paper. Examination dates will be announced by TNPSC.",
+      "howToApply": "Complete One Time Registration if not already registered, then submit the online application through the TNPSC examination portal at https://tnpscexams.in/ by 6 January 2027 at 11:59 PM. The application correction window is 10–12 January 2027.",
+      "ageLimit": "Post- and community-specific. Age is reckoned as on 1 July 2026. See the detailed tables in the official notification.",
+      "additionalInstructions": "The 1,166 vacancies are tentative and may be revised. Applicants must select only the subject paper corresponding to their qualifying educational qualification. Tamil knowledge requirements apply where specified. This is an examination recruitment, not a single common qualification vacancy.",
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-12-30T03:25:17Z",
+      "verificationMethod": "Manual review of the official TNPSC notification page and Notification 14/2026 PDF",
+      "verificationEvidence": {
+        "applicationDatesSource": "official_tnpsc_notification_page_and_pdf",
+        "qualificationSource": "official_notification_pdf",
+        "vacancyCountSource": "official_notification_pdf",
+        "documentMethod": "manual_text_and_visual_review",
+        "sourcePage": "https://www.tnpsc.gov.in/English/Notification1.aspx"
+      },
+      "sourceDiscoveryId": "manual-tnpsc-14-2026",
+      "discoverySourceUrl": "https://www.tnpsc.gov.in/English/Notification1.aspx"
     },
     {
       "id": "8b1d8f3b527d10422c58",
