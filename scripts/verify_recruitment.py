@@ -597,6 +597,17 @@ def validate_document(item: dict, document_text: str, document_url: str) -> tupl
     qualification = extract_qualification(document_text, item.get("aggregator_qualification"))
     if not qualification:
         return None, "Qualification could not be corroborated from the official notification."
+    qualification_lower = qualification.lower()
+    generic_form_phrases = (
+        "enclose the copy", "attach the copy", "attach a copy",
+        "any other courses completed", "qualification details",
+        "educational qualification (", "education qualification (",
+    )
+    if (
+        any(phrase in qualification_lower for phrase in generic_form_phrases)
+        or re.fullmatch(r"\W*(?:educational|education)?\s*qualification\W*", qualification, re.I)
+    ):
+        return None, "The linked document contains only an application-form field, not a substantive qualification requirement."
 
     region = item.get("region") or "Not specified"
     if region == "Not specified":
