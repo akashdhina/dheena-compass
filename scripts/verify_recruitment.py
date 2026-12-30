@@ -15,6 +15,7 @@ import sys
 import time
 from datetime import date, datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from urllib.parse import urljoin, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,7 +40,7 @@ from scripts.discover_recruitment import (
 DISCOVERED_FILE = ROOT / "data" / "discovered-notices.json"
 VERIFIED_FILE = ROOT / "data" / "verified-vacancies.json"
 REVIEW_FILE = ROOT / "data" / "verification-review.json"
-MAX_LEADS_PER_RUN = 30
+MAX_LEADS_PER_RUN = 35
 MAX_CANDIDATES_PER_LEAD = 6
 MAX_PDF_PAGES = 30
 REQUEST_DELAY_SECONDS = 0.35
@@ -56,7 +57,7 @@ STOPWORDS = {
 
 RECRUITMENT_DOC_RE = re.compile(
     r"\b(recruitment|advertisement|notification|applications are invited|"
-    r"invites applications|appointment to the post|engagement of|vacant posts?)\b",
+    r"invites applications|applications? invited|appointment to the post|engagement of|vacant posts?)\b",
     re.I,
 )
 QUALIFICATION_RE = re.compile(
@@ -82,6 +83,13 @@ ORG_PATTERNS = [
     (re.compile(r"\bNLC\b|Neyveli Lignite Corporation", re.I), "NLC India Limited"),
     (re.compile(r"\bBHEL\b|Bharat Heavy Electricals Limited", re.I), "Bharat Heavy Electricals Limited"),
     (re.compile(r"\bPGIMER\b|Postgraduate Institute of Medical Education", re.I), "Postgraduate Institute of Medical Education and Research"),
+    (re.compile(r"District Health Society(?:,? [A-Za-z ]+)?", re.I), "District Health Society"),
+    (re.compile(r"District Child Protection Unit|\bDCPU\b", re.I), "District Child Protection Unit"),
+    (re.compile(r"Department of Children Welfare and Special Services", re.I), "Department of Children Welfare and Special Services"),
+    (re.compile(r"Tamil Nadu Medical Services Recruitment Board|\bMRB\b", re.I), "Tamil Nadu Medical Services Recruitment Board"),
+    (re.compile(r"Tamil Nadu Uniformed Services Recruitment Board|\bTNUSRB\b", re.I), "Tamil Nadu Uniformed Services Recruitment Board"),
+    (re.compile(r"Tamil Nadu Forest Department", re.I), "Tamil Nadu Forest Department"),
+    (re.compile(r"One Stop Centre|District Social Welfare Office", re.I), "Social Welfare Department / One Stop Centre"),
 ]
 
 
@@ -93,6 +101,13 @@ def parse_date(value: str | None) -> str | None:
     if not value:
         return None
     value = clean_text(value)
+    iso = re.search(r"\b(20\d{2})-(\d{1,2})-(\d{1,2})\b", value)
+    if iso:
+        year, month, day = map(int, iso.groups())
+        try:
+            return date(year, month, day).isoformat()
+        except ValueError:
+            return None
     numeric = re.search(r"\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b", value)
     if numeric:
         day, month, year = map(int, numeric.groups())
@@ -100,18 +115,21 @@ def parse_date(value: str | None) -> str | None:
             return date(year, month, day).isoformat()
         except ValueError:
             return None
+    month_pattern = r"(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Sept|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
     patterns = [
-        (r"\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?,?\s+(\d{4})\b", "%d %b %Y"),
-        (r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})\b", "%b %d %Y"),
+        rf"\b(\d{{1,2}})(?:st|nd|rd|th)?\s+{month_pattern}\.?[,]?\s+(\d{{4}})\b",
+        rf"\b{month_pattern}\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?[,]?\s+(\d{{4}})\b",
     ]
-    for pattern, fmt in patterns:
+    for index, pattern in enumerate(patterns):
         match = re.search(pattern, value, re.I)
-        if match:
-            raw = " ".join(match.groups()).replace("Sept", "Sep")
-            try:
-                return datetime.strptime(raw, fmt).date().isoformat()
-            except ValueError:
-                continue
+        if not match:
+            continue
+        try:
+            day, month_name, year = match.groups() if index == 0 else (match.group(2), match.group(1), match.group(3))
+            month = datetime.strptime(month_name[:3].title(), "%b").month
+            return date(int(year), month, int(day)).isoformat()
+        except (ValueError, TypeError):
+            continue
     return None
 
 
@@ -126,19 +144,37 @@ def labelled_date(text: str, labels: str) -> str | None:
 
 
 def extract_application_dates(text: str) -> tuple[str | None, str | None]:
-    start = labelled_date(
-        text,
+    start_labels = (
         r"opening date|application start date|start date(?: for online applications?)?|"
-        r"date of commencement(?: of online application)?|online application(?:s)? start(?:s)?|"
-        r"applications? open from|commencement of submission",
+        r"date of commencement(?: of (?:online )?applications?)?|"
+        r"commencement of (?:online )?application(?:s)?|"
+        r"online application(?:s)? start(?:s)?|online registration start(?:s)?|"
+        r"registration commences|applications? open from|commencement of submission|"
+        r"application form available from"
     )
-    end = labelled_date(
-        text,
-        r"last date(?: for (?:submission|receipt|online submission) of applications?)?|"
-        r"closing date|application end date|end date(?: for applications?)?|"
-        r"date of closure|last date for applying|applications? close(?: on)?|"
-        r"last date of submission",
+    end_labels = (
+        r"last date(?: for (?:submission|receipt|online submission|registration) of applications?)?|"
+        r"last date of (?:receipt|submission) of applications?|closing date|application end date|"
+        r"end date(?: for applications?)?|date of closure|last date for applying|"
+        r"applications? close(?: on)?|last date of submission|last date for online registration|"
+        r"deadline for submission|apply on or before|applications? must be submitted by|"
+        r"application should reach on or before"
     )
+    start = labelled_date(text, start_labels)
+    end = labelled_date(text, end_labels)
+    date_token = (
+        r"(\d{1,2}[./-]\d{1,2}[./-]\d{4}|"
+        r"\d{1,2}(?:st|nd|rd|th)?\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?[,]?\s+\d{4}|"
+        r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?[,]?\s+\d{4})"
+    )
+    if not start or not end:
+        range_match = re.search(
+            rf"(?:applications?|online applications?|online registration|submission of applications?).{{0,100}}?from\s*{date_token}\s*(?:to|through|until|upto|up to|[-–])\s*{date_token}",
+            text, re.I
+        )
+        if range_match:
+            start = start or parse_date(range_match.group(1))
+            end = end or parse_date(range_match.group(2))
     return start, end
 
 
@@ -192,7 +228,7 @@ def extract_organisation(text: str, host: str, item: dict) -> str | None:
         candidate = clean_text(line)
         if (
             8 <= len(candidate) <= 130
-            and re.search(r"(department|commission|board|university|institute|corporation|authority|office|mission)", candidate, re.I)
+            and re.search(r"(department|commission|board|university|institute|corporation|authority|office|mission|society|unit|directorate)", candidate, re.I)
         ):
             return candidate
     return None
@@ -460,10 +496,24 @@ def validate_document(item: dict, document_text: str, document_url: str) -> tupl
         return None, "Official document does not contain recruitment/advertisement wording."
 
     start, end = extract_application_dates(document_text)
-    if not start or not end:
-        return None, "Official notification does not expose both application opening and closing dates."
-    if start > end:
-        return None, "Official notification has an invalid application date range."
+    date_source = "official_notification"
+    if item.get("source_type") == "official":
+        listing_start = item.get("source_opening_date")
+        listing_end = item.get("source_last_date")
+        if not start and listing_start:
+            start = parse_date(str(listing_start))
+        if not end and listing_end:
+            end = parse_date(str(listing_end))
+        if (listing_start and start == listing_start) or (listing_end and end == listing_end):
+            date_source = "official_notification_and_official_listing" if (
+                extract_application_dates(document_text)[0] or extract_application_dates(document_text)[1]
+            ) else "official_district_listing"
+    if not end:
+        return None, "An official application closing date could not be established from the notification or official listing."
+    # Some offline and contract recruitments do not state a separate opening date.
+    # They remain eligible for publication, but must not be labelled open automatically.
+    if start and start > end:
+        return None, "Official notice has an invalid application date range."
 
     qualification = extract_qualification(document_text, item.get("aggregator_qualification"))
     if not qualification:
@@ -501,7 +551,7 @@ def validate_document(item: dict, document_text: str, document_url: str) -> tupl
         "verificationMethod": "Automated check of issuing-organisation notification",
         "verificationEvidence": {
             "matchedTitleTerms": matched_tokens,
-            "applicationDatesSource": "official_notification",
+            "applicationDatesSource": date_source,
             "qualificationSource": "official_notification_or_cross_checked_source_value",
             "documentMethod": None,
         },
@@ -512,8 +562,11 @@ def validate_document(item: dict, document_text: str, document_url: str) -> tupl
 
 
 def verification_candidates(item: dict) -> list[dict]:
-    """Return candidate official links from an aggregator or direct official notice."""
+    """Return candidate official links from an aggregator or an official district row."""
     if item.get("source_type") == "official":
+        candidates = item.get("candidate_issuing_links") or []
+        if candidates:
+            return candidates
         url = item.get("official_url")
         return [{"label": "Issuing-organisation notice", "url": url}] if url else []
     return item.get("candidate_issuing_links") or []
@@ -546,17 +599,17 @@ def recover_article_candidates(item: dict) -> tuple[list[dict], str | None]:
 
 
 def pending_review_entry(item: dict, reason: str, status: str = "pending_review") -> dict:
-    return {
-        "id": item.get("id"),
-        "title": item.get("title"),
-        "sourceName": item.get("source_name"),
-        "sourceType": item.get("source_type"),
+    entry = {
+        "id": item.get("id"), "title": item.get("title"),
+        "sourceName": item.get("source_name"), "sourceType": item.get("source_type"),
         "sourceArticleUrl": item.get("source_article_url") or item.get("official_url"),
-        "status": status,
-        "reason": reason,
-        "checkedAt": now_utc(),
-        "candidateChecks": [],
+        "status": status, "reason": reason, "candidateChecks": [],
     }
+    if status == "queued":
+        entry["queuedAt"] = now_utc()
+    else:
+        entry["checkedAt"] = now_utc()
+    return entry
 
 
 def evaluate_lead(item: dict) -> tuple[dict | None, dict]:
@@ -746,15 +799,42 @@ def load_json(path: Path, fallback):
         return json.load(handle)
 
 
+def select_leads_for_verification(
+    all_leads: list[dict],
+    previous_review_entries: list[dict],
+    limit: int = MAX_LEADS_PER_RUN,
+) -> tuple[list[dict], list[dict]]:
+    """Select unreviewed leads first; queue placeholders never count as completed checks."""
+    last_checked = {}
+    for entry in previous_review_entries:
+        lead_id = entry.get("id")
+        if not lead_id or entry.get("status") == "queued":
+            continue
+        if "Verification queue limit reached" in entry.get("reason", ""):
+            continue
+        checked_at = entry.get("checkedAt")
+        if checked_at:
+            last_checked[lead_id] = checked_at
+    today = datetime.now(timezone.utc).astimezone(ZoneInfo("Asia/Kolkata")).date().isoformat()
+
+    def sort_key(item: dict):
+        checked_at = last_checked.get(item.get("id"), "")
+        region = item.get("region", "")
+        region_rank = 0 if region == "Tamil Nadu" else 1 if region == "All India" else 2
+        source_rank = 0 if item.get("source_type") == "official" else 1
+        deadline = str(item.get("source_last_date") or "")
+        deadline_rank = 0 if deadline and deadline >= today else 1 if not deadline else 2
+        return (1 if checked_at else 0, checked_at, region_rank, source_rank,
+                deadline_rank, deadline or "9999-12-31", item.get("detected_at", ""))
+
+    ordered = sorted(all_leads, key=sort_key)
+    return ordered[:limit], ordered[limit:]
+
+
 def main() -> int:
     discovered = load_json(DISCOVERED_FILE, {"notices": []})
     previous_verified = load_json(VERIFIED_FILE, {"version": 1, "vacancies": []})
     previous_review = load_json(REVIEW_FILE, {"entries": []})
-    last_checked = {
-        entry.get("id"): entry.get("checkedAt", "")
-        for entry in previous_review.get("entries", [])
-        if entry.get("id")
-    }
     all_leads = [
         item for item in discovered.get("notices", [])
         if item.get("notice_type") == "Recruitment notice"
@@ -762,21 +842,13 @@ def main() -> int:
         and item.get("source_type") in {"official", "aggregator"}
     ]
 
-    # Every active recruitment lead gets a fair turn, including records whose
-    # aggregator article did not yield an official URL during discovery. The
-    # verifier attempts safe article-level link recovery before leaving it pending.
+    # Prioritise never-checked leads, Tamil Nadu vacancies and near deadlines.
+    # Queue placeholders have no checkedAt timestamp, so the backlog advances.
     candidate_leads = [item for item in all_leads if verification_candidates(item)]
     no_candidate_leads = [item for item in all_leads if not verification_candidates(item)]
-    # Rotate through the backlog: entries checked most recently go to the
-    # back, while never-checked and oldest-checked records get the next turn.
-    # Without this persisted ordering, the same first 30 records would be
-    # retried forever and the remaining queue would never be reached.
-    all_leads.sort(key=lambda item: (
-        last_checked.get(item.get("id"), ""),
-        item.get("detected_at", ""),
-    ))
-    leads_to_check = all_leads[:MAX_LEADS_PER_RUN]
-    queued_leads = all_leads[MAX_LEADS_PER_RUN:]
+    leads_to_check, queued_leads = select_leads_for_verification(
+        all_leads, previous_review.get("entries", []), MAX_LEADS_PER_RUN
+    )
 
     verified_by_id = {
         item["id"]: item for item in previous_verified.get("vacancies", [])
@@ -800,6 +872,7 @@ def main() -> int:
         review_entries.append(pending_review_entry(
             item,
             "Verification queue limit reached; this lead will be checked in a later run.",
+            status="queued",
         ))
 
     # Keep previously verified records in the closed tab after their deadline;
@@ -828,7 +901,7 @@ def main() -> int:
     verified_output = {
         "version": 1,
         "generated_at": generated,
-        "policy": "Automatically published only after a readable, matching issuing-organisation notification corroborates identity, qualification and both application dates. Unclear or blocked records remain in the review queue.",
+        "policy": "Automatically published only after a readable, matching issuing-organisation notification corroborates identity, qualification and an official application closing date. The opening date is published when stated; otherwise candidates are directed to confirm it in the original notice. Unclear, blocked or unreadable records remain in the review queue.",
         "verification_run": verified_run,
         "vacancies": vacancies,
     }
