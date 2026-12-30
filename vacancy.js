@@ -285,7 +285,7 @@ async function loadVacancy() {
     const items = Array.isArray(data.vacancies) ? data.vacancies : [];
     const item = items.find(entry =>
       entry && entry.id === id
-      && entry.verificationStatus === "verified" && entry.qualityStatus === "passed"
+      && entry.verificationStatus === "verified" && (entry.qualityStatus === "passed" || entry.qualityStatus === "manual-approved")
       && entry.fieldEvidence && entry.title && entry.organisation
     );
     $("vacancy-loading").hidden = true;
