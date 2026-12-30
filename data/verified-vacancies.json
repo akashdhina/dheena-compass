@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-30T03:51:07Z",
+  "generated_at": "2026-12-30T03:51:21Z",
   "policy": "Published only after a matching official issuing-organisation notification or official district listing corroborates the recruitment, qualification and application closing date. Each record identifies whether it was checked automatically or manually. Aggregator-only claims are never treated as verification.",
   "verification_run": {
     "checked_at": "2026-12-30T03:43:14Z",
@@ -12,7 +12,8 @@
     "pending_review": 29,
     "rejected": 0,
     "duplicate_records_removed": 2,
-    "published_total": 7
+    "published_total": 5,
+    "manual_review_required": 2
   },
   "vacancies": [
     {
@@ -82,78 +83,6 @@
       },
       "sourceDiscoveryId": "tn-district-coimbatore-53c1b5bc6c6b3b3c",
       "discoverySourceUrl": "https://coimbatore.nic.in/notice_category/recruitment/"
-    },
-    {
-      "id": "fc9602beb531edbbf2f2",
-      "title": "Applications Invited for the Post of Support Person – Tiruchirappalli District Child Protection Unit (DCPU)",
-      "organisation": "District Child Protection Unit",
-      "sector": "Uniformed Services",
-      "location": "Tamil Nadu",
-      "qualification": "(Degree / Post Graduation details) Any other courses completed:",
-      "vacancyCount": null,
-      "salary": null,
-      "notificationNumber": null,
-      "applicationStart": "2026-12-24",
-      "applicationEnd": "2027-01-08",
-      "publishedDate": null,
-      "officialNotificationUrl": "https://cdn.s3waas.gov.in/s3f73b76ce8949fe29bf2a537cfa420e8f/uploads/2026/12/17984382486844.pdf",
-      "applicationUrl": null,
-      "applicationFormUrl": "https://cdn.s3waas.gov.in/s3f73b76ce8949fe29bf2a537cfa420e8f/uploads/2026/12/17984382486844.pdf",
-      "verificationStatus": "verified",
-      "verifiedAt": "2026-12-30T03:40:13Z",
-      "verificationMethod": "Automated check of issuing-organisation notification",
-      "verificationEvidence": {
-        "matchedTitleTerms": [
-          "support",
-          "person",
-          "district",
-          "child",
-          "protection",
-          "unit"
-        ],
-        "applicationDatesSource": "official_district_listing",
-        "qualificationSource": "official_notification_or_cross_checked_source_value",
-        "documentMethod": "official_pdf",
-        "officialPageTitle": "Microsoft Word - Updated Appplication for support person 20.11.2026 16.40 (1)"
-      },
-      "sourceDiscoveryId": "tn-district-tiruchirappalli-f51f5bcb52631530",
-      "discoverySourceUrl": null
-    },
-    {
-      "id": "0653f346106f1613def1",
-      "title": "Pudukkottai Forest Department Recruitment 2026 – Apply Online for Intern / Naturalist Posts",
-      "organisation": "Tamil Nadu Forest Department",
-      "sector": "State Government",
-      "location": "Tamil Nadu",
-      "qualification": "வனவிலங்கு உயிரியல் (Wildlife Biology) / தாவரவியல் (Botany) / விலங்கியல்",
-      "vacancyCount": null,
-      "salary": null,
-      "notificationNumber": "TAMIL",
-      "applicationStart": null,
-      "applicationEnd": "2027-01-07",
-      "publishedDate": null,
-      "officialNotificationUrl": "https://cdn.s3waas.gov.in/s342e7aaa88b48137a16a1acd04ed91125/uploads/2026/12/17985376912682.pdf",
-      "applicationUrl": null,
-      "applicationFormUrl": null,
-      "verificationStatus": "verified",
-      "verifiedAt": "2026-12-30T03:40:58Z",
-      "verificationMethod": "Automated check of issuing-organisation notification",
-      "verificationEvidence": {
-        "matchedTitleTerms": [
-          "pudukkottai",
-          "forest",
-          "department",
-          "intern",
-          "naturalist",
-          "com"
-        ],
-        "applicationDatesSource": "official_notification",
-        "qualificationSource": "official_notification_or_cross_checked_source_value",
-        "documentMethod": "official_pdf",
-        "officialPageTitle": null
-      },
-      "sourceDiscoveryId": "agg-freejobalert-home-913bdd24329cbcb1",
-      "discoverySourceUrl": "https://www.freejobalert.com/articles/pudukkottai-forest-department-intern-naturalist-recruitment-2026-3095003"
     },
     {
       "id": "3fab36f453eea39f257b",
