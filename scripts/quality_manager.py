@@ -92,21 +92,39 @@ def parse_count_token(value: str) -> str | None:
     return str(count) if 0 < count <= 1000000 else None
 
 def extract_vacancy_count(*values: object) -> str | None:
-    """Read only numbers adjacent to explicit vacancy/post/position language."""
-    patterns = (
+    """Read a total only when wording makes the number unambiguous.
+
+    Explicit total labels take precedence. If a document lists multiple
+    individual post counts without a stated total, return None instead of
+    treating the first row as the overall vacancy count.
+    """
+    total_patterns = (
         r"\b(?:total\s+)?(?:number|no\.?)\s+of\s+(?:vacancies|posts?|positions?)\s*[:=\-]?\s*([\d,]+)\b",
-        r"\b(?:total\s+)?(?:vacancies|posts?|positions?)\s*[:=\-]\s*([\d,]+)\b",
+        r"\btotal\s+(?:vacanc(?:y|ies)|posts?|positions?)\s*[:=\-]?\s*([\d,]+)\b",
+    )
+    individual_patterns = (
         r"\b([\d,]+)\s+(?:vacanc(?:y|ies)|posts?|positions?|openings?)\b",
+        r"\b(?:vacanc(?:y|ies)|posts?|positions?)\s*[:=\-]\s*([\d,]+)\b",
         r"\b(?:recruitment|notification)\s+for\s+([\d,]+)\s+(?:vacanc(?:y|ies)|posts?|positions?)\b",
     )
     for value in values:
         text = clean(value)
-        for pattern in patterns:
+        for pattern in total_patterns:
             match = re.search(pattern, text, re.I)
             if match:
+                return parse_count_token(match.group(1))
+    for value in values:
+        text = clean(value)
+        found: set[str] = set()
+        for pattern in individual_patterns:
+            for match in re.finditer(pattern, text, re.I):
                 count = parse_count_token(match.group(1))
                 if count:
-                    return count
+                    found.add(count)
+        if len(found) == 1:
+            return next(iter(found))
+        if len(found) > 1:
+            return None
     return None
 
 def infer_tn_district(item: dict, document_text: str = "") -> str | None:
@@ -169,7 +187,7 @@ def build_field_evidence(*, item: dict, document_text: str, document_url: str,
     document_count = extract_vacancy_count(document_text)
     listing_count = extract_vacancy_count(count_source_text)
     count_from_document = bool(document_count and document_count == vacancy_count)
-    count_source = document_url if count_from_document else listing_url
+    count_source = document_url if count_from_document else (listing_url or document_url)
     count_section = "Vacancy details" if count_from_document else "Official recruitment listing/title"
     if vacancy_count is None:
         count_evidence = _evidence("official_notification_checked", document_url,
@@ -192,7 +210,7 @@ def build_field_evidence(*, item: dict, document_text: str, document_url: str,
                                    "Eligibility / educational qualification", qualification),
         "applicationEnd": _evidence(
             "official_district_listing" if "district_listing" in date_source else "official_notification",
-            listing_url if "district_listing" in date_source else document_url,
+            (listing_url or document_url) if "district_listing" in date_source else document_url,
             "Application closing date", application_end),
         "officialNotificationUrl": _evidence("official_notification", document_url,
                                              "Recruitment notification document", document_url),
