@@ -1,10 +1,17 @@
 const $ = id => document.getElementById(id);
+const now = new Date();
 const today = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Kolkata",
   year: "numeric",
   month: "2-digit",
   day: "2-digit"
-}).format(new Date());
+}).format(now);
+const nowTime = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Kolkata",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23"
+}).format(now);
 
 function safeText(value) {
   if (value === null || value === undefined) return "";
@@ -47,6 +54,9 @@ function applicationStatus(item) {
     return { key: "unavailable", label: "Closing date not stated" };
   }
   if (today > end) return { key: "closed", label: "Applications closed" };
+  if (today === end && /^([01]\d|2[0-3]):[0-5]\d$/.test(item.applicationEndTime || "") && nowTime >= item.applicationEndTime) {
+    return { key: "closed", label: "Application deadline has passed" };
+  }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(start)) {
     return { key: "check", label: "Confirm application start date in the official notice" };
   }
@@ -131,7 +141,9 @@ function addDates(parent, item) {
   const dates = [
     ["Notification date", item.publishedDate || item.noticeDate],
     ["Application starts", item.applicationStart],
-    ["Last date to apply", item.applicationEnd],
+    ["Last date to apply", item.applicationEnd
+      ? dateLabel(item.applicationEnd) + (item.applicationEndTime ? " by " + item.applicationEndTime + " IST" : "")
+      : null],
     ["Examination date", item.examDate]
   ];
   dates.forEach(entry => {
@@ -217,6 +229,7 @@ function renderVacancy(item) {
   links.append(makeElement("h2", "", "Official links"));
   const notificationUrl = safeUrl(item.officialNotificationUrl);
   const applicationUrl = safeUrl(item.applicationUrl);
+  const applicationFormUrl = safeUrl(item.applicationFormUrl);
   if (notificationUrl) {
     links.append(makeExternalLink(notificationUrl, "Read official notification", true));
   } else {
@@ -224,6 +237,9 @@ function renderVacancy(item) {
   }
   if (applicationUrl) {
     links.append(makeExternalLink(applicationUrl, "Open application portal", false));
+  }
+  if (applicationFormUrl) {
+    links.append(makeExternalLink(applicationFormUrl, "Download application form", false));
   }
   const note = makeElement("p", "official-links-note", "Read the original notice carefully and confirm eligibility, dates, fees and instructions before applying.");
   links.append(note);
