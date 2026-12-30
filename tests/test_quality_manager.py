@@ -60,6 +60,18 @@ class QualityManagerTests(unittest.TestCase):
         self.assertFalse(quality.QUALIFICATION_SIGNAL_RE.search("5. State your educational qualifications"))
         self.assertTrue(quality.BAD_QUALIFICATION_RE.search("5. State your educational qualifications"))
 
+    def test_previously_published_leads_are_rechecked_before_backlog(self):
+        leads = [
+            {"id": "new-lead", "region": "Tamil Nadu", "source_type": "official",
+             "official_url": "https://example.gov.in/new.pdf", "detected_at": "2026-12-30"},
+            {"id": "published-lead", "region": "Tamil Nadu", "source_type": "official",
+             "official_url": "https://example.gov.in/old.pdf", "detected_at": "2026-12-01"},
+        ]
+        selected, _ = verifier.select_leads_for_verification(
+            leads, [], limit=1, priority_ids={"published-lead"}
+        )
+        self.assertEqual(selected[0]["id"], "published-lead")
+
     def test_legacy_record_without_field_evidence_is_quarantined(self):
         record = {
             "id": "legacy",
