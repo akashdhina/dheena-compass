@@ -242,6 +242,7 @@ def row_context(anchor, source_id: str) -> tuple[str, str]:
         "nlc-current-openings", "bharathidasan-university-opportunities",
         "university-of-madras-appointments", "tanuvas-vacancies",
         "sbi-current-openings", "tnpdcl-recruitment",
+        "iitm-icsr-careers", "nitt-job-opportunities", "iimtrichy-careers", "aiims-madurai-vacancies", "tn-coop-srb-notifications", "hpcl-job-openings", "ntpc-jobs", "iocl-job-openings", "bhel-careers",
     }
     if source_id in institutional_sources:
         if row:
@@ -256,7 +257,7 @@ def row_context(anchor, source_id: str) -> tuple[str, str]:
                     title = raw_cells[post_index]
             if not title:
                 title = next((cell for cell in raw_cells if len(cell) >= 8 and any(
-                    term in cell.lower() for term in ("recruitment", "post", "assistant", "manager", "engineer", "scientist", "research", "technician", "staff", "intern", "vacancy", "project associate", "field worker", "walk-in", "interview")
+                    term in cell.lower() for term in ("recruitment", "post", "assistant", "manager", "engineer", "scientist", "research", "technician", "staff", "intern", "vacancy", "project associate", "field worker", "walk-in", "interview", "associate", "fellow", "medical", "faculty", "executive")
                 )), "")
             context_parts = []
             for index, cell in enumerate(raw_cells):
@@ -277,7 +278,7 @@ def row_context(anchor, source_id: str) -> tuple[str, str]:
                 break
             if not (45 <= len(context) <= 1800):
                 continue
-            if not any(term in context.lower() for term in ("last date", "closing date", "apply on or before", "applications invited", "contractual", "vacancy", "posts")):
+            if not any(term in context.lower() for term in ("last date", "closing date", "due date", "deadline", "cut-off", "apply on or before", "applications invited", "contractual", "vacancy", "posts")):
                 continue
             title = ""
             for heading in node.find_all(["h2", "h3", "h4", "h5"]):
@@ -601,6 +602,7 @@ def is_relevant_notice(source_id: str, title: str) -> bool:
         "nlc-current-openings", "bharathidasan-university-opportunities",
         "university-of-madras-appointments", "tanuvas-vacancies",
         "sbi-current-openings", "tnpdcl-recruitment",
+        "iitm-icsr-careers", "nitt-job-opportunities", "iimtrichy-careers", "aiims-madurai-vacancies", "tn-coop-srb-notifications", "hpcl-job-openings", "ntpc-jobs", "iocl-job-openings", "bhel-careers",
     }:
         return len(title) >= 8 and title.lower() not in {"current openings", "recruitment directory", "career notices", "careers & recruitments"}
     if source_id in {"isro-current-opportunities", "drdo-vacancies"}:
@@ -634,6 +636,7 @@ def classify_notice(title: str, source_id: str = "", context: str = "") -> str:
             "nlc-current-openings", "bharathidasan-university-opportunities",
             "university-of-madras-appointments", "tanuvas-vacancies",
         "sbi-current-openings", "tnpdcl-recruitment",
+        "iitm-icsr-careers", "nitt-job-opportunities", "iimtrichy-careers", "aiims-madurai-vacancies", "tn-coop-srb-notifications", "hpcl-job-openings", "ntpc-jobs", "iocl-job-openings", "bhel-careers",
         }
         or (
             source_id.startswith("agg-tamilanguide")
@@ -1329,6 +1332,7 @@ def extract_notices(html: str, source: dict, page_url: str, detected_at: str) ->
             "nlc-current-openings", "bharathidasan-university-opportunities",
             "university-of-madras-appointments", "tanuvas-vacancies",
         "sbi-current-openings", "tnpdcl-recruitment",
+        "iitm-icsr-careers", "nitt-job-opportunities", "iimtrichy-careers", "aiims-madurai-vacancies", "tn-coop-srb-notifications", "hpcl-job-openings", "ntpc-jobs", "iocl-job-openings", "bhel-careers",
         } and re.search(r"\b(apply\s*now|apply\s*online|online application|login|register)\b", clean_text(anchor.get_text(" ", strip=True)), re.I):
             continue
         absolute = urldefrag(urljoin(page_url, raw_href))[0]
@@ -1385,6 +1389,7 @@ KNOWN_PUBLIC_RECRUITER_HOSTS = (
     "licindia.in", "bharatpetroleum.com", "iocl.com", "ongcindia.com",
     "gailonline.com", "bel-india.in", "hal-india.co.in", "cochinshipyard.in",
     "nmdc.co.in", "ecil.co.in", "careerpower.in", "nlcindia.in", "chennaimetrorail.org",
+    "nitt.edu", "tncoopsrb.in", "hindustanpetroleum.com", "ntpc.co.in", "bhel.in",
 )
 CANDIDATE_LINK_RE = re.compile(
     r"\b(official|notification|advertisement|recruitment|career|careers|"

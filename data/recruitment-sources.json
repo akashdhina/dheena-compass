@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "policy": "Official recruitment websites, public universities, government employment services and public-sector recruiters are monitored where permitted. Aggregators are discovery-only. Every vacancy must be checked against the issuing organisation or an official government employment-service notice before publication.",
   "sources": [
     {
@@ -621,6 +621,78 @@
       "name": "Tamil Nadu Veterinary and Animal Sciences University — Job Vacancies",
       "region": "Tamil Nadu",
       "url": "https://www.tanuvas.ac.in/vacancies.php",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "iitm-icsr-careers",
+      "name": "IIT Madras — IC&SR Project Staff Careers",
+      "region": "Tamil Nadu",
+      "url": "https://icandsr.iitm.ac.in/careers/current-openings",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "nitt-job-opportunities",
+      "name": "National Institute of Technology Tiruchirappalli — Job Opportunities",
+      "region": "Tamil Nadu",
+      "url": "https://www.nitt.edu/home/other/jobs/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "iimtrichy-careers",
+      "name": "Indian Institute of Management Tiruchirappalli — Careers",
+      "region": "Tamil Nadu",
+      "url": "https://www.iimtrichy.ac.in/en/careers-non-teaching",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "aiims-madurai-vacancies",
+      "name": "AIIMS Madurai — Vacancy Notices",
+      "region": "Tamil Nadu",
+      "url": "https://www.aiimsmadurai.edu.in/vacancy-notices.php",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-coop-srb-notifications",
+      "name": "Tamil Nadu State Recruitment Bureau — Cooperative Institutions",
+      "region": "Tamil Nadu",
+      "url": "https://www.tncoopsrb.in/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "hpcl-job-openings",
+      "name": "Hindustan Petroleum Corporation Limited — Job Openings",
+      "region": "All India",
+      "url": "https://www.hindustanpetroleum.com/job-openings",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "ntpc-jobs",
+      "name": "NTPC Limited — Jobs",
+      "region": "All India",
+      "url": "https://ntpc.co.in/jobs-ntpc",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "iocl-job-openings",
+      "name": "Indian Oil Corporation Limited — Latest Job Openings",
+      "region": "All India",
+      "url": "https://iocl.com/latest-job-opening",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "bhel-careers",
+      "name": "Bharat Heavy Electricals Limited — Careers",
+      "region": "All India",
+      "url": "https://careers.bhel.in/",
       "enabled": true,
       "source_type": "official"
     }

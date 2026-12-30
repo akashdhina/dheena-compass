@@ -162,6 +162,7 @@ class VerificationPolicyTests(unittest.TestCase):
             "nlc-current-openings",
             "sbi-current-openings", "sebi-vacancies",
             "tnpdcl-recruitment", "tanuvas-vacancies",
+            "iitm-icsr-careers", "nitt-job-opportunities", "iimtrichy-careers", "aiims-madurai-vacancies", "tn-coop-srb-notifications", "hpcl-job-openings", "ntpc-jobs", "iocl-job-openings", "bhel-careers" ,
         }.issubset(source_ids))
 
 
@@ -192,6 +193,8 @@ class VerificationPolicyTests(unittest.TestCase):
     def test_added_official_recruiter_hosts_and_batch_capacity(self):
         self.assertTrue(verifier.looks_like_recruiter_host("sbi.bank.in"))
         self.assertTrue(verifier.looks_like_recruiter_host("www.tnpdcl.org"))
+        for host in ("nitt.edu", "tncoopsrb.in", "hindustanpetroleum.com", "ntpc.co.in", "careers.bhel.in"):
+            self.assertTrue(verifier.looks_like_recruiter_host(host), host)
         self.assertGreaterEqual(verifier.MAX_LEADS_PER_RUN, 100)
         self.assertGreaterEqual(verifier.MAX_CANDIDATES_PER_LEAD, 8)
 
