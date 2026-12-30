@@ -43,12 +43,15 @@ function dateLabel(value) {
 function applicationStatus(item) {
   const start = item.applicationStart || "";
   const end = item.applicationEnd || "";
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(start) || !/^\d{4}-\d{2}-\d{2}$/.test(end)) {
-    return { key: "unavailable", label: "Dates unavailable" };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(end)) {
+    return { key: "unavailable", label: "Closing date not stated" };
+  }
+  if (today > end) return { key: "closed", label: "Applications closed" };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(start)) {
+    return { key: "check", label: "Confirm application start date in the official notice" };
   }
   if (today < start) return { key: "upcoming", label: "Applications open from " + dateLabel(start) };
-  if (today <= end) return { key: "open", label: "Applications open" };
-  return { key: "closed", label: "Applications closed" };
+  return { key: "open", label: "Applications open" };
 }
 
 function hasValue(value) {
