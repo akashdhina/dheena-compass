@@ -151,7 +151,7 @@ async function loadVerifiedVacancies() {
     const data = await response.json();
     vacancies = Array.isArray(data.vacancies)
       ? data.vacancies.filter(item =>
-          item && item.verificationStatus === "verified" && item.qualityStatus === "passed"
+          item && item.verificationStatus === "verified" && (item.qualityStatus === "passed" || item.qualityStatus === "manual-approved")
           && item.fieldEvidence && item.id && item.title && item.organisation
           && /^\d{4}-\d{2}-\d{2}$/.test(item.applicationEnd || "")
         )
