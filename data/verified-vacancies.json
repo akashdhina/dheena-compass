@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "generated_at": "2026-12-30T08:35:14Z",
+  "generated_at": "2026-12-30T09:12:03Z",
   "policy": "Published only after a matching official issuing-organisation notification or official district listing corroborates the recruitment, qualification and application closing date. Each record identifies whether it was checked automatically or manually. Aggregator-only claims are never treated as verification.",
   "verification_run": {
-    "checked_at": "2026-12-30T08:35:14Z",
+    "checked_at": "2026-12-30T09:12:03Z",
     "leads_checked": 75,
-    "leads_with_candidates": 547,
+    "leads_with_candidates": 536,
     "leads_without_candidates": 0,
-    "queued_not_checked": 752,
-    "newly_verified": 2,
-    "pending_review": 53,
+    "queued_not_checked": 770,
+    "newly_verified": 3,
+    "pending_review": 52,
     "rejected": 18,
-    "removed_by_data_quality_gate": 13
+    "removed_by_data_quality_gate": 6
   },
   "vacancies": [
     {
@@ -294,9 +294,10 @@
       "title": "Assistant Professor (Contractual), 2 posts — Department of Fishing Technology and Fisheries Engineering, Fisheries College and Research Institute, Thoothukudi, and Centre for Incub",
       "organisation": "Tamil Nadu Dr. J. Jayalalithaa Fisheries University",
       "sector": "Teaching",
-      "location": "Tamil Nadu",
+      "location": "Ramanathapuram, Tamil Nadu",
+      "district": "Ramanathapuram",
       "qualification": "M.F:Sc.(Fishing Technology and Fisheries",
-      "vacancyCount": null,
+      "vacancyCount": "2",
       "salary": null,
       "notificationNumber": "FOR",
       "applicationStart": null,
@@ -306,7 +307,66 @@
       "applicationUrl": null,
       "applicationFormUrl": null,
       "verificationStatus": "verified",
-      "verifiedAt": "2026-12-30T08:33:56Z",
+      "qualityStatus": "passed",
+      "fieldEvidence": {
+        "title": {
+          "status": "confirmed",
+          "sourceType": "official_district_listing",
+          "sourceUrl": "https://tnjfu.ac.in/careers",
+          "section": "Official recruitment listing/title",
+          "value": "Assistant Professor (Contractual), 2 posts — Department of Fishing Technology and Fisheries Engineering, Fisheries College and Research Institute, Thoothukudi, and Centre for Incub",
+          "excerpt": "Assistant Professor (Contractual), 2 posts — Department of Fishing Technology and Fisheries Engineering, Fisheries College and Research Institute, Thoothukudi, and Centre for Incub"
+        },
+        "organisation": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://tnjfu.ac.in/assets/tnjfu/documents/careers/fc-and-ri-thoothukudi-assistant-professor-contractual-ftfe-civf-2026.pdf",
+          "section": "Issuing authority",
+          "value": "Tamil Nadu Dr. J. Jayalalithaa Fisheries University",
+          "excerpt": "Tamil Nadu Dr. J. Jayalalithaa Fisheries University"
+        },
+        "location": {
+          "status": "confirmed",
+          "sourceType": "official_district_listing",
+          "sourceUrl": "https://tnjfu.ac.in/careers",
+          "section": "District recruitment listing",
+          "value": "Ramanathapuram, Tamil Nadu",
+          "excerpt": "Ramanathapuram, Tamil Nadu"
+        },
+        "vacancyCount": {
+          "status": "confirmed",
+          "sourceType": "official_district_listing",
+          "sourceUrl": "https://tnjfu.ac.in/careers",
+          "section": "Official recruitment listing/title",
+          "value": "2",
+          "excerpt": "NEW Assistant Professor (Contractual), 2 posts — Department of Fishing Technology and Fisheries Engineering, Fisheries College and Research Institute, Thoothukudi, and Centre for Incubation and Vocational Training in Fisheries, Mandapam, Ra"
+        },
+        "qualification": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://tnjfu.ac.in/assets/tnjfu/documents/careers/fc-and-ri-thoothukudi-assistant-professor-contractual-ftfe-civf-2026.pdf",
+          "section": "Eligibility / educational qualification",
+          "value": "M.F:Sc.(Fishing Technology and Fisheries",
+          "excerpt": "M.F:Sc.(Fishing Technology and Fisheries"
+        },
+        "applicationEnd": {
+          "status": "confirmed",
+          "sourceType": "official_district_listing",
+          "sourceUrl": "https://tnjfu.ac.in/careers",
+          "section": "Application closing date",
+          "value": "2027-01-11",
+          "excerpt": "2027-01-11"
+        },
+        "officialNotificationUrl": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://tnjfu.ac.in/assets/tnjfu/documents/careers/fc-and-ri-thoothukudi-assistant-professor-contractual-ftfe-civf-2026.pdf",
+          "section": "Recruitment notification document",
+          "value": "https://tnjfu.ac.in/assets/tnjfu/documents/careers/fc-and-ri-thoothukudi-assistant-professor-contractual-ftfe-civf-2026.pdf",
+          "excerpt": "https://tnjfu.ac.in/assets/tnjfu/documents/careers/fc-and-ri-thoothukudi-assistant-professor-contractual-ftfe-civf-2026.pdf"
+        }
+      },
+      "verifiedAt": "2026-12-30T09:11:24Z",
       "verificationMethod": "Automated check of issuing-organisation notification",
       "verificationEvidence": {
         "matchedTitleTerms": [
@@ -425,47 +485,6 @@
         }
       },
       "qualityStatus": "manual-approved"
-    },
-    {
-      "id": "bdbfc750af061abd1917",
-      "title": "Social Worker cum Counsellor — Government Special Home, Chengalpattu",
-      "organisation": "District Child Protection Unit, Chengalpattu",
-      "sector": "Child Welfare",
-      "location": "Chengalpattu, Tamil Nadu",
-      "qualification": "Postgraduate in Psychology and Counselling; computer proficiency. Preference may be given to candidates with at least 1 year of experience in a Government/NGO, preferably in Women and Child Development.",
-      "vacancyCount": "1",
-      "salary": "₹20,000 per month (consolidated pay; temporary engagement)",
-      "notificationNumber": null,
-      "applicationStart": "2026-12-24",
-      "applicationEnd": "2027-01-07",
-      "publishedDate": null,
-      "officialNotificationUrl": "https://cdn.s3waas.gov.in/s39778d5d219c5080b9a6a17bef029331c/uploads/2026/12/17981055048696.pdf",
-      "applicationUrl": null,
-      "applicationFormUrl": "https://cdn.s3waas.gov.in/s39778d5d219c5080b9a6a17bef029331c/uploads/2026/12/17981055179136.pdf",
-      "verificationStatus": "verified",
-      "verifiedAt": "2026-12-30T00:00:00Z",
-      "verificationMethod": "Official Chengalpattu District recruitment listing and press release checked",
-      "verificationEvidence": {
-        "matchedTitleTerms": [
-          "are",
-          "social",
-          "worker",
-          "cum",
-          "counsellor",
-          "special",
-          "home",
-          "chengalpattu",
-          "district"
-        ],
-        "applicationDatesSource": "official_district_listing",
-        "qualificationSource": "official_press_release_and_application_form",
-        "documentMethod": "official_pdf",
-        "officialPageTitle": "Applications are invited for the post of Social worker cum Counsellor at Govt. Special Home in Chengalpattu District",
-        "vacancyCountSource": "official_press_release",
-        "salarySource": "official_press_release"
-      },
-      "sourceDiscoveryId": "tn-district-chengalpattu-92e811e652d11509",
-      "discoverySourceUrl": null
     },
     {
       "id": "52cc0f8403f3ac4294a6",
@@ -674,9 +693,10 @@
       "title": "Applications are invited for the Contractual / Temporary Nature Conservation Practitioner (Intern/Naturalist)",
       "organisation": "guidelines issued by the Department of Environment and Climate Change,",
       "sector": "Teaching",
-      "location": "Tamil Nadu",
+      "location": "Virudhunagar, Tamil Nadu",
+      "district": "Virudhunagar",
       "qualification": "5. Educational Qualification The candidate should possess an MSc in Wildlife Biology / Botany / Zoology / Ecology / Forestry / Environmental sciences / Biodiversity and",
-      "vacancyCount": null,
+      "vacancyCount": "1",
       "salary": null,
       "notificationNumber": "Applications",
       "applicationStart": "2026-12-29",
@@ -686,7 +706,66 @@
       "applicationUrl": null,
       "applicationFormUrl": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17985385488150.pdf",
       "verificationStatus": "verified",
-      "verifiedAt": "2026-12-30T04:08:39Z",
+      "qualityStatus": "passed",
+      "fieldEvidence": {
+        "title": {
+          "status": "confirmed",
+          "sourceType": "official_district_listing",
+          "sourceUrl": "https://virudhunagar.nic.in/notice_category/recruitment/",
+          "section": "Official recruitment listing/title",
+          "value": "Applications are invited for the Contractual / Temporary Nature Conservation Practitioner (Intern/Naturalist)",
+          "excerpt": "Applications are invited for the Contractual / Temporary Nature Conservation Practitioner (Intern/Naturalist)"
+        },
+        "organisation": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17985415684264.pdf",
+          "section": "Issuing authority",
+          "value": "guidelines issued by the Department of Environment and Climate Change,",
+          "excerpt": "guidelines issued by the Department of Environment and Climate Change,"
+        },
+        "location": {
+          "status": "confirmed",
+          "sourceType": "official_district_listing",
+          "sourceUrl": "https://virudhunagar.nic.in/notice_category/recruitment/",
+          "section": "District recruitment listing",
+          "value": "Virudhunagar, Tamil Nadu",
+          "excerpt": "Virudhunagar, Tamil Nadu"
+        },
+        "vacancyCount": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17985415684264.pdf",
+          "section": "Vacancy details",
+          "value": "1",
+          "excerpt": "Tamil Nadu. 1. Name of the Post Nature Conservation Practitioner (Intern / Naturalist) 2. Number of Post 1 (One) 3. Nature and period of Engagement Purely contractual engagement for a period of 24"
+        },
+        "qualification": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17985415684264.pdf",
+          "section": "Eligibility / educational qualification",
+          "value": "5. Educational Qualification The candidate should possess an MSc in Wildlife Biology / Botany / Zoology / Ecology / Forestry / Environmental sciences / Biodiversity and",
+          "excerpt": "5. Educational Qualification The candidate should possess an MSc in Wildlife Biology / Botany / Zoology / Ecology / Forestry / Environmental sciences / Biodiversity and"
+        },
+        "applicationEnd": {
+          "status": "confirmed",
+          "sourceType": "official_notification_and_listing",
+          "sourceUrl": "https://virudhunagar.nic.in/notice_category/recruitment/",
+          "section": "Application closing date",
+          "value": "2027-01-04",
+          "excerpt": "2027-01-04"
+        },
+        "officialNotificationUrl": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17985415684264.pdf",
+          "section": "Recruitment notification document",
+          "value": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17985415684264.pdf",
+          "excerpt": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17985415684264.pdf"
+        }
+      },
+      "verifiedAt": "2026-12-30T09:11:20Z",
       "verificationMethod": "Automated check of issuing-organisation notification",
       "verificationEvidence": {
         "matchedTitleTerms": [
@@ -711,10 +790,11 @@
       "id": "d87e3e4168b392cc6357",
       "title": "Farm Manager (Contractual), 1 post — Brackishwater Instructional Fish Farm, TNJFU Headquarters, Nagapattinam, under the Department of Aquaculture, Dr. M.G.R. Fisheries College and ",
       "organisation": "Tamil Nadu Dr. J. Jayalalithaa Fisheries University",
-      "sector": "State Government",
-      "location": "Tamil Nadu",
+      "sector": "Central Government",
+      "location": "Nagapattinam, Tamil Nadu",
+      "district": "Nagapattinam",
       "qualification": "B.F.Sc. (Bachelor of Fisheries Science) உ Alternate Qualification: In the absence of",
-      "vacancyCount": null,
+      "vacancyCount": "1",
       "salary": null,
       "notificationNumber": "FOR",
       "applicationStart": null,
@@ -724,7 +804,66 @@
       "applicationUrl": null,
       "applicationFormUrl": null,
       "verificationStatus": "verified",
-      "verifiedAt": "2026-12-30T08:33:40Z",
+      "qualityStatus": "passed",
+      "fieldEvidence": {
+        "title": {
+          "status": "confirmed",
+          "sourceType": "official_district_listing",
+          "sourceUrl": "https://tnjfu.ac.in/careers",
+          "section": "Official recruitment listing/title",
+          "value": "Farm Manager (Contractual), 1 post — Brackishwater Instructional Fish Farm, TNJFU Headquarters, Nagapattinam, under the Department of Aquaculture, Dr. M.G.R. Fisheries College and ",
+          "excerpt": "Farm Manager (Contractual), 1 post — Brackishwater Instructional Fish Farm, TNJFU Headquarters, Nagapattinam, under the Department of Aquaculture, Dr. M.G.R. Fisheries College and"
+        },
+        "organisation": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://tnjfu.ac.in/assets/tnjfu/documents/careers/dr-mgr-fc-and-ri-thalainayeru-farm-manager-contractual-2026.pdf",
+          "section": "Issuing authority",
+          "value": "Tamil Nadu Dr. J. Jayalalithaa Fisheries University",
+          "excerpt": "Tamil Nadu Dr. J. Jayalalithaa Fisheries University"
+        },
+        "location": {
+          "status": "confirmed",
+          "sourceType": "official_district_listing",
+          "sourceUrl": "https://tnjfu.ac.in/careers",
+          "section": "District recruitment listing",
+          "value": "Nagapattinam, Tamil Nadu",
+          "excerpt": "Nagapattinam, Tamil Nadu"
+        },
+        "vacancyCount": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://tnjfu.ac.in/assets/tnjfu/documents/careers/dr-mgr-fc-and-ri-thalainayeru-farm-manager-contractual-2026.pdf",
+          "section": "Vacancy details",
+          "value": "1",
+          "excerpt": "NEW Farm Manager (Contractual), 1 post — Brackishwater Instructional Fish Farm, TNJFU Headquarters, Nagapattinam, under the Department of Aquaculture, Dr. M.G.R. Fisheries College and Research Institute, Thalainayeru 1 document · Last date "
+        },
+        "qualification": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://tnjfu.ac.in/assets/tnjfu/documents/careers/dr-mgr-fc-and-ri-thalainayeru-farm-manager-contractual-2026.pdf",
+          "section": "Eligibility / educational qualification",
+          "value": "B.F.Sc. (Bachelor of Fisheries Science) உ Alternate Qualification: In the absence of",
+          "excerpt": "B.F.Sc. (Bachelor of Fisheries Science) உ Alternate Qualification: In the absence of"
+        },
+        "applicationEnd": {
+          "status": "confirmed",
+          "sourceType": "official_district_listing",
+          "sourceUrl": "https://tnjfu.ac.in/careers",
+          "section": "Application closing date",
+          "value": "2026-12-31",
+          "excerpt": "2026-12-31"
+        },
+        "officialNotificationUrl": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://tnjfu.ac.in/assets/tnjfu/documents/careers/dr-mgr-fc-and-ri-thalainayeru-farm-manager-contractual-2026.pdf",
+          "section": "Recruitment notification document",
+          "value": "https://tnjfu.ac.in/assets/tnjfu/documents/careers/dr-mgr-fc-and-ri-thalainayeru-farm-manager-contractual-2026.pdf",
+          "excerpt": "https://tnjfu.ac.in/assets/tnjfu/documents/careers/dr-mgr-fc-and-ri-thalainayeru-farm-manager-contractual-2026.pdf"
+        }
+      },
+      "verifiedAt": "2026-12-30T09:11:22Z",
       "verificationMethod": "Automated check of issuing-organisation notification",
       "verificationEvidence": {
         "matchedTitleTerms": [
@@ -751,49 +890,12 @@
       "discoverySourceUrl": null
     },
     {
-      "id": "95f13e092a428c0f2c42",
-      "title": "Applications are invited for the post of Counsellor under Child Help Line Unit (1098) at DCPU – Chengalpattu District",
-      "organisation": "District Child Protection Unit",
-      "sector": "Teaching",
-      "location": "Tamil Nadu",
-      "qualification": "Education Qualification * Graduate in Social Work / Sociology/ Psychology / Public Health/ Counselling from a recognized university.",
-      "vacancyCount": null,
-      "salary": null,
-      "notificationNumber": null,
-      "applicationStart": "2026-12-17",
-      "applicationEnd": "2026-12-31",
-      "publishedDate": null,
-      "officialNotificationUrl": "https://cdn.s3waas.gov.in/s39778d5d219c5080b9a6a17bef029331c/uploads/2026/12/17975018382439.pdf",
-      "applicationUrl": null,
-      "applicationFormUrl": "https://cdn.s3waas.gov.in/s39778d5d219c5080b9a6a17bef029331c/uploads/2026/12/17975018382439.pdf",
-      "verificationStatus": "verified",
-      "verifiedAt": "2026-12-30T04:08:39Z",
-      "verificationMethod": "Automated check of issuing-organisation notification",
-      "verificationEvidence": {
-        "matchedTitleTerms": [
-          "are",
-          "counsellor",
-          "child",
-          "help",
-          "line",
-          "unit",
-          "chengalpattu",
-          "district"
-        ],
-        "applicationDatesSource": "official_district_listing",
-        "qualificationSource": "official_notification_or_cross_checked_source_value",
-        "documentMethod": "official_pdf",
-        "officialPageTitle": null
-      },
-      "sourceDiscoveryId": "tn-district-chengalpattu-567c0568c1e53d71",
-      "discoverySourceUrl": null
-    },
-    {
       "id": "3489179c1c51badb699f",
       "title": "One Stop Centre Recruitment — Case Worker, Security and Multipurpose Helper",
       "organisation": "District Social Welfare Office, Coimbatore — One Stop Centre",
       "sector": "State Government",
       "location": "Coimbatore, Tamil Nadu",
+      "district": "Coimbatore",
       "qualification": "Case Worker: BSW, BA Sociology, MSW, MA/MSc Sociology, MA/MSc Psychology or Clinical Psychology. Security and Multipurpose Helper: 8th pass or 10th standard failed.",
       "vacancyCount": "3",
       "salary": "₹10,000–₹18,800 per month (role-dependent)",
@@ -805,27 +907,7 @@
       "applicationUrl": null,
       "applicationFormUrl": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17975855155041.pdf",
       "verificationStatus": "verified",
-      "verifiedAt": "2026-12-30T03:23:16Z",
-      "verificationMethod": "Manual review of the official Coimbatore District recruitment listing and its linked notification PDF",
-      "verificationEvidence": {
-        "applicationDatesSource": "official_district_listing",
-        "qualificationSource": "official_notification_pdf",
-        "documentMethod": "manual_visual_and_text_review",
-        "sourcePage": "https://coimbatore.nic.in/notice_category/recruitment/?sortby=end_date"
-      },
-      "sourceDiscoveryId": "tn-district-coimbatore-be46454ce647c765",
-      "discoverySourceUrl": "https://coimbatore.nic.in/notice_category/recruitment/",
-      "applicationEndTime": "17:00",
-      "vacancyBreakdown": [
-        "Case Worker — 1 post — ₹18,800/month. BSW, BA Sociology, MSW, MA/MSc Sociology, Psychology or Clinical Psychology.",
-        "Security — 1 post — ₹12,000/month. 8th pass or 10th failed.",
-        "Multipurpose Helper — 1 post — ₹10,000/month. 8th pass or 10th failed."
-      ],
-      "ageLimit": "21–40 years for all three posts.",
-      "applicationMode": "Offline",
-      "selectionProcess": "Temporary contractual appointment. The notice requires willingness to work on a rotational basis to provide 24-hour service. Women are given first priority for the Case Worker post.",
-      "howToApply": "Download and submit the completed application with supporting documents to the District Social Welfare Officer, District Collectorate Campus, Old Building, Ground Floor, Coimbatore – 641018, by 30 December 2026 at 5:00 PM.",
-      "additionalInstructions": "Applicants must be native residents of Coimbatore District. Security and Multipurpose Helper applicants must be local to Coimbatore. These are temporary contract posts.",
+      "qualityStatus": "manual-approved",
       "fieldEvidence": {
         "title": {
           "status": "manual_review",
@@ -884,7 +966,27 @@
           "excerpt": "Human-reviewed record value: https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17975855155041.pdf"
         }
       },
-      "qualityStatus": "manual-approved"
+      "verifiedAt": "2026-12-30T03:23:16Z",
+      "verificationMethod": "Manual review of the official Coimbatore District recruitment listing and its linked notification PDF",
+      "verificationEvidence": {
+        "applicationDatesSource": "official_district_listing",
+        "qualificationSource": "official_notification_pdf",
+        "documentMethod": "manual_visual_and_text_review",
+        "sourcePage": "https://coimbatore.nic.in/notice_category/recruitment/?sortby=end_date"
+      },
+      "sourceDiscoveryId": "tn-district-coimbatore-be46454ce647c765",
+      "discoverySourceUrl": "https://coimbatore.nic.in/notice_category/recruitment/",
+      "applicationEndTime": "17:00",
+      "vacancyBreakdown": [
+        "Case Worker — 1 post — ₹18,800/month. BSW, BA Sociology, MSW, MA/MSc Sociology, Psychology or Clinical Psychology.",
+        "Security — 1 post — ₹12,000/month. 8th pass or 10th failed.",
+        "Multipurpose Helper — 1 post — ₹10,000/month. 8th pass or 10th failed."
+      ],
+      "ageLimit": "21–40 years for all three posts.",
+      "applicationMode": "Offline",
+      "selectionProcess": "Temporary contractual appointment. The notice requires willingness to work on a rotational basis to provide 24-hour service. Women are given first priority for the Case Worker post.",
+      "howToApply": "Download and submit the completed application with supporting documents to the District Social Welfare Officer, District Collectorate Campus, Old Building, Ground Floor, Coimbatore – 641018, by 30 December 2026 at 5:00 PM.",
+      "additionalInstructions": "Applicants must be native residents of Coimbatore District. Security and Multipurpose Helper applicants must be local to Coimbatore. These are temporary contract posts."
     },
     {
       "id": "529f2b596da4442f8405",
@@ -892,6 +994,7 @@
       "organisation": "District Health Society, Tiruppur District",
       "sector": "State Government",
       "location": "Tiruppur, Tamil Nadu",
+      "district": "Tiruppur",
       "qualification": "Qualifications vary by post: Nursing diploma/BSc Nursing; Nursing diploma/degree with computer knowledge; ECHO-related diploma or bachelor’s qualification with practical training/clinical experience; Bachelor’s/Master’s degree in Occupational Therapy; two-year DMLT from King Institute or a Tamil Nadu Government-recognised institution; or BSc Computer Science/BCA/any degree with a Diploma in Computer Applications.",
       "vacancyCount": "12",
       "salary": "₹15,000–₹23,000 per month (post-dependent)",
@@ -903,29 +1006,7 @@
       "applicationUrl": null,
       "applicationFormUrl": "https://cdn.s3waas.gov.in/s3d1f255a373a3cef72e03aa9d980c7eca/uploads/2026/12/17973311329718.pdf",
       "verificationStatus": "verified",
-      "verifiedAt": "2026-12-30T03:23:16Z",
-      "verificationMethod": "Manual review of the official Tiruppur District recruitment listing, notification PDF and application form",
-      "verificationEvidence": {
-        "applicationDatesSource": "official_district_listing_and_notification_pdf",
-        "qualificationSource": "official_notification_pdf",
-        "documentMethod": "manual_text_review",
-        "sourcePage": "https://tiruppur.nic.in/notice_category/recruitment/"
-      },
-      "sourceDiscoveryId": "tn-district-tiruppur-fbc1442e40253cf3",
-      "discoverySourceUrl": "https://tiruppur.nic.in/notice_category/recruitment/",
-      "applicationEndTime": "17:00",
-      "vacancyBreakdown": [
-        "ED Secretary (Staff Nurse) — 1 post — ₹18,000/month — Diploma or BSc Nursing.",
-        "Trauma Registry Assistant (Staff Nurse) — 1 post — ₹18,000/month — Diploma or Degree in Nursing with computer knowledge.",
-        "ECHO Technician — 1 post — ₹17,000/month — Diploma/Bachelor’s qualification in Echocardiography, Echocardiography Technology or Cardiac Care Technology, or equivalent, with prescribed practical training/clinical experience.",
-        "Occupational Therapist — 1 post — ₹23,000/month — Bachelor’s/Master’s degree in Occupational Therapy; minimum service period of 2 years; age below 40.",
-        "Lab Technician Grade II — 7 posts — ₹15,000/month — Two-year Diploma in Medical Laboratory Technology from King Institute or another institution recognised by the Government of Tamil Nadu; age below 59.",
-        "Data Entry Operator (SBHI) — 1 post — ₹17,500/month — BSc Computer Science, BCA, or any degree with a recognised Diploma in Computer Applications. English and Tamil lower typewriting and one year of relevant experience are desirable."
-      ],
-      "applicationMode": "Offline",
-      "selectionProcess": "Temporary contractual appointment under NHM norms; interview. The recruiting authority may call suitable candidates for certificate verification/interview.",
-      "howToApply": "Download the application form from the Tiruppur District recruitment page, attach self-attested copies of the relevant certificates and submit in person or by post to the Administrative Secretary / District Health Officer, District Health Society, 147-B, Pooluvapatti Pirivu, Nerupperichal Road, Tiruppur – 641602, by 30 December 2026 at 5:00 PM.",
-      "additionalInstructions": "All six roles are purely temporary. The notice states that the number of vacancies is tentative and subject to change. Occupational Therapist service has a minimum period of two years.",
+      "qualityStatus": "manual-approved",
       "fieldEvidence": {
         "title": {
           "status": "manual_review",
@@ -984,44 +1065,29 @@
           "excerpt": "Human-reviewed record value: https://cdn.s3waas.gov.in/s3d1f255a373a3cef72e03aa9d980c7eca/uploads/2026/12/17973323785882.pdf"
         }
       },
-      "qualityStatus": "manual-approved"
-    },
-    {
-      "id": "tn-district-kancheepuram-b716b571ded2f40f",
-      "title": "Support Persons under the POCSO Act, 2012 — District Child Protection Unit, Kancheepuram (6 Vacancies)",
-      "organisation": "District Child Protection Unit, Kancheepuram",
-      "sector": "Child Protection",
-      "location": "Kancheepuram, Tamil Nadu",
-      "qualification": "Persons or organisations working in child rights or child protection; or candidates with a postgraduate degree in Social Work, Sociology, Law, Psychology, Child Development, Health or Education; or graduates with 3 years of experience in child protection/development. Persons with child-rights violations or other criminal cases are ineligible.",
-      "vacancyCount": "6",
-      "salary": "₹10,000 per case, released in 4 instalments of ₹2,500 each",
-      "notificationNumber": "518/DCPUKPM/2026",
-      "applicationStart": "2027-01-02",
-      "applicationEnd": "2027-01-16",
-      "publishedDate": "2026-12-28",
-      "officialNotificationUrl": "https://cdn.s3waas.gov.in/s31543843a4723ed2ab08e18053ae6dc5b/uploads/2026/12/17984486048310.pdf",
-      "applicationUrl": null,
-      "applicationFormUrl": "https://cdn.s3waas.gov.in/s31543843a4723ed2ab08e18053ae6dc5b/uploads/2026/12/17984486876224.pdf",
-      "verificationStatus": "verified",
-      "verifiedAt": "2026-12-30T00:00:00Z",
-      "verificationMethod": "Official Kancheepuram District recruitment listing, press release and application form checked",
+      "verifiedAt": "2026-12-30T03:23:16Z",
+      "verificationMethod": "Manual review of the official Tiruppur District recruitment listing, notification PDF and application form",
       "verificationEvidence": {
-        "matchedTitleTerms": [
-          "Support Persons",
-          "POCSO Act 2012",
-          "District Child Protection Unit",
-          "Kancheepuram"
-        ],
-        "applicationDatesSource": "official_district_listing_and_tamil_press_release",
-        "qualificationSource": "official_press_release",
-        "vacancyCountSource": "official_press_release",
-        "salarySource": "official_press_release",
-        "documentMethod": "official_pdf_and_application_form",
-        "officialPageTitle": "Kanchipuram, District Child Protection Unit – Support Persons under the POCSO Act, 2012 – Notification for 6 Vacancies",
-        "dateDiscrepancy": "English text in PDF page 2 prints 16.01.2026; official district listing and Tamil press release show 16.01.2027. Use 16.01.2027."
+        "applicationDatesSource": "official_district_listing_and_notification_pdf",
+        "qualificationSource": "official_notification_pdf",
+        "documentMethod": "manual_text_review",
+        "sourcePage": "https://tiruppur.nic.in/notice_category/recruitment/"
       },
-      "sourceDiscoveryId": "tn-district-kancheepuram-b716b571ded2f40f",
-      "discoverySourceUrl": "https://kancheepuram.nic.in/notice_category/recruitment/"
+      "sourceDiscoveryId": "tn-district-tiruppur-fbc1442e40253cf3",
+      "discoverySourceUrl": "https://tiruppur.nic.in/notice_category/recruitment/",
+      "applicationEndTime": "17:00",
+      "vacancyBreakdown": [
+        "ED Secretary (Staff Nurse) — 1 post — ₹18,000/month — Diploma or BSc Nursing.",
+        "Trauma Registry Assistant (Staff Nurse) — 1 post — ₹18,000/month — Diploma or Degree in Nursing with computer knowledge.",
+        "ECHO Technician — 1 post — ₹17,000/month — Diploma/Bachelor’s qualification in Echocardiography, Echocardiography Technology or Cardiac Care Technology, or equivalent, with prescribed practical training/clinical experience.",
+        "Occupational Therapist — 1 post — ₹23,000/month — Bachelor’s/Master’s degree in Occupational Therapy; minimum service period of 2 years; age below 40.",
+        "Lab Technician Grade II — 7 posts — ₹15,000/month — Two-year Diploma in Medical Laboratory Technology from King Institute or another institution recognised by the Government of Tamil Nadu; age below 59.",
+        "Data Entry Operator (SBHI) — 1 post — ₹17,500/month — BSc Computer Science, BCA, or any degree with a recognised Diploma in Computer Applications. English and Tamil lower typewriting and one year of relevant experience are desirable."
+      ],
+      "applicationMode": "Offline",
+      "selectionProcess": "Temporary contractual appointment under NHM norms; interview. The recruiting authority may call suitable candidates for certificate verification/interview.",
+      "howToApply": "Download the application form from the Tiruppur District recruitment page, attach self-attested copies of the relevant certificates and submit in person or by post to the Administrative Secretary / District Health Officer, District Health Society, 147-B, Pooluvapatti Pirivu, Nerupperichal Road, Tiruppur – 641602, by 30 December 2026 at 5:00 PM.",
+      "additionalInstructions": "All six roles are purely temporary. The notice states that the number of vacancies is tentative and subject to change. Occupational Therapist service has a minimum period of two years."
     }
   ]
 }
