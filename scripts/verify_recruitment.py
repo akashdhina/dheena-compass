@@ -335,9 +335,11 @@ def is_credible_organisation(value: str | None) -> bool:
     return not bool(re.search(
         r"(birth|mark sheets|marksheets|community certificate|self[- ]attested|"
         r"accompanied by|total marks obtained|educational qualifications|"
-        r"date of birth|filled[- ]in application|supporting documents|application form)",
+        r"date of birth|filled[- ]in application|supporting documents|application form|"
+        r"guidelines? issued by|issued by the department|as per the guidelines)",
         value, re.I,
     ))
+
 def extract_qualification(text: str, aggregator_qualification: str | None = None) -> str | None:
     lines = [clean_text(line) for line in text.splitlines() if clean_text(line)]
     heading_only_re = re.compile(
