@@ -1081,6 +1081,7 @@ def main() -> int:
             continue
         quality_ok, quality_reason = publication_record_quality(existing, require_evidence=True)
         if quality_ok:
+            existing["qualityStatus"] = "passed"
             verified_by_id[existing["id"]] = existing
             continue
         quality_removed += 1
