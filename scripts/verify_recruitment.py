@@ -638,7 +638,7 @@ def discover_same_host_notice_links(url: str, item: dict) -> tuple[list[dict], s
 
 def validate_document(item: dict, document_text: str, document_url: str) -> tuple[dict | None, str]:
     if is_application_form_document(document_url, text=document_text):
-        return None, "The linked PDF appears to be an application form, not the recruitment notification."
+        return None, "Qualification cannot be verified because the linked PDF appears to be an application form, not the recruitment notification."
     matched, matched_tokens, reason = match_identity(item, document_text)
     if not matched:
         return None, reason
