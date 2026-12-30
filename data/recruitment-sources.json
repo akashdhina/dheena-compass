@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "policy": "Official recruitment websites are monitored where permitted. Aggregators, including Tamil Nadu district-job portals and public Telegram channels, are discovery-only. Verify every vacancy against its issuing organisation before publication.",
   "sources": [
     {
@@ -279,6 +279,254 @@
       "url": "https://t.me/s/ta453",
       "source_type": "aggregator",
       "enabled": true
+    },
+    {
+      "id": "tn-district-ariyalur",
+      "name": "Ariyalur District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://ariyalur.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-chengalpattu",
+      "name": "Chengalpattu District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://chengalpattu.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-chennai",
+      "name": "Chennai District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://chennai.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-cuddalore",
+      "name": "Cuddalore District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://cuddalore.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-dharmapuri",
+      "name": "Dharmapuri District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://dharmapuri.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-dindigul",
+      "name": "Dindigul District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://dindigul.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-kallakurichi",
+      "name": "Kallakurichi District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://kallakurichi.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-kancheepuram",
+      "name": "Kancheepuram District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://kancheepuram.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-kanniyakumari",
+      "name": "Kanniyakumari District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://kanniyakumari.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-karur",
+      "name": "Karur District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://karur.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-krishnagiri",
+      "name": "Krishnagiri District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://krishnagiri.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-mayiladuthurai",
+      "name": "Mayiladuthurai District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://mayiladuthurai.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-nagapattinam",
+      "name": "Nagapattinam District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://nagapattinam.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-namakkal",
+      "name": "Namakkal District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://namakkal.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-perambalur",
+      "name": "Perambalur District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://perambalur.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-pudukkottai",
+      "name": "Pudukkottai District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://pudukkottai.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-ramanathapuram",
+      "name": "Ramanathapuram District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://ramanathapuram.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-ranipet",
+      "name": "Ranipet District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://ranipet.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-sivaganga",
+      "name": "Sivaganga District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://sivaganga.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-tenkasi",
+      "name": "Tenkasi District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://tenkasi.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-thanjavur",
+      "name": "Thanjavur District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://thanjavur.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-theni",
+      "name": "Theni District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://theni.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-thoothukudi",
+      "name": "Thoothukudi District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://thoothukudi.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-tirunelveli",
+      "name": "Tirunelveli District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://tirunelveli.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-tirupathur",
+      "name": "Tirupathur District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://tirupathur.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-tiruvallur",
+      "name": "Tiruvallur District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://tiruvallur.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-tiruvannamalai",
+      "name": "Tiruvannamalai District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://tiruvannamalai.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-tiruvarur",
+      "name": "Tiruvarur District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://tiruvarur.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-vellore",
+      "name": "Vellore District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://vellore.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-viluppuram",
+      "name": "Villupuram District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://viluppuram.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-virudhunagar",
+      "name": "Virudhunagar District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://virudhunagar.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
     }
   ]
 }
