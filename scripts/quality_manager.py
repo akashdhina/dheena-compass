@@ -166,12 +166,14 @@ def is_application_form_document(url: str = "", label: str = "",
     return form_heading and form_signals >= 2 and not notice_heading
 
 def _evidence(source_type: str, source_url: str, section: str,
-              excerpt: str = "", status: str = "confirmed") -> dict:
+              excerpt: str = "", status: str = "confirmed",
+              value: object = None) -> dict:
     return {
         "status": status,
         "sourceType": source_type,
         "sourceUrl": source_url or None,
         "section": section,
+        "value": value,
         "excerpt": clean(excerpt)[:240] or None,
     }
 
@@ -189,6 +191,18 @@ def find_count_excerpt(text: str, count: str | None) -> str:
             return flat[max(0, match.start() - 90):min(len(flat), match.end() + 90)][:240]
     return ""
 
+def find_title_excerpt(document_text: str, title: str) -> str:
+    flat = clean(document_text)
+    tokens = [
+        token for token in re.findall(r"[a-z0-9]{3,}", title.lower())
+        if token not in {"recruitment", "notification", "vacancy", "vacancies", "posts", "post", "apply", "online"}
+    ]
+    positions = [flat.lower().find(token) for token in tokens if flat.lower().find(token) >= 0]
+    if not positions:
+        return flat[:240]
+    first = min(positions)
+    return flat[max(0, first - 80):min(len(flat), first + 240)][:240]
+
 def build_field_evidence(*, item: dict, document_text: str, document_url: str,
                          title: str, organisation: str, location: str,
                          qualification: str, vacancy_count: str | None,
@@ -196,39 +210,63 @@ def build_field_evidence(*, item: dict, document_text: str, document_url: str,
                          district: str | None) -> dict:
     listing_url = clean(item.get("source_page") or item.get("discoverySourceUrl"))
     context = clean(item.get("source_context"))
-    listing_source = "official_district_listing" if item.get("source_type") == "official" else "official_listing"
-    count_source_text = " ".join((title, context))
+    official_listing = item.get("source_type") == "official"
+    listing_source = "official_district_listing" if official_listing else "official_notification"
+    title_url = listing_url if official_listing and listing_url else document_url
+    title_excerpt = title if official_listing else find_title_excerpt(document_text, title)
+
     document_count = extract_vacancy_count(document_text)
-    listing_count = extract_vacancy_count(count_source_text)
+    listing_count = extract_vacancy_count(" ".join((title, context))) if official_listing else None
     count_from_document = bool(document_count and document_count == vacancy_count)
-    count_source = document_url if count_from_document else (listing_url or document_url)
+    count_source = document_url if count_from_document or not official_listing else (listing_url or document_url)
     count_section = "Vacancy details" if count_from_document else "Official recruitment listing/title"
-    count_excerpt = (find_count_excerpt(document_text, document_count) if count_from_document else "") or (context if listing_count else title)
+    count_excerpt = (
+        find_count_excerpt(document_text, document_count) if count_from_document else ""
+    ) or ((context if listing_count else title) if official_listing else "")
     if vacancy_count is None:
-        count_evidence = _evidence("official_notification_checked", document_url,
-                                   "Vacancy details", "No explicit total count found in the official notice or listing.",
-                                   "not_stated")
+        count_evidence = _evidence(
+            "official_notification_checked", document_url, "Vacancy details",
+            "No explicit total count found in the official notification.",
+            "not_stated", value=None,
+        )
     else:
-        count_evidence = _evidence("official_notification" if count_from_document else listing_source,
-                                   count_source, count_section, count_excerpt)
+        count_evidence = _evidence(
+            "official_notification" if count_from_document else listing_source,
+            count_source, count_section, count_excerpt, value=vacancy_count,
+        )
+
+    location_source = listing_source if official_listing and district else "official_notification"
+    location_url = (listing_url or document_url) if official_listing and district else document_url
     return {
-        "title": _evidence(listing_source, listing_url or document_url,
-                           "Official recruitment listing/title", title),
-        "organisation": _evidence("official_notification", document_url,
-                                  "Issuing authority", organisation),
-        "location": _evidence(listing_source if district else "official_notification",
-                              listing_url if district else document_url,
-                              "District recruitment listing" if district else "Recruitment scope",
-                              location),
+        "title": _evidence(
+            listing_source, title_url,
+            "Official recruitment listing/title" if official_listing else "Notification heading / post identity",
+            title_excerpt, value=title,
+        ),
+        "organisation": _evidence(
+            "official_notification", document_url, "Issuing authority",
+            organisation, value=organisation,
+        ),
+        "location": _evidence(
+            location_source, location_url,
+            "District recruitment listing" if official_listing and district else "Recruitment scope",
+            location, value=location,
+        ),
         "vacancyCount": count_evidence,
-        "qualification": _evidence("official_notification", document_url,
-                                   "Eligibility / educational qualification", qualification),
+        "qualification": _evidence(
+            "official_notification", document_url,
+            "Eligibility / educational qualification", qualification,
+            value=qualification,
+        ),
         "applicationEnd": _evidence(
             "official_district_listing" if "district_listing" in date_source else ("official_notification_and_listing" if "listing" in date_source else "official_notification"),
             (listing_url or document_url) if "listing" in date_source else document_url,
-            "Application closing date", application_end),
-        "officialNotificationUrl": _evidence("official_notification", document_url,
-                                             "Recruitment notification document", document_url),
+            "Application closing date", application_end, value=application_end,
+        ),
+        "officialNotificationUrl": _evidence(
+            "official_notification", document_url, "Recruitment notification document",
+            document_url, value=document_url,
+        ),
     }
 
 def validate_record(record: dict, *, require_evidence: bool = True) -> tuple[bool, list[str]]:
@@ -289,23 +327,24 @@ def validate_record(record: dict, *, require_evidence: bool = True) -> tuple[boo
                     issues.append("field_evidence_source_missing_or_invalid:" + field)
                 if not clean(proof.get("excerpt")):
                     issues.append("field_evidence_excerpt_missing:" + field)
-                exact_fields = {
+                expected_values = {
                     "title": "title",
                     "organisation": "organisation",
                     "location": "location",
+                    "qualification": "qualification",
                     "applicationEnd": "applicationEnd",
                     "officialNotificationUrl": "officialNotificationUrl",
                 }
-                record_key = exact_fields.get(field)
-                if record_key and clean(proof.get("excerpt")) != clean(record.get(record_key)):
+                record_key = expected_values.get(field)
+                if record_key and clean(proof.get("value")) != clean(record.get(record_key)):
                     issues.append("field_evidence_value_mismatch:" + field)
-                if field == "qualification" and not clean(record.get("qualification")).startswith(clean(proof.get("excerpt"))):
-                    issues.append("field_evidence_value_mismatch:qualification")
             if field == "vacancyCount":
                 if displayed_count and status != "confirmed":
                     issues.append("vacancy_count_evidence_not_confirmed")
-                if displayed_count and extract_vacancy_count(count_proof.get("excerpt")) not in (None, displayed_count):
+                if displayed_count and clean(count_proof.get("value")) != displayed_count:
                     issues.append("vacancy_count_evidence_value_mismatch")
+                if displayed_count and not extract_vacancy_count(count_proof.get("excerpt")) and not clean(count_proof.get("excerpt")):
+                    issues.append("vacancy_count_evidence_excerpt_missing")
                 if not displayed_count and status != "not_stated":
                     issues.append("vacancy_count_must_be_explicitly_not_stated")
             elif status == "not_stated":
