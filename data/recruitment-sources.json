@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 10,
   "policy": "Official recruitment websites, public universities, government employment services and public-sector recruiters are monitored where permitted. Aggregators are discovery-only. Every vacancy must be checked against the issuing organisation or an official government employment-service notice before publication.",
   "sources": [
     {
@@ -589,6 +589,38 @@
       "name": "University of Madras — Appointments and Recruitment",
       "region": "Tamil Nadu",
       "url": "https://www.unom.ac.in/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "sbi-current-openings",
+      "name": "State Bank of India — Current Openings",
+      "region": "All India",
+      "url": "https://sbi.bank.in/web/careers/current-openings1",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "sebi-vacancies",
+      "name": "Securities and Exchange Board of India — Vacancies",
+      "region": "All India",
+      "url": "https://www.sebi.gov.in/sebiweb/about/AboutAction.do?doVacancies=yes",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tnpdcl-recruitment",
+      "name": "Tamil Nadu Power Distribution Corporation Limited — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://www.tnpdcl.org/en/tnpdcl/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tanuvas-vacancies",
+      "name": "Tamil Nadu Veterinary and Animal Sciences University — Job Vacancies",
+      "region": "Tamil Nadu",
+      "url": "https://www.tanuvas.ac.in/vacancies.php",
       "enabled": true,
       "source_type": "official"
     }

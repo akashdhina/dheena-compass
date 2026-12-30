@@ -50,8 +50,8 @@ from scripts.discover_recruitment import (
 DISCOVERED_FILE = ROOT / "data" / "discovered-notices.json"
 VERIFIED_FILE = ROOT / "data" / "verified-vacancies.json"
 REVIEW_FILE = ROOT / "data" / "verification-review.json"
-MAX_LEADS_PER_RUN = 75
-MAX_CANDIDATES_PER_LEAD = 6
+MAX_LEADS_PER_RUN = 100
+MAX_CANDIDATES_PER_LEAD = 8
 MAX_PDF_PAGES = 30
 MAX_OCR_PAGES = 12
 REQUEST_DELAY_SECONDS = 0.35
@@ -120,7 +120,7 @@ def parse_date(value: str | None) -> str | None:
             return date(year, month, day).isoformat()
         except ValueError:
             return None
-    numeric = re.search(r"\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b", value)
+    numeric = re.search(r"\b(\d{1,2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(\d{4})\b", value)
     if numeric:
         day, month, year = map(int, numeric.groups())
         try:
@@ -238,6 +238,10 @@ def extract_organisation(text: str, host: str, item: dict) -> str | None:
 
     source_organisations = {
         "tnjfu-careers": "Tamil Nadu Dr. J. Jayalalithaa Fisheries University",
+        "tanuvas-vacancies": "Tamil Nadu Veterinary and Animal Sciences University",
+        "sbi-current-openings": "State Bank of India",
+        "sebi-vacancies": "Securities and Exchange Board of India",
+        "tnpdcl-recruitment": "Tamil Nadu Power Distribution Corporation Limited",
         "cmrl-job-notifications": "Chennai Metro Rail Limited",
         "anna-university-recruitments": "Anna University",
         "tn-state-archaeology-recruitment": "Tamil Nadu Department of Archaeology",

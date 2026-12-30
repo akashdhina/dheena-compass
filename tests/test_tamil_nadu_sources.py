@@ -160,7 +160,40 @@ class VerificationPolicyTests(unittest.TestCase):
             "cmrl-job-notifications",
             "anna-university-recruitments",
             "nlc-current-openings",
+            "sbi-current-openings", "sebi-vacancies",
+            "tnpdcl-recruitment", "tanuvas-vacancies",
         }.issubset(source_ids))
+
+
+    def test_tanuvas_vacancy_table_detects_project_posts_and_cutoff_date(self):
+        html = """
+        <table>
+          <tr><th>Job Details/ Description</th><th>Application Cut-Off Date</th>
+              <th>Screening Date/ Interview Date</th><th>For Details</th></tr>
+          <tr><td>Walk-In-Interview for the Post of Project Associate-I and Project Associate-II and Field Worker in Clinics-MVC-Chennai</td>
+              <td>31 - 12 - 2026</td><td>31 - 12 - 2026</td>
+              <td><a href="/admin/uploads/vacancies/project-notice.pdf">More</a></td></tr>
+        </table>
+        """
+        source = {"id": "tanuvas-vacancies",
+                  "name": "Tamil Nadu Veterinary and Animal Sciences University",
+                  "region": "Tamil Nadu", "url": "https://www.tanuvas.ac.in/vacancies.php",
+                  "source_type": "official"}
+        notices = discovery.extract_notices(html, source, source["url"], "2026-12-30T00:00:00Z")
+        self.assertEqual(len(notices), 1)
+        self.assertEqual(notices[0]["source_last_date"], "2026-12-31")
+        self.assertIn("Project Associate", notices[0]["title"])
+        self.assertTrue(notices[0]["official_url"].endswith("project-notice.pdf"))
+
+    def test_date_parsing_accepts_spaced_numeric_date_formats(self):
+        self.assertEqual(discovery.parse_date_value("31 - 12 - 2026"), "2026-12-31")
+        self.assertEqual(verifier.parse_date("31 - 12 - 2026"), "2026-12-31")
+
+    def test_added_official_recruiter_hosts_and_batch_capacity(self):
+        self.assertTrue(verifier.looks_like_recruiter_host("sbi.bank.in"))
+        self.assertTrue(verifier.looks_like_recruiter_host("www.tnpdcl.org"))
+        self.assertGreaterEqual(verifier.MAX_LEADS_PER_RUN, 100)
+        self.assertGreaterEqual(verifier.MAX_CANDIDATES_PER_LEAD, 8)
 
 
 if __name__ == "__main__":

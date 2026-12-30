@@ -191,7 +191,7 @@ def parse_date_value(value: str) -> str | None:
             return date(year, month, day).isoformat()
         except ValueError:
             return None
-    numeric = re.search(r"\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b", value)
+    numeric = re.search(r"\b(\d{1,2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(\d{4})\b", value)
     if numeric:
         day, month, year = map(int, numeric.groups())
         try:
@@ -224,7 +224,7 @@ def parse_date_value(value: str) -> str | None:
 def labeled_date(context: str, label_pattern: str) -> str | None:
     date_token = (
         r"(20\d{2}-\d{1,2}-\d{1,2}|"
-        r"\d{1,2}[./-]\d{1,2}[./-]\d{4}|"
+        r"\d{1,2}\s*[./-]\s*\d{1,2}\s*[./-]\s*\d{4}|"
         r"\d{1,2}(?:st|nd|rd|th)?\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?[,]?\s+\d{4}|"
         r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?[,]?\s+\d{4})"
     )
@@ -240,7 +240,8 @@ def row_context(anchor, source_id: str) -> tuple[str, str]:
         "tn-state-archaeology-recruitment", "tnjfu-careers",
         "cmrl-job-notifications", "anna-university-recruitments",
         "nlc-current-openings", "bharathidasan-university-opportunities",
-        "university-of-madras-appointments",
+        "university-of-madras-appointments", "tanuvas-vacancies",
+        "sbi-current-openings", "tnpdcl-recruitment",
     }
     if source_id in institutional_sources:
         if row:
@@ -255,7 +256,7 @@ def row_context(anchor, source_id: str) -> tuple[str, str]:
                     title = raw_cells[post_index]
             if not title:
                 title = next((cell for cell in raw_cells if len(cell) >= 8 and any(
-                    term in cell.lower() for term in ("recruitment", "post", "assistant", "manager", "engineer", "scientist", "research", "technician", "staff", "intern", "vacancy")
+                    term in cell.lower() for term in ("recruitment", "post", "assistant", "manager", "engineer", "scientist", "research", "technician", "staff", "intern", "vacancy", "project associate", "field worker", "walk-in", "interview")
                 )), "")
             context_parts = []
             for index, cell in enumerate(raw_cells):
@@ -421,7 +422,7 @@ def extract_source_dates(context: str) -> dict:
     return {
         "source_published_date": labeled_date(context, r"Published Date|Publish Date|Published|Issued Date"),
         "source_opening_date": labeled_date(context, r"Opening Date|Start Date|Appl[.]?[ ]*Start Date|Application Start Date"),
-        "source_last_date": labeled_date(context, r"Last Date of Submission|Last Date|End Date|Appl[.]?[ ]*End Date|Application End Date"),
+        "source_last_date": labeled_date(context, r"Last Date of Submission|Last Date|End Date|Appl[.]?[ ]*End Date|Application End Date|Application Cut-Off Date|Cut-Off Date"),
     }
 
 
@@ -598,7 +599,8 @@ def is_relevant_notice(source_id: str, title: str) -> bool:
         "tn-state-archaeology-recruitment", "tnjfu-careers",
         "cmrl-job-notifications", "anna-university-recruitments",
         "nlc-current-openings", "bharathidasan-university-opportunities",
-        "university-of-madras-appointments",
+        "university-of-madras-appointments", "tanuvas-vacancies",
+        "sbi-current-openings", "tnpdcl-recruitment",
     }:
         return len(title) >= 8 and title.lower() not in {"current openings", "recruitment directory", "career notices", "careers & recruitments"}
     if source_id in {"isro-current-opportunities", "drdo-vacancies"}:
@@ -630,7 +632,8 @@ def classify_notice(title: str, source_id: str = "", context: str = "") -> str:
             "tn-state-archaeology-recruitment", "tnjfu-careers",
             "cmrl-job-notifications", "anna-university-recruitments",
             "nlc-current-openings", "bharathidasan-university-opportunities",
-            "university-of-madras-appointments",
+            "university-of-madras-appointments", "tanuvas-vacancies",
+        "sbi-current-openings", "tnpdcl-recruitment",
         }
         or (
             source_id.startswith("agg-tamilanguide")
@@ -1324,7 +1327,8 @@ def extract_notices(html: str, source: dict, page_url: str, detected_at: str) ->
             "tn-state-archaeology-recruitment", "tnjfu-careers",
             "cmrl-job-notifications", "anna-university-recruitments",
             "nlc-current-openings", "bharathidasan-university-opportunities",
-            "university-of-madras-appointments",
+            "university-of-madras-appointments", "tanuvas-vacancies",
+        "sbi-current-openings", "tnpdcl-recruitment",
         } and re.search(r"\b(apply\s*now|apply\s*online|online application|login|register)\b", clean_text(anchor.get_text(" ", strip=True)), re.I):
             continue
         absolute = urldefrag(urljoin(page_url, raw_href))[0]
@@ -1377,7 +1381,7 @@ AGGREGATOR_HOSTS = (
     "jagranjosh.com", "adda247.com", "sarkarijobs.com", "freejobalert.com", "tamilanjobs.com", "tamilanguide.in",
 )
 KNOWN_PUBLIC_RECRUITER_HOSTS = (
-    "ibps.in", "sbi.co.in", "sbi.bank.in", "orientalinsurance.org.in",
+    "ibps.in", "sbi.co.in", "sbi.bank.in", "tnpdcl.org", "orientalinsurance.org.in",
     "licindia.in", "bharatpetroleum.com", "iocl.com", "ongcindia.com",
     "gailonline.com", "bel-india.in", "hal-india.co.in", "cochinshipyard.in",
     "nmdc.co.in", "ecil.co.in", "careerpower.in", "nlcindia.in", "chennaimetrorail.org",
