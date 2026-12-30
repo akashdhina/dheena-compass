@@ -117,5 +117,51 @@ class VerificationPolicyTests(unittest.TestCase):
         self.assertEqual([item["id"] for item in remaining], ["checked"])
 
 
+    def test_document_checklist_fragments_are_not_qualifications(self):
+        self.assertFalse(verifier.is_substantive_qualification(
+            "accompanied by self-attested copies of documents on educational qualifications, research"
+        ))
+        self.assertFalse(verifier.is_substantive_qualification(
+            "5 Educational Qualification 6 Total Marks obtained in the qualifying examination with"
+        ))
+        self.assertTrue(verifier.is_substantive_qualification(
+            "M.Sc. in Wildlife Biology, Botany, Zoology or Ecology with at least 60% marks."
+        ))
+
+    def test_document_checklist_fragment_is_not_an_organisation(self):
+        self.assertFalse(verifier.is_credible_organisation(
+            "birth, mark sheets of all examinations, community certificate"
+        ))
+        self.assertTrue(verifier.is_credible_organisation(
+            "District Health Society, Salem"
+        ))
+
+    def test_existing_publication_quality_gate_rejects_corrupted_record(self):
+        record = {
+            "title": "Recruitment Notification – District Forest Office, Perambalur",
+            "organisation": "birth, mark sheets of all examinations, community certificate",
+            "qualification": "accompanied by self-attested copies of documents on educational qualifications",
+            "applicationEnd": "2027-01-06",
+            "officialNotificationUrl": "https://cdn.s3waas.gov.in/s3test/notice.pdf",
+            "verificationMethod": "Automated check of issuing-organisation notification",
+        }
+        valid, reason = verifier.publication_record_quality(record)
+        self.assertFalse(valid)
+        self.assertIn("organisation", reason)
+
+    def test_new_institutional_official_sources_are_configured(self):
+        import json
+        from pathlib import Path
+        config = json.loads((Path(__file__).resolve().parents[1] / "data" / "recruitment-sources.json").read_text(encoding="utf-8"))
+        source_ids = {source["id"] for source in config["sources"] if source.get("enabled")}
+        self.assertTrue({
+            "tn-state-archaeology-recruitment",
+            "tnjfu-careers",
+            "cmrl-job-notifications",
+            "anna-university-recruitments",
+            "nlc-current-openings",
+        }.issubset(source_ids))
+
+
 if __name__ == "__main__":
     unittest.main()
