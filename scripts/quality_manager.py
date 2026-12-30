@@ -178,12 +178,15 @@ def _evidence(source_type: str, source_url: str, section: str,
 def find_count_excerpt(text: str, count: str | None) -> str:
     if not count:
         return ""
-    for line in str(text or "").splitlines():
-        candidate = clean(line)
-        if re.search(r"\b" + re.escape(count) + r"\s+(?:vacanc(?:y|ies)|posts?|positions?|openings?)\b", candidate, re.I):
-            return candidate[:240]
-        if re.search(r"\b(?:total\s+)?(?:number|no\.?)\s+of\s+(?:vacancies|posts?|positions?)\s*[:=\-]?\s*" + re.escape(count) + r"\b", candidate, re.I):
-            return candidate[:240]
+    flat = clean(text)
+    patterns = (
+        r"\b(?:total\s+)?(?:number|no\.?)\s+of\s+(?:vacancies|posts?|positions?)\s*[:=\-]?\s*" + re.escape(count) + r"\b",
+        r"\b" + re.escape(count) + r"\s+(?:vacanc(?:y|ies)|posts?|positions?|openings?)\b",
+    )
+    for pattern in patterns:
+        match = re.search(pattern, flat, re.I)
+        if match:
+            return flat[max(0, match.start() - 90):min(len(flat), match.end() + 90)][:240]
     return ""
 
 def build_field_evidence(*, item: dict, document_text: str, document_url: str,
