@@ -186,3 +186,32 @@ footer{font-size:12px}
 
 /* Confirm the application opening date in the original notice when the source omits it. */
 .status.check { background: #fff3d6; color: #79520b; }
+
+
+/* Opportunity-first refinement */
+.hero{min-height:390px;padding-top:58px;padding-bottom:48px}
+.hero-art{height:275px}
+.quick-links{margin-bottom:72px}
+.opportunities{scroll-margin-top:24px}
+.search-panel{box-shadow:0 8px 26px rgba(32,37,33,.035)}
+.filters{grid-template-columns:repeat(5,minmax(0,1fr))}
+.filters select{min-height:44px;border-radius:3px}
+.search-box{border:1px solid var(--line);padding:0 13px;border-radius:3px}
+.search-box:focus-within{border-color:#9aa9e6;box-shadow:0 0 0 3px rgba(36,75,219,.08)}
+.tab{padding:14px 2px}
+.vacancy-card{min-height:225px}
+.vacancy-card-footer.deadline-soon{background:#fff8ed}
+.deadline-flag{display:inline-flex;align-self:flex-start;margin-top:5px;padding:3px 7px;background:#fff0d7;color:#81520b;font-size:10px;font-weight:700;border-radius:2px}
+.vacancy-card-footer.deadline-soon .vacancy-closing b{color:#81520b}
+.job-card:focus-within{border-color:#9aa9e6;box-shadow:0 0 0 2px rgba(36,75,219,.08)}
+@media(max-width:950px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .hero{padding-top:42px;padding-bottom:22px}
+ .hero-art{height:190px;margin-top:10px}
+ .quick-links{margin-bottom:52px}
+ .filters{grid-template-columns:1fr 1fr}
+ .search-panel{padding:13px}
+ .vacancy-card{min-height:0}
+ .vacancy-card-footer.deadline-soon{gap:8px}
+}
+@media(max-width:430px){.filters{grid-template-columns:1fr}.hero h1{font-size:39px}}
