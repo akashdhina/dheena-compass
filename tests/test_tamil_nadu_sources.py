@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from datetime import date
 from scripts import discover_recruitment as discovery
 from scripts import verify_recruitment as verifier
@@ -46,6 +47,39 @@ class TamilNaduDistrictSourceTests(unittest.TestCase):
     def test_old_district_notices_are_archived_by_official_deadline(self):
         item = {"source_id": "tn-district-salem", "source_type": "official", "source_last_date": "2026-12-12"}
         self.assertEqual(discovery.discovery_archive_state(item, date(2026, 12, 30))[0], "archive")
+
+
+    def test_district_project_walk_in_roles_are_discovered(self):
+        self.assertTrue(discovery.is_relevant_notice(
+            "tn-district-coimbatore",
+            "Walk-in interview for Project Technical Support-II",
+        ))
+        self.assertTrue(discovery.is_relevant_notice(
+            "tn-district-tiruppur",
+            "Recruitment of Project Assistant and Field Worker on contractual basis",
+        ))
+        self.assertFalse(discovery.is_relevant_notice(
+            "tn-district-coimbatore",
+            "Press release regarding district-level review meeting",
+        ))
+
+    @patch("scripts.discover_recruitment.requests.get")
+    def test_robots_check_uses_bounded_request_without_retrying_blocked_hosts(self, mock_get):
+        root = "https://robots-test.example"
+        discovery._robots_cache.pop(root, None)
+        response = mock_get.return_value
+        response.status_code = 404
+        response.ok = False
+        allowed, _ = discovery.robots_check(root + "/jobs")
+        self.assertTrue(allowed)
+        mock_get.assert_called_once_with(
+            root + "/robots.txt",
+            headers={"User-Agent": discovery.USER_AGENT},
+            timeout=(4, 6),
+            allow_redirects=True,
+        )
+        discovery._robots_cache.pop(root, None)
+
 
 
 class VerificationPolicyTests(unittest.TestCase):
@@ -163,6 +197,7 @@ class VerificationPolicyTests(unittest.TestCase):
             "sbi-current-openings", "sebi-vacancies",
             "tnpdcl-recruitment", "tanuvas-vacancies",
             "iitm-icsr-careers", "nitt-job-opportunities", "iimtrichy-careers", "aiims-madurai-vacancies", "tn-coop-srb-notifications", "hpcl-job-openings", "ntpc-jobs", "iocl-job-openings", "bhel-careers" ,
+            "csir-cecri-opportunities", "csir-clri-careers", "icmr-nie-careers", "indian-bank-careers", "canara-bank-recruitment", "union-bank-recruitment", "rbi-vacancies", "bank-of-baroda-opportunities", "uco-bank-job-opportunities", "tnpl-work-with-us"
         }.issubset(source_ids))
 
 
@@ -193,6 +228,8 @@ class VerificationPolicyTests(unittest.TestCase):
     def test_added_official_recruiter_hosts_and_batch_capacity(self):
         self.assertTrue(verifier.looks_like_recruiter_host("sbi.bank.in"))
         self.assertTrue(verifier.looks_like_recruiter_host("www.tnpdcl.org"))
+        for host in ("cecri.res.in", "www.clri.org", "indianbank.bank.in", "canarabank.bank.in", "unionbankofindia.bank.in", "opportunities.rbi.org.in", "bankofbaroda.bank.in", "uco.bank.in", "www.tnpl.com"):
+            self.assertTrue(verifier.looks_like_recruiter_host(host), host)
         for host in ("nitt.edu", "tncoopsrb.in", "hindustanpetroleum.com", "ntpc.co.in", "careers.bhel.in"):
             self.assertTrue(verifier.looks_like_recruiter_host(host), host)
         self.assertGreaterEqual(verifier.MAX_LEADS_PER_RUN, 100)

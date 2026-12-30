@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 12,
   "policy": "Official recruitment websites, public universities, government employment services and public-sector recruiters are monitored where permitted. Aggregators are discovery-only. Every vacancy must be checked against the issuing organisation or an official government employment-service notice before publication.",
   "sources": [
     {
@@ -492,7 +492,7 @@
       "id": "tn-district-tiruvannamalai",
       "name": "Tiruvannamalai District — Recruitment",
       "region": "Tamil Nadu",
-      "url": "https://tiruvannamalai.nic.in/notice_category/recruitment/",
+      "url": "https://tiruvannamalai.nic.in/notice_category/recruitment-en/",
       "enabled": true,
       "source_type": "official"
     },
@@ -580,7 +580,7 @@
       "id": "bharathidasan-university-opportunities",
       "name": "Bharathidasan University — Project Positions and Vacancies",
       "region": "Tamil Nadu",
-      "url": "https://bdu.ac.in/",
+      "url": "https://www.bdu.ac.in/employment-notifications.php",
       "enabled": true,
       "source_type": "official"
     },
@@ -596,7 +596,7 @@
       "id": "sbi-current-openings",
       "name": "State Bank of India — Current Openings",
       "region": "All India",
-      "url": "https://sbi.bank.in/web/careers/current-openings1",
+      "url": "https://sbi.bank.in/en/web/careers/current-openings1",
       "enabled": true,
       "source_type": "official"
     },
@@ -693,6 +693,86 @@
       "name": "Bharat Heavy Electricals Limited — Careers",
       "region": "All India",
       "url": "https://careers.bhel.in/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "csir-cecri-opportunities",
+      "name": "CSIR-Central Electrochemical Research Institute — Opportunities",
+      "region": "Tamil Nadu",
+      "url": "https://cecri.res.in/cecri/Opportunities.ASPX",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "csir-clri-careers",
+      "name": "CSIR-Central Leather Research Institute — Careers",
+      "region": "Tamil Nadu",
+      "url": "https://www.clri.org/careers.aspx",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "icmr-nie-careers",
+      "name": "ICMR-National Institute of Epidemiology — Careers",
+      "region": "Tamil Nadu",
+      "url": "https://nie.gov.in/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "indian-bank-careers",
+      "name": "Indian Bank — Careers and Current Openings",
+      "region": "All India",
+      "url": "https://indianbank.bank.in/en/career",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "canara-bank-recruitment",
+      "name": "Canara Bank — Recruitment",
+      "region": "All India",
+      "url": "https://www.canarabank.bank.in/pages/Recruitment",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "union-bank-recruitment",
+      "name": "Union Bank of India — Recruitment",
+      "region": "All India",
+      "url": "https://www.unionbankofindia.bank.in/en/common/recruitment",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "rbi-vacancies",
+      "name": "Reserve Bank of India — Current Vacancies",
+      "region": "All India",
+      "url": "https://opportunities.rbi.org.in/Scripts/Vacancies.aspx",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "bank-of-baroda-opportunities",
+      "name": "Bank of Baroda — Current Opportunities",
+      "region": "All India",
+      "url": "https://bankofbaroda.bank.in/career/current-opportunities",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "uco-bank-job-opportunities",
+      "name": "UCO Bank — Job Opportunities",
+      "region": "All India",
+      "url": "https://uco.bank.in/en/job-opportunities",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tnpl-work-with-us",
+      "name": "Tamil Nadu Newsprint and Papers Limited — Work With Us",
+      "region": "Tamil Nadu",
+      "url": "https://tnpl.com/work-with-us/",
       "enabled": true,
       "source_type": "official"
     }

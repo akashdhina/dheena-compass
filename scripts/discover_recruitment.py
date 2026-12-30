@@ -142,7 +142,12 @@ def robots_check(url: str) -> tuple[bool, str]:
         robots_url = root + "/robots.txt"
         parser = RobotFileParser()
         try:
-            response = SESSION.get(robots_url, timeout=TIMEOUT)
+            response = requests.get(
+                robots_url,
+                headers={"User-Agent": USER_AGENT},
+                timeout=(4, 6),
+                allow_redirects=True,
+            )
             if response.status_code in (401, 403):
                 _robots_cache[root] = (None, f"robots.txt returned HTTP {response.status_code}")
             elif response.status_code == 404:
@@ -243,6 +248,7 @@ def row_context(anchor, source_id: str) -> tuple[str, str]:
         "university-of-madras-appointments", "tanuvas-vacancies",
         "sbi-current-openings", "tnpdcl-recruitment",
         "iitm-icsr-careers", "nitt-job-opportunities", "iimtrichy-careers", "aiims-madurai-vacancies", "tn-coop-srb-notifications", "hpcl-job-openings", "ntpc-jobs", "iocl-job-openings", "bhel-careers",
+        "csir-cecri-opportunities", "csir-clri-careers", "icmr-nie-careers", "indian-bank-careers", "canara-bank-recruitment", "union-bank-recruitment", "rbi-vacancies", "bank-of-baroda-opportunities", "uco-bank-job-opportunities", "tnpl-work-with-us",
     }
     if source_id in institutional_sources:
         if row:
@@ -593,7 +599,11 @@ def is_relevant_notice(source_id: str, title: str) -> bool:
         return bool(re.search(
             r"\b(recruitment|vacanc(?:y|ies)|applications? (?:are )?invited|"
             r"invites? applications|post for which applications|engagement of|"
-            r"direct recruitment|support person|case worker|social worker)\b",
+            r"direct recruitment|support person|case worker|social worker|"
+            r"walk[- ]?in(?:[- ]interview)?|project (?:staff|associate|assistant|fellow|technical support)|"
+            r"temporary (?:staff|posts?|positions?)|contract(?:ual)? (?:staff|posts?|positions?)|"
+            r"appointment of|hiring|engagement for|filling up|technical assistant|"
+            r"research assistant|field worker)\b",
             title, re.I,
         ))
     if source_id in {
@@ -603,6 +613,7 @@ def is_relevant_notice(source_id: str, title: str) -> bool:
         "university-of-madras-appointments", "tanuvas-vacancies",
         "sbi-current-openings", "tnpdcl-recruitment",
         "iitm-icsr-careers", "nitt-job-opportunities", "iimtrichy-careers", "aiims-madurai-vacancies", "tn-coop-srb-notifications", "hpcl-job-openings", "ntpc-jobs", "iocl-job-openings", "bhel-careers",
+        "csir-cecri-opportunities", "csir-clri-careers", "icmr-nie-careers", "indian-bank-careers", "canara-bank-recruitment", "union-bank-recruitment", "rbi-vacancies", "bank-of-baroda-opportunities", "uco-bank-job-opportunities", "tnpl-work-with-us",
     }:
         return len(title) >= 8 and title.lower() not in {"current openings", "recruitment directory", "career notices", "careers & recruitments"}
     if source_id in {"isro-current-opportunities", "drdo-vacancies"}:
@@ -637,6 +648,7 @@ def classify_notice(title: str, source_id: str = "", context: str = "") -> str:
             "university-of-madras-appointments", "tanuvas-vacancies",
         "sbi-current-openings", "tnpdcl-recruitment",
         "iitm-icsr-careers", "nitt-job-opportunities", "iimtrichy-careers", "aiims-madurai-vacancies", "tn-coop-srb-notifications", "hpcl-job-openings", "ntpc-jobs", "iocl-job-openings", "bhel-careers",
+        "csir-cecri-opportunities", "csir-clri-careers", "icmr-nie-careers", "indian-bank-careers", "canara-bank-recruitment", "union-bank-recruitment", "rbi-vacancies", "bank-of-baroda-opportunities", "uco-bank-job-opportunities", "tnpl-work-with-us",
         }
         or (
             source_id.startswith("agg-tamilanguide")
@@ -1333,6 +1345,7 @@ def extract_notices(html: str, source: dict, page_url: str, detected_at: str) ->
             "university-of-madras-appointments", "tanuvas-vacancies",
         "sbi-current-openings", "tnpdcl-recruitment",
         "iitm-icsr-careers", "nitt-job-opportunities", "iimtrichy-careers", "aiims-madurai-vacancies", "tn-coop-srb-notifications", "hpcl-job-openings", "ntpc-jobs", "iocl-job-openings", "bhel-careers",
+        "csir-cecri-opportunities", "csir-clri-careers", "icmr-nie-careers", "indian-bank-careers", "canara-bank-recruitment", "union-bank-recruitment", "rbi-vacancies", "bank-of-baroda-opportunities", "uco-bank-job-opportunities", "tnpl-work-with-us",
         } and re.search(r"\b(apply\s*now|apply\s*online|online application|login|register)\b", clean_text(anchor.get_text(" ", strip=True)), re.I):
             continue
         absolute = urldefrag(urljoin(page_url, raw_href))[0]
@@ -1389,6 +1402,9 @@ KNOWN_PUBLIC_RECRUITER_HOSTS = (
     "licindia.in", "bharatpetroleum.com", "iocl.com", "ongcindia.com",
     "gailonline.com", "bel-india.in", "hal-india.co.in", "cochinshipyard.in",
     "nmdc.co.in", "ecil.co.in", "careerpower.in", "nlcindia.in", "chennaimetrorail.org",
+    "cecri.res.in", "clri.org", "nie.gov.in", "indianbank.bank.in",
+    "canarabank.bank.in", "unionbankofindia.bank.in", "rbi.org.in", "opportunities.rbi.org.in",
+    "bankofbaroda.bank.in", "uco.bank.in", "tnpl.com",
     "nitt.edu", "tncoopsrb.in", "hindustanpetroleum.com", "ntpc.co.in", "bhel.in",
 )
 CANDIDATE_LINK_RE = re.compile(
