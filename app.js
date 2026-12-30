@@ -40,6 +40,13 @@ const statusOf = vacancy => {
   return "open";
 };
 
+function displayQualification(value) {
+  const text = String(value || "").trim();
+  if (!text) return "Refer to official notification";
+  const documentInstruction = /(self[- ]attested copies|filled[- ]in applications?|accompanied by|birth[, ]+mark sheets|community certificate|total marks obtained|copies of all educational|documents on educational qualifications|any other courses completed)/i;
+  return documentInstruction.test(text) ? "See official notification" : text;
+}
+
 const statusLabel = status => ({
   open: "Applications open",
   upcoming: "Upcoming",
@@ -107,7 +114,7 @@ function render() {
     const status = statusOf(vacancy);
     const detailUrl = vacancy.id ? "/vacancy.html?id=" + encodeURIComponent(vacancy.id) : "";
     const officialUrl = safeHttpUrl(vacancy.officialNotificationUrl);
-    const qualification = vacancy.qualification || "Refer to official notification";
+    const qualification = displayQualification(vacancy.qualification);
     const postCount = vacancy.vacancyCount || "Not stated";
     const closingDate = dateFmt(vacancy.applicationEnd)
       + (vacancy.applicationEndTime ? " · " + vacancy.applicationEndTime + " IST" : "");
