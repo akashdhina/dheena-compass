@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-30T03:23:42Z",
+  "generated_at": "2026-12-30T03:25:17Z",
   "summary": {
     "checked_at": "2026-12-29T16:37:02Z",
     "leads_checked": 30,
@@ -10,9 +10,9 @@
     "newly_verified": 0,
     "pending_review": 228,
     "rejected": 0,
-    "manual_verified": 4,
-    "published_total": 4,
-    "manual_verification_checked_at": "2026-12-30T03:23:16Z"
+    "manual_verified": 5,
+    "published_total": 5,
+    "manual_verification_checked_at": "2026-12-30T03:25:17Z"
   },
   "entries": [
     {
@@ -2937,6 +2937,23 @@
           "url": "https://cdn.s3waas.gov.in/s3c81e728d9d4c2f636f067f89cc14862c/uploads/2026/12/17984525512816.pdf",
           "status": "verified",
           "reason": "Official application form checked."
+        }
+      ]
+    },
+    {
+      "id": "manual-tnpsc-14-2026",
+      "title": "Combined Technical Services Examination (Non-Interview Posts) — Notification 14/2026",
+      "sourceName": "Tamil Nadu Public Service Commission",
+      "sourceType": "official",
+      "sourceArticleUrl": "https://www.tnpsc.gov.in/English/Notification1.aspx",
+      "status": "verified",
+      "reason": "Manual verification against official TNPSC Notification 14/2026, notification listing, dates and vacancy table.",
+      "checkedAt": "2026-12-30T03:25:17Z",
+      "candidateChecks": [
+        {
+          "url": "https://www.tnpsc.gov.in/Document/english/CTS%20-Non%20Interview-II%20English.pdf",
+          "status": "verified",
+          "reason": "77-page official notification checked; vacancy table, qualifications, dates and application instructions reviewed."
         }
       ]
     }
