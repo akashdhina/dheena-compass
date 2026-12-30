@@ -295,6 +295,51 @@ def build_field_evidence(*, item: dict, document_text: str, document_url: str,
         ),
     }
 
+def backfill_manual_review_evidence(record: dict) -> dict:
+    """Represent previously recorded human review without claiming OCR excerpts.
+
+    The evidence is explicitly labelled manual_review and points to the
+    notification URL already recorded by the reviewer.
+    """
+    if not clean(record.get("verificationMethod")).lower().startswith("manual"):
+        return record
+    if isinstance(record.get("fieldEvidence"), dict):
+        return record
+    url = clean(record.get("officialNotificationUrl"))
+    fields = {
+        "title": record.get("title"),
+        "organisation": record.get("organisation"),
+        "location": record.get("location"),
+        "qualification": record.get("qualification"),
+        "applicationEnd": record.get("applicationEnd"),
+        "officialNotificationUrl": record.get("officialNotificationUrl"),
+    }
+    evidence = {}
+    for field, value in fields.items():
+        evidence[field] = _evidence(
+            "manual_review", url,
+            "Manually reviewed against the official notification",
+            "Human-reviewed record value: " + clean(value),
+            value=value,
+        )
+    count = parse_count_token(clean(record.get("vacancyCount")))
+    evidence["vacancyCount"] = (
+        _evidence(
+            "manual_review", url,
+            "Manually reviewed vacancy count",
+            "Human-reviewed stated vacancy count: " + count,
+            value=count,
+        ) if count else _evidence(
+            "official_notification_checked", url,
+            "Vacancy details",
+            "No stated total recorded during manual review.",
+            "not_stated", value=None,
+        )
+    )
+    record["fieldEvidence"] = evidence
+    record["qualityStatus"] = "manual-approved"
+    return record
+
 def validate_record(record: dict, *, require_evidence: bool = True) -> tuple[bool, list[str]]:
     """Return a publication decision and all reasons, not just the first error."""
     issues: list[str] = []
@@ -346,15 +391,17 @@ def validate_record(record: dict, *, require_evidence: bool = True) -> tuple[boo
                 issues.append("field_evidence_missing:" + field)
                 continue
             status = clean(proof.get("status"))
-            if status not in {"confirmed", "not_stated"}:
+            if status not in {"confirmed", "manual_review", "not_stated"}:
                 issues.append("field_evidence_status_invalid:" + field)
-            if status == "confirmed":
+            if status in {"confirmed", "manual_review"}:
                 source_url = clean(proof.get("sourceUrl"))
                 source_parsed = urlparse(source_url)
                 if source_parsed.scheme != "https" or not source_parsed.hostname:
                     issues.append("field_evidence_source_missing_or_invalid:" + field)
                 if not clean(proof.get("excerpt")):
                     issues.append("field_evidence_excerpt_missing:" + field)
+                if status == "manual_review" and not clean(record.get("verificationMethod")).lower().startswith("manual"):
+                    issues.append("manual_evidence_without_manual_review_method:" + field)
                 expected_values = {
                     "title": "title",
                     "organisation": "organisation",
@@ -367,7 +414,7 @@ def validate_record(record: dict, *, require_evidence: bool = True) -> tuple[boo
                 if record_key and clean(proof.get("value")) != clean(record.get(record_key)):
                     issues.append("field_evidence_value_mismatch:" + field)
             if field == "vacancyCount":
-                if displayed_count and status != "confirmed":
+                if displayed_count and status not in {"confirmed", "manual_review"}:
                     issues.append("vacancy_count_evidence_not_confirmed")
                 if displayed_count and clean(count_proof.get("value")) != displayed_count:
                     issues.append("vacancy_count_evidence_value_mismatch")
