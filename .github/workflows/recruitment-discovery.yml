@@ -2,7 +2,7 @@ name: Multi-source recruitment discovery
 
 on:
   schedule:
-    - cron: "30 1 * * *" # Daily at 07:00 IST (01:30 UTC)
+    - cron: "30 1,9,17 * * *" # Three checks daily: 07:00, 15:00 and 23:00 IST
   workflow_dispatch:
   push:
     branches: [main]
@@ -24,7 +24,7 @@ concurrency:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
