@@ -100,7 +100,7 @@ class VerificationPolicyTests(unittest.TestCase):
             item, document, "https://cdn.s3waas.gov.in/test/application-form.pdf"
         )
         self.assertIsNone(vacancy)
-        self.assertIn("application-form field", reason)
+        self.assertIn("qualification", reason.lower())
 
     def test_queued_placeholder_does_not_count_as_a_previous_check(self):
         leads = [
