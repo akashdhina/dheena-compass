@@ -27,12 +27,40 @@ class TamilNaduDistrictSourceTests(unittest.TestCase):
         self.assertIn("notice.pdf", notice["official_url"])
         self.assertEqual(notice["region"], "Tamil Nadu")
 
+    def test_notification_link_is_preferred_over_generic_view_form_link(self):
+        html = """
+        <table><thead><tr><th>Title</th><th>Description</th><th>Start Date</th><th>End Date</th><th>File</th></tr></thead>
+        <tbody><tr>
+        <td>District Health Society Recruitment</td><td>Applications invited for posts</td>
+        <td>15/12/2026</td><td>30/12/2026</td>
+        <td><a href="https://cdn.s3waas.gov.in/s3test/0001.pdf">View (221 KB)</a>
+        <a href="https://cdn.s3waas.gov.in/s3test/0002.pdf">Medical College Notification</a></td>
+        </tr></tbody></table>
+        """
+        source = {"id": "tn-district-tiruppur", "name": "Tiruppur District",
+                  "url": "https://tiruppur.nic.in/notice_category/recruitment/",
+                  "region": "Tamil Nadu", "source_type": "official"}
+        notice = discovery.extract_notices(html, source, source["url"], "2026-12-30T00:00:00Z")[0]
+        self.assertIn("0002.pdf", notice["official_url"])
+
     def test_old_district_notices_are_archived_by_official_deadline(self):
         item = {"source_id": "tn-district-salem", "source_type": "official", "source_last_date": "2026-12-12"}
         self.assertEqual(discovery.discovery_archive_state(item, date(2026, 12, 30))[0], "archive")
 
 
 class VerificationPolicyTests(unittest.TestCase):
+    def test_official_district_title_can_identify_recruitment_wording(self):
+        item = {"id": "district-case-worker", "title": "Case Worker Recruitment",
+                "source_type": "official", "region": "Tamil Nadu",
+                "source_context": "Applications are invited to fill one vacant Case Worker post."}
+        document = (
+            "District Child Protection Unit, Coimbatore. Case Worker. "
+            "Educational Qualification: 12th passed from a recognised Board. "
+            "Last date for receipt of applications: 09.01.2027."
+        )
+        vacancy, reason = verifier.validate_document(item, document, "https://cdn.s3waas.gov.in/test/case-worker.pdf")
+        self.assertIsNotNone(vacancy, reason)
+
     def test_verified_notice_can_have_unstated_opening_date(self):
         item = {"id": "district-support-person-1",
                 "title": "Department of Children Welfare and Special Services Recruitment",
