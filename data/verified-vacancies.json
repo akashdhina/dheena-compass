@@ -192,23 +192,23 @@
     },
     {
       "id": "bdbfc750af061abd1917",
-      "title": "Applications are invited for the post of Social worker cum Counsellor at Govt. Special Home in Chengalpattu District",
-      "organisation": "District Child Protection Unit",
-      "sector": "State Government",
-      "location": "Tamil Nadu",
-      "qualification": "Education Qualification * Post Graduate in Psychology and Counselling. Preference may be given to candidates having at least 1 year of working experience with the Govt./NGO",
-      "vacancyCount": null,
-      "salary": null,
+      "title": "Social Worker cum Counsellor — Government Special Home, Chengalpattu",
+      "organisation": "District Child Protection Unit, Chengalpattu",
+      "sector": "Child Welfare",
+      "location": "Chengalpattu, Tamil Nadu",
+      "qualification": "Postgraduate in Psychology and Counselling; computer proficiency. Preference may be given to candidates with at least 1 year of experience in a Government/NGO, preferably in Women and Child Development.",
+      "vacancyCount": "1",
+      "salary": "₹20,000 per month (consolidated pay; temporary engagement)",
       "notificationNumber": null,
       "applicationStart": "2026-12-24",
       "applicationEnd": "2027-01-07",
       "publishedDate": null,
-      "officialNotificationUrl": "https://cdn.s3waas.gov.in/s39778d5d219c5080b9a6a17bef029331c/uploads/2026/12/17981055179136.pdf",
+      "officialNotificationUrl": "https://cdn.s3waas.gov.in/s39778d5d219c5080b9a6a17bef029331c/uploads/2026/12/17981055048696.pdf",
       "applicationUrl": null,
       "applicationFormUrl": "https://cdn.s3waas.gov.in/s39778d5d219c5080b9a6a17bef029331c/uploads/2026/12/17981055179136.pdf",
       "verificationStatus": "verified",
-      "verifiedAt": "2026-12-30T04:08:55Z",
-      "verificationMethod": "Automated check of issuing-organisation notification",
+      "verifiedAt": "2026-12-30T00:00:00Z",
+      "verificationMethod": "Official Chengalpattu District recruitment listing and press release checked",
       "verificationEvidence": {
         "matchedTitleTerms": [
           "are",
@@ -222,9 +222,11 @@
           "district"
         ],
         "applicationDatesSource": "official_district_listing",
-        "qualificationSource": "official_notification_or_cross_checked_source_value",
+        "qualificationSource": "official_press_release_and_application_form",
         "documentMethod": "official_pdf",
-        "officialPageTitle": null
+        "officialPageTitle": "Applications are invited for the post of Social worker cum Counsellor at Govt. Special Home in Chengalpattu District",
+        "vacancyCountSource": "official_press_release",
+        "salarySource": "official_press_release"
       },
       "sourceDiscoveryId": "tn-district-chengalpattu-92e811e652d11509",
       "discoverySourceUrl": null
