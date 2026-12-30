@@ -965,12 +965,31 @@ def load_json(path: Path, fallback):
         return json.load(handle)
 
 
+def publication_record_quality(vacancy: dict) -> tuple[bool, str]:
+    """Final data-quality gate for both new and previously published records."""
+    title = clean_text(vacancy.get("title") or "")
+    organisation = clean_text(vacancy.get("organisation") or "")
+    qualification = clean_text(vacancy.get("qualification") or "")
+    method = clean_text(vacancy.get("verificationMethod") or "").lower()
+    manual = method.startswith("manual")
+    if len(title) < 10:
+        return False, "The vacancy title is missing or too short."
+    if not is_credible_organisation(organisation):
+        return False, "The organisation field is missing or contains non-organisation text."
+    if not is_substantive_qualification(qualification, allow_manual_general=manual):
+        return False, "The qualification field is missing, generic, or appears to contain application-document instructions."
+    if not parse_date(str(vacancy.get("applicationEnd") or "")):
+        return False, "The official application closing date is missing or invalid."
+    official_url = urlparse(str(vacancy.get("officialNotificationUrl") or ""))
+    if official_url.scheme != "https" or not looks_like_recruiter_host(official_url.hostname or ""):
+        return False, "A valid HTTPS issuing-organisation notification URL is missing."
+    return True, "Publication data-quality checks passed."
 def select_leads_for_verification(
     all_leads: list[dict],
     previous_review_entries: list[dict],
     limit: int = MAX_LEADS_PER_RUN,
 ) -> tuple[list[dict], list[dict]]:
-    """Select unreviewed leads first; queue placeholders never count as completed checks."""
+    """Prioritise unchecked, actionable leads and near deadlines."""
     last_checked = {}
     for entry in previous_review_entries:
         lead_id = entry.get("id")
@@ -987,16 +1006,28 @@ def select_leads_for_verification(
         checked_at = last_checked.get(item.get("id"), "")
         region = item.get("region", "")
         region_rank = 0 if region == "Tamil Nadu" else 1 if region == "All India" else 2
+        candidates = verification_candidates(item)
+        if candidates:
+            candidate_rank = 0
+        elif item.get("source_type") == "aggregator" and item.get("source_article_url"):
+            candidate_rank = 1
+        else:
+            candidate_rank = 2
         source_rank = 0 if item.get("source_type") == "official" else 1
         deadline = str(item.get("source_last_date") or "")
         deadline_rank = 0 if deadline and deadline >= today else 1 if not deadline else 2
-        return (1 if checked_at else 0, checked_at, region_rank, source_rank,
-                deadline_rank, deadline or "9999-12-31", item.get("detected_at", ""))
+        detected = item.get("detected_at") or ""
+        try:
+            detected_timestamp = datetime.fromisoformat(detected.replace("Z", "+00:00")).timestamp()
+        except (TypeError, ValueError, OverflowError):
+            detected_timestamp = 0
+        return (
+            1 if checked_at else 0, checked_at, region_rank, candidate_rank,
+            source_rank, deadline_rank, deadline or "9999-12-31", -detected_timestamp,
+        )
 
     ordered = sorted(all_leads, key=sort_key)
     return ordered[:limit], ordered[limit:]
-
-
 def main() -> int:
     discovered = load_json(DISCOVERED_FILE, {"notices": []})
     previous_verified = load_json(VERIFIED_FILE, {"version": 1, "vacancies": []})
@@ -1016,25 +1047,50 @@ def main() -> int:
         all_leads, previous_review.get("entries", []), MAX_LEADS_PER_RUN
     )
 
-    verified_by_id = {
-        item["id"]: item for item in previous_verified.get("vacancies", [])
-        if item.get("id") and item.get("verificationStatus") == "verified"
-    }
+    verified_by_id = {}
     review_entries = []
+    quality_removed = 0
+    for existing in previous_verified.get("vacancies", []):
+        if not existing.get("id") or existing.get("verificationStatus") != "verified":
+            continue
+        quality_ok, quality_reason = publication_record_quality(existing)
+        if quality_ok:
+            verified_by_id[existing["id"]] = existing
+            continue
+        quality_removed += 1
+        review_entries.append({
+            "id": existing.get("sourceDiscoveryId") or existing["id"],
+            "title": existing.get("title"),
+            "sourceName": existing.get("organisation"),
+            "sourceType": "previously_published",
+            "sourceArticleUrl": existing.get("officialNotificationUrl"),
+            "status": "pending_review",
+            "reason": "Removed from the published board by the data-quality gate: " + quality_reason,
+            "checkedAt": now_utc(),
+            "candidateChecks": [],
+        })
     newly_verified = 0
 
     for item in leads_to_check:
         vacancy, review = evaluate_lead(item)
         review_entries.append(review)
         if vacancy:
-            existing = verified_by_id.get(vacancy["id"])
-            if existing:
-                if str(existing.get("verificationMethod") or "").lower().startswith("manual"):
-                    vacancy = {**vacancy, **existing}
-                vacancy["verifiedAt"] = existing.get("verifiedAt") or vacancy["verifiedAt"]
+            quality_ok, quality_reason = publication_record_quality(vacancy)
+            if not quality_ok:
+                review["status"] = "pending_review"
+                review["reason"] = "Official notice matched, but publication data-quality checks failed: " + quality_reason
+                vacancy = None
             else:
-                newly_verified += 1
-            verified_by_id[vacancy["id"]] = vacancy
+                existing = verified_by_id.get(vacancy["id"])
+                if existing:
+                    if str(existing.get("verificationMethod") or "").lower().startswith("manual"):
+                        vacancy = {**vacancy, **existing}
+                    vacancy["verifiedAt"] = existing.get("verifiedAt") or vacancy["verifiedAt"]
+                else:
+                    newly_verified += 1
+                verified_by_id[vacancy["id"]] = vacancy
+        if review.get("status") == "pending_review" and review not in review_entries:
+            review_entries.append(review)
 
     for item in queued_leads:
         review_entries.append(pending_review_entry(
@@ -1052,6 +1108,9 @@ def main() -> int:
     )
     generated = now_utc()
     review_by_id = {entry.get("id"): entry for entry in review_entries if entry.get("id")}
+    review_entries = list(review_by_id.values())
+    verified_run["pending_review"] = sum(x["status"] == "pending_review" for x in review_entries)
+    verified_run["rejected"] = sum(x["status"] == "rejected" for x in review_entries)
     verified_run = {
         "checked_at": generated,
         "leads_checked": len(leads_to_check),
@@ -1065,6 +1124,7 @@ def main() -> int:
         "newly_verified": newly_verified,
         "pending_review": sum(x["status"] == "pending_review" for x in review_entries),
         "rejected": sum(x["status"] == "rejected" for x in review_entries),
+        "removed_by_data_quality_gate": quality_removed,
     }
     verified_output = {
         "version": 1,
