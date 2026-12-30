@@ -1,0 +1,129 @@
+import unittest
+
+from scripts import quality_manager as quality
+from scripts import verify_recruitment as verifier
+
+
+class QualityManagerTests(unittest.TestCase):
+    def test_kancheepuram_source_slug_resolves_district_name(self):
+        item = {
+            "id": "notice-1",
+            "source_id": "tn-district-kancheepuram",
+            "title": "Kanchipuram DCPU Support Persons under POCSO Act — 6 Vacancies",
+            "source_name": "Kancheepuram District — Recruitment",
+            "source_context": "District Child Protection Unit recruitment",
+        }
+        self.assertEqual(quality.infer_tn_district(item), "Kancheepuram")
+
+    def test_count_is_extracted_from_notice_title(self):
+        self.assertEqual(
+            quality.extract_vacancy_count(
+                "Kanchipuram, District Child Protection Unit – Support Persons under POCSO Act – Notification for 6 Vacancies"
+            ),
+            "6",
+        )
+
+    def test_multiple_post_rows_without_total_do_not_invent_total(self):
+        document = (
+            "Junior Transcriptor — 113 posts; Transport Assistant — 25 posts; "
+            "Photocopier Operator — 4 posts; Bearer — 1 post."
+        )
+        self.assertIsNone(quality.extract_vacancy_count(document))
+
+    def test_explicit_total_takes_precedence_over_post_breakdown(self):
+        document = (
+            "Total number of posts: 143. Junior Transcriptor — 113 posts; "
+            "Transport Assistant — 25 posts; Photocopier Operator — 4 posts; Bearer — 1 post."
+        )
+        self.assertEqual(quality.extract_vacancy_count(document), "143")
+
+    def test_application_form_link_is_not_a_notification_candidate(self):
+        self.assertTrue(quality.is_application_form_document(
+            "https://cdn.s3waas.gov.in/sample/form.pdf",
+            "Appilication (526 KB)",
+        ))
+        self.assertFalse(quality.is_application_form_document(
+            "https://cdn.s3waas.gov.in/sample/notification.pdf",
+            "View notification",
+        ))
+
+    def test_standalone_application_form_text_is_rejected(self):
+        text = (
+            "APPLICATION FORM FOR SUPPORT PERSON. Name of Applicant: "
+            "Date of Birth: Permanent Address: Signature of Applicant:"
+        )
+        self.assertTrue(quality.is_application_form_document(
+            "https://cdn.s3waas.gov.in/sample/document.pdf", text=text
+        ))
+
+    def test_qualification_prompt_is_rejected(self):
+        self.assertFalse(quality.QUALIFICATION_SIGNAL_RE.search("5. State your educational qualifications"))
+        self.assertTrue(quality.BAD_QUALIFICATION_RE.search("5. State your educational qualifications"))
+
+    def test_legacy_record_without_field_evidence_is_quarantined(self):
+        record = {
+            "id": "legacy",
+            "title": "Case Worker Recruitment",
+            "organisation": "District Child Protection Unit, Coimbatore",
+            "location": "Coimbatore, Tamil Nadu",
+            "qualification": "12th pass from a recognised Board. Good communication skills.",
+            "vacancyCount": "1",
+            "applicationEnd": "2027-01-09",
+            "officialNotificationUrl": "https://cdn.s3waas.gov.in/sample/notification.pdf",
+            "sourceDiscoveryId": "district-case-worker",
+        }
+        valid, issues = quality.validate_record(record, require_evidence=True)
+        self.assertFalse(valid)
+        self.assertIn("field_evidence_missing:title", issues)
+
+    def test_kc_support_person_record_passes_with_field_evidence(self):
+        item = {
+            "id": "kanchi-support-person",
+            "source_id": "tn-district-kancheepuram",
+            "source_type": "official",
+            "source_page": "https://kancheepuram.nic.in/notice_category/recruitment/",
+            "source_context": "Notification for 6 Vacancies",
+            "title": "Kanchipuram District Child Protection Unit Support Persons under POCSO Act — Notification for 6 Vacancies",
+            "source_name": "Kancheepuram District — Recruitment",
+            "region": "Tamil Nadu",
+            "source_opening_date": "2027-01-02",
+            "source_last_date": "2027-01-16",
+        }
+        document = (
+            "DISTRICT CHILD PROTECTION UNIT KANCHEEPURAM. RECRUITMENT NOTIFICATION. "
+            "Applications are invited for six Support Person positions under the POCSO Act. "
+            "Number of vacancies: 6. Educational Qualification: Postgraduate degree in "
+            "Social Work, Sociology, Law, Psychology, Child Development, Health or Education; "
+            "or a graduate with three years of experience in child protection. "
+            "Last date for receipt of applications: 16.01.2027."
+        )
+        vacancy, reason = verifier.validate_document(
+            item, document,
+            "https://cdn.s3waas.gov.in/sample/kancheepuram-support-person-notification.pdf"
+        )
+        self.assertIsNotNone(vacancy, reason)
+        self.assertEqual(vacancy["vacancyCount"], "6")
+        self.assertEqual(vacancy["district"], "Kancheepuram")
+        self.assertEqual(vacancy["location"], "Kancheepuram, Tamil Nadu")
+        self.assertEqual(vacancy["organisation"], "District Child Protection Unit, Kancheepuram")
+        self.assertEqual(vacancy["fieldEvidence"]["qualification"]["status"], "confirmed")
+        self.assertTrue(quality.validate_record(vacancy, require_evidence=True)[0])
+
+    def test_publication_gate_rejects_count_conflict(self):
+        record = {
+            "id": "conflict",
+            "title": "Support Person Recruitment — 6 Vacancies",
+            "organisation": "District Child Protection Unit, Kancheepuram",
+            "location": "Kancheepuram, Tamil Nadu",
+            "qualification": "Postgraduate degree in Social Work, Sociology or Psychology.",
+            "vacancyCount": "5",
+            "applicationEnd": "2027-01-16",
+            "officialNotificationUrl": "https://cdn.s3waas.gov.in/sample/notification.pdf",
+        }
+        valid, issues = quality.validate_record(record, require_evidence=False)
+        self.assertFalse(valid)
+        self.assertIn("vacancy_count_conflicts_with_official_title_or_text", issues)
+
+
+if __name__ == "__main__":
+    unittest.main()
