@@ -1,9 +1,16 @@
+const now = new Date();
 const today = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Kolkata",
   year: "numeric",
   month: "2-digit",
   day: "2-digit"
-}).format(new Date());
+}).format(now);
+const nowTime = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Kolkata",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23"
+}).format(now);
 
 let vacancies = [];
 let activeStatus = "all";
@@ -27,6 +34,7 @@ const statusOf = vacancy => {
   const end = vacancy.applicationEnd || "";
   if (!/^\d{4}-\d{2}-\d{2}$/.test(end)) return "unavailable";
   if (today > end) return "closed";
+  if (today === end && /^([01]\d|2[0-3]):[0-5]\d$/.test(vacancy.applicationEndTime || "") && nowTime >= vacancy.applicationEndTime) return "closed";
   if (!/^\d{4}-\d{2}-\d{2}$/.test(start)) return "check";
   if (today < start) return "upcoming";
   return "open";
@@ -100,7 +108,8 @@ function render() {
     const organisation = escapeHtml(vacancy.organisation || "Recruiting organisation not stated");
     const sector = escapeHtml(vacancy.sector || "Government recruitment");
     const location = escapeHtml(vacancy.location || "India");
-    const closingDate = dateFmt(vacancy.applicationEnd);
+    const closingDate = dateFmt(vacancy.applicationEnd)
+      + (vacancy.applicationEndTime ? " · " + vacancy.applicationEndTime + " IST" : "");
 
     return '<article class="job-card vacancy-card">' +
       '<div class="job-top vacancy-card-top">' +
