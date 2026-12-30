@@ -119,9 +119,11 @@ def infer_tn_district(item: dict, document_text: str = "") -> str | None:
         for key, name in DISTRICTS.items():
             if key.replace(" ", "").replace("-", "") == compact:
                 return name
+    # For non-district sources, infer only from the listing identity/context.
+    # A statewide PDF may mention many districts as exam centres or posting options.
     corpus = " ".join((
         clean(item.get("title")), clean(item.get("source_context")),
-        clean(item.get("source_name")), clean(document_text[:12000]),
+        clean(item.get("source_name")),
     )).lower()
     # Longest names first avoids matching a shorter alias inside another name.
     for key, name in sorted(DISTRICTS.items(), key=lambda pair: len(pair[0]), reverse=True):
@@ -211,7 +213,7 @@ def validate_record(record: dict, *, require_evidence: bool = True) -> tuple[boo
         issues.append("title_missing_or_not_a_recruitment_title")
     if len(organisation) < 5 or len(organisation) > 180 or BAD_ORGANISATION_RE.search(organisation):
         issues.append("organisation_missing_or_corrupted")
-    if not location or location.lower() in {"india", "not specified", "tamil nadu"} and record.get("sourceDiscoveryId", "").startswith("tn-district-"):
+    if not location or (location.lower() in {"india", "not specified", "tamil nadu"} and clean(record.get("sourceDiscoveryId")).startswith("tn-district-")):
         issues.append("location_not_specific_for_district_recruitment")
     if len(qualification) < 15 or len(qualification) > 900 or BAD_QUALIFICATION_RE.search(qualification) or not QUALIFICATION_SIGNAL_RE.search(qualification):
         issues.append("qualification_missing_or_not_eligibility_text")
