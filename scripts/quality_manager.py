@@ -189,13 +189,14 @@ def build_field_evidence(*, item: dict, document_text: str, document_url: str,
     count_from_document = bool(document_count and document_count == vacancy_count)
     count_source = document_url if count_from_document else (listing_url or document_url)
     count_section = "Vacancy details" if count_from_document else "Official recruitment listing/title"
+    count_excerpt = document_count or (context if listing_count else title)
     if vacancy_count is None:
         count_evidence = _evidence("official_notification_checked", document_url,
                                    "Vacancy details", "No explicit total count found in the official notice or listing.",
                                    "not_stated")
     else:
         count_evidence = _evidence("official_notification" if count_from_document else listing_source,
-                                   count_source, count_section, document_count or listing_count)
+                                   count_source, count_section, count_excerpt)
     return {
         "title": _evidence(listing_source, listing_url or document_url,
                            "Official recruitment listing/title", title),
@@ -245,7 +246,8 @@ def validate_record(record: dict, *, require_evidence: bool = True) -> tuple[boo
 
     title_count = extract_vacancy_count(title)
     context_count = extract_vacancy_count(record.get("sourceContext"))
-    official_count = extract_vacancy_count(record.get("notificationText"))
+    count_proof = evidence.get("vacancyCount") if isinstance(evidence.get("vacancyCount"), dict) else {}
+    official_count = extract_vacancy_count(record.get("notificationText"), count_proof.get("excerpt"))
     displayed_count = parse_count_token(clean(record.get("vacancyCount")))
     expected_count = official_count or title_count or context_count
     if expected_count and displayed_count and expected_count != displayed_count:
