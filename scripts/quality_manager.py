@@ -175,6 +175,17 @@ def _evidence(source_type: str, source_url: str, section: str,
         "excerpt": clean(excerpt)[:240] or None,
     }
 
+def find_count_excerpt(text: str, count: str | None) -> str:
+    if not count:
+        return ""
+    for line in str(text or "").splitlines():
+        candidate = clean(line)
+        if re.search(r"\b" + re.escape(count) + r"\s+(?:vacanc(?:y|ies)|posts?|positions?|openings?)\b", candidate, re.I):
+            return candidate[:240]
+        if re.search(r"\b(?:total\s+)?(?:number|no\.?)\s+of\s+(?:vacancies|posts?|positions?)\s*[:=\-]?\s*" + re.escape(count) + r"\b", candidate, re.I):
+            return candidate[:240]
+    return ""
+
 def build_field_evidence(*, item: dict, document_text: str, document_url: str,
                          title: str, organisation: str, location: str,
                          qualification: str, vacancy_count: str | None,
@@ -189,7 +200,7 @@ def build_field_evidence(*, item: dict, document_text: str, document_url: str,
     count_from_document = bool(document_count and document_count == vacancy_count)
     count_source = document_url if count_from_document else (listing_url or document_url)
     count_section = "Vacancy details" if count_from_document else "Official recruitment listing/title"
-    count_excerpt = document_count or (context if listing_count else title)
+    count_excerpt = (find_count_excerpt(document_text, document_count) if count_from_document else "") or (context if listing_count else title)
     if vacancy_count is None:
         count_evidence = _evidence("official_notification_checked", document_url,
                                    "Vacancy details", "No explicit total count found in the official notice or listing.",
@@ -268,11 +279,30 @@ def validate_record(record: dict, *, require_evidence: bool = True) -> tuple[boo
             status = clean(proof.get("status"))
             if status not in {"confirmed", "not_stated"}:
                 issues.append("field_evidence_status_invalid:" + field)
-            if status == "confirmed" and not clean(proof.get("sourceUrl")):
-                issues.append("field_evidence_source_missing:" + field)
+            if status == "confirmed":
+                source_url = clean(proof.get("sourceUrl"))
+                source_parsed = urlparse(source_url)
+                if source_parsed.scheme != "https" or not source_parsed.hostname:
+                    issues.append("field_evidence_source_missing_or_invalid:" + field)
+                if not clean(proof.get("excerpt")):
+                    issues.append("field_evidence_excerpt_missing:" + field)
+                exact_fields = {
+                    "title": "title",
+                    "organisation": "organisation",
+                    "location": "location",
+                    "applicationEnd": "applicationEnd",
+                    "officialNotificationUrl": "officialNotificationUrl",
+                }
+                record_key = exact_fields.get(field)
+                if record_key and clean(proof.get("excerpt")) != clean(record.get(record_key)):
+                    issues.append("field_evidence_value_mismatch:" + field)
+                if field == "qualification" and not clean(record.get("qualification")).startswith(clean(proof.get("excerpt"))):
+                    issues.append("field_evidence_value_mismatch:qualification")
             if field == "vacancyCount":
                 if displayed_count and status != "confirmed":
                     issues.append("vacancy_count_evidence_not_confirmed")
+                if displayed_count and extract_vacancy_count(count_proof.get("excerpt")) not in (None, displayed_count):
+                    issues.append("vacancy_count_evidence_value_mismatch")
                 if not displayed_count and status != "not_stated":
                     issues.append("vacancy_count_must_be_explicitly_not_stated")
             elif status == "not_stated":
