@@ -198,18 +198,24 @@ def parse_date_value(value: str) -> str | None:
             return date(year, month, day).isoformat()
         except ValueError:
             return None
-
     textual = re.search(
-        r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})\b",
-        value,
-        re.IGNORECASE,
+        r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?[,]?\s+(\d{4})\b",
+        value, re.I,
+    )
+    if textual:
+        day_text, month_name, year_text = textual.groups()
+        try:
+            return date(int(year_text), MONTHS[month_name[:3].lower()], int(day_text)).isoformat()
+        except ValueError:
+            return None
+    textual = re.search(
+        r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?[,]?\s+(\d{4})\b",
+        value, re.I,
     )
     if textual:
         month_name, day_text, year_text = textual.groups()
-        month_key = month_name[:3].lower()
-        day, year = int(day_text), int(year_text)
         try:
-            return date(year, MONTHS[month_key], day).isoformat()
+            return date(int(year_text), MONTHS[month_name[:3].lower()], int(day_text)).isoformat()
         except ValueError:
             return None
     return None
@@ -414,8 +420,8 @@ def notice_date_from_title(title: str) -> str | None:
 def extract_source_dates(context: str) -> dict:
     return {
         "source_published_date": labeled_date(context, r"Published Date|Publish Date|Published|Issued Date"),
-        "source_opening_date": labeled_date(context, r"Opening Date|Start Date"),
-        "source_last_date": labeled_date(context, r"Last Date of Submission|Last Date|End Date"),
+        "source_opening_date": labeled_date(context, r"Opening Date|Start Date|Appl\\.?\\s*Start Date|Application Start Date"),
+        "source_last_date": labeled_date(context, r"Last Date of Submission|Last Date|End Date|Appl\\.?\\s*End Date|Application End Date"),
     }
 
 
@@ -581,6 +587,13 @@ def extract_indiapost_cards(html: str, source: dict, page_url: str, detected_at:
 def is_relevant_notice(source_id: str, title: str) -> bool:
     if not title or EXCLUDE_RE.search(title):
         return False
+    if source_id.startswith("tn-district-"):
+        return bool(re.search(
+            r"\b(recruitment|vacanc(?:y|ies)|applications? (?:are )?invited|"
+            r"invites? applications|post for which applications|engagement of|"
+            r"direct recruitment|support person|case worker|social worker)\b",
+            title, re.I,
+        ))
     if source_id in {
         "tn-state-archaeology-recruitment", "tnjfu-careers",
         "cmrl-job-notifications", "anna-university-recruitments",
@@ -588,23 +601,12 @@ def is_relevant_notice(source_id: str, title: str) -> bool:
         "university-of-madras-appointments",
     }:
         return len(title) >= 8 and title.lower() not in {"current openings", "recruitment directory", "career notices", "careers & recruitments"}
-    if source_id.startswith("tn-district-"):
-        return bool(re.search(
-            r"\b(recruitment|vacanc(?:y|ies)|applications? (?:are )?invited|"
-            r"invites? applications|post for which applications|engagement of|"
-            r"direct recruitment|support person|case worker|social worker)\b",
-            title, re.I
-        ))
-    # ISRO's official current-opportunities table is already recruitment-specific;
-    # some valid research/apprentice posts do not contain generic job keywords.
     if source_id in {"isro-current-opportunities", "drdo-vacancies"}:
         return len(title) > 10
     if not MATCH_RE.search(title):
         return False
     if source_id.startswith("agg-") and not AGGREGATOR_HEADLINE_RE.search(title):
         return False
-    # IBPS has a large static navigation tree on the Recent Updates page.
-    # Only retain links whose own label describes a dated recruitment/exam update.
     if source_id.startswith("ibps-"):
         return bool(IBPS_NOTICE_RE.search(title))
     return True
