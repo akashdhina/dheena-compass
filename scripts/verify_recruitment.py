@@ -651,19 +651,24 @@ def validate_document(item: dict, document_text: str, document_url: str) -> tupl
     if not RECRUITMENT_DOC_RE.search(recruitment_evidence):
         return None, "Official notice and its linked district listing do not establish a recruitment opportunity."
 
-    start, end = extract_application_dates(document_text)
+    document_start, document_end = extract_application_dates(document_text)
+    start, end = document_start, document_end
     date_source = "official_notification"
     if item.get("source_type") == "official":
-        listing_start = item.get("source_opening_date")
-        listing_end = item.get("source_last_date")
+        listing_start = parse_date(str(item.get("source_opening_date") or ""))
+        listing_end = parse_date(str(item.get("source_last_date") or ""))
+        if document_start and listing_start and document_start != listing_start:
+            return None, "The application opening date conflicts between the official notification and district recruitment listing."
+        if document_end and listing_end and document_end != listing_end:
+            return None, "The application closing date conflicts between the official notification and district recruitment listing."
         if not start and listing_start:
-            start = parse_date(str(listing_start))
+            start = listing_start
         if not end and listing_end:
-            end = parse_date(str(listing_end))
-        if (listing_start and start == listing_start) or (listing_end and end == listing_end):
-            date_source = "official_notification_and_official_listing" if (
-                extract_application_dates(document_text)[0] or extract_application_dates(document_text)[1]
-            ) else "official_district_listing"
+            end = listing_end
+        if (document_start or document_end) and (listing_start or listing_end):
+            date_source = "official_notification_and_official_listing"
+        elif listing_start or listing_end:
+            date_source = "official_district_listing"
     if not end:
         return None, "An official application closing date could not be established from the notification or official listing."
     # Some offline and contract recruitments do not state a separate opening date.
