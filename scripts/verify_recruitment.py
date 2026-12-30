@@ -30,6 +30,7 @@ from scripts.quality_manager import (
     extract_vacancy_count as quality_extract_vacancy_count,
     infer_tn_district,
     is_application_form_document,
+    has_location_evidence,
     validate_record as validate_quality_record,
 )
 
@@ -642,6 +643,12 @@ def validate_document(item: dict, document_text: str, document_url: str) -> tupl
     matched, matched_tokens, reason = match_identity(item, document_text)
     if not matched:
         return None, reason
+    if item.get("source_type") == "aggregator":
+        title_tokens = identity_tokens({"title": item.get("title") or ""})
+        title_matches = [token for token in title_tokens if token in clean_text(document_text).lower()]
+        required_title_matches = max(2, (len(title_tokens) + 1) // 2) if len(title_tokens) > 1 else 1
+        if len(title_matches) < required_title_matches:
+            return None, "The official notification does not sufficiently corroborate the aggregator's post title."
     recruitment_evidence = document_text
     if item.get("source_type") == "official":
         recruitment_evidence += " " + " ".join([
@@ -690,6 +697,8 @@ def validate_document(item: dict, document_text: str, document_url: str) -> tupl
         region = "All India" if re.search(r"all india|anywhere in india|across india", document_text, re.I) else "Not specified"
     if region == "Not specified":
         return None, "Recruitment location could not be established from the notice."
+    if item.get("source_type") == "aggregator" and not has_location_evidence(region, district, document_text):
+        return None, "The official notification does not corroborate the location inferred from the aggregator listing."
 
     organisation = extract_organisation(document_text, urlparse(document_url).hostname or "", item)
     if district and organisation and organisation.lower() in {
@@ -707,8 +716,11 @@ def validate_document(item: dict, document_text: str, document_url: str) -> tupl
         return None, "Issuing organisation could not be reliably identified; extracted text may be an application-form or document-checklist fragment."
 
     document_count = extract_vacancy_count(document_text)
-    title_count = quality_extract_vacancy_count(item.get("title"))
-    listing_count = quality_extract_vacancy_count(item.get("source_context"))
+    # Counts from aggregators are leads only. The issuing organisation's
+    # notification must state the count before it is shown as a confirmed total.
+    official_listing = item.get("source_type") == "official"
+    title_count = quality_extract_vacancy_count(item.get("title")) if official_listing else None
+    listing_count = quality_extract_vacancy_count(item.get("source_context")) if official_listing else None
     known_counts = {count for count in (document_count, title_count, listing_count) if count}
     if len(known_counts) > 1:
         return None, "The vacancy count conflicts between the official notification and recruitment listing/title."
