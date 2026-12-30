@@ -235,13 +235,20 @@ def build_field_evidence(*, item: dict, document_text: str, document_url: str,
     title_excerpt = title if official_listing else find_title_excerpt(document_text, title)
 
     document_count = extract_vacancy_count(document_text)
+    title_count = extract_vacancy_count(title) if official_listing else None
+    context_count = extract_vacancy_count(context) if official_listing else None
     listing_count = extract_vacancy_count(" ".join((title, context))) if official_listing else None
     count_from_document = bool(document_count and document_count == vacancy_count)
     count_source = document_url if count_from_document or not official_listing else (listing_url or document_url)
     count_section = "Vacancy details" if count_from_document else "Official recruitment listing/title"
+    listing_excerpt = (
+        context if context_count == vacancy_count else
+        title if title_count == vacancy_count else
+        context if listing_count == vacancy_count else ""
+    )
     count_excerpt = (
         find_count_excerpt(document_text, document_count) if count_from_document else ""
-    ) or ((context if listing_count else title) if official_listing else "")
+    ) or (listing_excerpt if official_listing else "")
     if vacancy_count is None:
         count_evidence = _evidence(
             "official_notification_checked", document_url, "Vacancy details",
