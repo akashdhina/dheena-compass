@@ -221,6 +221,50 @@ def row_context(anchor, source_id: str) -> tuple[str, str]:
     linked_title = clean_text(anchor.get_text(" ", strip=True))
     row = anchor.find_parent("tr")
 
+    institutional_sources = {
+        "tn-state-archaeology-recruitment", "tnjfu-careers",
+        "cmrl-job-notifications", "anna-university-recruitments",
+        "nlc-current-openings", "bharathidasan-university-opportunities",
+        "university-of-madras-appointments",
+    }
+    if source_id in institutional_sources:
+        if row:
+            raw_cells = [clean_text(cell.get_text(" ", strip=True)) for cell in row.find_all(["td", "th"], recursive=False)]
+            table = row.find_parent("table")
+            header_row = table.find("tr") if table else None
+            headers = [clean_text(cell.get_text(" ", strip=True)).lower() for cell in header_row.find_all(["th", "td"], recursive=False)] if header_row else []
+            title = ""
+            if source_id == "cmrl-job-notifications":
+                post_index = next((i for i, value in enumerate(headers) if "post name" in value), None)
+                if post_index is not None and post_index < len(raw_cells):
+                    title = raw_cells[post_index]
+            if not title:
+                title = next((cell for cell in raw_cells if len(cell) >= 8 and any(
+                    term in cell.lower() for term in ("recruitment", "post", "assistant", "manager", "engineer", "scientist", "research", "technician", "staff", "intern", "vacancy")
+                )), "")
+            context = clean_text(" | ".join(raw_cells + [clean_text(a.get_text(" ", strip=True)) for a in row.select("a[href]")]))
+            if title and any(term in context.lower() for term in ("last date", "end date", "application", "recruitment", "contractual", "notification", "vacancy")):
+                return title, context[:1400]
+
+        for node in anchor.parents:
+            if getattr(node, "name", None) not in {"div", "li", "article", "section"}:
+                continue
+            context = clean_text(node.get_text(" ", strip=True))
+            if len(context) > 1800:
+                break
+            if not (45 <= len(context) <= 1800):
+                continue
+            if not any(term in context.lower() for term in ("last date", "closing date", "apply on or before", "applications invited", "contractual", "vacancy", "posts")):
+                continue
+            title = ""
+            for heading in node.find_all(["h2", "h3", "h4", "h5"]):
+                candidate = clean_text(heading.get_text(" ", strip=True))
+                if len(candidate) >= 8 and candidate.lower() not in {"current openings", "recruitment directory", "career notices"}:
+                    title = candidate
+                    break
+            if title:
+                return title, context[:1400]
+
     if source_id.startswith("agg-tamilanjobs-"):
         for node in anchor.parents:
             if getattr(node, "name", None) not in {"div", "li", "article", "section"}:
@@ -521,6 +565,13 @@ def extract_indiapost_cards(html: str, source: dict, page_url: str, detected_at:
 def is_relevant_notice(source_id: str, title: str) -> bool:
     if not title or EXCLUDE_RE.search(title):
         return False
+    if source_id in {
+        "tn-state-archaeology-recruitment", "tnjfu-careers",
+        "cmrl-job-notifications", "anna-university-recruitments",
+        "nlc-current-openings", "bharathidasan-university-opportunities",
+        "university-of-madras-appointments",
+    }:
+        return len(title) >= 8 and title.lower() not in {"current openings", "recruitment directory", "career notices", "careers & recruitments"}
     if source_id.startswith("tn-district-"):
         return bool(re.search(
             r"\b(recruitment|vacanc(?:y|ies)|applications? (?:are )?invited|"
