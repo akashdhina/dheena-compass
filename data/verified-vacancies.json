@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "generated_at": "2026-12-30T09:44:16Z",
+  "generated_at": "2026-12-30T19:47:36Z",
   "policy": "Published only after a matching official issuing-organisation notification or official district listing corroborates the recruitment, qualification and application closing date. Each record identifies whether it was checked automatically or manually. Aggregator-only claims are never treated as verification.",
   "verification_run": {
-    "checked_at": "2026-12-30T09:44:16Z",
+    "checked_at": "2026-12-30T19:47:36Z",
     "leads_checked": 100,
-    "leads_with_candidates": 1064,
+    "leads_with_candidates": 998,
     "leads_without_candidates": 0,
-    "queued_not_checked": 972,
-    "newly_verified": 1,
-    "pending_review": 99,
-    "rejected": 0,
+    "queued_not_checked": 979,
+    "newly_verified": 0,
+    "pending_review": 74,
+    "rejected": 26,
     "removed_by_data_quality_gate": 0
   },
   "vacancies": [
