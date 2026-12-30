@@ -57,6 +57,43 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(results[0]["verification_status"], "unverified")
         self.assertEqual(results[0]["official_url"], "https://example.gov.in/files/notification-14-2026.pdf")
 
+    def test_extracts_cmrl_employment_notification_post_and_iso_dates(self):
+        html = """
+        <table>
+          <tr><th>Employment Notification No.</th><th>Post Name</th><th>Appl. Start Date</th><th>Appl. End Date</th><th>Details</th></tr>
+          <tr><td>CMRL-HR-CON-DEP-11-2026</td><td>DGM/DM/AM (F&A)</td><td>2026-12-23</td><td>2027-01-20</td>
+          <td><a href="/details/11">Job Details</a><a href="/apply/11">Apply Now</a></td></tr>
+        </table>
+        """
+        source = {
+            "id": "cmrl-job-notifications", "name": "Chennai Metro Rail Limited",
+            "region": "Tamil Nadu", "url": "https://careers.chennaimetrorail.org/addCareer_tab.php",
+        }
+        notices = extract_notices(html, source, source["url"], "2026-12-30T00:00:00Z")
+        self.assertEqual(len(notices), 1)
+        self.assertEqual(notices[0]["title"], "DGM/DM/AM (F&A)")
+        self.assertEqual(notices[0]["source_opening_date"], "2026-12-23")
+        self.assertEqual(notices[0]["source_last_date"], "2027-01-20")
+        self.assertTrue(notices[0]["official_url"].endswith("/details/11"))
+
+    def test_extracts_tnjfu_vacancy_from_dated_career_card(self):
+        html = """
+        <div class="career-card">
+          <h3>Farm Manager (Contractual), 1 post — TNJFU Headquarters</h3>
+          <p>Last date 31.12.2026</p>
+          <a href="/uploads/farm-manager-notification.pdf">Download Notification</a>
+        </div>
+        """
+        source = {
+            "id": "tnjfu-careers", "name": "Tamil Nadu Dr. J. Jayalalithaa Fisheries University",
+            "region": "Tamil Nadu", "url": "https://tnjfu.ac.in/careers",
+        }
+        notices = extract_notices(html, source, source["url"], "2026-12-30T00:00:00Z")
+        self.assertEqual(len(notices), 1)
+        self.assertIn("Farm Manager", notices[0]["title"])
+        self.assertEqual(notices[0]["source_last_date"], "2026-12-31")
+        self.assertTrue(notices[0]["official_url"].endswith("farm-manager-notification.pdf"))
+
     def test_ignores_off_domain_links(self):
         html = '<a href="https://fake.example/jobs">Government Recruitment Notification</a>'
         source = {"id": "test", "name": "Test", "region": "India", "url": "https://example.gov.in"}
