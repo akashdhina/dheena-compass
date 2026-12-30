@@ -119,7 +119,6 @@ function addOverview(parent, item) {
     ["Job location", item.location],
     ["Department / sector", item.sector],
     ["Total vacancies", item.vacancyCount],
-    ["Qualification", item.qualification],
     ["Pay / salary", item.salary]
   ];
   const grid = makeElement("dl", "overview-grid");
@@ -141,16 +140,14 @@ function addDates(parent, item) {
   const dates = [
     ["Notification date", item.publishedDate || item.noticeDate],
     ["Application starts", item.applicationStart],
-    ["Last date to apply", item.applicationEnd
-      ? dateLabel(item.applicationEnd) + (item.applicationEndTime ? " by " + item.applicationEndTime + " IST" : "")
-      : null],
+    ["Last date to apply", item.applicationEnd],
     ["Examination date", item.examDate]
   ];
   dates.forEach(entry => {
     if (!hasValue(entry[1])) return;
     const cell = makeElement("div", "date-cell");
     cell.append(makeElement("span", "", entry[0]));
-    cell.append(makeElement("strong", "", dateLabel(entry[1])));
+    cell.append(makeElement("strong", "", dateLabel(entry[1]) + (entry[0] === "Last date to apply" && item.applicationEndTime ? " by " + item.applicationEndTime + " IST" : "")));
     grid.append(cell);
   });
   if (Array.isArray(item.importantDates)) {
