@@ -40,7 +40,7 @@ from scripts.discover_recruitment import (
 DISCOVERED_FILE = ROOT / "data" / "discovered-notices.json"
 VERIFIED_FILE = ROOT / "data" / "verified-vacancies.json"
 REVIEW_FILE = ROOT / "data" / "verification-review.json"
-MAX_LEADS_PER_RUN = 35
+MAX_LEADS_PER_RUN = 75
 MAX_CANDIDATES_PER_LEAD = 6
 MAX_PDF_PAGES = 30
 MAX_OCR_PAGES = 12
@@ -225,17 +225,94 @@ def extract_organisation(text: str, host: str, item: dict) -> str | None:
     for pattern, organisation in ORG_PATTERNS:
         if pattern.search(text):
             return organisation
-    # Fallback only if the issuing body is explicitly named in the official PDF/page.
+
+    source_organisations = {
+        "tnjfu-careers": "Tamil Nadu Dr. J. Jayalalithaa Fisheries University",
+        "cmrl-job-notifications": "Chennai Metro Rail Limited",
+        "anna-university-recruitments": "Anna University",
+        "tn-state-archaeology-recruitment": "Tamil Nadu Department of Archaeology",
+        "nlc-current-openings": "NLC India Limited",
+        "bharathidasan-university-opportunities": "Bharathidasan University",
+        "university-of-madras-appointments": "University of Madras",
+    }
+    source_id = item.get("source_id") or ""
+    if source_id in source_organisations:
+        return source_organisations[source_id]
+
+    host = (host or "").lower().removeprefix("www.")
+    host_organisations = (
+        ("chennaimetrorail.org", "Chennai Metro Rail Limited"),
+        ("tnjfu.ac.in", "Tamil Nadu Dr. J. Jayalalithaa Fisheries University"),
+        ("tnarch.tn.gov.in", "Tamil Nadu Department of Archaeology"),
+        ("annauniv.edu", "Anna University"),
+        ("nlcindia.in", "NLC India Limited"),
+        ("bdu.ac.in", "Bharathidasan University"),
+        ("unom.ac.in", "University of Madras"),
+    )
+    for domain, organisation in host_organisations:
+        if host == domain or host.endswith("." + domain):
+            return organisation
+
+    # Fallback only when the line itself names a credible issuing institution.
+    bad_org_re = re.compile(
+        r"(birth|mark sheets|marksheets|community certificate|self[- ]attested|"
+        r"accompanied by|total marks obtained|educational qualifications|"
+        r"date of birth|filled[- ]in application|supporting documents|application form)",
+        re.I,
+    )
+    org_signal_re = re.compile(
+        r"(department|commission|board|university|institute|corporation|authority|"
+        r"office|mission|society|unit|directorate|court|metro|bank|hospital|"
+        r"government|government of india|government of tamil nadu)",
+        re.I,
+    )
     for line in text.splitlines()[:80]:
         candidate = clean_text(line)
         if (
-            8 <= len(candidate) <= 130
-            and re.search(r"(department|commission|board|university|institute|corporation|authority|office|mission|society|unit|directorate)", candidate, re.I)
+            8 <= len(candidate) <= 150
+            and org_signal_re.search(candidate)
+            and not bad_org_re.search(candidate)
         ):
             return candidate
     return None
+BAD_QUALIFICATION_RE = re.compile(
+    r"(self[- ]attested copies|copies of (?:all )?(?:educational|qualification)|"
+    r"mark sheets of all examinations|marksheets? of all examinations|"
+    r"birth[, ]+mark sheets|community certificate\s*\(if|accompanied by|"
+    r"filled[- ]in applications?|total marks obtained in the qualifying examination|"
+    r"state your educational qualifications|documents on educational qualifications|"
+    r"educational qualifications, research|any other courses completed|"
+    r"enclose the copy|attach the copy|attach a copy|upload.*certificates)",
+    re.I,
+)
+QUALIFICATION_SIGNAL_RE = re.compile(
+    r"(\bdegree\b|\bdiploma\b|\biti\b|\bsslc\b|\bhsc\b|\b8th\b|\b10th\b|\b12th\b|"
+    r"\bgraduate\b|\bpost[- ]?graduate\b|\bbachelor\b|\bmaster\b|\bm\.?sc\b|\bb\.?sc\b|"
+    r"\bb\.?e\b|\bm\.?e\b|\bmba\b|\bmbbs\b|\bbds\b|\bnursing\b|\bengineering\b|"
+    r"\bsocial work\b|\bsociology\b|\bpsychology\b|\bbotany\b|\bzoology\b|\bforestry\b|"
+    r"\bwildlife\b|\becology\b|\bscience\b|\bcommerce\b|\barts\b|\blaw\b|\bpharmacy\b|"
+    r"\bfisheries\b|\baccountancy\b|\bcomputer applications?\b|\bcomputer science\b|"
+    r"\bpass(?:ed)?\b|\bclass\s*(?:VIII|X|12|10|8)\b|\brecognized university\b|\brecognised university\b|"
+    r"பட்டம்|படிப்பு|தேர்ச்சி|கல்வித்தகுதி)",
+    re.I,
+)
 
+def is_substantive_qualification(value: str | None, allow_manual_general: bool = False) -> bool:
+    value = clean_text(value or "")
+    if len(value) < 15 or len(value) > 900 or BAD_QUALIFICATION_RE.search(value):
+        return False
+    return allow_manual_general or bool(QUALIFICATION_SIGNAL_RE.search(value))
 
+def is_credible_organisation(value: str | None) -> bool:
+    value = clean_text(value or "")
+    if not (5 <= len(value) <= 180):
+        return False
+    return not bool(re.search(
+        r"(birth|mark sheets|marksheets|community certificate|self[- ]attested|"
+        r"accompanied by|total marks obtained|educational qualifications|"
+        r"date of birth|filled[- ]in application|supporting documents|application form)",
+        value, re.I,
+    ))
 def extract_qualification(text: str, aggregator_qualification: str | None = None) -> str | None:
     lines = [clean_text(line) for line in text.splitlines() if clean_text(line)]
     heading_only_re = re.compile(
@@ -274,7 +351,7 @@ def extract_qualification(text: str, aggregator_qualification: str | None = None
             value = " ".join([value, *lines[index + 1:index + 3]]).strip()
 
         value = clean_text(value)
-        if 10 <= len(value) <= 520 and not heading_only_re.fullmatch(value):
+        if is_substantive_qualification(value):
             return value[:520]
 
     if aggregator_qualification:
@@ -286,7 +363,7 @@ def extract_qualification(text: str, aggregator_qualification: str | None = None
         ]
         haystack = clean_text(text).lower()
         meaningful = [token for token in tokens if len(token) >= 3]
-        if meaningful and sum(token in haystack for token in meaningful) / len(meaningful) >= 0.6:
+        if meaningful and sum(token in haystack for token in meaningful) / len(meaningful) >= 0.6 and is_substantive_qualification(aggregator_qualification):
             return clean_text(aggregator_qualification)[:260]
     return None
 
@@ -597,18 +674,8 @@ def validate_document(item: dict, document_text: str, document_url: str) -> tupl
     qualification = extract_qualification(document_text, item.get("aggregator_qualification"))
     if not qualification:
         return None, "Qualification could not be corroborated from the official notification."
-    qualification_lower = qualification.lower()
-    generic_form_phrases = (
-        "enclose the copy", "attach the copy", "attach a copy",
-        "any other courses completed", "qualification details",
-        "educational qualification (", "education qualification (",
-    )
-    if (
-        any(phrase in qualification_lower for phrase in generic_form_phrases)
-        or re.fullmatch(r"\W*(?:educational|education)?\s*qualification\W*", qualification, re.I)
-        or re.fullmatch(r"\W*\d{1,2}[./-]\d{1,2}[./-]\d{4}\W*", qualification)
-    ):
-        return None, "The linked document contains only an application-form field, not a substantive qualification requirement."
+    if not is_substantive_qualification(qualification):
+        return None, "The linked document did not provide a substantive educational qualification; extracted text may be an application-form or document-checklist field."
 
     region = item.get("region") or "Not specified"
     if region == "Not specified":
@@ -623,8 +690,8 @@ def validate_document(item: dict, document_text: str, document_url: str) -> tupl
             urlparse(document_url).hostname or "",
             item,
         )
-    if not organisation:
-        return None, "Issuing organisation could not be identified in the official document or its official listing."
+    if not organisation or not is_credible_organisation(organisation):
+        return None, "Issuing organisation could not be reliably identified; extracted text may be an application-form or document-checklist fragment."
 
     vacancy_count = extract_vacancy_count(document_text)
     notification_number = extract_notification_number(document_text)
