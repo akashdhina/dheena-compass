@@ -260,7 +260,7 @@
       "region": "Tamil Nadu",
       "url": "https://tamilanguide.in/tn-gov-jobs-2019-2020/",
       "source_type": "aggregator",
-      "enabled": false,
+      "enabled": true,
       "access_note": "Website returned HTTP 403 from the scheduled GitHub runner; retained as a human reference only."
     },
     {
@@ -269,7 +269,7 @@
       "region": "Tamil Nadu",
       "url": "https://tamilanguide.in/",
       "source_type": "aggregator",
-      "enabled": false,
+      "enabled": true,
       "access_note": "Website returned HTTP 403 from the scheduled GitHub runner; retained as a human reference only."
     },
     {
