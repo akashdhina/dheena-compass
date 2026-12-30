@@ -149,6 +149,25 @@ def infer_tn_district(item: dict, document_text: str = "") -> str | None:
             return name
     return None
 
+def has_location_evidence(region: str, district: str | None, document_text: str) -> bool:
+    text = clean(document_text).lower()
+    if district:
+        aliases = {
+            "Kancheepuram": ("kancheepuram", "kanchipuram"),
+            "Kanniyakumari": ("kanniyakumari", "kanyakumari"),
+            "Thoothukudi": ("thoothukudi", "tuticorin"),
+            "Tiruchirappalli": ("tiruchirappalli", "trichy"),
+            "Villupuram": ("villupuram", "viluppuram"),
+            "Nilgiris": ("nilgiris", "the nilgiris"),
+        }
+        names = aliases.get(district, (district.lower(),))
+        return any(re.search(r"(?<![a-z])" + re.escape(name) + r"(?![a-z])", text) for name in names)
+    if region == "Tamil Nadu":
+        return bool(re.search(r"\btamil\s*nadu\b|தமிழ்நாடு|தமிழக", text, re.I))
+    if region == "All India":
+        return bool(re.search(r"\ball india\b|\bpan india\b|\bacross india\b|\bcentral government\b", text, re.I))
+    return False
+
 def is_application_form_document(url: str = "", label: str = "",
                                  page_title: str = "", text: str = "") -> bool:
     """Detect stand-alone forms; do not reject a notice merely because an
@@ -343,8 +362,8 @@ def validate_record(record: dict, *, require_evidence: bool = True) -> tuple[boo
                     issues.append("vacancy_count_evidence_not_confirmed")
                 if displayed_count and clean(count_proof.get("value")) != displayed_count:
                     issues.append("vacancy_count_evidence_value_mismatch")
-                if displayed_count and not extract_vacancy_count(count_proof.get("excerpt")) and not clean(count_proof.get("excerpt")):
-                    issues.append("vacancy_count_evidence_excerpt_missing")
+                if displayed_count and extract_vacancy_count(count_proof.get("excerpt")) != displayed_count:
+                    issues.append("vacancy_count_evidence_excerpt_mismatch")
                 if not displayed_count and status != "not_stated":
                     issues.append("vacancy_count_must_be_explicitly_not_stated")
             elif status == "not_stated":
