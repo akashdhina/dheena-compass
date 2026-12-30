@@ -523,9 +523,9 @@ def is_relevant_notice(source_id: str, title: str) -> bool:
         return False
     if source_id.startswith("tn-district-"):
         return bool(re.search(
-            r"(recruitment|vacanc(?:y|ies)|applications? (?:are )?invited|"
+            r"\b(recruitment|vacanc(?:y|ies)|applications? (?:are )?invited|"
             r"invites? applications|post for which applications|engagement of|"
-            r"direct recruitment|support person|case worker|social worker)",
+            r"direct recruitment|support person|case worker|social worker)\b",
             title, re.I
         ))
     # ISRO's official current-opportunities table is already recruitment-specific;
