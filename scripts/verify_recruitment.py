@@ -757,14 +757,20 @@ def validate_document(item: dict, document_text: str, document_url: str) -> tupl
 
 
 def verification_candidates(item: dict) -> list[dict]:
-    """Return candidate official links from an aggregator or an official district row."""
+    """Return notification candidates, excluding links explicitly labelled as forms."""
     if item.get("source_type") == "official":
         candidates = item.get("candidate_issuing_links") or []
-        if candidates:
-            return candidates
-        url = item.get("official_url")
-        return [{"label": "Issuing-organisation notice", "url": url}] if url else []
-    return item.get("candidate_issuing_links") or []
+        if not candidates:
+            url = item.get("official_url")
+            candidates = [{"label": "Issuing-organisation notice", "url": url}] if url else []
+    else:
+        candidates = item.get("candidate_issuing_links") or []
+    return [
+        candidate for candidate in candidates
+        if not is_application_form_document(
+            candidate.get("url", ""), candidate.get("label", "")
+        )
+    ]
 
 
 def recover_article_candidates(item: dict) -> tuple[list[dict], str | None]:
