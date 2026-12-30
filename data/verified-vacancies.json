@@ -47,7 +47,66 @@
         "vacancyCountSource": "official_notification_pdf",
         "applicationDatesSource": "official_notification_pdf",
         "sourcePage": "https://mhc.tn.gov.in/recruitment/login"
-      }
+      },
+      "fieldEvidence": {
+        "title": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://mhc.tn.gov.in/recruitment/docs/NOTIFICATION%20for%20Junior%20Transcriptor%2C%20Bearer%2C%20Transport%20Assistant%20-2026.pdf",
+          "section": "Recruitment title",
+          "value": "Madras High Court Recruitment — 143 Posts (Notification 212/2026)",
+          "excerpt": "Human-reviewed record value: Madras High Court Recruitment — 143 Posts (Notification 212/2026)"
+        },
+        "organisation": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://mhc.tn.gov.in/recruitment/docs/NOTIFICATION%20for%20Junior%20Transcriptor%2C%20Bearer%2C%20Transport%20Assistant%20-2026.pdf",
+          "section": "Issuing authority",
+          "value": "High Court of Madras",
+          "excerpt": "Human-reviewed record value: High Court of Madras"
+        },
+        "location": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://mhc.tn.gov.in/recruitment/docs/NOTIFICATION%20for%20Junior%20Transcriptor%2C%20Bearer%2C%20Transport%20Assistant%20-2026.pdf",
+          "section": "Recruitment location",
+          "value": "Tamil Nadu",
+          "excerpt": "Human-reviewed record value: Tamil Nadu"
+        },
+        "vacancyCount": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://mhc.tn.gov.in/recruitment/docs/NOTIFICATION%20for%20Junior%20Transcriptor%2C%20Bearer%2C%20Transport%20Assistant%20-2026.pdf",
+          "section": "Vacancy details",
+          "value": "143",
+          "excerpt": "Total number of posts: 143"
+        },
+        "qualification": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://mhc.tn.gov.in/recruitment/docs/NOTIFICATION%20for%20Junior%20Transcriptor%2C%20Bearer%2C%20Transport%20Assistant%20-2026.pdf",
+          "section": "Eligibility / educational qualification",
+          "value": "Post-specific: Junior Transcriptor — any Bachelor’s Degree, Higher Grade Typewriting in Tamil and English, and Computer on Office Automation certificate (subject to stated exemptions); Photocopier Operator — any Bachelor’s Degree; Transport Assistant/Chauffeur — Class 10 pass and valid LMV driving licence; Bearer — Class 8 pass plus two years’ relevant experience, or the specified catering/hotel-management certificate plus two years’ experience.",
+          "excerpt": "Human-reviewed record value: Post-specific: Junior Transcriptor — any Bachelor’s Degree, Higher Grade Typewriting in Tamil and English, and Computer on Office Automation certificate (subject to stated exemptions); Photocopier Operator — any Bachelor’s Degree; Transport Assistant/Chauffeur — Class 10 pass and valid LMV driving licence; Bearer — Class 8 pass plus two years’ relevant experience, or the specified catering/hotel-management certificate plus two years’ experience."
+        },
+        "applicationEnd": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://mhc.tn.gov.in/recruitment/docs/NOTIFICATION%20for%20Junior%20Transcriptor%2C%20Bearer%2C%20Transport%20Assistant%20-2026.pdf",
+          "section": "Application closing date",
+          "value": "2027-01-27",
+          "excerpt": "Human-reviewed record value: 2027-01-27"
+        },
+        "officialNotificationUrl": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://mhc.tn.gov.in/recruitment/docs/NOTIFICATION%20for%20Junior%20Transcriptor%2C%20Bearer%2C%20Transport%20Assistant%20-2026.pdf",
+          "section": "Official notification document",
+          "value": "https://mhc.tn.gov.in/recruitment/docs/NOTIFICATION%20for%20Junior%20Transcriptor%2C%20Bearer%2C%20Transport%20Assistant%20-2026.pdf",
+          "excerpt": "Human-reviewed record value: https://mhc.tn.gov.in/recruitment/docs/NOTIFICATION%20for%20Junior%20Transcriptor%2C%20Bearer%2C%20Transport%20Assistant%20-2026.pdf"
+        }
+      },
+      "qualityStatus": "manual-approved"
     },
     {
       "id": "3fdc2e0d07f5968a5aad",
@@ -81,7 +140,66 @@
         "sourcePage": "https://salem.nic.in/notice/post-for-which-applications-are-invited-social-worker-1-vacancy-28-12-2026/"
       },
       "sourceDiscoveryId": "tn-district-salem-f097dee09ee849cb",
-      "discoverySourceUrl": "https://salem.nic.in/notice_category/recruitment/"
+      "discoverySourceUrl": "https://salem.nic.in/notice_category/recruitment/",
+      "fieldEvidence": {
+        "title": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3c81e728d9d4c2f636f067f89cc14862c/uploads/2026/12/17984525381263.pdf",
+          "section": "Recruitment title",
+          "value": "Social Worker — District Child Protection Office, Salem",
+          "excerpt": "Human-reviewed record value: Social Worker — District Child Protection Office, Salem"
+        },
+        "organisation": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3c81e728d9d4c2f636f067f89cc14862c/uploads/2026/12/17984525381263.pdf",
+          "section": "Issuing authority",
+          "value": "District Child Protection Unit, Salem",
+          "excerpt": "Human-reviewed record value: District Child Protection Unit, Salem"
+        },
+        "location": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3c81e728d9d4c2f636f067f89cc14862c/uploads/2026/12/17984525381263.pdf",
+          "section": "Recruitment location",
+          "value": "Salem, Tamil Nadu",
+          "excerpt": "Human-reviewed record value: Salem, Tamil Nadu"
+        },
+        "vacancyCount": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3c81e728d9d4c2f636f067f89cc14862c/uploads/2026/12/17984525381263.pdf",
+          "section": "Vacancy details",
+          "value": "1",
+          "excerpt": "Total number of posts: 1"
+        },
+        "qualification": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3c81e728d9d4c2f636f067f89cc14862c/uploads/2026/12/17984525381263.pdf",
+          "section": "Eligibility / educational qualification",
+          "value": "Bachelor’s degree in Social Work, Sociology or Social Science from an accredited university. At least two years of experience in social work relating to women and children, or in a relevant voluntary organisation.",
+          "excerpt": "Human-reviewed record value: Bachelor’s degree in Social Work, Sociology or Social Science from an accredited university. At least two years of experience in social work relating to women and children, or in a relevant voluntary organisation."
+        },
+        "applicationEnd": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3c81e728d9d4c2f636f067f89cc14862c/uploads/2026/12/17984525381263.pdf",
+          "section": "Application closing date",
+          "value": "2027-01-12",
+          "excerpt": "Human-reviewed record value: 2027-01-12"
+        },
+        "officialNotificationUrl": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3c81e728d9d4c2f636f067f89cc14862c/uploads/2026/12/17984525381263.pdf",
+          "section": "Official notification document",
+          "value": "https://cdn.s3waas.gov.in/s3c81e728d9d4c2f636f067f89cc14862c/uploads/2026/12/17984525381263.pdf",
+          "excerpt": "Human-reviewed record value: https://cdn.s3waas.gov.in/s3c81e728d9d4c2f636f067f89cc14862c/uploads/2026/12/17984525381263.pdf"
+        }
+      },
+      "qualityStatus": "manual-approved"
     },
     {
       "id": "trichy-dhs-occupational-therapist-2026-12",
@@ -110,7 +228,66 @@
         "sourcePage": "https://tiruchirappalli.nic.in/notice_category/recruitment/?sortby=start_date",
         "qualificationSource": "official_notification_pdf",
         "applicationDatesSource": "official_district_listing_and_notification_pdf"
-      }
+      },
+      "fieldEvidence": {
+        "title": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3f73b76ce8949fe29bf2a537cfa420e8f/uploads/2026/12/17986084451094.pdf",
+          "section": "Recruitment title",
+          "value": "Occupational Therapist — District Health Society, Tiruchirappalli",
+          "excerpt": "Human-reviewed record value: Occupational Therapist — District Health Society, Tiruchirappalli"
+        },
+        "organisation": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3f73b76ce8949fe29bf2a537cfa420e8f/uploads/2026/12/17986084451094.pdf",
+          "section": "Issuing authority",
+          "value": "District Health Society, Tiruchirappalli",
+          "excerpt": "Human-reviewed record value: District Health Society, Tiruchirappalli"
+        },
+        "location": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3f73b76ce8949fe29bf2a537cfa420e8f/uploads/2026/12/17986084451094.pdf",
+          "section": "Recruitment location",
+          "value": "Tiruchirappalli, Tamil Nadu",
+          "excerpt": "Human-reviewed record value: Tiruchirappalli, Tamil Nadu"
+        },
+        "vacancyCount": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3f73b76ce8949fe29bf2a537cfa420e8f/uploads/2026/12/17986084451094.pdf",
+          "section": "Vacancy details",
+          "value": "1",
+          "excerpt": "Total number of posts: 1"
+        },
+        "qualification": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3f73b76ce8949fe29bf2a537cfa420e8f/uploads/2026/12/17986084451094.pdf",
+          "section": "Eligibility / educational qualification",
+          "value": "Bachelor’s or Master’s Degree in Occupational Therapy from a recognised university.",
+          "excerpt": "Human-reviewed record value: Bachelor’s or Master’s Degree in Occupational Therapy from a recognised university."
+        },
+        "applicationEnd": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3f73b76ce8949fe29bf2a537cfa420e8f/uploads/2026/12/17986084451094.pdf",
+          "section": "Application closing date",
+          "value": "2027-01-12",
+          "excerpt": "Human-reviewed record value: 2027-01-12"
+        },
+        "officialNotificationUrl": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3f73b76ce8949fe29bf2a537cfa420e8f/uploads/2026/12/17986084451094.pdf",
+          "section": "Official notification document",
+          "value": "https://cdn.s3waas.gov.in/s3f73b76ce8949fe29bf2a537cfa420e8f/uploads/2026/12/17986084451094.pdf",
+          "excerpt": "Human-reviewed record value: https://cdn.s3waas.gov.in/s3f73b76ce8949fe29bf2a537cfa420e8f/uploads/2026/12/17986084451094.pdf"
+        }
+      },
+      "qualityStatus": "manual-approved"
     },
     {
       "id": "90d9052935e3f9b4acaa",
@@ -188,7 +365,66 @@
         "sourcePage": "https://coimbatore.nic.in/notice/case-worker-recruitment-child-helpline-1098-district-child-protection-unit-coimbatore/"
       },
       "sourceDiscoveryId": "tn-district-coimbatore-53c1b5bc6c6b3b3c",
-      "discoverySourceUrl": "https://coimbatore.nic.in/notice_category/recruitment/"
+      "discoverySourceUrl": "https://coimbatore.nic.in/notice_category/recruitment/",
+      "fieldEvidence": {
+        "title": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17980130542130.pdf",
+          "section": "Recruitment title",
+          "value": "Case Worker — Child Helpline 1098, District Child Protection Unit, Coimbatore",
+          "excerpt": "Human-reviewed record value: Case Worker — Child Helpline 1098, District Child Protection Unit, Coimbatore"
+        },
+        "organisation": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17980130542130.pdf",
+          "section": "Issuing authority",
+          "value": "District Child Protection Unit, Coimbatore",
+          "excerpt": "Human-reviewed record value: District Child Protection Unit, Coimbatore"
+        },
+        "location": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17980130542130.pdf",
+          "section": "Recruitment location",
+          "value": "Coimbatore, Tamil Nadu",
+          "excerpt": "Human-reviewed record value: Coimbatore, Tamil Nadu"
+        },
+        "vacancyCount": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17980130542130.pdf",
+          "section": "Vacancy details",
+          "value": "1",
+          "excerpt": "Total number of posts: 1"
+        },
+        "qualification": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17980130542130.pdf",
+          "section": "Eligibility / educational qualification",
+          "value": "12th pass from a recognised Board or equivalent Board. Good communication skills. Experience carries weightage; preference may be given to personnel who have worked in Emergency Helplines.",
+          "excerpt": "Human-reviewed record value: 12th pass from a recognised Board or equivalent Board. Good communication skills. Experience carries weightage; preference may be given to personnel who have worked in Emergency Helplines."
+        },
+        "applicationEnd": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17980130542130.pdf",
+          "section": "Application closing date",
+          "value": "2027-01-09",
+          "excerpt": "Human-reviewed record value: 2027-01-09"
+        },
+        "officialNotificationUrl": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17980130542130.pdf",
+          "section": "Official notification document",
+          "value": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17980130542130.pdf",
+          "excerpt": "Human-reviewed record value: https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17980130542130.pdf"
+        }
+      },
+      "qualityStatus": "manual-approved"
     },
     {
       "id": "bdbfc750af061abd1917",
@@ -267,7 +503,66 @@
       "applicationMode": "Offline",
       "selectionProcess": "Written test and personal interview, as specified in the notification. Interview may be conducted online or in person; shortlisted candidates will be informed by email.",
       "howToApply": "Submit the prescribed application form with self-attested supporting documents to the District Forest Office, District Collectorate Campus, Perambalur – 621212, on or before 6 January 2027.",
-      "additionalInstructions": "The engagement is contractual for two years. Intensive and long-duration field work across Perambalur district is mandatory. Only travel expenditure for project field work is borne under the project; no accommodation or additional allowance is provided. No TA/DA is payable for attending the written test/interview."
+      "additionalInstructions": "The engagement is contractual for two years. Intensive and long-duration field work across Perambalur district is mandatory. Only travel expenditure for project field work is borne under the project; no accommodation or additional allowance is provided. No TA/DA is payable for attending the written test/interview.",
+      "fieldEvidence": {
+        "title": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3550a141f12de6341fba65b0ad0433500/uploads/2026/12/17980046297293.pdf",
+          "section": "Recruitment title",
+          "value": "Intern Naturalist — District Forest Office, Perambalur (1 Post)",
+          "excerpt": "Human-reviewed record value: Intern Naturalist — District Forest Office, Perambalur (1 Post)"
+        },
+        "organisation": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3550a141f12de6341fba65b0ad0433500/uploads/2026/12/17980046297293.pdf",
+          "section": "Issuing authority",
+          "value": "District Forest Office, Perambalur",
+          "excerpt": "Human-reviewed record value: District Forest Office, Perambalur"
+        },
+        "location": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3550a141f12de6341fba65b0ad0433500/uploads/2026/12/17980046297293.pdf",
+          "section": "Recruitment location",
+          "value": "Perambalur, Tamil Nadu",
+          "excerpt": "Human-reviewed record value: Perambalur, Tamil Nadu"
+        },
+        "vacancyCount": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3550a141f12de6341fba65b0ad0433500/uploads/2026/12/17980046297293.pdf",
+          "section": "Vacancy details",
+          "value": "1",
+          "excerpt": "Total number of posts: 1"
+        },
+        "qualification": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3550a141f12de6341fba65b0ad0433500/uploads/2026/12/17980046297293.pdf",
+          "section": "Eligibility / educational qualification",
+          "value": "M.Sc. in Wildlife Biology, Botany, Zoology, Ecology, Forestry, Environmental Sciences, Biodiversity and Conservation, or an equivalent degree, with at least 60% aggregate marks from a recognised university.",
+          "excerpt": "Human-reviewed record value: M.Sc. in Wildlife Biology, Botany, Zoology, Ecology, Forestry, Environmental Sciences, Biodiversity and Conservation, or an equivalent degree, with at least 60% aggregate marks from a recognised university."
+        },
+        "applicationEnd": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3550a141f12de6341fba65b0ad0433500/uploads/2026/12/17980046297293.pdf",
+          "section": "Application closing date",
+          "value": "2027-01-06",
+          "excerpt": "Human-reviewed record value: 2027-01-06"
+        },
+        "officialNotificationUrl": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3550a141f12de6341fba65b0ad0433500/uploads/2026/12/17980046297293.pdf",
+          "section": "Official notification document",
+          "value": "https://cdn.s3waas.gov.in/s3550a141f12de6341fba65b0ad0433500/uploads/2026/12/17980046297293.pdf",
+          "excerpt": "Human-reviewed record value: https://cdn.s3waas.gov.in/s3550a141f12de6341fba65b0ad0433500/uploads/2026/12/17980046297293.pdf"
+        }
+      },
+      "qualityStatus": "manual-approved"
     },
     {
       "id": "3fab36f453eea39f257b",
@@ -313,7 +608,66 @@
         "sourcePage": "https://www.tnpsc.gov.in/English/Notification1.aspx"
       },
       "sourceDiscoveryId": "manual-tnpsc-14-2026",
-      "discoverySourceUrl": "https://www.tnpsc.gov.in/English/Notification1.aspx"
+      "discoverySourceUrl": "https://www.tnpsc.gov.in/English/Notification1.aspx",
+      "fieldEvidence": {
+        "title": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://www.tnpsc.gov.in/Document/english/CTS%20-Non%20Interview-II%20English.pdf",
+          "section": "Recruitment title",
+          "value": "Combined Technical Services Examination (Non-Interview Posts) — Notification 14/2026",
+          "excerpt": "Human-reviewed record value: Combined Technical Services Examination (Non-Interview Posts) — Notification 14/2026"
+        },
+        "organisation": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://www.tnpsc.gov.in/Document/english/CTS%20-Non%20Interview-II%20English.pdf",
+          "section": "Issuing authority",
+          "value": "Tamil Nadu Public Service Commission",
+          "excerpt": "Human-reviewed record value: Tamil Nadu Public Service Commission"
+        },
+        "location": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://www.tnpsc.gov.in/Document/english/CTS%20-Non%20Interview-II%20English.pdf",
+          "section": "Recruitment location",
+          "value": "Tamil Nadu",
+          "excerpt": "Human-reviewed record value: Tamil Nadu"
+        },
+        "vacancyCount": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://www.tnpsc.gov.in/Document/english/CTS%20-Non%20Interview-II%20English.pdf",
+          "section": "Vacancy details",
+          "value": "1166",
+          "excerpt": "Total number of posts: 1166"
+        },
+        "qualification": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://www.tnpsc.gov.in/Document/english/CTS%20-Non%20Interview-II%20English.pdf",
+          "section": "Eligibility / educational qualification",
+          "value": "Post-specific technical and professional qualifications. The notification includes engineering (civil, mechanical, electrical), hydrogeology/geology, fisheries, chemistry, accountancy and related posts. Candidates must meet the exact qualification for the chosen post code; see the official 77-page notification.",
+          "excerpt": "Human-reviewed record value: Post-specific technical and professional qualifications. The notification includes engineering (civil, mechanical, electrical), hydrogeology/geology, fisheries, chemistry, accountancy and related posts. Candidates must meet the exact qualification for the chosen post code; see the official 77-page notification."
+        },
+        "applicationEnd": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://www.tnpsc.gov.in/Document/english/CTS%20-Non%20Interview-II%20English.pdf",
+          "section": "Application closing date",
+          "value": "2027-01-06",
+          "excerpt": "Human-reviewed record value: 2027-01-06"
+        },
+        "officialNotificationUrl": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://www.tnpsc.gov.in/Document/english/CTS%20-Non%20Interview-II%20English.pdf",
+          "section": "Official notification document",
+          "value": "https://www.tnpsc.gov.in/Document/english/CTS%20-Non%20Interview-II%20English.pdf",
+          "excerpt": "Human-reviewed record value: https://www.tnpsc.gov.in/Document/english/CTS%20-Non%20Interview-II%20English.pdf"
+        }
+      },
+      "qualityStatus": "manual-approved"
     },
     {
       "id": "089e12e90002225bfb70",
@@ -471,7 +825,66 @@
       "applicationMode": "Offline",
       "selectionProcess": "Temporary contractual appointment. The notice requires willingness to work on a rotational basis to provide 24-hour service. Women are given first priority for the Case Worker post.",
       "howToApply": "Download and submit the completed application with supporting documents to the District Social Welfare Officer, District Collectorate Campus, Old Building, Ground Floor, Coimbatore – 641018, by 30 December 2026 at 5:00 PM.",
-      "additionalInstructions": "Applicants must be native residents of Coimbatore District. Security and Multipurpose Helper applicants must be local to Coimbatore. These are temporary contract posts."
+      "additionalInstructions": "Applicants must be native residents of Coimbatore District. Security and Multipurpose Helper applicants must be local to Coimbatore. These are temporary contract posts.",
+      "fieldEvidence": {
+        "title": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17975855155041.pdf",
+          "section": "Recruitment title",
+          "value": "One Stop Centre Recruitment — Case Worker, Security and Multipurpose Helper",
+          "excerpt": "Human-reviewed record value: One Stop Centre Recruitment — Case Worker, Security and Multipurpose Helper"
+        },
+        "organisation": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17975855155041.pdf",
+          "section": "Issuing authority",
+          "value": "District Social Welfare Office, Coimbatore — One Stop Centre",
+          "excerpt": "Human-reviewed record value: District Social Welfare Office, Coimbatore — One Stop Centre"
+        },
+        "location": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17975855155041.pdf",
+          "section": "Recruitment location",
+          "value": "Coimbatore, Tamil Nadu",
+          "excerpt": "Human-reviewed record value: Coimbatore, Tamil Nadu"
+        },
+        "vacancyCount": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17975855155041.pdf",
+          "section": "Vacancy details",
+          "value": "3",
+          "excerpt": "Total number of posts: 3"
+        },
+        "qualification": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17975855155041.pdf",
+          "section": "Eligibility / educational qualification",
+          "value": "Case Worker: BSW, BA Sociology, MSW, MA/MSc Sociology, MA/MSc Psychology or Clinical Psychology. Security and Multipurpose Helper: 8th pass or 10th standard failed.",
+          "excerpt": "Human-reviewed record value: Case Worker: BSW, BA Sociology, MSW, MA/MSc Sociology, MA/MSc Psychology or Clinical Psychology. Security and Multipurpose Helper: 8th pass or 10th standard failed."
+        },
+        "applicationEnd": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17975855155041.pdf",
+          "section": "Application closing date",
+          "value": "2026-12-30",
+          "excerpt": "Human-reviewed record value: 2026-12-30"
+        },
+        "officialNotificationUrl": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17975855155041.pdf",
+          "section": "Official notification document",
+          "value": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17975855155041.pdf",
+          "excerpt": "Human-reviewed record value: https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17975855155041.pdf"
+        }
+      },
+      "qualityStatus": "manual-approved"
     },
     {
       "id": "529f2b596da4442f8405",
@@ -512,7 +925,66 @@
       "applicationMode": "Offline",
       "selectionProcess": "Temporary contractual appointment under NHM norms; interview. The recruiting authority may call suitable candidates for certificate verification/interview.",
       "howToApply": "Download the application form from the Tiruppur District recruitment page, attach self-attested copies of the relevant certificates and submit in person or by post to the Administrative Secretary / District Health Officer, District Health Society, 147-B, Pooluvapatti Pirivu, Nerupperichal Road, Tiruppur – 641602, by 30 December 2026 at 5:00 PM.",
-      "additionalInstructions": "All six roles are purely temporary. The notice states that the number of vacancies is tentative and subject to change. Occupational Therapist service has a minimum period of two years."
+      "additionalInstructions": "All six roles are purely temporary. The notice states that the number of vacancies is tentative and subject to change. Occupational Therapist service has a minimum period of two years.",
+      "fieldEvidence": {
+        "title": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3d1f255a373a3cef72e03aa9d980c7eca/uploads/2026/12/17973323785882.pdf",
+          "section": "Recruitment title",
+          "value": "District Health Society Recruitment — Government Medical College Hospital, Tiruppur",
+          "excerpt": "Human-reviewed record value: District Health Society Recruitment — Government Medical College Hospital, Tiruppur"
+        },
+        "organisation": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3d1f255a373a3cef72e03aa9d980c7eca/uploads/2026/12/17973323785882.pdf",
+          "section": "Issuing authority",
+          "value": "District Health Society, Tiruppur District",
+          "excerpt": "Human-reviewed record value: District Health Society, Tiruppur District"
+        },
+        "location": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3d1f255a373a3cef72e03aa9d980c7eca/uploads/2026/12/17973323785882.pdf",
+          "section": "Recruitment location",
+          "value": "Tiruppur, Tamil Nadu",
+          "excerpt": "Human-reviewed record value: Tiruppur, Tamil Nadu"
+        },
+        "vacancyCount": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3d1f255a373a3cef72e03aa9d980c7eca/uploads/2026/12/17973323785882.pdf",
+          "section": "Vacancy details",
+          "value": "12",
+          "excerpt": "Total number of posts: 12"
+        },
+        "qualification": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3d1f255a373a3cef72e03aa9d980c7eca/uploads/2026/12/17973323785882.pdf",
+          "section": "Eligibility / educational qualification",
+          "value": "Qualifications vary by post: Nursing diploma/BSc Nursing; Nursing diploma/degree with computer knowledge; ECHO-related diploma or bachelor’s qualification with practical training/clinical experience; Bachelor’s/Master’s degree in Occupational Therapy; two-year DMLT from King Institute or a Tamil Nadu Government-recognised institution; or BSc Computer Science/BCA/any degree with a Diploma in Computer Applications.",
+          "excerpt": "Human-reviewed record value: Qualifications vary by post: Nursing diploma/BSc Nursing; Nursing diploma/degree with computer knowledge; ECHO-related diploma or bachelor’s qualification with practical training/clinical experience; Bachelor’s/Master’s degree in Occupational Therapy; two-year DMLT from King Institute or a Tamil Nadu Government-recognised institution; or BSc Computer Science/BCA/any degree with a Diploma in Computer Applications."
+        },
+        "applicationEnd": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3d1f255a373a3cef72e03aa9d980c7eca/uploads/2026/12/17973323785882.pdf",
+          "section": "Application closing date",
+          "value": "2026-12-30",
+          "excerpt": "Human-reviewed record value: 2026-12-30"
+        },
+        "officialNotificationUrl": {
+          "status": "manual_review",
+          "sourceType": "manual_review",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3d1f255a373a3cef72e03aa9d980c7eca/uploads/2026/12/17973323785882.pdf",
+          "section": "Official notification document",
+          "value": "https://cdn.s3waas.gov.in/s3d1f255a373a3cef72e03aa9d980c7eca/uploads/2026/12/17973323785882.pdf",
+          "excerpt": "Human-reviewed record value: https://cdn.s3waas.gov.in/s3d1f255a373a3cef72e03aa9d980c7eca/uploads/2026/12/17973323785882.pdf"
+        }
+      },
+      "qualityStatus": "manual-approved"
     },
     {
       "id": "tn-district-kancheepuram-b716b571ded2f40f",
