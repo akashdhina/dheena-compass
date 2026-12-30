@@ -216,11 +216,13 @@ def parse_date_value(value: str) -> str | None:
 
 
 def labeled_date(context: str, label_pattern: str) -> str | None:
-    match = re.search(
-        rf"(?:{label_pattern})\\s*:?[ ]*(20\\d{{2}}-\\d{{1,2}}-\\d{{1,2}}|[A-Za-z]{{3,9}}\\.?\\s+\\d{{1,2}},?\\s+\\d{{4}}|\\d{{1,2}}[./-]\\d{{1,2}}[./-]\\d{{4}})",
-        context,
-        re.IGNORECASE,
+    date_token = (
+        r"(20\d{2}-\d{1,2}-\d{1,2}|"
+        r"\d{1,2}[./-]\d{1,2}[./-]\d{4}|"
+        r"\d{1,2}(?:st|nd|rd|th)?\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?[,]?\s+\d{4}|"
+        r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?[,]?\s+\d{4})"
     )
+    match = re.search(rf"(?:{label_pattern})\s*:?[ ]*{date_token}", context, re.IGNORECASE)
     return parse_date_value(match.group(1)) if match else None
 
 
