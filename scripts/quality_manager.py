@@ -61,7 +61,8 @@ QUALIFICATION_SIGNAL_RE = re.compile(
 BAD_ORGANISATION_RE = re.compile(
     r"(birth|mark sheets|community certificate|self[- ]attested|accompanied by|"
     r"total marks obtained|educational qualifications|date of birth|"
-    r"filled[- ]in application|supporting documents|application form)",
+    r"filled[- ]in application|supporting documents|application form|"
+    r"guidelines? issued by|issued by the department|as per the guidelines)",
     re.I,
 )
 FORM_FIELD_RE = re.compile(
@@ -73,6 +74,21 @@ FORM_FIELD_RE = re.compile(
 
 def clean(value: object) -> str:
     return re.sub(r"\s+", " ", str(value or "")).strip()
+
+def is_complete_qualification(value: object) -> bool:
+    """Reject OCR/extraction fragments that end mid-qualification."""
+    text = clean(value)
+    if not text or text.count("(") != text.count(")") or text.count("[") != text.count("]"):
+        return False
+    if re.search(
+        r"(?:\\b(?:and|or|of|with|in|to|for|the|at|from|by|as|under|possess|"
+        r"possessing|including|minimum|at least)\\s*|[,;:/—–-])$",
+        text,
+        re.I,
+    ):
+        return False
+    return True
+
 
 def parse_iso_date(value: object) -> bool:
     raw = clean(value)
@@ -357,7 +373,7 @@ def validate_record(record: dict, *, require_evidence: bool = True) -> tuple[boo
         issues.append("organisation_missing_or_corrupted")
     if not location or (location.lower() in {"india", "not specified", "tamil nadu"} and clean(record.get("sourceDiscoveryId")).startswith("tn-district-")):
         issues.append("location_not_specific_for_district_recruitment")
-    if len(qualification) < 15 or len(qualification) > 900 or BAD_QUALIFICATION_RE.search(qualification) or not QUALIFICATION_SIGNAL_RE.search(qualification):
+    if len(qualification) < 15 or len(qualification) > 900 or BAD_QUALIFICATION_RE.search(qualification) or not QUALIFICATION_SIGNAL_RE.search(qualification) or not is_complete_qualification(qualification):
         issues.append("qualification_missing_or_not_eligibility_text")
     if not parse_iso_date(end_date):
         issues.append("application_closing_date_missing_or_invalid")

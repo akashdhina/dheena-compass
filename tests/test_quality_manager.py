@@ -235,5 +235,29 @@ class QualityManagerTests(unittest.TestCase):
         self.assertIn("vacancy_count_conflicts_with_official_title_or_text", issues)
 
 
+    def test_incomplete_ocr_qualification_fragments_are_rejected(self):
+        self.assertFalse(quality.is_complete_qualification(
+            "M.F.Sc. (Fishing Technology and Fisheries"
+        ))
+        self.assertFalse(quality.is_complete_qualification(
+            "M.Sc. in Wildlife Biology / Botany / Zoology / Ecology / Biodiversity and"
+        ))
+        self.assertFalse(quality.is_complete_qualification(
+            "B.F.Sc. (Bachelor of Fisheries Science). Alternate qualification: In the absence of"
+        ))
+        self.assertTrue(quality.is_complete_qualification(
+            "M.F.Sc. (Fishing Technology and Fisheries Engineering / Fisheries Engineering and Technology / Fishing Technology and Engineering)"
+        ))
+        self.assertTrue(quality.is_complete_qualification(
+            "B.F.Sc. (Bachelor of Fisheries Science). Alternate: M.Sc. in Marine Biology, Zoology or Life Science may be considered."
+        ))
+
+    def test_organisation_extraction_preamble_is_not_accepted_as_issuer(self):
+        phrase = "guidelines issued by the Department of Environment and Climate Change"
+        self.assertTrue(quality.BAD_ORGANISATION_RE.search(phrase))
+        self.assertFalse(verifier.is_credible_organisation(phrase))
+
+
+
 if __name__ == "__main__":
     unittest.main()

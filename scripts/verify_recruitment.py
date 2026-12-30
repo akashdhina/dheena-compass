@@ -31,6 +31,7 @@ from scripts.quality_manager import (
     extract_vacancy_count as quality_extract_vacancy_count,
     infer_tn_district,
     is_application_form_document,
+    is_complete_qualification,
     has_location_evidence,
     validate_record as validate_quality_record,
 )
@@ -280,7 +281,8 @@ def extract_organisation(text: str, host: str, item: dict) -> str | None:
     bad_org_re = re.compile(
         r"(birth|mark sheets|marksheets|community certificate|self[- ]attested|"
         r"accompanied by|total marks obtained|educational qualifications|"
-        r"date of birth|filled[- ]in application|supporting documents|application form)",
+        r"date of birth|filled[- ]in application|supporting documents|application form|"
+        r"guidelines? issued by|issued by the department|as per the guidelines)",
         re.I,
     )
     org_signal_re = re.compile(
@@ -322,7 +324,7 @@ QUALIFICATION_SIGNAL_RE = re.compile(
 
 def is_substantive_qualification(value: str | None, allow_manual_general: bool = False) -> bool:
     value = clean_text(value or "")
-    if len(value) < 15 or len(value) > 900 or BAD_QUALIFICATION_RE.search(value):
+    if len(value) < 15 or len(value) > 900 or BAD_QUALIFICATION_RE.search(value) or not is_complete_qualification(value):
         return False
     return allow_manual_general or bool(QUALIFICATION_SIGNAL_RE.search(value))
 
