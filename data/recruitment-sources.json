@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "policy": "Official recruitment websites are monitored where permitted. Aggregators, including Tamil Nadu district-job portals and public Telegram channels, are discovery-only. Verify every vacancy against its issuing organisation before publication.",
   "sources": [
     {
@@ -15,6 +15,78 @@
       "name": "Teachers Recruitment Board, Tamil Nadu",
       "region": "Tamil Nadu",
       "url": "https://www.trb.tn.gov.in/notification.php?language=LG-1&status=Active",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-coimbatore",
+      "name": "Coimbatore District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://coimbatore.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-tiruppur",
+      "name": "Tiruppur District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://tiruppur.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-nilgiris",
+      "name": "The Nilgiris District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://nilgiris.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-tiruchirappalli",
+      "name": "Tiruchirappalli District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://tiruchirappalli.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-salem",
+      "name": "Salem District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://salem.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-erode",
+      "name": "Erode District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://erode.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-district-madurai",
+      "name": "Madurai District — Recruitment",
+      "region": "Tamil Nadu",
+      "url": "https://madurai.nic.in/notice_category/recruitment/",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tn-mrb-notifications",
+      "name": "Tamil Nadu Medical Services Recruitment Board",
+      "region": "Tamil Nadu",
+      "url": "https://www.mrb.tn.gov.in/content.php?dept_id=ODAw&lang=MQ%3D%3D&menu_id=MTkw",
+      "enabled": true,
+      "source_type": "official"
+    },
+    {
+      "id": "tnusrb-recruitment",
+      "name": "Tamil Nadu Uniformed Services Recruitment Board",
+      "region": "Tamil Nadu",
+      "url": "https://www.tnusrb.tn.gov.in/",
       "enabled": true,
       "source_type": "official"
     },
