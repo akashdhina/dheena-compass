@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-30T07:50:00Z",
+  "generated_at": "2026-12-30T08:00:00Z",
   "policy": "Published only after a matching official issuing-organisation notification or official district listing corroborates the recruitment, qualification and application closing date. Each record identifies whether it was checked automatically or manually. Aggregator-only claims are never treated as verification.",
   "verification_run": {
     "checked_at": "2026-12-30T04:11:22Z",
@@ -839,6 +839,70 @@
       },
       "sourceDiscoveryId": "ibps-recent-updates-e96d1a7ab4d2ead7",
       "discoverySourceUrl": null
+    },
+    {
+      "id": "trichy-dhs-occupational-therapist-2026-12",
+      "title": "Occupational Therapist — District Health Society, Tiruchirappalli",
+      "organisation": "District Health Society, Tiruchirappalli",
+      "sector": "State Government",
+      "location": "Tiruchirappalli, Tamil Nadu",
+      "qualification": "Bachelor’s or Master’s Degree in Occupational Therapy from a recognised university.",
+      "vacancyCount": "1",
+      "salary": "₹23,000 per month",
+      "notificationNumber": "Na.Ka.No.0011/A5/2025",
+      "applicationStart": "2026-12-30",
+      "applicationEnd": "2027-01-12",
+      "applicationEndTime": "17:00",
+      "officialNotificationUrl": "https://cdn.s3waas.gov.in/s3f73b76ce8949fe29bf2a537cfa420e8f/uploads/2026/12/17986084451094.pdf",
+      "applicationUrl": null,
+      "applicationFormUrl": null,
+      "ageLimit": "Up to 40 years",
+      "applicationMode": "Offline; submit the application by speed post",
+      "howToApply": "Submit the application to The Dean, Mahatma Gandhi Memorial Government Hospital College, Tiruchirappalli – 17, by 12 January 2027 at 5:00 PM. Refer to the official notification for the prescribed application details.",
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-12-30T08:00:00Z",
+      "verificationMethod": "Manual visual review of the official Tiruchirappalli District recruitment notice and linked PDF",
+      "verificationEvidence": {
+        "documentMethod": "manual_visual_review",
+        "sourcePage": "https://tiruchirappalli.nic.in/notice_category/recruitment/?sortby=start_date",
+        "qualificationSource": "official_notification_pdf",
+        "applicationDatesSource": "official_district_listing_and_notification_pdf"
+      }
+    },
+    {
+      "id": "mhc-notification-212-2026",
+      "title": "Madras High Court Recruitment — 143 Posts (Notification 212/2026)",
+      "organisation": "High Court of Madras",
+      "sector": "State Government",
+      "location": "Tamil Nadu",
+      "qualification": "Post-specific: Junior Transcriptor — any Bachelor’s Degree, Higher Grade Typewriting in Tamil and English, and Computer on Office Automation certificate (subject to stated exemptions); Photocopier Operator — any Bachelor’s Degree; Transport Assistant/Chauffeur — Class 10 pass and valid LMV driving licence; Bearer — Class 8 pass plus two years’ relevant experience, or the specified catering/hotel-management certificate plus two years’ experience.",
+      "vacancyCount": "143",
+      "salary": "Pay Level 3–5: ₹21,700–₹92,300, depending on post.",
+      "notificationNumber": "212/2026 dated 27 December 2026",
+      "applicationStart": "2026-12-27",
+      "applicationEnd": "2027-01-27",
+      "officialNotificationUrl": "https://mhc.tn.gov.in/recruitment/docs/NOTIFICATION%20for%20Junior%20Transcriptor%2C%20Bearer%2C%20Transport%20Assistant%20-2026.pdf",
+      "applicationUrl": "https://mhc.tn.gov.in/recruitment/login",
+      "applicationFormUrl": null,
+      "applicationMode": "Online only",
+      "selectionProcess": "Written examination followed by skill test, practical test or viva-voce depending on the post.",
+      "vacancyBreakdown": [
+        "Junior Transcriptor — 113 posts",
+        "Transport Assistant / Chauffeur — 25 posts",
+        "Photocopier Operator — 4 posts",
+        "Bearer — 1 post"
+      ],
+      "howToApply": "Apply through the official Madras High Court recruitment portal by 27 January 2027. Online fee payment closes on 28 January 2027.",
+      "verificationStatus": "verified",
+      "verifiedAt": "2026-12-30T08:00:00Z",
+      "verificationMethod": "Manual review of High Court of Madras Notification No. 212/2026 and official recruitment portal",
+      "verificationEvidence": {
+        "documentMethod": "official_notification_pdf_manual_review",
+        "qualificationSource": "official_notification_pdf",
+        "vacancyCountSource": "official_notification_pdf",
+        "applicationDatesSource": "official_notification_pdf",
+        "sourcePage": "https://mhc.tn.gov.in/recruitment/login"
+      }
     }
   ]
 }
