@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generated_at": "2026-12-30T03:33:19Z",
-  "last_attempt_at": "2026-12-30T03:33:19Z",
-  "last_successful_scan_at": "2026-12-30T03:33:19Z",
+  "generated_at": "2026-12-30T04:00:43Z",
+  "last_attempt_at": "2026-12-30T04:00:43Z",
+  "last_successful_scan_at": "2026-12-30T04:00:43Z",
   "scan_status": "partial",
   "source_status": [
     {
@@ -29,7 +29,7 @@
       "source_type": "official",
       "status": "ok",
       "found": 3,
-      "new": 3,
+      "new": 0,
       "note": "Source page scanned successfully."
     },
     {
@@ -38,7 +38,7 @@
       "source_type": "official",
       "status": "ok",
       "found": 2,
-      "new": 2,
+      "new": 0,
       "note": "Source page scanned successfully."
     },
     {
@@ -56,7 +56,7 @@
       "source_type": "official",
       "status": "ok",
       "found": 1,
-      "new": 1,
+      "new": 0,
       "note": "Source page scanned successfully."
     },
     {
@@ -65,7 +65,7 @@
       "source_type": "official",
       "status": "ok",
       "found": 1,
-      "new": 1,
+      "new": 0,
       "note": "Source page scanned successfully."
     },
     {
@@ -207,28 +207,28 @@
       "id": "agg-adda-latest-government-jobs",
       "name": "Adda247 — Latest Government Jobs",
       "source_type": "aggregator",
-      "status": "warning",
-      "found": 0,
-      "new": 0,
-      "note": "robots.txt returned HTTP 403"
+      "status": "ok",
+      "found": 17,
+      "new": 17,
+      "note": "Source page scanned successfully. Checked 3 article pages for candidate issuing-organisation links."
     },
     {
       "id": "agg-sarkarijobs-all-india",
       "name": "SarkariJobs — Recruitment Alerts",
       "source_type": "aggregator",
-      "status": "ok",
-      "found": 30,
-      "new": 11,
-      "note": "Source page scanned successfully. Checked 3 article pages for candidate issuing-organisation links."
+      "status": "warning",
+      "found": 0,
+      "new": 0,
+      "note": "406 Client Error: Not Acceptable for url: https://www.sarkarijobs.com/recruitmentalerts/"
     },
     {
       "id": "agg-sarkarijobs-tamil-nadu",
       "name": "SarkariJobs — Tamil Nadu",
       "source_type": "aggregator",
-      "status": "ok",
-      "found": 16,
+      "status": "warning",
+      "found": 0,
       "new": 0,
-      "note": "Source page scanned successfully. Checked 1 article pages for candidate issuing-organisation links. 2 article detail fetches had warnings."
+      "note": "robots.txt returned HTTP 406"
     },
     {
       "id": "agg-freejobalert-home",
@@ -236,17 +236,17 @@
       "source_type": "aggregator",
       "status": "ok",
       "found": 98,
-      "new": 19,
+      "new": 0,
       "note": "Source page scanned successfully. Checked 3 article pages for candidate issuing-organisation links."
     },
     {
       "id": "agg-sarkariresult-rss",
       "name": "SarkariResult — RSS Feed",
       "source_type": "aggregator",
-      "status": "warning",
-      "found": 0,
-      "new": 0,
-      "note": "robots.txt returned HTTP 403"
+      "status": "ok",
+      "found": 5,
+      "new": 5,
+      "note": "Source page scanned successfully. Checked 3 article pages for candidate issuing-organisation links."
     },
     {
       "id": "agg-jobrojgar-latest",
@@ -276,6 +276,24 @@
       "note": "Source page scanned successfully. Checked 3 article pages for candidate issuing-organisation links."
     },
     {
+      "id": "agg-tamilanguide-tn-jobs",
+      "name": "TamilanGuide — Tamil Nadu Government Jobs",
+      "source_type": "aggregator",
+      "status": "warning",
+      "found": 0,
+      "new": 0,
+      "note": "403 Client Error: Forbidden for url: https://tamilanguide.in/tn-gov-jobs-2019-2020/"
+    },
+    {
+      "id": "agg-tamilanguide-latest",
+      "name": "TamilanGuide — Latest Government Jobs",
+      "source_type": "aggregator",
+      "status": "warning",
+      "found": 0,
+      "new": 0,
+      "note": "403 Client Error: Forbidden for url: https://tamilanguide.in/"
+    },
+    {
       "id": "agg-tamilanguide-telegram",
       "name": "TamilanGuide — Public Telegram Jobs Alert",
       "source_type": "aggregator",
@@ -283,9 +301,288 @@
       "found": 21,
       "new": 7,
       "note": "Source page scanned successfully. Checked 0 article pages for candidate issuing-organisation links."
+    },
+    {
+      "id": "tn-district-ariyalur",
+      "name": "Ariyalur District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 3,
+      "new": 3,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-chengalpattu",
+      "name": "Chengalpattu District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 3,
+      "new": 3,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-chennai",
+      "name": "Chennai District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 0,
+      "new": 0,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-cuddalore",
+      "name": "Cuddalore District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 0,
+      "new": 0,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-dharmapuri",
+      "name": "Dharmapuri District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 0,
+      "new": 0,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-dindigul",
+      "name": "Dindigul District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 0,
+      "new": 0,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-kallakurichi",
+      "name": "Kallakurichi District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 0,
+      "new": 0,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-kancheepuram",
+      "name": "Kancheepuram District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 3,
+      "new": 3,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-kanniyakumari",
+      "name": "Kanniyakumari District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 1,
+      "new": 1,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-karur",
+      "name": "Karur District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 1,
+      "new": 1,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-krishnagiri",
+      "name": "Krishnagiri District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 1,
+      "new": 1,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-mayiladuthurai",
+      "name": "Mayiladuthurai District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 1,
+      "new": 1,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-nagapattinam",
+      "name": "Nagapattinam District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 0,
+      "new": 0,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-namakkal",
+      "name": "Namakkal District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 1,
+      "new": 1,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-perambalur",
+      "name": "Perambalur District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 1,
+      "new": 1,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-pudukkottai",
+      "name": "Pudukkottai District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 1,
+      "new": 1,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-ramanathapuram",
+      "name": "Ramanathapuram District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 0,
+      "new": 0,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-ranipet",
+      "name": "Ranipet District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 1,
+      "new": 1,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-sivaganga",
+      "name": "Sivaganga District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 3,
+      "new": 3,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-tenkasi",
+      "name": "Tenkasi District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 0,
+      "new": 0,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-thanjavur",
+      "name": "Thanjavur District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 0,
+      "new": 0,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-theni",
+      "name": "Theni District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 0,
+      "new": 0,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-thoothukudi",
+      "name": "Thoothukudi District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 0,
+      "new": 0,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-tirunelveli",
+      "name": "Tirunelveli District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 0,
+      "new": 0,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-tirupathur",
+      "name": "Tirupathur District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 0,
+      "new": 0,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-tiruvallur",
+      "name": "Tiruvallur District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 1,
+      "new": 1,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-tiruvannamalai",
+      "name": "Tiruvannamalai District — Recruitment",
+      "source_type": "official",
+      "status": "warning",
+      "found": 0,
+      "new": 0,
+      "note": "404 Client Error: Not Found for url: https://tiruvannamalai.nic.in/notice_category/recruitment/"
+    },
+    {
+      "id": "tn-district-tiruvarur",
+      "name": "Tiruvarur District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 0,
+      "new": 0,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-vellore",
+      "name": "Vellore District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 2,
+      "new": 2,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-viluppuram",
+      "name": "Villupuram District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 1,
+      "new": 1,
+      "note": "Source page scanned successfully."
+    },
+    {
+      "id": "tn-district-virudhunagar",
+      "name": "Virudhunagar District — Recruitment",
+      "source_type": "official",
+      "status": "ok",
+      "found": 4,
+      "new": 4,
+      "note": "Source page scanned successfully."
     }
   ],
-  "notice_count": 373,
+  "notice_count": 426,
   "notices": [
     {
       "id": "agg-tamilanguide-telegram-0ae744e4f1bbc835",
@@ -305,8 +602,132 @@
       "aggregator_qualification": "Any Degree, B.E/B.Tech, B.Sc, BAMS, LLB, M.E/M.Tech, M.Sc, MBA/PGDM, MBBS/M.D./M.S./B.D.S/M.D.S, ICAI/ ICWAI",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T17:42:59+00:00",
-      "detected_at": "2026-12-30T03:33:19Z",
+      "detected_at": "2026-12-30T04:00:43Z",
       "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-adda-latest-government-jobs-9720f47ccd5cfee5",
+      "title": "Western Railway Apprentice Recruitment",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-adda-latest-government-jobs",
+      "source_name": "Adda247 — Latest Government Jobs",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.adda247.com/engineering-jobs/rrc-apprentice-recruitment-2026/",
+      "source_page": "https://www.adda247.com/exams/government-jobs/",
+      "source_context": "Job Post Name: Western Railway Apprentice Recruitment | Vacancy: 6,473 | Qualification: ITI | Age Limit: 15 to 24 years | Last Date: 23/01/2027",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": "2027-01-23",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "tn-district-namakkal-400b1a526f0ccc49",
+      "title": "Village Panchayat Secretary Recruitment – Edit Option for Submitted Applications on 28.12.2026 and 29.12.2026",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-namakkal",
+      "source_name": "Namakkal District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s3b9228e0962a78b84f3d5d92f4faa000b/uploads/2026/12/17981143038530.pdf",
+      "application_form_url": null,
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s3b9228e0962a78b84f3d5d92f4faa000b/uploads/2026/12/17981143038530.pdf",
+          "label": "View (48 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://namakkal.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Village Panchayat Secretary Recruitment – Edit Option for Submitted Applications on 28.12.2026 and 29.12.2026 | Description: Village Panchayat Secretary Recruitment – Edit Option for Submitted Applications on 28.12.2026 and 29.12.2026 | Start Date: 2026-12-28 | End Date: 2026-12-29",
+      "notice_date": "2026-12-28",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-28",
+      "source_last_date": "2026-12-29",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "archive",
+      "archive_reason": "Official district recruitment deadline has passed"
+    },
+    {
+      "id": "tn-district-ariyalur-b77a0e26c813807a",
+      "title": "Village Panchayat Secretary Recruitment",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-ariyalur",
+      "source_name": "Ariyalur District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s319f3cd308f1455b3fa09a282e0d496f4/uploads/2026/12/17963639891414.pdf",
+      "application_form_url": null,
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s319f3cd308f1455b3fa09a282e0d496f4/uploads/2026/12/17963639891414.pdf",
+          "label": "View (519 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://ariyalur.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Village Panchayat Secretary Recruitment | Description: Applications are invited through online https://tnrd.tn.gov.in/ for the post of Village Panchayat Secretary. | Start Date: 2026-12-04 | End Date: 2026-12-18",
+      "notice_date": "2026-12-04",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-04",
+      "source_last_date": "2026-12-18",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "archive",
+      "archive_reason": "Official district recruitment deadline has passed"
+    },
+    {
+      "id": "agg-sarkariresult-rss-c12568daa1fe49b3",
+      "title": "UPSC CDS I OTA Final Result 2026 | Direct Link",
+      "notice_type": "Result / selection update",
+      "source_id": "agg-sarkariresult-rss",
+      "source_name": "SarkariResult — RSS Feed",
+      "source_type": "aggregator",
+      "region": "All India",
+      "official_url": null,
+      "source_article_url": "https://www.sarkariresult.com/upsc/upsc-cds-i-2026/",
+      "source_page": "https://www.sarkariresult.com/feed/",
+      "source_context": "",
+      "notice_date": "2026-12-29",
+      "article_published_at": "2026-12-29T21:41:22+05:30",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "candidate_issuing_links": [
+        {
+          "label": "Click Here",
+          "url": "https://www.upsc.gov.in/sites/default/files/FR-CDSE-I-2026-Engl-021126.pdf",
+          "host": "upsc.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "Click Here",
+          "url": "https://upsc.gov.in/sites/default/files/WR-RollList-CDSE-I-2026-Engl-080526.pdf",
+          "host": "upsc.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "Click Here",
+          "url": "https://upsc.gov.in/sites/default/files/TimeTable-CDSE-I-2026-Engl-070126.pdf",
+          "host": "upsc.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "Click Here",
+          "url": "https://upsc.gov.in/sites/default/files/Notif-CDSE-I-2026-Engl-101225.pdf",
+          "host": "upsc.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "detail_checked_at": "2026-12-30T04:00:43Z",
+      "detail_fetch_status": "checked",
       "discovery_status": "recent"
     },
     {
@@ -327,7 +748,7 @@
       "aggregator_qualification": "12th, ITI, Diploma, B.Sc, Any Degree, GNM/BSc. (Nursing)",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T16:21:58+00:00",
-      "detected_at": "2026-12-30T03:33:19Z",
+      "detected_at": "2026-12-30T04:00:43Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -349,7 +770,7 @@
       "aggregator_qualification": "10th, ITI",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-28T16:03:34+00:00",
-      "detected_at": "2026-12-30T03:33:19Z",
+      "detected_at": "2026-12-30T04:00:43Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -371,7 +792,7 @@
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-28T08:51:58+00:00",
-      "detected_at": "2026-12-30T03:33:19Z",
+      "detected_at": "2026-12-30T04:00:43Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -393,7 +814,1479 @@
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-28T09:40:23+00:00",
-      "detected_at": "2026-12-30T03:33:19Z",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "tn-district-pudukkottai-a11808f9f04d3e9c",
+      "title": "Staff Nurse Recruitment-Selected Candidates 2026-2027",
+      "notice_type": "Result / selection update",
+      "source_id": "tn-district-pudukkottai",
+      "source_name": "Pudukkottai District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s342e7aaa88b48137a16a1acd04ed91125/uploads/2026/10/17918052213058.pdf",
+      "application_form_url": null,
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s342e7aaa88b48137a16a1acd04ed91125/uploads/2026/10/17918052213058.pdf",
+          "label": "View (159 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://pudukkottai.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Staff Nurse Recruitment-Selected Candidates 2026-2027 | Description: Staff Nurse Selected Candidates 2026-2027 | Start Date: 2026-10-12 | End Date: 2027-10-12",
+      "notice_date": "2026-10-12",
+      "source_published_date": null,
+      "source_opening_date": "2026-10-12",
+      "source_last_date": "2027-10-12",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "tn-district-karur-7b1fb02278b0de16",
+      "title": "Staff Nurse Recruitment – Confirmed List of Selected Candidates",
+      "notice_type": "Result / selection update",
+      "source_id": "tn-district-karur",
+      "source_name": "Karur District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s3bbf94b34eb32268ada57a3be5062fe7d/uploads/2026/12/17981102774295.pdf",
+      "application_form_url": null,
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s3bbf94b34eb32268ada57a3be5062fe7d/uploads/2026/12/17981102774295.pdf",
+          "label": "View (53 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://karur.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Staff Nurse Recruitment – Confirmed List of Selected Candidates | Description: A total of 356 applications were received between 20.11.2026 and 04.12.2026 for temporary contract as Staff Nurses at Kulithalai Government Headquarters Hospital in Karur District.Out of these, 19 staff nurses were selected based on the prescribed norms and guidelines. | Start Date: 2026-12-24 | End Date: 2027-01-07",
+      "notice_date": "2026-12-24",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-24",
+      "source_last_date": "2027-01-07",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-adda-latest-government-jobs-0ec581fc0818ac39",
+      "title": "SSC CHSL Exam Date 2026",
+      "notice_type": "Exam-stage update",
+      "source_id": "agg-adda-latest-government-jobs",
+      "source_name": "Adda247 — Latest Government Jobs",
+      "source_type": "aggregator",
+      "region": "All India",
+      "official_url": null,
+      "source_article_url": "https://www.adda247.com/exams/ssc/ssc-chsl-notification-2026-out/",
+      "source_page": "https://www.adda247.com/exams/government-jobs/",
+      "source_context": "SSC CHSL Exam Date 2026",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "candidate_issuing_links": [
+        {
+          "label": "Career Power Coaching",
+          "url": "https://www.careerpower.in/",
+          "host": "careerpower.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "article_published_at": "2026-12-10T20:00:32+05:30",
+      "detail_checked_at": "2026-12-30T04:00:43Z",
+      "detail_fetch_status": "checked",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-adda-latest-government-jobs-88faa2a394faf17c",
+      "title": "SSC CGL Tier 1 Answer Key 2026 Out",
+      "notice_type": "Exam-stage update",
+      "source_id": "agg-adda-latest-government-jobs",
+      "source_name": "Adda247 — Latest Government Jobs",
+      "source_type": "aggregator",
+      "region": "All India",
+      "official_url": null,
+      "source_article_url": "https://www.adda247.com/exams/ssc/ssc-cgl-tier-1-answer-key-2026/",
+      "source_page": "https://www.adda247.com/exams/government-jobs/",
+      "source_context": "SSC CGL Tier 1 Answer Key 2026 Out",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "candidate_issuing_links": [
+        {
+          "label": "SSC CGL Answer Key 2026 Download Link (ACTIVE )",
+          "url": "https://ssc.gov.in/login",
+          "host": "ssc.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "Career Power Coaching",
+          "url": "https://www.careerpower.in/",
+          "host": "careerpower.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "article_published_at": "2026-11-05T13:50:53+05:30",
+      "detail_checked_at": "2026-12-30T04:00:43Z",
+      "detail_fetch_status": "checked",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-sarkariresult-rss-42d6a43720c81b72",
+      "title": "SBI Probationary Officers PO Final Result 2026",
+      "notice_type": "Result / selection update",
+      "source_id": "agg-sarkariresult-rss",
+      "source_name": "SarkariResult — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.sarkariresult.com/2026/sbi-po-june26/",
+      "source_page": "https://www.sarkariresult.com/feed/",
+      "source_context": "",
+      "notice_date": "2026-12-29",
+      "article_published_at": "2026-12-29T21:27:56+05:30",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "candidate_issuing_links": [
+        {
+          "label": "Click Here",
+          "url": "https://sbi.bank.in/webfiles/uploads/files_2627/12/SBIPO-RESULT-2026-27-15-COL-FORMAT.pdf",
+          "host": "sbi.bank.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "Click Here",
+          "url": "https://sbi.bank.in/webfiles/uploads/files_2627/10/SBIPO2026-Main-WTRESULT-15_columns.pdf",
+          "host": "sbi.bank.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "Click Here",
+          "url": "https://sbi.bank.in/web/careers/popre-results-2026",
+          "host": "sbi.bank.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "Click Here",
+          "url": "https://sbi.bank.in/web/careers/po-study-material-2026",
+          "host": "sbi.bank.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "SBI Official Website",
+          "url": "https://sbi.bank.in/",
+          "host": "sbi.bank.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "detail_checked_at": "2026-12-30T04:00:43Z",
+      "detail_fetch_status": "checked",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-adda-latest-government-jobs-f483a8add0698b01",
+      "title": "SBI PO Final Result 2026 Out at sbi.bank.in, Download Merit List PDF and Roll Number",
+      "notice_type": "Result / selection update",
+      "source_id": "agg-adda-latest-government-jobs",
+      "source_name": "Adda247 — Latest Government Jobs",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.adda247.com/exams/bank/sbi-po-final-result-2026-out-at-sbi-bank-in/",
+      "source_page": "https://www.adda247.com/exams/government-jobs/",
+      "source_context": "SBI PO Final Result 2026 Out at sbi.bank.in, Download Merit List PDF and Roll Number",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-tamilanguide-telegram-c14a11b3f5f0062c",
+      "title": "Rrb Technician 2026",
+      "notice_type": "Result / selection update",
+      "source_id": "agg-tamilanguide-telegram",
+      "source_name": "TamilanGuide — Public Telegram Jobs Alert",
+      "source_type": "aggregator",
+      "region": "All India",
+      "official_url": null,
+      "source_article_url": "https://tamilanguide.in/rrb-technician-2026/",
+      "source_page": "https://t.me/s/ta453",
+      "source_context": "✅RRB Technician Grade-I 2026 CBT 1 Result  வெளியானது \n✅Result Link: https://tamilanguide.in/rrb-technician-2026/",
+      "notice_date": null,
+      "source_last_date": null,
+      "aggregator_vacancy_count": null,
+      "aggregator_qualification": null,
+      "candidate_issuing_links": [],
+      "article_published_at": "2026-12-29T13:47:26+00:00",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-tamilanguide-telegram-c10c5ca8a5dbcc23",
+      "title": "Rrb Ntpc Under Graduate Level 2026",
+      "notice_type": "Exam-stage update",
+      "source_id": "agg-tamilanguide-telegram",
+      "source_name": "TamilanGuide — Public Telegram Jobs Alert",
+      "source_type": "aggregator",
+      "region": "All India",
+      "official_url": null,
+      "source_article_url": "https://tamilanguide.in/rrb-ntpc-under-graduate-level-2026/",
+      "source_page": "https://t.me/s/ta453",
+      "source_context": "✅RRB NTPC (Under Graduate Level) 2026 Admit Card வெளியானது \n✅Admit Card Out For 2nd January 2026 Examination\n✅Exam City Intimation Out For 2nd, 4th, 5th & 6th, 7th, 8th, 9th January 2026 Examination\n✅Admit Card & City Intimation Link: https://tamilanguide.in/rrb-ntpc-under-graduate-level-2026/",
+      "notice_date": null,
+      "source_last_date": null,
+      "aggregator_vacancy_count": null,
+      "aggregator_qualification": null,
+      "candidate_issuing_links": [],
+      "article_published_at": "2026-12-29T13:58:25+00:00",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "tn-district-ariyalur-a61edfe259965f80",
+      "title": "Recruitment – Eminent Senior Advocate",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-ariyalur",
+      "source_name": "Ariyalur District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s319f3cd308f1455b3fa09a282e0d496f4/uploads/2026/12/17972431138172.pdf",
+      "application_form_url": "https://cdn.s3waas.gov.in/s319f3cd308f1455b3fa09a282e0d496f4/uploads/2026/12/17972431351118.pdf",
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s319f3cd308f1455b3fa09a282e0d496f4/uploads/2026/12/17972431138172.pdf",
+          "label": "View (72 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s319f3cd308f1455b3fa09a282e0d496f4/uploads/2026/12/17972431351118.pdf",
+          "label": "Application (2 MB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://ariyalur.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Recruitment – Eminent Senior Advocate | Description: Applications are invited for the post of Eminent Senior Advocate. Last Date for Apply : 30.12.2026 , Time 05.45 PM | Start Date: 2026-12-12 | End Date: 2026-12-30",
+      "notice_date": "2026-12-12",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-12",
+      "source_last_date": "2026-12-30",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "tn-district-mayiladuthurai-a6a58f8dd929369f",
+      "title": "Recruitment – District Health Society",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-mayiladuthurai",
+      "source_name": "Mayiladuthurai District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s33871bd64012152bfb53fdf04b401193f/uploads/2026/12/17984386869841.pdf",
+      "application_form_url": "https://cdn.s3waas.gov.in/s33871bd64012152bfb53fdf04b401193f/uploads/2026/12/17984387271018.pdf",
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s33871bd64012152bfb53fdf04b401193f/uploads/2026/12/17984386869841.pdf",
+          "label": "View (201 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s33871bd64012152bfb53fdf04b401193f/uploads/2026/12/17984387271018.pdf",
+          "label": "Application Form (431 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://mayiladuthurai.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Recruitment – District Health Society | Description: Applications are invited for the vacant post at District Health Society, Mayiladuturai. 1.Yoga and naturopathy Doctors 2.Lab Technician) 3.Therapeutic Assistant 4. Therapeutic Assistan Last Date for Apply : 11.01.2027 , Time 5.00 PM | Start Date: 2026-12-28 | End Date: 2027-01-11",
+      "notice_date": "2026-12-28",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-28",
+      "source_last_date": "2027-01-11",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "tn-district-ariyalur-5bba41df7ec619fd",
+      "title": "Recruitment – District Child Protection Unit",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-ariyalur",
+      "source_name": "Ariyalur District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s319f3cd308f1455b3fa09a282e0d496f4/uploads/2026/12/17969826384226.pdf",
+      "application_form_url": "https://cdn.s3waas.gov.in/s319f3cd308f1455b3fa09a282e0d496f4/uploads/2026/12/17969827878855.pdf",
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s319f3cd308f1455b3fa09a282e0d496f4/uploads/2026/12/17969826384226.pdf",
+          "label": "View (19 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s319f3cd308f1455b3fa09a282e0d496f4/uploads/2026/12/17969827878855.pdf",
+          "label": "Application form (212 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://ariyalur.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Recruitment – District Child Protection Unit | Description: Applications are invited for the post of Out Reach Worker (Contractual Basis) at District Child Protection Unit, Ariyalur. Last Date for Apply : 28.12.2026 , Time 5.00 PM | Start Date: 2026-12-11 | End Date: 2026-12-28",
+      "notice_date": "2026-12-11",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-11",
+      "source_last_date": "2026-12-28",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "archive",
+      "archive_reason": "Official district recruitment deadline has passed"
+    },
+    {
+      "id": "tn-district-kancheepuram-26fab75be26f9e1e",
+      "title": "Recruitment of Nature Conservation Practitioners (Intern / Naturalist) – 01 No. at District Forest Office, Kancheepuram Division, on contractual basis. Notification No.: 01/2026 dated:",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-kancheepuram",
+      "source_name": "Kancheepuram District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s31543843a4723ed2ab08e18053ae6dc5b/uploads/2026/12/17980190969364.pdf",
+      "application_form_url": "https://cdn.s3waas.gov.in/s31543843a4723ed2ab08e18053ae6dc5b/uploads/2026/12/17980191214642.pdf",
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s31543843a4723ed2ab08e18053ae6dc5b/uploads/2026/12/17980190969364.pdf",
+          "label": "View (243 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s31543843a4723ed2ab08e18053ae6dc5b/uploads/2026/12/17980191214642.pdf",
+          "label": "APPLICATION FORM (252 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://kancheepuram.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Recruitment of Nature Conservation Practitioners (Intern / Naturalist) – 01 No. at District Forest Office, Kancheepuram Division, on contractual basis. Notification No.: 01/2026 dated: | Description: Recruitment of Nature Conservation Practitioners (Intern / Naturalist) – 01 No. at District Forest Office, Kancheepuram Division, on contractual basis. Notification No.: 01/2026 dated: | Start Date: 2026-12-24 | End Date: 2027-01-05",
+      "notice_date": "2026-12-24",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-24",
+      "source_last_date": "2027-01-05",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "tn-district-viluppuram-249bcea90debf3c0",
+      "title": "Recruitment of Intern Naturalist – Biodiversity Conservation Project",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-viluppuram",
+      "source_name": "Villupuram District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s3e44fea3bec53bcea3b7513ccef5857ac/uploads/2026/12/17981005924032.pdf",
+      "application_form_url": null,
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s3e44fea3bec53bcea3b7513ccef5857ac/uploads/2026/12/17981005924032.pdf",
+          "label": "Notification (113 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s3e44fea3bec53bcea3b7513ccef5857ac/uploads/2026/12/17980997177810.pdf",
+          "label": "View (25 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://viluppuram.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Recruitment of Intern Naturalist – Biodiversity Conservation Project | Description: Forest Department – Applications are invited for the post of Intern Naturalist on a contractual basis for 24 months to undertake biodiversity surveys, assessment, monitoring and conservation awareness activities across Villupuram District. | Start Date: 2026-12-24 | End Date: 2026-12-31",
+      "notice_date": "2026-12-24",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-24",
+      "source_last_date": "2026-12-31",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "tn-district-sivaganga-33f6424d5c5cfd87",
+      "title": "Recruitment notification for the post of Nature Conservation practioner(Intern/Naturalist) for biodiversity survey on contract basis",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-sivaganga",
+      "source_name": "Sivaganga District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s31a5b1e4daae265b790965a275b53ae50/uploads/2026/12/17984545953818.pdf",
+      "application_form_url": "https://cdn.s3waas.gov.in/s31a5b1e4daae265b790965a275b53ae50/uploads/2026/12/17984546516793.pdf",
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s31a5b1e4daae265b790965a275b53ae50/uploads/2026/12/17984545953818.pdf",
+          "label": "View (164 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s31a5b1e4daae265b790965a275b53ae50/uploads/2026/12/17984546139515.pdf",
+          "label": "ANNEXURE (388 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s31a5b1e4daae265b790965a275b53ae50/uploads/2026/12/17984546516793.pdf",
+          "label": "application_form (604 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://sivaganga.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Recruitment notification for the post of Nature Conservation practioner(Intern/Naturalist) for biodiversity survey on contract basis | Description: Recruitment notification for the post of Nature Conservation practioner(Intern/Naturalist) for biodiversity survey on contract basis under district forest office, Sivagangai forest division under tamilnadu forest department. | Start Date: 2026-12-28 | End Date: 2027-01-05",
+      "notice_date": "2026-12-28",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-28",
+      "source_last_date": "2027-01-05",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "tn-district-perambalur-0d0879cd64e676c3",
+      "title": "Recruitment Notification – District Forest Office, Perambalur",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-perambalur",
+      "source_name": "Perambalur District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s3550a141f12de6341fba65b0ad0433500/uploads/2026/12/17980046297293.pdf",
+      "application_form_url": null,
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s3550a141f12de6341fba65b0ad0433500/uploads/2026/12/17980046297293.pdf",
+          "label": "View (1 MB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://perambalur.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Recruitment Notification – District Forest Office, Perambalur | Description: Applications are invited from eligible candidates for the engagement of 01 Intern / Naturalist on a contractual basis for a period of two years in Perambalur District to strengthen biodiversity conservation, documentation, survey, assessment, monitoring, and nature education activities. | Start Date: 2026-12-23 | End Date: 2027-01-06",
+      "notice_date": "2026-12-23",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-23",
+      "source_last_date": "2027-01-06",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-adda-latest-government-jobs-f743fdcc38e5c0d1",
+      "title": "RRB Paramedical Recruitment 2026",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-adda-latest-government-jobs",
+      "source_name": "Adda247 — Latest Government Jobs",
+      "source_type": "aggregator",
+      "region": "All India",
+      "official_url": null,
+      "source_article_url": "https://www.adda247.com/exams/nursing/rrb-paramedical-recruitment/",
+      "source_page": "https://www.adda247.com/exams/government-jobs/",
+      "source_context": "RRB Paramedical Recruitment 2026",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "candidate_issuing_links": [
+        {
+          "label": "RRB Paramedical Apply Online 2026 – Click Here",
+          "url": "https://www.rrbapply.gov.in/",
+          "host": "rrbapply.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "Career Power Coaching",
+          "url": "https://www.careerpower.in/",
+          "host": "careerpower.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "article_published_at": "2026-11-14T11:12:48+05:30",
+      "detail_checked_at": "2026-12-30T04:00:43Z",
+      "detail_fetch_status": "checked",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-adda-latest-government-jobs-4c289cebf8ce16ce",
+      "title": "RRB NTPC Notification 2026",
+      "notice_type": "Official notice",
+      "source_id": "agg-adda-latest-government-jobs",
+      "source_name": "Adda247 — Latest Government Jobs",
+      "source_type": "aggregator",
+      "region": "All India",
+      "official_url": null,
+      "source_article_url": "https://www.adda247.com/exams/railway/rrb-ntpc-vacancy-2026/",
+      "source_page": "https://www.adda247.com/exams/government-jobs/",
+      "source_context": "RRB NTPC Notification 2026",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-adda-latest-government-jobs-074f1b0969416681",
+      "title": "RRB ALP CBT 1 Result 2026 Out, Download Merit List PDF (CEN 01/2026), Check Cut Off Marks",
+      "notice_type": "Result / selection update",
+      "source_id": "agg-adda-latest-government-jobs",
+      "source_name": "Adda247 — Latest Government Jobs",
+      "source_type": "aggregator",
+      "region": "All India",
+      "official_url": null,
+      "source_article_url": "https://www.adda247.com/exams/railway/rrb-alp-cbt-1-result-2026-out-download-zone-wise-pdf/",
+      "source_page": "https://www.adda247.com/exams/government-jobs/",
+      "source_context": "RRB ALP CBT 1 Result 2026 Out, Download Merit List PDF (CEN 01/2026), Check Cut Off Marks",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-adda-latest-government-jobs-cd3163f195135ecc",
+      "title": "RBI Assistant Notification 2026",
+      "notice_type": "Official notice",
+      "source_id": "agg-adda-latest-government-jobs",
+      "source_name": "Adda247 — Latest Government Jobs",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.adda247.com/jobs/rbi-assistant/",
+      "source_page": "https://www.adda247.com/exams/government-jobs/",
+      "source_context": "RBI Assistant Notification 2026",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "tn-district-kancheepuram-e83cfb459f230b4b",
+      "title": "Provision of Edit Option for Village Panchayat Secretary Recruitment 2026–2027 Application Corrections",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-kancheepuram",
+      "source_name": "Kancheepuram District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s31543843a4723ed2ab08e18053ae6dc5b/uploads/2026/12/17982625538157.pdf",
+      "application_form_url": null,
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s31543843a4723ed2ab08e18053ae6dc5b/uploads/2026/12/17982625538157.pdf",
+          "label": "View (160 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s31543843a4723ed2ab08e18053ae6dc5b/uploads/2026/12/17984330291882.pdf",
+          "label": "PR NO.763 (66 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://kancheepuram.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Provision of Edit Option for Village Panchayat Secretary Recruitment 2026–2027 Application Corrections | Description: Provision of Edit Option for Village Panchayat Secretary Recruitment 2026–2027 Application Corrections . For link information | Start Date: 2026-12-28 | End Date: 2026-12-29",
+      "notice_date": "2026-12-28",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-28",
+      "source_last_date": "2026-12-29",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "archive",
+      "archive_reason": "Official district recruitment deadline has passed"
+    },
+    {
+      "id": "agg-adda-latest-government-jobs-5ac66d8d6465216c",
+      "title": "OICL AO Recruitment 2026",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-adda-latest-government-jobs",
+      "source_name": "Adda247 — Latest Government Jobs",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.adda247.com/jobs/oicl-ao-recruitment/",
+      "source_page": "https://www.adda247.com/exams/government-jobs/",
+      "source_context": "Job Post Name: OICL AO Recruitment 2026 | Vacancy: 596 | Qualification: Graduation | Age Limit: 21 to 30 years | Last Date: 12/01/2027",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": "2027-01-12",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-jagran-government-jobs-b4effb211cd3cb81",
+      "title": "NLC Graduate Executive Admit Card 2026: इस लिंक से डाउनलोड करें हॉल टिकट PDF",
+      "notice_type": "Exam-stage update",
+      "source_id": "agg-jagran-government-jobs",
+      "source_name": "Jagran Josh — Government Jobs",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.jagranjosh.com/articles/nlc-graduate-executive-admit-card-2026-direct-link-to-download-hall-ticket-pdf-in-hindi-1800021309-2",
+      "source_page": "https://www.jagranjosh.com/government-jobs",
+      "source_context": "NLC Graduate Executive Admit Card 2026: इस लिंक से डाउनलोड करें हॉल टिकट PDF",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-sarkariresult-rss-044bbae1b4d252d8",
+      "title": "NLC Graduate Executive Admit Card 2026 | Advt. No. 10/2026",
+      "notice_type": "Exam-stage update",
+      "source_id": "agg-sarkariresult-rss",
+      "source_name": "SarkariResult — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.sarkariresult.com/2026/nlc-graduate-executive-2026/",
+      "source_page": "https://www.sarkariresult.com/feed/",
+      "source_context": "",
+      "notice_date": "2026-12-29",
+      "article_published_at": "2026-12-29T20:54:58+05:30",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "candidate_issuing_links": [],
+      "detail_checked_at": "2026-12-30T04:00:43Z",
+      "detail_fetch_status": "checked",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-jagran-government-jobs-b6bcc9c0aac302a4",
+      "title": "MH SET Result 2026 OUT at setexam.unipune.ac.in: Download Result PDF and Final Answer Key Link Here",
+      "notice_type": "Result / selection update",
+      "source_id": "agg-jagran-government-jobs",
+      "source_name": "Jagran Josh — Government Jobs",
+      "source_type": "aggregator",
+      "region": "Other state",
+      "official_url": null,
+      "source_article_url": "https://www.jagranjosh.com/articles/mh-set-result-2026-at-setexamunipuneacin-download-maharashtra-state-eligibility-test-pdf-link-1800021249-1",
+      "source_page": "https://www.jagranjosh.com/government-jobs",
+      "source_context": "MH SET Result 2026 OUT at setexam.unipune.ac.in: Download Result PDF and Final Answer Key Link Here",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "candidate_issuing_links": [
+        {
+          "label": "MH SET 2026 result download link",
+          "url": "https://setexam.unipune.ac.in/Result.aspx",
+          "host": "setexam.unipune.ac.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "MH SET 2026 final answer key download link",
+          "url": "https://setexam.unipune.ac.in/AnswerKeySet.aspx",
+          "host": "setexam.unipune.ac.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "article_published_at": "2026-12-29T10:06:07+05:30",
+      "detail_checked_at": "2026-12-30T04:00:43Z",
+      "detail_fetch_status": "checked",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "tn-district-kancheepuram-b716b571ded2f40f",
+      "title": "Kanchipuram, District Child Protection Unit – Support Persons under the POCSO Act, 2012 – Notification for 6 Vacancies",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-kancheepuram",
+      "source_name": "Kancheepuram District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s31543843a4723ed2ab08e18053ae6dc5b/uploads/2026/12/17984486048310.pdf",
+      "application_form_url": null,
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s31543843a4723ed2ab08e18053ae6dc5b/uploads/2026/12/17984486048310.pdf",
+          "label": "View (116 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s31543843a4723ed2ab08e18053ae6dc5b/uploads/2026/12/17984486876224.pdf",
+          "label": "Appilication (526 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://kancheepuram.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Kanchipuram, District Child Protection Unit – Support Persons under the POCSO Act, 2012 – Notification for 6 Vacancies | Description: The Kanchipuram District Child Protection Unit invites applications for 6 – ”Support Person” positions—as mandated by the Protection of Children from Sexual Offences (POCSO) Act, 2012—to assist children who are victims of sexual offenses. These positions are purely temporary and will be compensated on an honorarium basis. | Start Date: 2027-01-02 | End Date: 2027-01-16",
+      "notice_date": "2027-01-02",
+      "source_published_date": null,
+      "source_opening_date": "2027-01-02",
+      "source_last_date": "2027-01-16",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-adda-latest-government-jobs-f25d63a6f4917b27",
+      "title": "KEA FDA SDA Hall Ticket 2026 Out, Download Hall Ticket PDF",
+      "notice_type": "Exam-stage update",
+      "source_id": "agg-adda-latest-government-jobs",
+      "source_name": "Adda247 — Latest Government Jobs",
+      "source_type": "aggregator",
+      "region": "Other state",
+      "official_url": null,
+      "source_article_url": "https://www.adda247.com/exams/karnataka/kea-fda-sda-hall-ticket-2026/",
+      "source_page": "https://www.adda247.com/exams/government-jobs/",
+      "source_context": "KEA FDA SDA Hall Ticket 2026 Out, Download Hall Ticket PDF",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-adda-latest-government-jobs-cfe7ed3e932ddff2",
+      "title": "KEA AO AAO Recruitment 2026",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-adda-latest-government-jobs",
+      "source_name": "Adda247 — Latest Government Jobs",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.adda247.com/exams/agriculture/kea-ao-aao-recruitment/",
+      "source_page": "https://www.adda247.com/exams/government-jobs/",
+      "source_context": "Job Post Name: KEA AO AAO Recruitment 2026 | Vacancy: 1082 | Qualification: Graduation | Age Limit: 18 to 40 years | Last Date: 31/12/2026",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": "2026-12-31",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-sarkariresult-rss-6bfb2698b4b5e1f4",
+      "title": "ISRO ISTRAC Various Post Recruitment 2026 Result",
+      "notice_type": "Result / selection update",
+      "source_id": "agg-sarkariresult-rss",
+      "source_name": "SarkariResult — RSS Feed",
+      "source_type": "aggregator",
+      "region": "All India",
+      "official_url": null,
+      "source_article_url": "https://www.sarkariresult.com/2026/isro-istrac-various-post-june26/",
+      "source_page": "https://www.sarkariresult.com/feed/",
+      "source_context": "",
+      "notice_date": "2026-12-29",
+      "article_published_at": "2026-12-29T14:31:02+00:00",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-adda-latest-government-jobs-5f34cb0880960fa0",
+      "title": "IPPB Recruitment 2026",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-adda-latest-government-jobs",
+      "source_name": "Adda247 — Latest Government Jobs",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.adda247.com/exams/bank/ippb-recruitment-2027/",
+      "source_page": "https://www.adda247.com/exams/government-jobs/",
+      "source_context": "Job Post Name: IPPB Recruitment 2026 | Vacancy: 285 | Qualification: Graduation | Age Limit: 20-32 | Last Date: 10/01/2027",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": "2027-01-10",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-adda-latest-government-jobs-0779727644c0ebe3",
+      "title": "HP Assistant Forest Guard Recruitment 2026",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-adda-latest-government-jobs",
+      "source_name": "Adda247 — Latest Government Jobs",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.adda247.com/exams/himachal-pradesh/hp-assistant-forest-guard-recruitment-2026/",
+      "source_page": "https://www.adda247.com/exams/government-jobs/",
+      "source_context": "Job Post Name: HP Assistant Forest Guard Recruitment 2026 | Vacancy: 468 | Qualification: 12th Pass | Age Limit: 18 to 35 years | Last Date: 27/01/2027",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": "2027-01-27",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-jagran-government-jobs-a52328153a12bf62",
+      "title": "GSSSB MPHW Admit Card 2026 at gsssb.gujarat.gov.in: Download Multi-Purpose Health Worker Admit Card Link soon",
+      "notice_type": "Exam-stage update",
+      "source_id": "agg-jagran-government-jobs",
+      "source_name": "Jagran Josh — Government Jobs",
+      "source_type": "aggregator",
+      "region": "Other state",
+      "official_url": null,
+      "source_article_url": "https://www.jagranjosh.com/articles/gsssb-mphw-admit-card-2026-at-gsssbgujaratgovin-download-multipurpose-health-worker-admit-card-link-soon-1800021307-1",
+      "source_page": "https://www.jagranjosh.com/government-jobs",
+      "source_context": "GSSSB MPHW Admit Card 2026 at gsssb.gujarat.gov.in: Download Multi-Purpose Health Worker Admit Card Link soon",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "tn-district-krishnagiri-b2168def5fd59ca5",
+      "title": "Filling up of Village Panchayat Secretary vacancies – online application correction/edit",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-krishnagiri",
+      "source_name": "Krishnagiri District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s37eacb532570ff6858afd2723755ff790/uploads/2026/12/17981157928976.pdf",
+      "application_form_url": null,
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s37eacb532570ff6858afd2723755ff790/uploads/2026/12/17981157928976.pdf",
+          "label": "View (32 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://krishnagiri.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Filling up of Village Panchayat Secretary vacancies – online application correction/edit | Description: Village Panchayat Secretary recruitment, the online application correction/edit window runs on 28 December 2026 and 29 December 2026 for applicants who applied between 04 December 2026 and 18 December 2026 on www.tnrd.tn.gov.in. | Start Date: 2026-12-28 | End Date: 2026-12-29",
+      "notice_date": "2026-12-28",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-28",
+      "source_last_date": "2026-12-29",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "archive",
+      "archive_reason": "Official district recruitment deadline has passed"
+    },
+    {
+      "id": "tn-district-vellore-6649c18aaec64804",
+      "title": "Department of Public Health & Preventive Medicine – National Health Mission – Vellore District – Recruitment of various vaccancies on contract basis under District Health Society",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-vellore",
+      "source_name": "Vellore District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s31651cf0d2f737d7adeab84d339dbabd3/uploads/2026/12/17982806675583.pdf",
+      "application_form_url": "https://cdn.s3waas.gov.in/s31651cf0d2f737d7adeab84d339dbabd3/uploads/2026/12/17981009879809.pdf",
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s31651cf0d2f737d7adeab84d339dbabd3/uploads/2026/12/17982806675583.pdf",
+          "label": "View (2 MB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s31651cf0d2f737d7adeab84d339dbabd3/uploads/2026/12/17981009879809.pdf",
+          "label": "Application Form (41 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://vellore.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Department of Public Health & Preventive Medicine – National Health Mission – Vellore District – Recruitment of various vaccancies on contract basis under District Health Society | Description: Department of Public Health & Preventive Medicine – National Health Mission – Vellore District – Recruitment of various vaccancies on contract basis under District Health Society | Start Date: 2026-12-24 | End Date: 2027-01-07",
+      "notice_date": "2026-12-24",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-24",
+      "source_last_date": "2027-01-07",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-adda-latest-government-jobs-ed2876a16695c7f8",
+      "title": "Delhi Fair Price Shop Vacancy 2026",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-adda-latest-government-jobs",
+      "source_name": "Adda247 — Latest Government Jobs",
+      "source_type": "aggregator",
+      "region": "Other state",
+      "official_url": null,
+      "source_article_url": "https://www.adda247.com/exams/delhi/delhi-fair-price-shop-vacancy-2026/",
+      "source_page": "https://www.adda247.com/exams/government-jobs/",
+      "source_context": "Job Post Name: Delhi Fair Price Shop Vacancy 2026 | Vacancy: 106 | Age Limit: 21 to 60 | Last Date: 07/01/2027",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": "2027-01-07",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-adda-latest-government-jobs-1e62db4a393ebd90",
+      "title": "CGPSC SSE Notification",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-adda-latest-government-jobs",
+      "source_name": "Adda247 — Latest Government Jobs",
+      "source_type": "aggregator",
+      "region": "Other state",
+      "official_url": null,
+      "source_article_url": "https://www.adda247.com/exams/chhattisgarh/cgpsc-sse-notification/",
+      "source_page": "https://www.adda247.com/exams/government-jobs/",
+      "source_context": "Job Post Name: CGPSC SSE Notification | Vacancy: 143 | Qualification: Graduation | Age Limit: 21 to 30 years | Last Date: 02/02/2027",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": "2027-02-02",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-adda-latest-government-jobs-040070cb7879d56c",
+      "title": "CG Police Constable Recruitment 2026 Notification Out for 5659 Posts, Apply Online Link Starts",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-adda-latest-government-jobs",
+      "source_name": "Adda247 — Latest Government Jobs",
+      "source_type": "aggregator",
+      "region": "Other state",
+      "official_url": null,
+      "source_article_url": "https://www.adda247.com/exams/chhattisgarh/cg-police-constable-recruitment/",
+      "source_page": "https://www.adda247.com/exams/government-jobs/",
+      "source_context": "CG Police Constable Recruitment 2026 Notification Out for 5659 Posts, Apply Online Link Starts",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-sarkariresult-rss-a4ac444c982ee81c",
+      "title": "Bihar BPSC School Teacher TRE 4 Exam Date 2026",
+      "notice_type": "Exam-stage update",
+      "source_id": "agg-sarkariresult-rss",
+      "source_name": "SarkariResult — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Other state",
+      "official_url": null,
+      "source_article_url": "https://www.sarkariresult.com/bihar/bpsc-tre-4-2026/",
+      "source_page": "https://www.sarkariresult.com/feed/",
+      "source_context": "",
+      "notice_date": "2026-12-29",
+      "article_published_at": "2026-12-29T14:29:17+00:00",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-adda-latest-government-jobs-ef7bbe7989fafe63",
+      "title": "BPSC AEDO Recruitment 2026",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-adda-latest-government-jobs",
+      "source_name": "Adda247 — Latest Government Jobs",
+      "source_type": "aggregator",
+      "region": "Other state",
+      "official_url": null,
+      "source_article_url": "https://www.adda247.com/exams/bihar/bpsc-aedo-recruitment-2026/",
+      "source_page": "https://www.adda247.com/exams/government-jobs/",
+      "source_context": "Job Post Name: BPSC AEDO Recruitment 2026 | Vacancy: 935 | Qualification: Graduation | Age Limit: 21 to 37 years | Last Date: 31/12/2026",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": "2026-12-31",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "tn-district-vellore-2b8fac4614c4154c",
+      "title": "Applications are invited from eligible candidates for the Post of Case Worker at the Child Helpline – 1098",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-vellore",
+      "source_name": "Vellore District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s31651cf0d2f737d7adeab84d339dbabd3/uploads/2026/12/17969720809594.pdf",
+      "application_form_url": "https://cdn.s3waas.gov.in/s31651cf0d2f737d7adeab84d339dbabd3/uploads/2026/12/17969720811090.pdf",
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s31651cf0d2f737d7adeab84d339dbabd3/uploads/2026/12/17969720809594.pdf",
+          "label": "View (496 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s31651cf0d2f737d7adeab84d339dbabd3/uploads/2026/12/17969720811090.pdf",
+          "label": "Application Form (868 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://vellore.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Applications are invited from eligible candidates for the Post of Case Worker at the Child Helpline – 1098 | Description: Applications are invited from eligible candidates for the post of Case Worker at the Child Helpline – 1098 | Start Date: 2026-12-12 | End Date: 2026-12-26",
+      "notice_date": "2026-12-12",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-12",
+      "source_last_date": "2026-12-26",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "archive",
+      "archive_reason": "Official district recruitment deadline has passed"
+    },
+    {
+      "id": "tn-district-sivaganga-b9ff2ec3d4bb5778",
+      "title": "Applications are invited for various posts in Siddha wing on a contract basis under the National Health Mission (NHM) scheme in Sivaganga District, under the control of the District Siddha Medical Officer.",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-sivaganga",
+      "source_name": "Sivaganga District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s31a5b1e4daae265b790965a275b53ae50/uploads/2026/12/17978401885216.pdf",
+      "application_form_url": "https://cdn.s3waas.gov.in/s31a5b1e4daae265b790965a275b53ae50/uploads/2026/12/17978402134903.pdf",
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s31a5b1e4daae265b790965a275b53ae50/uploads/2026/12/17978401885216.pdf",
+          "label": "View (238 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s31a5b1e4daae265b790965a275b53ae50/uploads/2026/12/17978402134903.pdf",
+          "label": "Application_form (204 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://sivaganga.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Applications are invited for various posts in Siddha wing on a contract basis under the National Health Mission (NHM) scheme in Sivaganga District, under the control of the District Siddha Medical Officer. | Description: Applications are invited for various posts in Siddha wing on a contract basis under the National Health Mission (NHM) scheme in Sivaganga District, under the control of the District Siddha Medical Officer. | Start Date: 2026-12-21 | End Date: 2027-01-07",
+      "notice_date": "2026-12-21",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-21",
+      "source_last_date": "2027-01-07",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "tn-district-virudhunagar-ee32c7c2850f6d2c",
+      "title": "Applications are invited for various contractual positions in Virudhunagar district under the District Health Society.",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-virudhunagar",
+      "source_name": "Virudhunagar District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17978510399627.pdf",
+      "application_form_url": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17978510409778.pdf",
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17978510399627.pdf",
+          "label": "View (109 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17978510409778.pdf",
+          "label": "Download application (PDF :104 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://virudhunagar.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Applications are invited for various contractual positions in Virudhunagar district under the District Health Society. | Description: Applications are invited for various contractual positions in Virudhunagar district under the District Health Society. Download application (PDF :104 KB) | Start Date: 2026-12-21 | End Date: 2027-01-05",
+      "notice_date": "2026-12-21",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-21",
+      "source_last_date": "2027-01-05",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "tn-district-virudhunagar-44bcde2ae4525b2d",
+      "title": "Applications are invited for various contractual positions in Virudhunagar district under the District Health Society",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-virudhunagar",
+      "source_name": "Virudhunagar District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17980995706671.pdf",
+      "application_form_url": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17980995698748.pdf",
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17980995706671.pdf",
+          "label": "View (128 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17980995698748.pdf",
+          "label": "Download application (PDF :89 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://virudhunagar.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Applications are invited for various contractual positions in Virudhunagar district under the District Health Society | Description: Applications are invited for various contractual positions in Virudhunagar district under the District Health Society. Download application (PDF :89 KB) | Start Date: 2026-12-24 | End Date: 2027-01-05",
+      "notice_date": "2026-12-24",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-24",
+      "source_last_date": "2027-01-05",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "tn-district-chengalpattu-92e811e652d11509",
+      "title": "Applications are invited for the post of Social worker cum Counsellor at Govt. Special Home in Chengalpattu District",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-chengalpattu",
+      "source_name": "Chengalpattu District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s39778d5d219c5080b9a6a17bef029331c/uploads/2026/12/17981055048696.pdf",
+      "application_form_url": "https://cdn.s3waas.gov.in/s39778d5d219c5080b9a6a17bef029331c/uploads/2026/12/17981055179136.pdf",
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s39778d5d219c5080b9a6a17bef029331c/uploads/2026/12/17981055048696.pdf",
+          "label": "View (151 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s39778d5d219c5080b9a6a17bef029331c/uploads/2026/12/17981055179136.pdf",
+          "label": "Application form – Social worker cum Counsellor (137 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://chengalpattu.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Applications are invited for the post of Social worker cum Counsellor at Govt. Special Home in Chengalpattu District | Description: Applications are invited for the post of Social worker cum Counsellor at Govt. Special Home in Chengalpattu District | Start Date: 2026-12-24 | End Date: 2027-01-07",
+      "notice_date": "2026-12-24",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-24",
+      "source_last_date": "2027-01-07",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "tn-district-chengalpattu-567c0568c1e53d71",
+      "title": "Applications are invited for the post of Counsellor under Child Help Line Unit (1098) at DCPU – Chengalpattu District",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-chengalpattu",
+      "source_name": "Chengalpattu District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s39778d5d219c5080b9a6a17bef029331c/uploads/2026/12/17975017974943.pdf",
+      "application_form_url": "https://cdn.s3waas.gov.in/s39778d5d219c5080b9a6a17bef029331c/uploads/2026/12/17975018382439.pdf",
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s39778d5d219c5080b9a6a17bef029331c/uploads/2026/12/17975017974943.pdf",
+          "label": "View (134 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s39778d5d219c5080b9a6a17bef029331c/uploads/2026/12/17975018382439.pdf",
+          "label": "Application form – Counsellor English (133 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://chengalpattu.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Applications are invited for the post of Counsellor under Child Help Line Unit (1098) at DCPU – Chengalpattu District | Description: Applications are invited for the post of Counsellor under Child Help Line Unit (1098) at DCPU – Chengalpattu District | Start Date: 2026-12-17 | End Date: 2026-12-31",
+      "notice_date": "2026-12-17",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-17",
+      "source_last_date": "2026-12-31",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "tn-district-virudhunagar-9aa038e26f590b01",
+      "title": "Applications are invited for the contract based AYUSH Medical Officer in Virudhunagar District under National Health Mission (NHM)",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-virudhunagar",
+      "source_name": "Virudhunagar District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17978504992032.pdf",
+      "application_form_url": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17978505009900.pdf",
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17978504992032.pdf",
+          "label": "View (143 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17978505009900.pdf",
+          "label": "Download application(PDF : 89 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://virudhunagar.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Applications are invited for the contract based AYUSH Medical Officer in Virudhunagar District under National Health Mission (NHM) | Description: Applications are invited for the contract based AYUSH Medical Officer in Virudhunagar District under National Health Mission (NHM) Download application(PDF : 89 KB) | Start Date: 2026-12-21 | End Date: 2027-01-05",
+      "notice_date": "2026-12-21",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-21",
+      "source_last_date": "2027-01-05",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "tn-district-sivaganga-7c14d19e7cb50d95",
+      "title": "Applications are invited for the District Level Village Panchayat Secretary vacancies",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-sivaganga",
+      "source_name": "Sivaganga District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s31a5b1e4daae265b790965a275b53ae50/uploads/2026/12/17961307036096.pdf",
+      "application_form_url": null,
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s31a5b1e4daae265b790965a275b53ae50/uploads/2026/12/17961307036096.pdf",
+          "label": "View (2 MB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s31a5b1e4daae265b790965a275b53ae50/uploads/2026/12/17968129541593.pdf",
+          "label": "Help desk contact details",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s31a5b1e4daae265b790965a275b53ae50/uploads/2026/12/17981103815081.pdf",
+          "label": "press release",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s31a5b1e4daae265b790965a275b53ae50/uploads/2026/12/17981103815081.pdf",
+          "label": "extension_dates (248 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://sivaganga.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Applications are invited for the District Level Village Panchayat Secretary vacancies | Description: Applications are invited for the District Level Village Panchayat Secretary vacancies (Regarding applications for Village Panchayat Secretary vacancies: for candidate queries, clarifications, or grievance redressal. – Help desk contact details ) (Applicants for the vacant posts of Village Panchayat Secretary who wish to make any changes to their applications may do so on 28-12-2026 and 29-12-2026 via the website https://www.tnrd.tn.gov.in/. For further details – press release ) | Start Date: 2026-12-04 | End Date: 2026-12-29",
+      "notice_date": "2026-12-04",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-04",
+      "source_last_date": "2026-12-29",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "archive",
+      "archive_reason": "Official district recruitment deadline has passed"
+    },
+    {
+      "id": "tn-district-virudhunagar-c8babf7bd24911e6",
+      "title": "Applications are invited for the Contractual / Temporary Nature Conservation Practitioner (Intern/Naturalist)",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-virudhunagar",
+      "source_name": "Virudhunagar District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17985415684264.pdf",
+      "application_form_url": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17985385488150.pdf",
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17985415684264.pdf",
+          "label": "View (132 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s3c86a7ee3d8ef0b551ed58e354a836f2b/uploads/2026/12/17985385488150.pdf",
+          "label": "Download application (PDF : 204 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://virudhunagar.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Applications are invited for the Contractual / Temporary Nature Conservation Practitioner (Intern/Naturalist) | Description: Applications are invited for the Contractual / Temporary Nature Conservation Practitioners (Intern / Naturalist) for Biodiversity Survey, Assessment, Monitoring and Awareness Activities Download application (PDF : 204 KB) | Start Date: 2026-12-29 | End Date: 2027-01-04",
+      "notice_date": "2026-12-29",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-29",
+      "source_last_date": "2027-01-04",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "tn-district-ranipet-b7a322631e976d5f",
+      "title": "Applications are invited for Recruitment of Support person at the District Child Protection Office",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-ranipet",
+      "source_name": "Ranipet District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s32723d092b63885e0d7c260cc007e8b9d/uploads/2026/12/17985299751741.pdf",
+      "application_form_url": "https://cdn.s3waas.gov.in/s32723d092b63885e0d7c260cc007e8b9d/uploads/2026/12/17963856785094.pdf",
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s32723d092b63885e0d7c260cc007e8b9d/uploads/2026/12/17985299751741.pdf",
+          "label": "View (358 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s32723d092b63885e0d7c260cc007e8b9d/uploads/2026/12/17963856785094.pdf",
+          "label": "Application (185 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://ranipet.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Applications are invited for Recruitment of Support person at the District Child Protection Office | Description: Applications are invited for Recruitment of Support person at the District Child Protection Office | Start Date: 2026-12-29 | End Date: 2027-01-07",
+      "notice_date": "2026-12-29",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-29",
+      "source_last_date": "2027-01-07",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "tn-district-tiruvallur-3f19a03f0ad62670",
+      "title": "Applications Invited for Nature Conservation Practitioner (Intern / Naturalist) Post in Tiruvallur Forest Division.",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-tiruvallur",
+      "source_name": "Tiruvallur District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s39431c87f273e507e6040fcb07dcb4509/uploads/2026/12/17980074963018.pdf",
+      "application_form_url": "https://cdn.s3waas.gov.in/s39431c87f273e507e6040fcb07dcb4509/uploads/2026/12/17980075079880.pdf",
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s39431c87f273e507e6040fcb07dcb4509/uploads/2026/12/17980074963018.pdf",
+          "label": "View (121 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s39431c87f273e507e6040fcb07dcb4509/uploads/2026/12/17980075079880.pdf",
+          "label": "Application Form (162 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://tiruvallur.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Applications Invited for Nature Conservation Practitioner (Intern / Naturalist) Post in Tiruvallur Forest Division. | Description: Applications are invited from eligible candidates for filling the posts of Nature Conservation Practitioners (Interns / Naturalists) in the Tiruvallur Forest Division on a contractual basis. Interested and eligible candidates may apply as per the prescribed guidelines. Last Date for Apply : 30.12.2026 , Time 3.00 PM | Start Date: 2026-12-23 | End Date: 2026-12-30",
+      "notice_date": "2026-12-23",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-23",
+      "source_last_date": "2026-12-30",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "tn-district-chengalpattu-3c4f9f6181b56ef4",
+      "title": "Applications Invited for Nature Conservation Practitioner (Intern / Naturalist) Post in Chengalpattu Forest Division.",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-chengalpattu",
+      "source_name": "Chengalpattu District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s39778d5d219c5080b9a6a17bef029331c/uploads/2026/12/17980888476030.pdf",
+      "application_form_url": "https://cdn.s3waas.gov.in/s39778d5d219c5080b9a6a17bef029331c/uploads/2026/12/17980888616143.pdf",
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s39778d5d219c5080b9a6a17bef029331c/uploads/2026/12/17980888476030.pdf",
+          "label": "View (624 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "url": "https://cdn.s3waas.gov.in/s39778d5d219c5080b9a6a17bef029331c/uploads/2026/12/17980888616143.pdf",
+          "label": "Forest Department Application Form (597 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://chengalpattu.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Applications Invited for Nature Conservation Practitioner (Intern / Naturalist) Post in Chengalpattu Forest Division. | Description: Applications are invited from eligible candidates for filling the posts of Nature Conservation Practitioners (Interns / Naturalists) in the Chengalpattu Forest Division on a contractual basis. Interested and eligible candidates may apply as per the prescribed guidelines. Last Date for Apply : 30.12.2026 , Time 5.00 PM | Start Date: 2026-12-23 | End Date: 2026-12-30",
+      "notice_date": "2026-12-23",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-23",
+      "source_last_date": "2026-12-30",
+      "detected_at": "2026-12-30T04:00:43Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "tn-district-kanniyakumari-1c7c2de6789ee4bc",
+      "title": "Application for the post of Case Worker in Child Helpline,Kanniyakumari District.",
+      "notice_type": "Recruitment notice",
+      "source_id": "tn-district-kanniyakumari",
+      "source_name": "Kanniyakumari District — Recruitment",
+      "source_type": "official",
+      "region": "Tamil Nadu",
+      "official_url": "https://cdn.s3waas.gov.in/s38fe0093bb30d6f8c31474bd0764e6ac0/uploads/2026/12/17978542302950.pdf",
+      "application_form_url": null,
+      "candidate_issuing_links": [
+        {
+          "url": "https://cdn.s3waas.gov.in/s38fe0093bb30d6f8c31474bd0764e6ac0/uploads/2026/12/17978542302950.pdf",
+          "label": "View (220 KB)",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "source_page": "https://kanniyakumari.nic.in/notice_category/recruitment/",
+      "source_context": "Title: Application for the post of Case Worker in Child Helpline,Kanniyakumari District. | Description: Application for the post of Case Worker in Child Helpline,Kanniyakumari District. | Start Date: 2026-12-21 | End Date: 2027-01-05",
+      "notice_date": "2026-12-21",
+      "source_published_date": null,
+      "source_opening_date": "2026-12-21",
+      "source_last_date": "2027-01-05",
+      "detected_at": "2026-12-30T04:00:43Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -475,50 +2368,6 @@
       "source_context": "",
       "notice_date": "2026-12-29",
       "article_published_at": "2026-12-29T15:30:42+00:00",
-      "detected_at": "2026-12-30T03:33:19Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanguide-telegram-c14a11b3f5f0062c",
-      "title": "Rrb Technician 2026",
-      "notice_type": "Result / selection update",
-      "source_id": "agg-tamilanguide-telegram",
-      "source_name": "TamilanGuide — Public Telegram Jobs Alert",
-      "source_type": "aggregator",
-      "region": "All India",
-      "official_url": null,
-      "source_article_url": "https://tamilanguide.in/rrb-technician-2026/",
-      "source_page": "https://t.me/s/ta453",
-      "source_context": "✅RRB Technician Grade-I 2026 CBT 1 Result  வெளியானது \n✅Result Link: https://tamilanguide.in/rrb-technician-2026/",
-      "notice_date": null,
-      "source_last_date": null,
-      "aggregator_vacancy_count": null,
-      "aggregator_qualification": null,
-      "candidate_issuing_links": [],
-      "article_published_at": "2026-12-29T13:47:26+00:00",
-      "detected_at": "2026-12-30T03:33:19Z",
-      "verification_status": "unverified",
-      "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanguide-telegram-c10c5ca8a5dbcc23",
-      "title": "Rrb Ntpc Under Graduate Level 2026",
-      "notice_type": "Exam-stage update",
-      "source_id": "agg-tamilanguide-telegram",
-      "source_name": "TamilanGuide — Public Telegram Jobs Alert",
-      "source_type": "aggregator",
-      "region": "All India",
-      "official_url": null,
-      "source_article_url": "https://tamilanguide.in/rrb-ntpc-under-graduate-level-2026/",
-      "source_page": "https://t.me/s/ta453",
-      "source_context": "✅RRB NTPC (Under Graduate Level) 2026 Admit Card வெளியானது \n✅Admit Card Out For 2nd January 2026 Examination\n✅Exam City Intimation Out For 2nd, 4th, 5th & 6th, 7th, 8th, 9th January 2026 Examination\n✅Admit Card & City Intimation Link: https://tamilanguide.in/rrb-ntpc-under-graduate-level-2026/",
-      "notice_date": null,
-      "source_last_date": null,
-      "aggregator_vacancy_count": null,
-      "aggregator_qualification": null,
-      "candidate_issuing_links": [],
-      "article_published_at": "2026-12-29T13:58:25+00:00",
       "detected_at": "2026-12-30T03:33:19Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
@@ -658,9 +2507,10 @@
       "detected_at": "2026-12-30T03:33:19Z",
       "verification_status": "unverified",
       "candidate_issuing_links": [],
-      "detail_checked_at": "2026-12-30T03:33:19Z",
+      "detail_checked_at": "2026-12-30T04:00:43Z",
       "detail_fetch_status": "checked",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "last_changed_at": "2026-12-30T04:00:43Z"
     },
     {
       "id": "agg-freejobalert-home-0ac434b17fd931b1",
@@ -679,9 +2529,10 @@
       "detected_at": "2026-12-30T03:33:19Z",
       "verification_status": "unverified",
       "candidate_issuing_links": [],
-      "detail_checked_at": "2026-12-30T03:33:19Z",
+      "detail_checked_at": "2026-12-30T04:00:43Z",
       "detail_fetch_status": "checked",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "last_changed_at": "2026-12-30T04:00:43Z"
     },
     {
       "id": "agg-freejobalert-home-5a061d2e3d556ed6",
@@ -1114,7 +2965,7 @@
       "official_url": null,
       "source_article_url": "https://www.jagranjosh.com/articles/haryana-police-constable-pmt-result-2026-out-direct-link-to-download-constable-gd-merit-list-pdf-at-hssc-gov-in-1800021304-1",
       "source_page": "https://www.jagranjosh.com/government-jobs",
-      "source_context": "Haryana Police Constable PMT Result 2026 OUT: Download GD Merit List PDF at hssc.gov.in",
+      "source_context": "Haryana Police Constable PMT Result 2026 OUT: Download GD Merit List PDF at hssc.gov.in Sarkari Result 10 hours ago",
       "notice_date": null,
       "source_published_date": null,
       "source_opening_date": null,
@@ -1125,7 +2976,8 @@
       "article_published_at": "2026-12-29T22:41:21+05:30",
       "detail_checked_at": "2026-12-30T03:33:19Z",
       "detail_fetch_status": "checked",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "last_changed_at": "2026-12-30T04:00:43Z"
     },
     {
       "id": "tn-district-tiruppur-fbc1442e40253cf3",
@@ -1298,9 +3150,10 @@
       "detected_at": "2026-12-30T03:33:19Z",
       "verification_status": "unverified",
       "candidate_issuing_links": [],
-      "detail_checked_at": "2026-12-30T03:33:19Z",
+      "detail_checked_at": "2026-12-30T04:00:43Z",
       "detail_fetch_status": "checked",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "last_changed_at": "2026-12-30T04:00:43Z"
     },
     {
       "id": "agg-tamilanguide-telegram-6795806f730319c6",
@@ -1688,12 +3541,12 @@
         }
       ],
       "article_published_at": "2026-10-07T06:21:24.875Z",
-      "detail_checked_at": "2026-12-30T03:33:19Z",
+      "detail_checked_at": "2026-12-30T04:00:43Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
       "aggregator_vacancy_count": null,
       "aggregator_qualification": null,
-      "last_changed_at": "2026-12-30T03:33:19Z",
+      "last_changed_at": "2026-12-30T04:00:43Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -1753,7 +3606,7 @@
       "discovery_status": "recent",
       "aggregator_vacancy_count": null,
       "aggregator_qualification": null,
-      "last_changed_at": "2026-12-30T03:33:19Z"
+      "last_changed_at": "2026-12-30T04:00:43Z"
     },
     {
       "id": "agg-tamilanjobs-latest-90fa8d55cbaee8dd",
@@ -2348,10 +4201,10 @@
         }
       ],
       "article_published_at": "2026-10-05T04:52:19.805Z",
-      "detail_checked_at": "2026-12-30T03:33:19Z",
+      "detail_checked_at": "2026-12-30T04:00:43Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-30T03:33:19Z",
+      "last_changed_at": "2026-12-30T04:00:43Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -2457,10 +4310,10 @@
         }
       ],
       "article_published_at": "2026-10-08T05:55:19.231Z",
-      "detail_checked_at": "2026-12-30T03:33:19Z",
+      "detail_checked_at": "2026-12-30T04:00:43Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-30T03:33:19Z",
+      "last_changed_at": "2026-12-30T04:00:43Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -2515,10 +4368,10 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": "2026-10-05T05:07:35.693Z",
-      "detail_checked_at": "2026-12-30T03:33:19Z",
+      "detail_checked_at": "2026-12-30T04:00:43Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-30T03:33:19Z",
+      "last_changed_at": "2026-12-30T04:00:43Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -2733,10 +4586,10 @@
         }
       ],
       "article_published_at": "2026-07-22T04:48:05.309Z",
-      "detail_checked_at": "2026-12-30T03:33:19Z",
+      "detail_checked_at": "2026-12-30T04:00:43Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-30T03:33:19Z",
+      "last_changed_at": "2026-12-30T04:00:43Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
@@ -3706,9 +5559,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-30T03:33:19Z",
+      "detail_checked_at": "2026-12-30T04:00:43Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-30T03:33:19Z",
+      "last_changed_at": "2026-12-30T04:00:43Z",
       "discovery_status": "recent"
     },
     {
@@ -3751,9 +5604,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-30T03:33:19Z",
+      "detail_checked_at": "2026-12-30T04:00:43Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-30T03:33:19Z",
+      "last_changed_at": "2026-12-30T04:00:43Z",
       "discovery_status": "recent"
     },
     {
@@ -3983,7 +5836,7 @@
       "official_url": null,
       "source_article_url": "https://www.jagranjosh.com/articles/pspcl-clerk-recruitment-2026-notification-out-apply-online-for-450-posts-check-eligibility-criteria-and-other-details-here-1800021234-1",
       "source_page": "https://www.jagranjosh.com/government-jobs",
-      "source_context": "PSPCL Clerk Recruitment 2026 Notification OUT: Apply Online for 450 Posts, Check Eligibility Criteria and Other Details Here 14 hours ago",
+      "source_context": "PSPCL Clerk Recruitment 2026 Notification OUT: Apply Online for 450 Posts, Check Eligibility Criteria and Other Details Here 15 hours ago",
       "notice_date": null,
       "source_published_date": null,
       "source_opening_date": null,
@@ -3991,7 +5844,7 @@
       "detected_at": "2026-12-29T15:05:06Z",
       "verification_status": "unverified",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-30T03:33:19Z"
+      "last_changed_at": "2026-12-30T04:00:43Z"
     },
     {
       "id": "agg-freejobalert-home-db6c82843a22efa0",
@@ -5473,7 +7326,7 @@
       "official_url": null,
       "source_article_url": "https://www.jagranjosh.com/articles/gsssb-accountant-result-2026-out-direct-link-to-download-prelims-merit-list-pdf-at-gsssb-gujarat-gov-in-1800021296-1",
       "source_page": "https://www.jagranjosh.com/government-jobs",
-      "source_context": "GSSSB Accountant Result 2026 OUT: Download Prelims Merit List PDF at gsssb.gujarat.gov.in Sarkari Result 13 hours ago",
+      "source_context": "GSSSB Accountant Result 2026 OUT: Download Prelims Merit List PDF at gsssb.gujarat.gov.in Sarkari Result 14 hours ago",
       "notice_date": null,
       "source_published_date": null,
       "source_opening_date": null,
@@ -5481,7 +7334,7 @@
       "detected_at": "2026-12-29T15:05:06Z",
       "verification_status": "unverified",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-30T03:33:19Z"
+      "last_changed_at": "2026-12-30T04:00:43Z"
     },
     {
       "id": "agg-freejobalert-home-a8a650b0471532de",
@@ -6161,7 +8014,7 @@
       "official_url": null,
       "source_article_url": "https://www.jagranjosh.com/articles/cgpsc-sse-2027-notification-out-apply-online-for-143-posts-check-eligibility-criteria-and-other-details-here-1800021288-1",
       "source_page": "https://www.jagranjosh.com/government-jobs",
-      "source_context": "CGPSC SSE 2027 Notification OUT: Apply Online For 143 Posts, Check Eligibility Criteria and Other Details Here 15 hours ago",
+      "source_context": "CGPSC SSE 2027 Notification OUT: Apply Online For 143 Posts, Check Eligibility Criteria and Other Details Here 16 hours ago",
       "notice_date": null,
       "source_published_date": null,
       "source_opening_date": null,
@@ -6169,7 +8022,7 @@
       "detected_at": "2026-12-29T15:05:06Z",
       "verification_status": "unverified",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-30T03:33:19Z"
+      "last_changed_at": "2026-12-30T04:00:43Z"
     },
     {
       "id": "agg-freejobalert-home-48fcb2cd7b52efa7",
@@ -6335,9 +8188,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-22T09:29:12+05:30",
-      "detail_checked_at": "2026-12-30T03:33:19Z",
+      "detail_checked_at": "2026-12-30T04:00:43Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-30T03:33:19Z",
+      "last_changed_at": "2026-12-30T04:00:43Z",
       "discovery_status": "recent"
     },
     {
@@ -6647,9 +8500,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-30T03:33:19Z",
+      "detail_checked_at": "2026-12-30T04:00:43Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-30T03:33:19Z",
+      "last_changed_at": "2026-12-30T04:00:43Z",
       "discovery_status": "recent"
     },
     {
@@ -6717,9 +8570,9 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-30T03:33:19Z",
+      "detail_checked_at": "2026-12-30T04:00:43Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-30T03:33:19Z",
+      "last_changed_at": "2026-12-30T04:00:43Z",
       "discovery_status": "recent"
     },
     {
@@ -8327,14 +10180,14 @@
       "official_url": null,
       "source_article_url": "https://www.jagranjosh.com/articles/rrb-group-d-2026-check-yearwise-vacancy-age-salary-comparison-1800021280-1",
       "source_page": "https://www.jagranjosh.com/government-jobs",
-      "source_context": "RRB Group D 2026: Check Year-Wise Vacancy, Age & Salary Comparison 16 hours ago",
+      "source_context": "RRB Group D 2026: Check Year-Wise Vacancy, Age & Salary Comparison 17 hours ago",
       "notice_date": null,
       "source_published_date": null,
       "source_opening_date": null,
       "source_last_date": null,
       "detected_at": "2026-12-29T15:00:14Z",
       "verification_status": "unverified",
-      "last_changed_at": "2026-12-30T03:33:19Z",
+      "last_changed_at": "2026-12-30T04:00:43Z",
       "discovery_status": "recent"
     },
     {
@@ -8348,7 +10201,7 @@
       "official_url": null,
       "source_article_url": "https://www.jagranjosh.com/articles/rrb-alp-cbt-1-result-2026-out-download-cen-012026-zonewise-result-pdf-1800021299-1",
       "source_page": "https://www.jagranjosh.com/government-jobs",
-      "source_context": "RRB ALP CBT 1 Result 2026 Out, Download CEN 01/2026 Zone-Wise Result PDF Sarkari Result 13 hours ago",
+      "source_context": "RRB ALP CBT 1 Result 2026 Out, Download CEN 01/2026 Zone-Wise Result PDF Sarkari Result 14 hours ago",
       "notice_date": null,
       "source_published_date": null,
       "source_opening_date": null,
@@ -8359,7 +10212,7 @@
       "article_published_at": "2026-12-29T19:07:11+05:30",
       "detail_checked_at": "2026-12-29T16:24:38Z",
       "detail_fetch_status": "checked",
-      "last_changed_at": "2026-12-30T03:33:19Z",
+      "last_changed_at": "2026-12-30T04:00:43Z",
       "discovery_status": "recent"
     },
     {
@@ -8373,7 +10226,7 @@
       "official_url": null,
       "source_article_url": "https://www.jagranjosh.com/articles/rrb-alp-cbt-1-result-2026-out-download-zone-wise-pdf-here-1800021298-2",
       "source_page": "https://www.jagranjosh.com/government-jobs",
-      "source_context": "RRB ALP CBT 1 Result 2026 OUT: जारी हुआ सीबीटी-1 का रिजल्ट, यहां से डाउनलोड करें जोन-वाइज PDF, 30 दिसंबर से देखें स्कोरकार्ड 13 hours ago",
+      "source_context": "RRB ALP CBT 1 Result 2026 OUT: जारी हुआ सीबीटी-1 का रिजल्ट, यहां से डाउनलोड करें जोन-वाइज PDF, 30 दिसंबर से देखें स्कोरकार्ड 14 hours ago",
       "notice_date": null,
       "source_published_date": null,
       "source_opening_date": null,
@@ -8381,7 +10234,7 @@
       "detected_at": "2026-12-29T15:00:14Z",
       "verification_status": "unverified",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-30T03:33:19Z"
+      "last_changed_at": "2026-12-30T04:00:43Z"
     },
     {
       "id": "agg-tamilanjobs-government-jobs-7270707acd0c44d6",
