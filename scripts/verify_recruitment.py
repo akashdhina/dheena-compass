@@ -27,6 +27,7 @@ from pypdf import PdfReader
 
 from scripts.quality_manager import (
     build_field_evidence,
+    backfill_manual_review_evidence,
     extract_vacancy_count as quality_extract_vacancy_count,
     infer_tn_district,
     is_application_form_document,
@@ -1107,9 +1108,11 @@ def main() -> int:
     for existing in previous_verified.get("vacancies", []):
         if not existing.get("id") or existing.get("verificationStatus") != "verified":
             continue
+        existing = backfill_manual_review_evidence(existing)
         quality_ok, quality_reason = publication_record_quality(existing, require_evidence=True)
         if quality_ok:
-            existing["qualityStatus"] = "passed"
+            if existing.get("qualityStatus") != "manual-approved":
+                existing["qualityStatus"] = "passed"
             verified_by_id[existing["id"]] = existing
             continue
         quality_removed += 1
