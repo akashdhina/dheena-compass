@@ -1109,8 +1109,6 @@ def main() -> int:
     generated = now_utc()
     review_by_id = {entry.get("id"): entry for entry in review_entries if entry.get("id")}
     review_entries = list(review_by_id.values())
-    verified_run["pending_review"] = sum(x["status"] == "pending_review" for x in review_entries)
-    verified_run["rejected"] = sum(x["status"] == "rejected" for x in review_entries)
     verified_run = {
         "checked_at": generated,
         "leads_checked": len(leads_to_check),
