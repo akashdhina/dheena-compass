@@ -25,6 +25,14 @@ import requests
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 
+from scripts.quality_manager import (
+    build_field_evidence,
+    extract_vacancy_count as quality_extract_vacancy_count,
+    infer_tn_district,
+    is_application_form_document,
+    validate_record as validate_quality_record,
+)
+
 from scripts.discover_recruitment import (
     AGGREGATOR_HOSTS,
     MAX_RESPONSE_BYTES,
@@ -369,17 +377,7 @@ def extract_qualification(text: str, aggregator_qualification: str | None = None
 
 
 def extract_vacancy_count(text: str) -> str | None:
-    patterns = [
-        r"(?:total\s+)?(?:number|no\.?)\s+of\s+vacancies\s*[:\-]?\s*([\d,]+)",
-        r"total\s+vacancies\s*[:\-]?\s*([\d,]+)",
-        r"total\s+number\s+of\s+posts\s*[:\-]?\s*([\d,]+)",
-        r"number\s+of\s+posts\s*[:\-]?\s*([\d,]+)",
-    ]
-    for pattern in patterns:
-        match = re.search(pattern, text, re.I)
-        if match:
-            return match.group(1).replace(",", "")
-    return None
+    return quality_extract_vacancy_count(text)
 
 
 def extract_notification_number(text: str) -> str | None:
@@ -639,6 +637,8 @@ def discover_same_host_notice_links(url: str, item: dict) -> tuple[list[dict], s
 
 
 def validate_document(item: dict, document_text: str, document_url: str) -> tuple[dict | None, str]:
+    if is_application_form_document(document_url, text=document_text):
+        return None, "The linked PDF appears to be an application form, not the recruitment notification."
     matched, matched_tokens, reason = match_identity(item, document_text)
     if not matched:
         return None, reason
@@ -677,13 +677,21 @@ def validate_document(item: dict, document_text: str, document_url: str) -> tupl
     if not is_substantive_qualification(qualification):
         return None, "The linked document did not provide a substantive educational qualification; extracted text may be an application-form or document-checklist field."
 
+    district = infer_tn_district(item, document_text)
     region = item.get("region") or "Not specified"
+    if district and region == "Tamil Nadu":
+        region = f"{district}, Tamil Nadu"
     if region == "Not specified":
         region = "All India" if re.search(r"all india|anywhere in india|across india", document_text, re.I) else "Not specified"
     if region == "Not specified":
         return None, "Recruitment location could not be established from the notice."
 
     organisation = extract_organisation(document_text, urlparse(document_url).hostname or "", item)
+    if district and organisation and organisation.lower() in {
+        "district child protection unit", "district health society",
+        "district child protection office", "district social welfare office",
+    }:
+        organisation = f"{organisation}, {district}"
     if not organisation and item.get("source_type") == "official":
         organisation = extract_organisation(
             " ".join([str(item.get("title") or ""), str(item.get("source_context") or "")]),
@@ -693,14 +701,34 @@ def validate_document(item: dict, document_text: str, document_url: str) -> tupl
     if not organisation or not is_credible_organisation(organisation):
         return None, "Issuing organisation could not be reliably identified; extracted text may be an application-form or document-checklist fragment."
 
-    vacancy_count = extract_vacancy_count(document_text)
+    document_count = extract_vacancy_count(document_text)
+    title_count = quality_extract_vacancy_count(item.get("title"))
+    listing_count = quality_extract_vacancy_count(item.get("source_context"))
+    known_counts = {count for count in (document_count, title_count, listing_count) if count}
+    if len(known_counts) > 1:
+        return None, "The vacancy count conflicts between the official notification and recruitment listing/title."
+    vacancy_count = document_count or title_count or listing_count
     notification_number = extract_notification_number(document_text)
+    field_evidence = build_field_evidence(
+        item=item,
+        document_text=document_text,
+        document_url=document_url,
+        title=clean_text(item.get("title") or "")[:180],
+        organisation=organisation,
+        location=region,
+        qualification=qualification,
+        vacancy_count=vacancy_count,
+        application_end=end,
+        date_source=date_source,
+        district=district,
+    )
     return {
         "id": hashlib.sha256(document_url.encode("utf-8")).hexdigest()[:20],
         "title": clean_text(item.get("title") or "")[:180],
         "organisation": organisation,
         "sector": classify_sector(document_text, region),
         "location": region,
+        "district": district,
         "qualification": qualification,
         "vacancyCount": vacancy_count,
         "salary": None,
@@ -712,6 +740,8 @@ def validate_document(item: dict, document_text: str, document_url: str) -> tupl
         "applicationUrl": None,
         "applicationFormUrl": item.get("application_form_url"),
         "verificationStatus": "verified",
+        "qualityStatus": "passed",
+        "fieldEvidence": field_evidence,
         "verifiedAt": now_utc(),
         "verificationMethod": "Automated check of issuing-organisation notification",
         "verificationEvidence": {
@@ -965,25 +995,15 @@ def load_json(path: Path, fallback):
         return json.load(handle)
 
 
-def publication_record_quality(vacancy: dict) -> tuple[bool, str]:
-    """Final data-quality gate for both new and previously published records."""
-    title = clean_text(vacancy.get("title") or "")
-    organisation = clean_text(vacancy.get("organisation") or "")
-    qualification = clean_text(vacancy.get("qualification") or "")
-    method = clean_text(vacancy.get("verificationMethod") or "").lower()
-    manual = method.startswith("manual")
-    if len(title) < 10:
-        return False, "The vacancy title is missing or too short."
-    if not is_credible_organisation(organisation):
-        return False, "The organisation field is missing or contains non-organisation text."
-    if not is_substantive_qualification(qualification, allow_manual_general=manual):
-        return False, "The qualification field is missing, generic, or appears to contain application-document instructions."
-    if not parse_date(str(vacancy.get("applicationEnd") or "")):
-        return False, "The official application closing date is missing or invalid."
+def publication_record_quality(vacancy: dict, require_evidence: bool = True) -> tuple[bool, str]:
+    """Final field-level gate shared by new and previously published records."""
+    valid, issues = validate_quality_record(vacancy, require_evidence=require_evidence)
+    if not valid:
+        return False, "; ".join(issues)
     official_url = urlparse(str(vacancy.get("officialNotificationUrl") or ""))
     if official_url.scheme != "https" or not looks_like_recruiter_host(official_url.hostname or ""):
-        return False, "A valid HTTPS issuing-organisation notification URL is missing."
-    return True, "Publication data-quality checks passed."
+        return False, "official_notification_url_not_on_approved_issuer_domain"
+    return True, "Field-level publication checks passed."
 def select_leads_for_verification(
     all_leads: list[dict],
     previous_review_entries: list[dict],
@@ -1053,7 +1073,7 @@ def main() -> int:
     for existing in previous_verified.get("vacancies", []):
         if not existing.get("id") or existing.get("verificationStatus") != "verified":
             continue
-        quality_ok, quality_reason = publication_record_quality(existing)
+        quality_ok, quality_reason = publication_record_quality(existing, require_evidence=True)
         if quality_ok:
             verified_by_id[existing["id"]] = existing
             continue
@@ -1075,7 +1095,7 @@ def main() -> int:
         vacancy, review = evaluate_lead(item)
         review_entries.append(review)
         if vacancy:
-            quality_ok, quality_reason = publication_record_quality(vacancy)
+            quality_ok, quality_reason = publication_record_quality(vacancy, require_evidence=True)
             if not quality_ok:
                 review["status"] = "pending_review"
                 review["reason"] = "Official notice matched, but publication data-quality checks failed: " + quality_reason
