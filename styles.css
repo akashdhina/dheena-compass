@@ -215,3 +215,28 @@ footer{font-size:12px}
  .vacancy-card-footer.deadline-soon{gap:8px}
 }
 @media(max-width:430px){.filters{grid-template-columns:1fr}.hero h1{font-size:39px}}
+
+
+.glance-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 8px}
+.glance-summary>div{background:#fff;border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:2px}
+.glance-summary strong{font:700 27px Manrope,sans-serif;color:var(--blue);line-height:1.2}
+.glance-summary span{font-size:11px;color:var(--muted)}
+.glance-note{font-size:10px;color:var(--muted);margin:7px 0 18px}
+.glance-table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line)}
+.glance-table{width:100%;border-collapse:collapse;min-width:850px;text-align:left}
+.glance-table th{background:#edf0e9;color:#465047;font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:13px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.glance-table td{padding:14px 12px;border-bottom:1px solid #e9ebe5;vertical-align:top;font-size:11px}
+.glance-table tbody tr:last-child td{border-bottom:0}
+.glance-number{color:#90988f;width:35px}
+.glance-post{min-width:210px;max-width:330px}
+.glance-post>a{font:700 12px/1.45 Manrope,sans-serif;color:var(--ink);text-decoration:none}
+.glance-post>a:hover,.glance-notice-link:hover{text-decoration:underline;color:var(--blue)}
+.glance-post>span,.glance-deadline>span{display:block;margin-top:5px;color:var(--muted);font-size:10px}
+.glance-post-count{font-weight:700;white-space:nowrap}
+.glance-qualification{min-width:190px;max-width:260px;color:#596259}
+.glance-deadline{min-width:125px}
+.glance-deadline>b{font-size:11px;white-space:nowrap}
+.glance-deadline .status{display:table;margin-top:6px}
+.glance-notice-link{color:var(--blue);font-weight:700;text-decoration:none;white-space:nowrap;font-size:10px}
+@media(max-width:700px){.glance-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.glance-summary>div{padding:12px}.glance-summary strong{font-size:23px}.glance-summary span{font-size:10px}.glance-table{min-width:790px}.glance-table th,.glance-table td{padding:11px 9px}.results-meta{align-items:center}}
+
