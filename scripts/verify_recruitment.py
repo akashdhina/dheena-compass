@@ -43,6 +43,7 @@ REVIEW_FILE = ROOT / "data" / "verification-review.json"
 MAX_LEADS_PER_RUN = 35
 MAX_CANDIDATES_PER_LEAD = 6
 MAX_PDF_PAGES = 30
+MAX_OCR_PAGES = 12
 REQUEST_DELAY_SECONDS = 0.35
 TIMEOUT = 15
 
@@ -56,13 +57,14 @@ STOPWORDS = {
 }
 
 RECRUITMENT_DOC_RE = re.compile(
-    r"\b(recruitment|advertisement|notification|applications are invited|"
-    r"invites applications|applications? invited|appointment to the post|engagement of|vacant posts?)\b",
+    r"\b(recruitment|advertisement|notification|applications?(?:\s+are)?\s+invited|"
+    r"invites?\s+applications|appointment to the post|engagement of|vacant posts?)\b",
     re.I,
 )
 QUALIFICATION_RE = re.compile(
     r"(?:educational|education|essential|minimum|prescribed)\s+qualification"
-    r"|qualification\s* required|academic qualification",
+    r"|qualification\s* required|academic qualification"
+    r"|கல்வித்?\s*தகுதி|கல்வி\s*தகுதி|கல்வித்தகுதி",
     re.I,
 )
 ORG_PATTERNS = [
@@ -236,16 +238,45 @@ def extract_organisation(text: str, host: str, item: dict) -> str | None:
 
 def extract_qualification(text: str, aggregator_qualification: str | None = None) -> str | None:
     lines = [clean_text(line) for line in text.splitlines() if clean_text(line)]
+    heading_only_re = re.compile(
+        r"^(?:(?:educational|education|essential|minimum|prescribed)\s+)?qualifications?\s*[:\-]?$",
+        re.I,
+    )
+    tamil_heading_re = re.compile(r"கல்வித்?\s*தகுதி|கல்வி\s*தகுதி|கல்வித்தகுதி", re.I)
+    stop_heading_re = re.compile(
+        r"^(?:mode of appointment|selection process|salary|consolidated pay|"
+        r"application mode|how to apply|last date|age limit|remuneration)\b",
+        re.I,
+    )
+    qualification_detail_re = re.compile(
+        r"(diploma|degree|b\.?\s?sc|bachelor|master|8th|10th|12th|nursing|"
+        r"social work|sociology|psychology|engineering|computer application|"
+        r"recognised|recognized|தகுதி|பட்டம்|கல்வி|சமூகப்பணி|முதுகலை|இளங்கலை)",
+        re.I,
+    )
+
     for index, line in enumerate(lines):
-        if QUALIFICATION_RE.search(line):
-            value = line
-            if ":" in value:
-                value = value.split(":", 1)[1].strip()
-            if len(value) < 20 and index + 1 < len(lines):
-                value = f"{value} {lines[index + 1]}".strip()
-            value = clean_text(value)
-            if 10 <= len(value) <= 260:
-                return value
+        if not QUALIFICATION_RE.search(line):
+            continue
+
+        value = line.split(":", 1)[1].strip() if ":" in line else line
+        if heading_only_re.fullmatch(line) or tamil_heading_re.search(line) and len(value) < 35:
+            following = []
+            for candidate in lines[index + 1:index + 9]:
+                if stop_heading_re.search(candidate):
+                    break
+                if qualification_detail_re.search(candidate):
+                    following.append(candidate)
+                if len(" ".join(following)) >= 320:
+                    break
+            value = " ".join(following[:4])
+        elif len(value) < 35:
+            value = " ".join([value, *lines[index + 1:index + 3]]).strip()
+
+        value = clean_text(value)
+        if 10 <= len(value) <= 520 and not heading_only_re.fullmatch(value):
+            return value[:520]
+
     if aggregator_qualification:
         # Aggregator wording is only used when its material qualification terms
         # are corroborated in the issuing organisation's document.
@@ -310,7 +341,41 @@ def fetch_limited(url: str) -> tuple[bytes, str, str]:
     return b"".join(chunks), response.url, content_type
 
 
-def pdf_text(raw: bytes) -> tuple[str, str | None]:
+def ocr_pdf_text(raw: bytes) -> tuple[str, str]:
+    """OCR scanned official PDFs when native text extraction is insufficient."""
+    try:
+        import pymupdf
+        import pytesseract
+        from PIL import Image
+    except ImportError as exc:
+        raise ValueError("Scanned PDF needs OCR support; manual review required.") from exc
+
+    document = pymupdf.open(stream=raw, filetype="pdf")
+    fragments = []
+    language_used = "eng+tam"
+    for page in document[:MAX_OCR_PAGES]:
+        pixmap = page.get_pixmap(
+            matrix=pymupdf.Matrix(1.8, 1.8),
+            colorspace=pymupdf.csGRAY,
+            alpha=False,
+        )
+        image = Image.frombytes("L", (pixmap.width, pixmap.height), pixmap.samples)
+        try:
+            page_text = pytesseract.image_to_string(image, lang="eng+tam", config="--psm 6")
+        except Exception:
+            # English OCR is still better than discarding a readable bilingual notice.
+            language_used = "eng"
+            page_text = pytesseract.image_to_string(image, lang="eng", config="--psm 6")
+        if page_text:
+            fragments.append(page_text)
+    document.close()
+    text = "\n".join(fragments)
+    if len(clean_text(text)) < 220:
+        raise ValueError("PDF text extraction and OCR both returned insufficient text; manual review required.")
+    return text, language_used
+
+
+def pdf_text(raw: bytes) -> tuple[str, str | None, str]:
     reader = PdfReader(io.BytesIO(raw), strict=False)
     if reader.is_encrypted:
         try:
@@ -321,14 +386,16 @@ def pdf_text(raw: bytes) -> tuple[str, str | None]:
     for page in reader.pages[:MAX_PDF_PAGES]:
         page_text.append(page.extract_text() or "")
     text = "\n".join(page_text)
+    extraction_method = "pypdf_text"
     if len(clean_text(text)) < 220:
-        raise ValueError("PDF has insufficient machine-readable text; manual review required.")
+        text, language_used = ocr_pdf_text(raw)
+        extraction_method = f"tesseract_ocr_{language_used.replace('+', '_')}"
     title = None
     try:
         title = clean_text(reader.metadata.title or "") or None
     except Exception:
         pass
-    return text[:180000], title
+    return text[:180000], title, extraction_method
 
 
 def extract_official_document(url: str) -> tuple[str, str, str, str | None, str | None]:
@@ -341,8 +408,9 @@ def extract_official_document(url: str) -> tuple[str, str, str, str | None, str 
         raise ValueError("Redirect left an approved public-sector issuing domain.")
 
     if "pdf" in content_type or final_url.lower().endswith(".pdf") or raw.startswith(b"%PDF"):
-        text, title = pdf_text(raw)
-        return text, final_url, "official_pdf", None, title
+        text, title, extraction_method = pdf_text(raw)
+        method = "official_pdf" if extraction_method == "pypdf_text" else "official_pdf_ocr"
+        return text, final_url, method, None, title
 
     if "html" not in content_type and "xhtml" not in content_type:
         raise ValueError(f"Unsupported official content type: {content_type or 'unknown'}.")
@@ -387,8 +455,13 @@ def extract_official_document(url: str) -> tuple[str, str, str, str | None, str 
                     continue
                 if not looks_like_recruiter_host(urlparse(pdf_final).hostname or ""):
                     continue
-                text, pdf_title = pdf_text(pdf_raw)
-                return text, pdf_final, "official_pdf_linked_from_official_page", apply_url, pdf_title or page_title
+                text, pdf_title, extraction_method = pdf_text(pdf_raw)
+                method = (
+                    "official_pdf_linked_from_official_page"
+                    if extraction_method == "pypdf_text"
+                    else "official_pdf_ocr_linked_from_official_page"
+                )
+                return text, pdf_final, method, apply_url, pdf_title or page_title
             except Exception as exc:
                 last_error = exc
         if last_error:
@@ -492,8 +565,14 @@ def validate_document(item: dict, document_text: str, document_url: str) -> tupl
     matched, matched_tokens, reason = match_identity(item, document_text)
     if not matched:
         return None, reason
-    if not RECRUITMENT_DOC_RE.search(document_text):
-        return None, "Official document does not contain recruitment/advertisement wording."
+    recruitment_evidence = document_text
+    if item.get("source_type") == "official":
+        recruitment_evidence += " " + " ".join([
+            str(item.get("title") or ""),
+            str(item.get("source_context") or ""),
+        ])
+    if not RECRUITMENT_DOC_RE.search(recruitment_evidence):
+        return None, "Official notice and its linked district listing do not establish a recruitment opportunity."
 
     start, end = extract_application_dates(document_text)
     date_source = "official_notification"
@@ -526,8 +605,14 @@ def validate_document(item: dict, document_text: str, document_url: str) -> tupl
         return None, "Recruitment location could not be established from the notice."
 
     organisation = extract_organisation(document_text, urlparse(document_url).hostname or "", item)
+    if not organisation and item.get("source_type") == "official":
+        organisation = extract_organisation(
+            " ".join([str(item.get("title") or ""), str(item.get("source_context") or "")]),
+            urlparse(document_url).hostname or "",
+            item,
+        )
     if not organisation:
-        return None, "Issuing organisation could not be identified in the official document."
+        return None, "Issuing organisation could not be identified in the official document or its official listing."
 
     vacancy_count = extract_vacancy_count(document_text)
     notification_number = extract_notification_number(document_text)
@@ -546,6 +631,7 @@ def validate_document(item: dict, document_text: str, document_url: str) -> tupl
         "publishedDate": None,
         "officialNotificationUrl": document_url,
         "applicationUrl": None,
+        "applicationFormUrl": item.get("application_form_url"),
         "verificationStatus": "verified",
         "verifiedAt": now_utc(),
         "verificationMethod": "Automated check of issuing-organisation notification",
@@ -718,6 +804,7 @@ def evaluate_lead(item: dict) -> tuple[dict | None, dict]:
         if direct_document and direct_document[2] in {
             "official_notice_page",
             "official_pdf_linked_from_official_page",
+            "official_pdf_ocr_linked_from_official_page",
         }:
             try:
                 nested_discoveries, _ = discover_same_host_notice_links(url, item)
@@ -863,6 +950,8 @@ def main() -> int:
         if vacancy:
             existing = verified_by_id.get(vacancy["id"])
             if existing:
+                if str(existing.get("verificationMethod") or "").lower().startswith("manual"):
+                    vacancy = {**vacancy, **existing}
                 vacancy["verifiedAt"] = existing.get("verifiedAt") or vacancy["verifiedAt"]
             else:
                 newly_verified += 1
@@ -901,7 +990,7 @@ def main() -> int:
     verified_output = {
         "version": 1,
         "generated_at": generated,
-        "policy": "Automatically published only after a readable, matching issuing-organisation notification corroborates identity, qualification and an official application closing date. The opening date is published when stated; otherwise candidates are directed to confirm it in the original notice. Unclear, blocked or unreadable records remain in the review queue.",
+        "policy": "Published only after a matching official issuing-organisation notification or official district listing corroborates the recruitment, qualification and application closing date. Each record identifies whether it was checked automatically or manually. Aggregator-only claims are never treated as verification.",
         "verification_run": verified_run,
         "vacancies": vacancies,
     }
