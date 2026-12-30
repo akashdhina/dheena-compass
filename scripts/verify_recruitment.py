@@ -606,6 +606,7 @@ def validate_document(item: dict, document_text: str, document_url: str) -> tupl
     if (
         any(phrase in qualification_lower for phrase in generic_form_phrases)
         or re.fullmatch(r"\W*(?:educational|education)?\s*qualification\W*", qualification, re.I)
+        or re.fullmatch(r"\W*\d{1,2}[./-]\d{1,2}[./-]\d{4}\W*", qualification)
     ):
         return None, "The linked document contains only an application-form field, not a substantive qualification requirement."
 
