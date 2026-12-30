@@ -184,6 +184,13 @@ def fetch_page(url: str) -> tuple[str, str]:
 
 def parse_date_value(value: str) -> str | None:
     value = clean_text(value)
+    iso = re.search(r"\b(20\d{2})-(\d{1,2})-(\d{1,2})\b", value)
+    if iso:
+        year, month, day = map(int, iso.groups())
+        try:
+            return date(year, month, day).isoformat()
+        except ValueError:
+            return None
     numeric = re.search(r"\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b", value)
     if numeric:
         day, month, year = map(int, numeric.groups())
@@ -242,7 +249,14 @@ def row_context(anchor, source_id: str) -> tuple[str, str]:
                 title = next((cell for cell in raw_cells if len(cell) >= 8 and any(
                     term in cell.lower() for term in ("recruitment", "post", "assistant", "manager", "engineer", "scientist", "research", "technician", "staff", "intern", "vacancy")
                 )), "")
-            context = clean_text(" | ".join(raw_cells + [clean_text(a.get_text(" ", strip=True)) for a in row.select("a[href]")]))
+            context_parts = []
+            for index, cell in enumerate(raw_cells):
+                if not cell:
+                    continue
+                label = headers[index].title() if index < len(headers) and headers[index] else "Column " + str(index + 1)
+                context_parts.append(label + ": " + cell)
+            context_parts.extend(clean_text(a.get_text(" ", strip=True)) for a in row.select("a[href]"))
+            context = clean_text(" | ".join(context_parts))
             if title and any(term in context.lower() for term in ("last date", "end date", "application", "recruitment", "contractual", "notification", "vacancy")):
                 return title, context[:1400]
 
@@ -608,6 +622,12 @@ def classify_notice(title: str, source_id: str = "", context: str = "") -> str:
             "isro-current-opportunities", "indiapost-recruitments", "mha-vacancies", "drdo-vacancies"
         }
         or source_id.startswith("tn-district-")
+        or source_id in {
+            "tn-state-archaeology-recruitment", "tnjfu-careers",
+            "cmrl-job-notifications", "anna-university-recruitments",
+            "nlc-current-openings", "bharathidasan-university-opportunities",
+            "university-of-madras-appointments",
+        }
         or (
             source_id.startswith("agg-tamilanguide")
             and re.search(r"வேலைவாய்ப்பு|வேலை|காலி இடங்கள்|கல்வி தகுதி", searchable)
