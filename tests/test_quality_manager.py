@@ -179,6 +179,29 @@ class QualityManagerTests(unittest.TestCase):
         self.assertFalse(valid)
         self.assertIn("location_not_specific_for_district_recruitment", issues)
 
+    def test_aggregator_vacancy_count_is_not_published_without_official_support(self):
+        item = {
+            "id": "aggregator-case-worker",
+            "source_type": "aggregator",
+            "title": "Coimbatore Case Worker Recruitment — 2 Vacancies",
+            "region": "Tamil Nadu",
+            "source_name": "Job update",
+            "source_context": "2 Vacancies",
+            "aggregator_qualification": "12th pass from a recognised Board.",
+        }
+        document = (
+            "District Child Protection Unit, Coimbatore. Case Worker Recruitment Notification. "
+            "Educational Qualification: 12th pass from a recognised Board. "
+            "Last date for receipt of applications: 09.01.2027."
+        )
+        vacancy, reason = verifier.validate_document(
+            item, document, "https://coimbatore.nic.in/sample/case-worker-notification.pdf"
+        )
+        self.assertIsNotNone(vacancy, reason)
+        self.assertIsNone(vacancy["vacancyCount"])
+        self.assertEqual(vacancy["fieldEvidence"]["vacancyCount"]["status"], "not_stated")
+        self.assertTrue(quality.validate_record(vacancy, require_evidence=True)[0])
+
     def test_publication_gate_rejects_count_conflict(self):
         record = {
             "id": "conflict",
