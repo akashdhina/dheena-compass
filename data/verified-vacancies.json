@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-30T03:43:14Z",
+  "generated_at": "2026-12-30T03:51:07Z",
   "policy": "Published only after a matching official issuing-organisation notification or official district listing corroborates the recruitment, qualification and application closing date. Each record identifies whether it was checked automatically or manually. Aggregator-only claims are never treated as verification.",
   "verification_run": {
     "checked_at": "2026-12-30T03:43:14Z",
@@ -10,7 +10,9 @@
     "queued_not_checked": 227,
     "newly_verified": 4,
     "pending_review": 29,
-    "rejected": 0
+    "rejected": 0,
+    "duplicate_records_removed": 2,
+    "published_total": 7
   },
   "vacancies": [
     {
@@ -48,39 +50,6 @@
       "discoverySourceUrl": "https://salem.nic.in/notice_category/recruitment/"
     },
     {
-      "id": "c022589ff1362b104642",
-      "title": "Post for which applications are invited: Social Worker – 1 Vacancy – 28.12.2026",
-      "organisation": "District Child Protection Unit",
-      "sector": "State Government",
-      "location": "Tamil Nadu",
-      "qualification": "10 Educational Qualification (Enclose the copy of supporting documents)*",
-      "vacancyCount": null,
-      "salary": null,
-      "notificationNumber": null,
-      "applicationStart": "2026-12-29",
-      "applicationEnd": "2027-01-12",
-      "publishedDate": null,
-      "officialNotificationUrl": "https://cdn.s3waas.gov.in/s3c81e728d9d4c2f636f067f89cc14862c/uploads/2026/12/17984525512816.pdf",
-      "applicationUrl": null,
-      "applicationFormUrl": "https://cdn.s3waas.gov.in/s3c81e728d9d4c2f636f067f89cc14862c/uploads/2026/12/17984525512816.pdf",
-      "verificationStatus": "verified",
-      "verifiedAt": "2026-12-30T03:40:15Z",
-      "verificationMethod": "Automated check of issuing-organisation notification",
-      "verificationEvidence": {
-        "matchedTitleTerms": [
-          "are",
-          "social",
-          "worker"
-        ],
-        "applicationDatesSource": "official_district_listing",
-        "qualificationSource": "official_notification_or_cross_checked_source_value",
-        "documentMethod": "official_pdf",
-        "officialPageTitle": "Microsoft Word - Application Form - Social Worker"
-      },
-      "sourceDiscoveryId": "tn-district-salem-f097dee09ee849cb",
-      "discoverySourceUrl": null
-    },
-    {
       "id": "8b1d8f3b527d10422c58",
       "title": "Case Worker — Child Helpline 1098, District Child Protection Unit, Coimbatore",
       "organisation": "District Child Protection Unit, Coimbatore",
@@ -113,41 +82,6 @@
       },
       "sourceDiscoveryId": "tn-district-coimbatore-53c1b5bc6c6b3b3c",
       "discoverySourceUrl": "https://coimbatore.nic.in/notice_category/recruitment/"
-    },
-    {
-      "id": "23ebd8e7d55c120c8415",
-      "title": "Case Worker Recruitment – Child Helpline 1098, District Child Protection Unit, Coimbatore",
-      "organisation": "Department of Children Welfare and Special Services",
-      "sector": "State Government",
-      "location": "Tamil Nadu",
-      "qualification": "9. Education Qualification (Attach the",
-      "vacancyCount": null,
-      "salary": null,
-      "notificationNumber": null,
-      "applicationStart": "2026-12-23",
-      "applicationEnd": "2027-01-09",
-      "publishedDate": null,
-      "officialNotificationUrl": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17980130729280.pdf",
-      "applicationUrl": null,
-      "applicationFormUrl": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/12/17980130729280.pdf",
-      "verificationStatus": "verified",
-      "verifiedAt": "2026-12-30T03:40:13Z",
-      "verificationMethod": "Automated check of issuing-organisation notification",
-      "verificationEvidence": {
-        "matchedTitleTerms": [
-          "case",
-          "child",
-          "district",
-          "unit",
-          "coimbatore"
-        ],
-        "applicationDatesSource": "official_district_listing",
-        "qualificationSource": "official_notification_or_cross_checked_source_value",
-        "documentMethod": "official_pdf",
-        "officialPageTitle": null
-      },
-      "sourceDiscoveryId": "tn-district-coimbatore-53c1b5bc6c6b3b3c",
-      "discoverySourceUrl": null
     },
     {
       "id": "fc9602beb531edbbf2f2",
