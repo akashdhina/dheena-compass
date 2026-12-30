@@ -81,63 +81,56 @@ function filtered() {
 
 function render() {
   const counts = { all: vacancies.length, open: 0, upcoming: 0, check: 0, closed: 0 };
+  let knownPosts = 0;
+  let totalPosts = 0;
   vacancies.forEach(vacancy => {
     const status = statusOf(vacancy);
     if (Object.prototype.hasOwnProperty.call(counts, status)) counts[status]++;
+    const count = Number(String(vacancy.vacancyCount || "").replace(/,/g, ""));
+    if (Number.isFinite(count) && count > 0) {
+      knownPosts++;
+      totalPosts += count;
+    }
   });
   Object.keys(counts).forEach(key => {
     const node = $("count-" + key);
     if (node) node.textContent = counts[key];
   });
+  $("glance-total").textContent = vacancies.length;
+  $("glance-open").textContent = counts.open;
+  $("glance-upcoming").textContent = counts.upcoming;
+  $("glance-posts").textContent = knownPosts ? totalPosts.toLocaleString("en-IN") : "Not stated";
 
   const list = filtered();
-  $("results-label").textContent = "Showing " + list.length + " of " + vacancies.length + " verified vacancies";
-  $("job-list").innerHTML = list.map(vacancy => {
+  $("results-label").textContent = "Showing " + list.length + " of " + vacancies.length + " published recruitment notices";
+  $("job-list").innerHTML = list.map((vacancy, index) => {
     const status = statusOf(vacancy);
     const detailUrl = vacancy.id ? "/vacancy.html?id=" + encodeURIComponent(vacancy.id) : "";
-    const qualification = vacancy.qualification
-      ? '<span><small>Qualification</small><b>' + escapeHtml(vacancy.qualification) + '</b></span>'
-      : "";
-    const posts = vacancy.vacancyCount
-      ? '<span><small>Vacancies</small><b>' + escapeHtml(vacancy.vacancyCount) + '</b></span>'
-      : "";
-    const salary = vacancy.salary
-      ? '<span><small>Pay</small><b>' + escapeHtml(vacancy.salary) + '</b></span>'
-      : "";
-    const facts = [qualification, posts, salary].filter(Boolean).join("");
-    const heading = escapeHtml(vacancy.title || "Government recruitment");
-    const organisation = escapeHtml(vacancy.organisation || "Recruiting organisation not stated");
-    const sector = escapeHtml(vacancy.sector || "Government recruitment");
-    const location = escapeHtml(vacancy.location || "India");
+    const officialUrl = safeHttpUrl(vacancy.officialNotificationUrl);
+    const qualification = vacancy.qualification || "Refer to official notification";
+    const postCount = vacancy.vacancyCount || "Not stated";
     const closingDate = dateFmt(vacancy.applicationEnd)
       + (vacancy.applicationEndTime ? " · " + vacancy.applicationEndTime + " IST" : "");
-    const daysLeft = Math.ceil((new Date(vacancy.applicationEnd + "T23:59:59+05:30").getTime() - Date.now()) / 86400000);
-    const deadlineClass = status === "open" && daysLeft <= 3 ? " deadline-soon" : "";
-    const deadlineHint = status === "open" && daysLeft >= 0 && daysLeft <= 3
-      ? `<span class="deadline-flag">${daysLeft === 0 ? "Closes today" : `${daysLeft} day${daysLeft === 1 ? "" : "s"} left`}</span>` : "";
-
-    return '<article class="job-card vacancy-card">' +
-      '<div class="job-top vacancy-card-top">' +
-        '<span class="job-sector">' + sector + ' · ' + location + '</span>' +
-        '<span class="status ' + status + '">' + statusLabel(status) + '</span>' +
-      '</div>' +
-      '<a class="vacancy-card-main" href="' + escapeHtml(detailUrl || "/") + '"' + (detailUrl ? "" : ' aria-disabled="true"') + '>' +
-        '<h3>' + heading + '</h3>' +
-        '<div class="job-org">' + organisation + '</div>' +
-        (facts ? '<div class="vacancy-facts">' + facts + '</div>' : '') +
-      '</a>' +
-      '<div class="vacancy-card-footer' + deadlineClass + '">' +
-        '<span class="vacancy-closing"><small>Last date to apply</small><b>' + escapeHtml(closingDate) + '</b>' + deadlineHint + '</span>' +
-        (detailUrl ? '<a class="vacancy-details-link" href="' + escapeHtml(detailUrl) + '">View full details <span aria-hidden="true">↗</span></a>' : '<span class="vacancy-details-link muted-link">Details unavailable</span>') +
-      '</div>' +
-    '</article>';
+    const urgent = status === "open" && Math.ceil((new Date(vacancy.applicationEnd + "T23:59:59+05:30").getTime() - Date.now()) / 86400000) <= 3;
+    const statusText = statusLabel(status);
+    const postTitle = escapeHtml(vacancy.title || "Recruitment notice");
+    const organisation = escapeHtml(vacancy.organisation || "Organisation not stated");
+    const location = escapeHtml(vacancy.location || "India");
+    return '<tr>' +
+      '<td class="glance-number">' + (index + 1) + '</td>' +
+      '<td class="glance-post"><a href="' + escapeHtml(detailUrl || "/") + '">' + postTitle + '</a><span>' + organisation + ' · ' + location + '</span></td>' +
+      '<td class="glance-post-count">' + escapeHtml(postCount) + '</td>' +
+      '<td class="glance-qualification">' + escapeHtml(qualification) + '</td>' +
+      '<td class="glance-deadline"><b>' + escapeHtml(closingDate) + '</b><span class="status ' + status + '">' + escapeHtml(statusText) + '</span>' + (urgent ? '<small class="deadline-flag">Closing soon</small>' : '') + '</td>' +
+      '<td>' + (officialUrl ? '<a class="glance-notice-link" href="' + escapeHtml(officialUrl) + '" target="_blank" rel="noopener">View notice ↗</a>' : '<span class="muted-link">Not available</span>') + '</td>' +
+    '</tr>';
   }).join("");
 
   const empty = $("empty");
   empty.hidden = list.length > 0;
   if (vacancies.length === 0) {
     $("empty-title").textContent = "No verified vacancies are listed at present.";
-    $("empty-description").textContent = "Please check the recruitment updates page and the original websites of recruiting organisations for current notices.";
+    $("empty-description").textContent = "Please check recruitment updates and the original websites of recruiting organisations.";
   } else {
     $("empty-title").textContent = "No matching opportunities.";
     $("empty-description").textContent = "Try removing a filter or changing your search.";
