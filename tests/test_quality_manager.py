@@ -109,6 +109,45 @@ class QualityManagerTests(unittest.TestCase):
         self.assertEqual(vacancy["fieldEvidence"]["qualification"]["status"], "confirmed")
         self.assertTrue(quality.validate_record(vacancy, require_evidence=True)[0])
 
+    def test_official_listing_and_pdf_date_conflict_goes_to_review(self):
+        item = {
+            "id": "date-conflict",
+            "source_id": "tn-district-coimbatore",
+            "source_type": "official",
+            "source_page": "https://coimbatore.nic.in/notice_category/recruitment/",
+            "source_context": "Case Worker recruitment",
+            "title": "Case Worker Recruitment",
+            "source_name": "Coimbatore District — Recruitment",
+            "region": "Tamil Nadu",
+            "source_last_date": "2027-01-09",
+        }
+        document = (
+            "District Child Protection Unit Coimbatore. Recruitment notification. "
+            "Case Worker. Educational Qualification: 12th pass from a recognised Board. "
+            "Last date for receipt of applications: 10.01.2027."
+        )
+        vacancy, reason = verifier.validate_document(
+            item, document, "https://cdn.s3waas.gov.in/sample/case-worker-notification.pdf"
+        )
+        self.assertIsNone(vacancy)
+        self.assertIn("closing date conflicts", reason.lower())
+
+    def test_district_source_cannot_publish_as_statewide_only(self):
+        record = {
+            "id": "district-record",
+            "title": "Case Worker Recruitment",
+            "organisation": "District Child Protection Unit, Coimbatore",
+            "location": "Tamil Nadu",
+            "qualification": "12th pass from a recognised Board.",
+            "vacancyCount": "1",
+            "applicationEnd": "2027-01-09",
+            "officialNotificationUrl": "https://cdn.s3waas.gov.in/sample/notification.pdf",
+            "sourceDiscoveryId": "tn-district-coimbatore-123456",
+        }
+        valid, issues = quality.validate_record(record, require_evidence=False)
+        self.assertFalse(valid)
+        self.assertIn("location_not_specific_for_district_recruitment", issues)
+
     def test_publication_gate_rejects_count_conflict(self):
         record = {
             "id": "conflict",
