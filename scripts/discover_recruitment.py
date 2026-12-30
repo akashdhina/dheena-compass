@@ -420,8 +420,8 @@ def notice_date_from_title(title: str) -> str | None:
 def extract_source_dates(context: str) -> dict:
     return {
         "source_published_date": labeled_date(context, r"Published Date|Publish Date|Published|Issued Date"),
-        "source_opening_date": labeled_date(context, r"Opening Date|Start Date|Appl\\.?\\s*Start Date|Application Start Date"),
-        "source_last_date": labeled_date(context, r"Last Date of Submission|Last Date|End Date|Appl\\.?\\s*End Date|Application End Date"),
+        "source_opening_date": labeled_date(context, r"Opening Date|Start Date|Appl[.]?[ ]*Start Date|Application Start Date"),
+        "source_last_date": labeled_date(context, r"Last Date of Submission|Last Date|End Date|Appl[.]?[ ]*End Date|Application End Date"),
     }
 
 
