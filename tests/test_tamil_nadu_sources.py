@@ -230,7 +230,7 @@ class VerificationPolicyTests(unittest.TestCase):
         self.assertTrue(verifier.looks_like_recruiter_host("www.tnpdcl.org"))
         for host in ("cecri.res.in", "www.clri.org", "indianbank.bank.in", "canarabank.bank.in", "unionbankofindia.bank.in", "opportunities.rbi.org.in", "bankofbaroda.bank.in", "uco.bank.in", "www.tnpl.com"):
             self.assertTrue(verifier.looks_like_recruiter_host(host), host)
-        for host in ("nitt.edu", "tncoopsrb.in", "hindustanpetroleum.com", "ntpc.co.in", "careers.bhel.in"):
+        for host in ("nitt.edu", "www.annauniv.edu", "tncoopsrb.in", "hindustanpetroleum.com", "ntpc.co.in", "careers.bhel.in"):
             self.assertTrue(verifier.looks_like_recruiter_host(host), host)
         self.assertGreaterEqual(verifier.MAX_LEADS_PER_RUN, 100)
         self.assertGreaterEqual(verifier.MAX_CANDIDATES_PER_LEAD, 8)
@@ -238,3 +238,42 @@ class VerificationPolicyTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class InstitutionalSourceQualityTests(unittest.TestCase):
+    def test_university_and_institute_sources_reject_navigation_noise(self):
+        source_ids = (
+            "university-of-madras-appointments", "tnjfu-careers",
+            "anna-university-recruitments", "csir-clri-careers",
+        )
+        irrelevant_titles = (
+            "e-Sanad portal for online certificate verification",
+            "Wi-Fi registration for students",
+            "Vision 2030 and institutional mission",
+            "National Conference on Fisheries Research",
+            "Pensioner life certificate registration",
+        )
+        for source_id in source_ids:
+            for title in irrelevant_titles:
+                self.assertFalse(discovery.is_relevant_notice(source_id, title), (source_id, title))
+
+    def test_institutional_sources_keep_specific_recruitment_titles(self):
+        self.assertTrue(discovery.is_relevant_notice(
+            "university-of-madras-appointments",
+            "Recruitment of Project Associate-I on contractual basis",
+        ))
+        self.assertTrue(discovery.is_relevant_notice(
+            "tnjfu-careers",
+            "Walk-in interview for Project Technical Support-II",
+        ))
+        self.assertTrue(discovery.is_relevant_notice(
+            "anna-university-recruitments",
+            "Advertisement for the post of Assistant Professor",
+        ))
+
+    def test_expired_official_deadlines_are_archived_for_non_district_sources(self):
+        item = {"source_id": "tnjfu-careers", "source_type": "official",
+                "notice_type": "Recruitment notice", "source_last_date": "2026-12-30"}
+        status, reason = discovery.discovery_archive_state(item, date(2026, 12, 31))
+        self.assertEqual(status, "archive")
+        self.assertIn("Official source deadline", reason)
