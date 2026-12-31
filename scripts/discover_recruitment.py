@@ -624,6 +624,16 @@ def is_relevant_notice(source_id: str, title: str) -> bool:
             r"research assistant|field worker)\b",
             title, re.I,
         ))
+    # Structured career cards sometimes use only a post title rather than a
+    # generic "recruitment" headline. Keep narrowly-scoped source exceptions.
+    if source_id == "cmrl-job-notifications" and re.search(r"\\b(?:DGM|DM|AM)\\b", title, re.I) and "/" in title:
+        return True
+    if source_id == "tnjfu-careers" and re.search(
+        r"\\b(manager|officer|assistant|associate|technician|scientist|fellow|faculty|professor|intern)\\b",
+        title, re.I,
+    ) and re.search(r"\\b(contractual|temporary|project|post|posts|walk[- ]?in|interview|recruitment)\\b", title, re.I):
+        return True
+
     if source_id in {
         "tn-state-archaeology-recruitment", "tnjfu-careers",
         "cmrl-job-notifications", "anna-university-recruitments",
