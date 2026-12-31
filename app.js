@@ -13,7 +13,7 @@ const nowTime = new Intl.DateTimeFormat("en-GB", {
 }).format(now);
 
 let vacancies = [];
-let activeStatus = "all";
+let activeStatus = "open";
 const $ = id => document.getElementById(id);
 
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -47,6 +47,18 @@ function displayQualification(value) {
   return documentInstruction.test(text) ? "See official notification" : text;
 }
 
+function matchesCoverage(vacancy, selected) {
+  if (!selected) return true;
+  const value = String(vacancy.location || vacancy.region || "").toLowerCase();
+  const isTamilNadu = /tamil\\s*nadu|tamilnadu|\\btn\\b/.test(value);
+  const isAllIndia = /all india|pan india|india/.test(value) && !isTamilNadu;
+  return selected === "Tamil Nadu" ? isTamilNadu : isAllIndia;
+}
+
+function addedDate(vacancy) {
+  return vacancy.verifiedAt || vacancy.detectedAt || vacancy.publishedDate || vacancy.noticeDate || "";
+}
+
 const statusLabel = status => ({
   open: "Applications open",
   upcoming: "Upcoming",
@@ -72,7 +84,7 @@ function filtered() {
       vacancy.qualification, vacancy.location, vacancy.notificationNumber
     ].join(" ").toLowerCase().includes(query))
     && (!$("qualification").value || String(vacancy.qualification || "").toLowerCase().includes($("qualification").value.toLowerCase()))
-    && (!$("location").value || (String(vacancy.location || "").toLowerCase().includes("tamil nadu") ? $("location").value === "Tamil Nadu" : $("location").value === "All India"))
+    && matchesCoverage(vacancy, $("location").value)
     && (!$("district").value || String(vacancy.location || "").toLowerCase().includes($("district").value.toLowerCase()))
     && (!$("sector").value || vacancy.sector === $("sector").value)
   );
@@ -81,7 +93,7 @@ function filtered() {
   list.sort((a, b) => {
     if (sort === "title") return String(a.title || "").localeCompare(String(b.title || ""));
     if (sort === "closing") return String(a.applicationEnd || "").localeCompare(String(b.applicationEnd || ""));
-    return String(b.publishedDate || "").localeCompare(String(a.publishedDate || ""));
+    return String(addedDate(b)).localeCompare(String(addedDate(a)));
   });
   return list;
 }
@@ -109,7 +121,9 @@ function render() {
   $("glance-posts").textContent = knownPosts ? totalPosts.toLocaleString("en-IN") : "Not stated";
 
   const list = filtered();
-  $("results-label").textContent = "Showing " + list.length + " of " + vacancies.length + " published recruitment notices";
+  $("results-label").textContent = activeStatus === "open"
+    ? "Showing " + list.length + " currently open of " + vacancies.length + " published recruitment notices"
+    : "Showing " + list.length + " of " + vacancies.length + " published recruitment notices";
   $("job-list").innerHTML = list.map((vacancy, index) => {
     const status = statusOf(vacancy);
     const detailUrl = vacancy.id ? "/vacancy.html?id=" + encodeURIComponent(vacancy.id) : "";
@@ -138,6 +152,9 @@ function render() {
   if (vacancies.length === 0) {
     $("empty-title").textContent = "No verified vacancies are listed at present.";
     $("empty-description").textContent = "Please check recruitment updates and the original websites of recruiting organisations.";
+  } else if (activeStatus === "open") {
+    $("empty-title").textContent = "No verified applications are open right now.";
+    $("empty-description").textContent = "Check Upcoming, Check dates or the Recruitment radar for other notices.";
   } else {
     $("empty-title").textContent = "No matching opportunities.";
     $("empty-description").textContent = "Try removing a filter or changing your search.";
