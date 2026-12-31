@@ -50,7 +50,7 @@ function displayQualification(value) {
 function matchesCoverage(vacancy, selected) {
   if (!selected) return true;
   const value = String(vacancy.location || vacancy.region || "").toLowerCase();
-  const isTamilNadu = /tamil\\s*nadu|tamilnadu|\\btn\\b/.test(value);
+  const isTamilNadu = /tamil\s*nadu|tamilnadu|\btn\b/.test(value);
   const isAllIndia = /all india|pan india|india/.test(value) && !isTamilNadu;
   return selected === "Tamil Nadu" ? isTamilNadu : isAllIndia;
 }
@@ -200,9 +200,9 @@ $("reset").addEventListener("click", () => {
   $("search").value = "";
   ["qualification", "location", "district", "sector"].forEach(id => { $(id).value = ""; });
   $("sort").value = "recent";
-  activeStatus = "all";
+  activeStatus = "open";
   document.querySelectorAll(".tab").forEach(tab => {
-    const selected = tab.dataset.status === "all";
+    const selected = tab.dataset.status === "open";
     tab.classList.toggle("selected", selected);
     tab.setAttribute("aria-selected", String(selected));
   });
