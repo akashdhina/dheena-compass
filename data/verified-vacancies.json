@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "generated_at": "2026-12-31T17:39:22Z",
+  "generated_at": "2026-12-31T23:00:50Z",
   "policy": "Published only after a matching official issuing-organisation notification or official district listing corroborates the recruitment, qualification and application closing date. Each record identifies whether it was checked automatically or manually. Aggregator-only claims are never treated as verification.",
   "verification_run": {
-    "checked_at": "2026-12-31T17:39:22Z",
+    "checked_at": "2026-12-31T23:00:50Z",
     "leads_checked": 250,
-    "leads_with_candidates": 802,
-    "leads_without_candidates": 42,
-    "queued_not_checked": 862,
+    "leads_with_candidates": 761,
+    "leads_without_candidates": 0,
+    "queued_not_checked": 603,
     "newly_verified": 1,
-    "pending_review": 249,
+    "pending_review": 248,
     "rejected": 0,
     "removed_by_data_quality_gate": 0
   },
@@ -1279,6 +1279,109 @@
         "officialPageTitle": null
       },
       "sourceDiscoveryId": "nitt-job-opportunities-cb5fd41cd29f3abe",
+      "discoverySourceUrl": null
+    },
+    {
+      "id": "91e8ca3588565c90e156",
+      "title": "Notice Inviting Application for Engagement as Apprentices under The Apprenticeship Act 1961 (As Amended from Time to Time) in UCO Bank Notification regarding registration for Onlin",
+      "organisation": "UCO Bank",
+      "sector": "Teaching",
+      "location": "All India",
+      "district": null,
+      "qualification": "education qualifications, shall not be eligible for being engaged as Apprentices.",
+      "vacancyCount": null,
+      "salary": null,
+      "notificationNumber": "HO/HRM/RECR/2024-25/COM-19",
+      "applicationStart": "2024-07-02",
+      "applicationEnd": "2024-07-16",
+      "publishedDate": null,
+      "officialNotificationUrl": "https://uco.bank.in/documents/20120/458985/UCO+BANK+APPRENTICESHIP+ENGAGEMENT+2024-25+%282%29+%281%29.pdf/8d344b53-cdb0-ac2c-895b-a60bba731be6?t=1719933832680",
+      "applicationUrl": null,
+      "applicationFormUrl": null,
+      "verificationStatus": "verified",
+      "qualityStatus": "passed",
+      "fieldEvidence": {
+        "title": {
+          "status": "confirmed",
+          "sourceType": "official_district_listing",
+          "sourceUrl": "https://uco.bank.in/en/job-opportunities",
+          "section": "Official recruitment listing/title",
+          "value": "Notice Inviting Application for Engagement as Apprentices under The Apprenticeship Act 1961 (As Amended from Time to Time) in UCO Bank Notification regarding registration for Onlin",
+          "excerpt": "Notice Inviting Application for Engagement as Apprentices under The Apprenticeship Act 1961 (As Amended from Time to Time) in UCO Bank Notification regarding registration for Onlin"
+        },
+        "organisation": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://uco.bank.in/documents/20120/458985/UCO+BANK+APPRENTICESHIP+ENGAGEMENT+2024-25+%282%29+%281%29.pdf/8d344b53-cdb0-ac2c-895b-a60bba731be6?t=1719933832680",
+          "section": "Issuing authority",
+          "value": "UCO Bank",
+          "excerpt": "UCO Bank"
+        },
+        "location": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://uco.bank.in/documents/20120/458985/UCO+BANK+APPRENTICESHIP+ENGAGEMENT+2024-25+%282%29+%281%29.pdf/8d344b53-cdb0-ac2c-895b-a60bba731be6?t=1719933832680",
+          "section": "Recruitment scope",
+          "value": "All India",
+          "excerpt": "All India"
+        },
+        "vacancyCount": {
+          "status": "not_stated",
+          "sourceType": "official_notification_checked",
+          "sourceUrl": "https://uco.bank.in/documents/20120/458985/UCO+BANK+APPRENTICESHIP+ENGAGEMENT+2024-25+%282%29+%281%29.pdf/8d344b53-cdb0-ac2c-895b-a60bba731be6?t=1719933832680",
+          "section": "Vacancy details",
+          "value": null,
+          "excerpt": "No explicit total count found in the official notification."
+        },
+        "qualification": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://uco.bank.in/documents/20120/458985/UCO+BANK+APPRENTICESHIP+ENGAGEMENT+2024-25+%282%29+%281%29.pdf/8d344b53-cdb0-ac2c-895b-a60bba731be6?t=1719933832680",
+          "section": "Eligibility / educational qualification",
+          "value": "education qualifications, shall not be eligible for being engaged as Apprentices.",
+          "excerpt": "education qualifications, shall not be eligible for being engaged as Apprentices."
+        },
+        "applicationEnd": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://uco.bank.in/documents/20120/458985/UCO+BANK+APPRENTICESHIP+ENGAGEMENT+2024-25+%282%29+%281%29.pdf/8d344b53-cdb0-ac2c-895b-a60bba731be6?t=1719933832680",
+          "section": "Application closing date",
+          "value": "2024-07-16",
+          "excerpt": "2024-07-16"
+        },
+        "officialNotificationUrl": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://uco.bank.in/documents/20120/458985/UCO+BANK+APPRENTICESHIP+ENGAGEMENT+2024-25+%282%29+%281%29.pdf/8d344b53-cdb0-ac2c-895b-a60bba731be6?t=1719933832680",
+          "section": "Recruitment notification document",
+          "value": "https://uco.bank.in/documents/20120/458985/UCO+BANK+APPRENTICESHIP+ENGAGEMENT+2024-25+%282%29+%281%29.pdf/8d344b53-cdb0-ac2c-895b-a60bba731be6?t=1719933832680",
+          "excerpt": "https://uco.bank.in/documents/20120/458985/UCO+BANK+APPRENTICESHIP+ENGAGEMENT+2024-25+%282%29+%281%29.pdf/8d344b53-cdb0-ac2c-895b-a60bba731be6?t=1719933832680"
+        }
+      },
+      "verifiedAt": "2026-12-31T23:00:48Z",
+      "verificationMethod": "Automated check of issuing-organisation notification",
+      "verificationEvidence": {
+        "matchedTitleTerms": [
+          "notice",
+          "engagement",
+          "apprentices",
+          "under",
+          "apprenticeship",
+          "act",
+          "amended",
+          "from",
+          "time",
+          "uco",
+          "bank",
+          "regarding",
+          "registration"
+        ],
+        "applicationDatesSource": "official_notification",
+        "qualificationSource": "official_notification_or_cross_checked_source_value",
+        "documentMethod": "official_pdf",
+        "officialPageTitle": null
+      },
+      "sourceDiscoveryId": "uco-bank-job-opportunities-08552ca745f411da",
       "discoverySourceUrl": null
     }
   ]
