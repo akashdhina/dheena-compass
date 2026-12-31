@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7f3">
+  <meta name="description" content="Free job-seeker tools from Dheena’s Compass: age eligibility calculator, percentage calculator and date countdown.">
+  <link rel="canonical" href="https://dheena.in/tools.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Free Job-Seeker Tools — Age, Percentage & Date Calculator | Dheena’s Compass</title>
+  <style>
+    .tools-hero{max-width:1160px;margin:auto;padding:66px 0 42px}
+    .tools-hero h1{font:800 clamp(34px,5vw,56px)/1.08 Manrope,sans-serif;letter-spacing:-.05em;margin:12px 0 18px}
+    .tools-hero h1 em{font-style:normal;color:var(--blue)}
+    .tools-hero p{max-width:760px;color:var(--muted);font-size:16px}
+    .tools-tamil{font-size:14px!important;color:var(--ink)!important;font-weight:600}
+    .tools-grid{max-width:1160px;margin:0 auto 76px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .tool-card{background:#fff;border:1px solid var(--line);padding:26px;border-radius:14px;display:flex;flex-direction:column;min-width:0}
+    .tool-index{font:700 11px Manrope,sans-serif;letter-spacing:.12em;color:var(--blue);text-transform:uppercase}
+    .tool-card h2{font:800 22px/1.2 Manrope,sans-serif;letter-spacing:-.025em;margin:12px 0 8px}
+    .tool-card>p{color:var(--muted);font-size:13px;min-height:58px;margin:0 0 18px}
+    .tool-form{display:grid;gap:13px}
+    .tool-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .tool-field{display:grid;gap:5px;min-width:0}
+    .tool-field.full{grid-column:1/-1}
+    .tool-field label{font-size:12px;font-weight:700;color:#3e4840}
+    .tool-field input{width:100%;min-width:0;border:1px solid #cfd4cd;border-radius:7px;padding:11px 10px;font:500 14px 'DM Sans',sans-serif;background:#fff;color:var(--ink)}
+    .tool-field input:focus{outline:2px solid #244bdb33;border-color:var(--blue)}
+    .tool-hint{font-size:11px!important;line-height:1.5;color:var(--muted);margin:0!important;min-height:0!important}
+    .tool-button{border:0;border-radius:7px;background:var(--blue);color:#fff;padding:12px 16px;font:700 13px 'DM Sans',sans-serif;cursor:pointer}
+    .tool-button:hover{filter:brightness(.93)}
+    .tool-result{margin-top:14px;padding:12px 13px;border-radius:8px;background:#f0f3ff;border-left:3px solid var(--blue);font-size:13px;line-height:1.55;white-space:pre-line}
+    .tool-result.success{background:#edf6ef;border-color:#4f865e}
+    .tool-result.error{background:#fff1ed;border-color:#c15b47}
+    .tools-note{max-width:1160px;margin:-48px auto 66px;padding:18px 20px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:12px}
+    @media(max-width:900px){.tools-hero{padding:48px 5.5% 32px}.tools-grid{padding:0 5.5%;grid-template-columns:repeat(2,minmax(0,1fr))}.tools-note{margin:0 5.5% 54px}}
+    @media(max-width:620px){.tools-grid{grid-template-columns:1fr}.tool-card{padding:21px}.tools-hero h1{font-size:38px}.tool-card>p{min-height:0}}
+  </style>
+  <script defer src="/tools.js"></script>
+</head>
+<body>
+  <div class="notice"><span class="notice-dot"></span> Free, practical tools for job seekers</div>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Dheena’s Compass home"><span class="brand-mark">✳</span><span>DHEENA’S <b>COMPASS</b><small>INFORMATION THAT MOVES YOU FORWARD</small></span></a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="/">Home</a><a href="/#opportunities">Jobs</a><a href="/notices.html">Recruitment radar</a><a class="active" href="/tools.html">Tools</a><a href="/editorial-policy.html">Verification policy</a>
+    </nav>
+  </header>
+  <main>
+    <section class="tools-hero">
+      <p class="eyebrow">JOB-SEEKER TOOLKIT · வேலைவாய்ப்பு உதவிக் கருவிகள்</p>
+      <h1>Check your eligibility.<br><em>Plan your next step.</em></h1>
+      <p class="tools-tamil">விண்ணப்பிக்கும் முன் வயது, மதிப்பெண் சதவீதம் மற்றும் முக்கிய தேதிகளைக் கணக்கிடுங்கள்.</p>
+      <p>Free calculators for common recruitment and exam-preparation tasks. Enter the dates and age limits stated in the official notification; these tools do not replace the notification.</p>
+    </section>
+    <section class="tools-grid" aria-label="Job seeker calculators">
+      <article class="tool-card">
+        <span class="tool-index">01 / Eligibility</span>
+        <h2>Age eligibility calculator</h2>
+        <p>Calculate your completed age on the exact cut-off date and compare it with the age range in a recruitment notice.</p>
+        <form id="age-form" class="tool-form">
+          <div class="tool-fields">
+            <div class="tool-field full"><label for="dob">Date of birth</label><input id="dob" type="date" required></div>
+            <div class="tool-field full"><label for="age-cutoff">Age calculated as on</label><input id="age-cutoff" type="date" required></div>
+            <div class="tool-field"><label for="min-age">Minimum age (years)</label><input id="min-age" type="number" min="0" max="100" step="1" placeholder="e.g. 18"></div>
+            <div class="tool-field"><label for="max-age">Maximum age (years)</label><input id="max-age" type="number" min="0" max="100" step="1" placeholder="e.g. 32"></div>
+            <div class="tool-field full"><label for="age-relax">Additional maximum-age relaxation (years)</label><input id="age-relax" type="number" min="0" max="100" step="1" value="0"></div>
+          </div>
+          <p class="tool-hint">Use the cut-off date and age limits in the relevant notification. Relaxation is added to the maximum age only.</p>
+          <button class="tool-button" type="submit">Calculate age eligibility</button>
+        </form>
+        <div id="age-result" class="tool-result" role="status" aria-live="polite" hidden></div>
+      </article>
+      <article class="tool-card">
+        <span class="tool-index">02 / Examination</span>
+        <h2>Marks percentage calculator</h2>
+        <p>Convert marks obtained into a percentage for exam applications, academic records and preparation tracking.</p>
+        <form id="percentage-form" class="tool-form">
+          <div class="tool-fields">
+            <div class="tool-field"><label for="marks-obtained">Marks obtained</label><input id="marks-obtained" type="number" min="0" step="any" placeholder="e.g. 438" required></div>
+            <div class="tool-field"><label for="marks-total">Maximum marks</label><input id="marks-total" type="number" min="0.01" step="any" placeholder="e.g. 500" required></div>
+          </div>
+          <p class="tool-hint">Formula: marks obtained ÷ maximum marks × 100. Enter the figures exactly as shown in your mark statement.</p>
+          <button class="tool-button" type="submit">Calculate percentage</button>
+        </form>
+        <div id="percentage-result" class="tool-result" role="status" aria-live="polite" hidden></div>
+      </article>
+      <article class="tool-card">
+        <span class="tool-index">03 / Important dates</span>
+        <h2>Days remaining calculator</h2>
+        <p>Find the number of calendar days remaining until an application deadline, examination or other important date.</p>
+        <form id="date-form" class="tool-form">
+          <div class="tool-fields">
+            <div class="tool-field full"><label for="target-date">Select target date</label><input id="target-date" type="date" required></div>
+          </div>
+          <p class="tool-hint">The calculation uses the current date in India (IST) and counts calendar days, not working days.</p>
+          <button class="tool-button" type="submit">Calculate days</button>
+        </form>
+        <div id="date-result" class="tool-result" role="status" aria-live="polite" hidden></div>
+      </article>
+    </section>
+    <aside class="tools-note"><strong>Important:</strong> These calculators provide arithmetic assistance only. Recruitment rules can include category-specific concessions, special cut-off rules, date inclusivity and post-specific conditions. Confirm the final result against the official notification. Your entries are processed in your browser and are not uploaded by these tools.</aside>
+  </main>
+  <footer><a class="footer-brand" href="/">DHEENA’S COMPASS</a><span>Information That Moves You Forward.</span><span>© <span id="year"></span> Dheena’s Compass</span><a href="/notices.html">Recruitment radar</a><a href="/editorial-policy.html">Editorial & verification policy</a></footer>
+</body>
+</html>
