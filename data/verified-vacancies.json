@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "generated_at": "2026-12-31T08:54:29Z",
+  "generated_at": "2026-12-31T17:39:22Z",
   "policy": "Published only after a matching official issuing-organisation notification or official district listing corroborates the recruitment, qualification and application closing date. Each record identifies whether it was checked automatically or manually. Aggregator-only claims are never treated as verification.",
   "verification_run": {
-    "checked_at": "2026-12-31T08:54:29Z",
+    "checked_at": "2026-12-31T17:39:22Z",
     "leads_checked": 250,
-    "leads_with_candidates": 649,
-    "leads_without_candidates": 0,
-    "queued_not_checked": 619,
-    "newly_verified": 0,
-    "pending_review": 250,
+    "leads_with_candidates": 802,
+    "leads_without_candidates": 42,
+    "queued_not_checked": 862,
+    "newly_verified": 1,
+    "pending_review": 249,
     "rejected": 0,
     "removed_by_data_quality_gate": 0
   },
@@ -1184,6 +1184,101 @@
         "officialPageTitle": null
       },
       "sourceDiscoveryId": "nitt-job-opportunities-2e8c5455b855cfa4",
+      "discoverySourceUrl": null
+    },
+    {
+      "id": "3ecbc02bdef3b80b6d72",
+      "title": "Inviting Applications for Project Assistant in Department of Civil Engineering, March 07, 2025",
+      "organisation": "National Institute of Technology Tiruchirappalli",
+      "sector": "Teaching",
+      "location": "Tiruchirappalli, Tamil Nadu",
+      "district": "Tiruchirappalli",
+      "qualification": "Essential qualification B.E/B.Tech. in Civil Engineering with first class, from any",
+      "vacancyCount": null,
+      "salary": null,
+      "notificationNumber": "Applications",
+      "applicationStart": "2025-02-19",
+      "applicationEnd": "2025-03-07",
+      "publishedDate": null,
+      "officialNotificationUrl": "https://www.nitt.edu/home/other/jobs/CIV_PA_FEB_2025.pdf",
+      "applicationUrl": null,
+      "applicationFormUrl": null,
+      "verificationStatus": "verified",
+      "qualityStatus": "passed",
+      "fieldEvidence": {
+        "title": {
+          "status": "confirmed",
+          "sourceType": "official_district_listing",
+          "sourceUrl": "https://www.nitt.edu/home/other/jobs/",
+          "section": "Official recruitment listing/title",
+          "value": "Inviting Applications for Project Assistant in Department of Civil Engineering, March 07, 2025",
+          "excerpt": "Inviting Applications for Project Assistant in Department of Civil Engineering, March 07, 2025"
+        },
+        "organisation": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://www.nitt.edu/home/other/jobs/CIV_PA_FEB_2025.pdf",
+          "section": "Issuing authority",
+          "value": "National Institute of Technology Tiruchirappalli",
+          "excerpt": "National Institute of Technology Tiruchirappalli"
+        },
+        "location": {
+          "status": "confirmed",
+          "sourceType": "official_district_listing",
+          "sourceUrl": "https://www.nitt.edu/home/other/jobs/",
+          "section": "District recruitment listing",
+          "value": "Tiruchirappalli, Tamil Nadu",
+          "excerpt": "Tiruchirappalli, Tamil Nadu"
+        },
+        "vacancyCount": {
+          "status": "not_stated",
+          "sourceType": "official_notification_checked",
+          "sourceUrl": "https://www.nitt.edu/home/other/jobs/CIV_PA_FEB_2025.pdf",
+          "section": "Vacancy details",
+          "value": null,
+          "excerpt": "No explicit total count found in the official notification."
+        },
+        "qualification": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://www.nitt.edu/home/other/jobs/CIV_PA_FEB_2025.pdf",
+          "section": "Eligibility / educational qualification",
+          "value": "Essential qualification B.E/B.Tech. in Civil Engineering with first class, from any",
+          "excerpt": "Essential qualification B.E/B.Tech. in Civil Engineering with first class, from any"
+        },
+        "applicationEnd": {
+          "status": "confirmed",
+          "sourceType": "official_notification_and_listing",
+          "sourceUrl": "https://www.nitt.edu/home/other/jobs/",
+          "section": "Application closing date",
+          "value": "2025-03-07",
+          "excerpt": "2025-03-07"
+        },
+        "officialNotificationUrl": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://www.nitt.edu/home/other/jobs/CIV_PA_FEB_2025.pdf",
+          "section": "Recruitment notification document",
+          "value": "https://www.nitt.edu/home/other/jobs/CIV_PA_FEB_2025.pdf",
+          "excerpt": "https://www.nitt.edu/home/other/jobs/CIV_PA_FEB_2025.pdf"
+        }
+      },
+      "verifiedAt": "2026-12-31T17:36:42Z",
+      "verificationMethod": "Automated check of issuing-organisation notification",
+      "verificationEvidence": {
+        "matchedTitleTerms": [
+          "project",
+          "assistant",
+          "department",
+          "civil",
+          "engineering"
+        ],
+        "applicationDatesSource": "official_notification_and_official_listing",
+        "qualificationSource": "official_notification_or_cross_checked_source_value",
+        "documentMethod": "official_pdf",
+        "officialPageTitle": null
+      },
+      "sourceDiscoveryId": "nitt-job-opportunities-cb5fd41cd29f3abe",
       "discoverySourceUrl": null
     }
   ]
