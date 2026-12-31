@@ -51,7 +51,7 @@ from scripts.discover_recruitment import (
 DISCOVERED_FILE = ROOT / "data" / "discovered-notices.json"
 VERIFIED_FILE = ROOT / "data" / "verified-vacancies.json"
 REVIEW_FILE = ROOT / "data" / "verification-review.json"
-MAX_LEADS_PER_RUN = 100
+MAX_LEADS_PER_RUN = 250
 MAX_CANDIDATES_PER_LEAD = 8
 MAX_PDF_PAGES = 30
 MAX_OCR_PAGES = 12
