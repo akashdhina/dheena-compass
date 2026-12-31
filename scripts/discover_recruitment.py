@@ -29,7 +29,7 @@ OUTPUT_FILE = ROOT / "data" / "discovered-notices.json"
 USER_AGENT = "DheenasCompassBot/1.0 (+https://dheena.in; public recruitment notice discovery)"
 TIMEOUT = 12
 MAX_RESPONSE_BYTES = 8 * 1024 * 1024
-MAX_NOTICES = 1200
+MAX_NOTICES = 5000
 MAX_AGGREGATOR_DETAIL_PAGES = 10
 REQUEST_DELAY_SECONDS = 0.6
 
@@ -60,6 +60,24 @@ EXCLUDE_RE = re.compile(
     r"non-genuine scores|standard operating procedure|normated standards|hindi version)\b",
     re.IGNORECASE,
 )
+INSTITUTIONAL_NOISE_RE = re.compile(
+    r"\b(admissions?|e[- ]?sanad|e[- ]?governance|wi[- ]?fi|vision(?: 2030)?|mission|"
+    r"conference|symposium|seminar|workshop|faculty development|student|hostel|library|"
+    r"pension(?:er)?|alumni|convocation|scholarship|campus tour|registration portal|login)\b",
+    re.I,
+)
+INSTITUTIONAL_RECRUITMENT_RE = re.compile(
+    r"\b(recruitment|vacanc(?:y|ies)|applications? (?:are )?invited|invites? applications|"
+    r"direct recruitment|appointment (?:to|of|for)|engagement (?:of|for|to)|"
+    r"walk[- ]?in(?: interview)?|advertisement (?:for|no\.?|number)|"
+    r"project (?:assistant|associate|fellow|staff|scientist|technical support)|"
+    r"research (?:assistant|associate|fellow)|junior research fellow|senior research fellow|"
+    r"guest faculty|guest lecturer|assistant professor|scientist|technical assistant|"
+    r"field assistant|temporary (?:posts?|positions?|staff|faculty)|"
+    r"contractual (?:posts?|positions?|staff|faculty))\b",
+    re.I,
+)
+
 
 NOISE_TITLES = {
     "notifications", "notification", "view", "read more", "click here",
@@ -606,6 +624,16 @@ def is_relevant_notice(source_id: str, title: str) -> bool:
             r"research assistant|field worker)\b",
             title, re.I,
         ))
+    # Structured career cards sometimes use only a post title rather than a
+    # generic "recruitment" headline. Keep narrowly-scoped source exceptions.
+    if source_id == "cmrl-job-notifications" and re.search(r"\b(?:DGM|DM|AM)\b", title, re.I) and "/" in title:
+        return True
+    if source_id == "tnjfu-careers" and re.search(
+        r"\b(manager|officer|assistant|associate|technician|scientist|fellow|faculty|professor|intern)\b",
+        title, re.I,
+    ) and re.search(r"\b(contractual|temporary|project|post|posts|walk[- ]?in|interview|recruitment)\b", title, re.I):
+        return True
+
     if source_id in {
         "tn-state-archaeology-recruitment", "tnjfu-careers",
         "cmrl-job-notifications", "anna-university-recruitments",
@@ -615,7 +643,9 @@ def is_relevant_notice(source_id: str, title: str) -> bool:
         "iitm-icsr-careers", "nitt-job-opportunities", "iimtrichy-careers", "aiims-madurai-vacancies", "tn-coop-srb-notifications", "hpcl-job-openings", "ntpc-jobs", "iocl-job-openings", "bhel-careers",
         "csir-cecri-opportunities", "csir-clri-careers", "icmr-nie-careers", "indian-bank-careers", "canara-bank-recruitment", "union-bank-recruitment", "rbi-vacancies", "bank-of-baroda-opportunities", "uco-bank-job-opportunities", "tnpl-work-with-us",
     }:
-        return len(title) >= 8 and title.lower() not in {"current openings", "recruitment directory", "career notices", "careers & recruitments"}
+        if INSTITUTIONAL_NOISE_RE.search(title):
+            return False
+        return bool(INSTITUTIONAL_RECRUITMENT_RE.search(title))
     if source_id in {"isro-current-opportunities", "drdo-vacancies"}:
         return len(title) > 10
     if not MATCH_RE.search(title):
@@ -742,32 +772,31 @@ def classify_discovery_item(item: dict) -> str:
 
 
 def discovery_archive_state(item: dict, as_of: date) -> tuple[str, str | None]:
-    """Archive stale aggregator leads without deleting their source records."""
-    if item.get("source_id", "").startswith("tn-district-"):
-        last_date = item.get("source_last_date")
-        if last_date:
-            try:
-                if date.fromisoformat(str(last_date)[:10]) < as_of:
-                    return "archive", "Official district recruitment deadline has passed"
-            except ValueError:
-                pass
-        return "recent", None
+    """Archive expired leads from every source while retaining their records."""
+    source_id = item.get("source_id", "")
+    source_type = item.get("source_type", "official")
+    last_date = item.get("source_last_date")
 
-    if item.get("source_type") != "aggregator":
+    if last_date:
+        try:
+            if date.fromisoformat(str(last_date)[:10]) < as_of:
+                if source_id.startswith("tn-district-"):
+                    return "archive", "Official district recruitment deadline has passed"
+                if source_type == "aggregator":
+                    return "archive", "Aggregator-listed deadline has passed"
+                return "archive", "Official source deadline has passed"
+        except ValueError:
+            pass
+
+    if source_id.startswith("tn-district-"):
+        return "recent", None
+    if source_type != "aggregator":
         return "recent", None
 
     title_years = [int(value) for value in re.findall(r"\b(20\d{2})\b", item.get("title", ""))]
     old_years = [year for year in title_years if year < as_of.year]
     if old_years:
         return "archive", f"Recruitment year {min(old_years)}"
-
-    last_date = item.get("source_last_date")
-    if last_date:
-        try:
-            if date.fromisoformat(str(last_date)[:10]) < as_of:
-                return "archive", "Aggregator-listed deadline has passed"
-        except ValueError:
-            pass
 
     published = item.get("article_published_at") or item.get("source_published_date")
     if published:
@@ -777,9 +806,7 @@ def discovery_archive_state(item: dict, as_of: date) -> tuple[str, str | None]:
                 return "archive", "Source publication date is over one year old"
         except (TypeError, ValueError):
             pass
-
     return "recent", None
-
 
 def normalize_discovery_item(item: dict, as_of: date) -> None:
     item["notice_type"] = classify_discovery_item(item)
@@ -1405,7 +1432,7 @@ KNOWN_PUBLIC_RECRUITER_HOSTS = (
     "cecri.res.in", "clri.org", "nie.gov.in", "indianbank.bank.in",
     "canarabank.bank.in", "unionbankofindia.bank.in", "rbi.org.in", "opportunities.rbi.org.in",
     "bankofbaroda.bank.in", "uco.bank.in", "tnpl.com",
-    "nitt.edu", "tncoopsrb.in", "hindustanpetroleum.com", "ntpc.co.in", "bhel.in",
+    "nitt.edu", "annauniv.edu", "tncoopsrb.in", "hindustanpetroleum.com", "ntpc.co.in", "bhel.in",
 )
 CANDIDATE_LINK_RE = re.compile(
     r"\b(official|notification|advertisement|recruitment|career|careers|"
@@ -1823,7 +1850,12 @@ def main() -> int:
 
     notices = sorted(
         existing.values(),
-        key=lambda item: (item.get("detected_at", ""), item.get("title", "")),
+        key=lambda item: (
+            item.get("discovery_status") != "archive",
+            item.get("source_type") == "official",
+            item.get("detected_at", ""),
+            item.get("title", ""),
+        ),
         reverse=True,
     )
     notices = deduplicate_discovery_notices(notices)[:MAX_NOTICES]

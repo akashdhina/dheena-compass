@@ -38,14 +38,24 @@ function safeOfficialUrl(value) {
     const url = new URL(value);
     if (url.protocol !== "https:") return "";
     const host = url.hostname.toLowerCase();
-    const allowedHosts = [
-      "ibps.in", "tnpsc.gov.in", "trb.tn.gov.in", "upsc.gov.in", "ssc.gov.in",
-      "isro.gov.in", "indiapost.gov.in", "mha.gov.in", "rrbchennai.gov.in", "drdo.gov.in",
+    const institutionalHost = [".gov.in", ".nic.in", ".ac.in", ".edu.in"].some(suffix => host.endsWith(suffix));
+    const trustedExactHosts = [
+      "annauniv.edu", "nitt.edu", "cecri.res.in", "clri.org", "tncoopsrb.in",
+      "tnpl.com", "hindustanpetroleum.com", "ntpc.co.in", "bhel.in",
+      "ibps.in", "sbi.co.in", "sbi.bank.in", "tnpdcl.org", "orientalinsurance.org.in",
+      "licindia.in", "bharatpetroleum.com", "iocl.com", "ongcindia.com",
+      "gailonline.com", "bel-india.in", "hal-india.co.in", "cochinshipyard.in",
+      "nmdc.co.in", "ecil.co.in", "nlcindia.in", "chennaimetrorail.org",
+      "indianbank.bank.in", "canarabank.bank.in", "unionbankofindia.bank.in",
+      "rbi.org.in", "opportunities.rbi.org.in", "bankofbaroda.bank.in", "uco.bank.in"
+    ];
+    const discoveryHosts = [
       "jagranjosh.com", "adda247.com", "sarkarijobs.com", "freejobalert.com",
       "sarkariresult.com", "jobrojgar.com", "rojgarwithankit.com",
       "tamilanjobs.com", "tamilanguide.in", "t.me"
     ];
-    return allowedHosts.some(domain => host === domain || host.endsWith("." + domain)) ? url.href : "";
+    const matches = domains => domains.some(domain => host === domain || host.endsWith("." + domain));
+    return institutionalHost || matches(trustedExactHosts) || matches(discoveryHosts) ? url.href : "";
   } catch {
     return "";
   }
