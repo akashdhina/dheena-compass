@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "generated_at": "2027-01-01T09:05:31Z",
+  "generated_at": "2027-01-01T17:54:13Z",
   "policy": "Published only after a matching official issuing-organisation notification or official district listing corroborates the recruitment, qualification and application closing date. Each record identifies whether it was checked automatically or manually. Aggregator-only claims are never treated as verification.",
   "verification_run": {
-    "checked_at": "2027-01-01T09:05:31Z",
+    "checked_at": "2027-01-01T17:54:13Z",
     "leads_checked": 250,
-    "leads_with_candidates": 771,
-    "leads_without_candidates": 39,
-    "queued_not_checked": 629,
-    "newly_verified": 1,
-    "pending_review": 247,
+    "leads_with_candidates": 781,
+    "leads_without_candidates": 0,
+    "queued_not_checked": 693,
+    "newly_verified": 0,
+    "pending_review": 248,
     "rejected": 0,
     "removed_by_data_quality_gate": 0
   },
