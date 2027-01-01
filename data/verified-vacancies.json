@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "generated_at": "2026-12-31T23:00:50Z",
+  "generated_at": "2027-01-01T09:05:31Z",
   "policy": "Published only after a matching official issuing-organisation notification or official district listing corroborates the recruitment, qualification and application closing date. Each record identifies whether it was checked automatically or manually. Aggregator-only claims are never treated as verification.",
   "verification_run": {
-    "checked_at": "2026-12-31T23:00:50Z",
+    "checked_at": "2027-01-01T09:05:31Z",
     "leads_checked": 250,
-    "leads_with_candidates": 761,
-    "leads_without_candidates": 0,
-    "queued_not_checked": 603,
+    "leads_with_candidates": 771,
+    "leads_without_candidates": 39,
+    "queued_not_checked": 629,
     "newly_verified": 1,
-    "pending_review": 248,
+    "pending_review": 247,
     "rejected": 0,
     "removed_by_data_quality_gate": 0
   },
@@ -1088,6 +1088,100 @@
       "selectionProcess": "Temporary contractual appointment under NHM norms; interview. The recruiting authority may call suitable candidates for certificate verification/interview.",
       "howToApply": "Download the application form from the Tiruppur District recruitment page, attach self-attested copies of the relevant certificates and submit in person or by post to the Administrative Secretary / District Health Officer, District Health Society, 147-B, Pooluvapatti Pirivu, Nerupperichal Road, Tiruppur – 641602, by 30 December 2026 at 5:00 PM.",
       "additionalInstructions": "All six roles are purely temporary. The notice states that the number of vacancies is tentative and subject to change. Occupational Therapist service has a minimum period of two years."
+    },
+    {
+      "id": "1ac7930fbb8685e302f2",
+      "title": "01 Jul 26 Notification for Common Recruitment Process for CRP- PO/MTs-XVI",
+      "organisation": "Institute of Banking Personnel Selection",
+      "sector": "Teaching",
+      "location": "All India",
+      "district": null,
+      "qualification": "A Degree (Graduation) in any discipline from a University recognised by the Govt. Of India or any equivalent qualification recognized as such by the Central Government.",
+      "vacancyCount": null,
+      "salary": null,
+      "notificationNumber": "CRP",
+      "applicationStart": "2026-07-01",
+      "applicationEnd": "2026-07-21",
+      "publishedDate": null,
+      "officialNotificationUrl": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
+      "applicationUrl": null,
+      "applicationFormUrl": null,
+      "verificationStatus": "verified",
+      "qualityStatus": "passed",
+      "fieldEvidence": {
+        "title": {
+          "status": "confirmed",
+          "sourceType": "official_district_listing",
+          "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
+          "section": "Official recruitment listing/title",
+          "value": "01 Jul 26 Notification for Common Recruitment Process for CRP- PO/MTs-XVI",
+          "excerpt": "01 Jul 26 Notification for Common Recruitment Process for CRP- PO/MTs-XVI"
+        },
+        "organisation": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
+          "section": "Issuing authority",
+          "value": "Institute of Banking Personnel Selection",
+          "excerpt": "Institute of Banking Personnel Selection"
+        },
+        "location": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
+          "section": "Recruitment scope",
+          "value": "All India",
+          "excerpt": "All India"
+        },
+        "vacancyCount": {
+          "status": "not_stated",
+          "sourceType": "official_notification_checked",
+          "sourceUrl": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
+          "section": "Vacancy details",
+          "value": null,
+          "excerpt": "No explicit total count found in the official notification."
+        },
+        "qualification": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
+          "section": "Eligibility / educational qualification",
+          "value": "A Degree (Graduation) in any discipline from a University recognised by the Govt. Of India or any equivalent qualification recognized as such by the Central Government.",
+          "excerpt": "A Degree (Graduation) in any discipline from a University recognised by the Govt. Of India or any equivalent qualification recognized as such by the Central Government."
+        },
+        "applicationEnd": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
+          "section": "Application closing date",
+          "value": "2026-07-21",
+          "excerpt": "2026-07-21"
+        },
+        "officialNotificationUrl": {
+          "status": "confirmed",
+          "sourceType": "official_notification",
+          "sourceUrl": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
+          "section": "Recruitment notification document",
+          "value": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
+          "excerpt": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf"
+        }
+      },
+      "verifiedAt": "2027-01-01T09:00:20Z",
+      "verificationMethod": "Automated check of issuing-organisation notification",
+      "verificationEvidence": {
+        "matchedTitleTerms": [
+          "common",
+          "process",
+          "crp",
+          "xvi"
+        ],
+        "applicationDatesSource": "official_notification",
+        "qualificationSource": "official_notification_or_cross_checked_source_value",
+        "documentMethod": "official_pdf",
+        "officialPageTitle": null
+      },
+      "sourceDiscoveryId": "ibps-recent-updates-e96d1a7ab4d2ead7",
+      "discoverySourceUrl": null
     },
     {
       "id": "348a97134b896ee596a1",

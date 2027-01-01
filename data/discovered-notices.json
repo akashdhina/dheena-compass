@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generated_at": "2026-12-31T22:47:34Z",
-  "last_attempt_at": "2026-12-31T22:47:34Z",
-  "last_successful_scan_at": "2026-12-31T22:47:34Z",
+  "generated_at": "2027-01-01T08:48:10Z",
+  "last_attempt_at": "2027-01-01T08:48:10Z",
+  "last_successful_scan_at": "2027-01-01T08:48:10Z",
   "scan_status": "partial",
   "source_status": [
     {
@@ -144,10 +144,10 @@
       "id": "ibps-recent-updates",
       "name": "Institute of Banking Personnel Selection — Recent Updates",
       "source_type": "official",
-      "status": "ok",
-      "found": 11,
-      "new": 11,
-      "note": "Source page scanned successfully."
+      "status": "warning",
+      "found": 0,
+      "new": 0,
+      "note": "robots.txt check failed: SSLError"
     },
     {
       "id": "isro-current-opportunities",
@@ -162,10 +162,10 @@
       "id": "indiapost-recruitments",
       "name": "Department of Posts — Recruitments",
       "source_type": "official",
-      "status": "warning",
-      "found": 0,
+      "status": "ok",
+      "found": 5,
       "new": 0,
-      "note": "robots.txt check failed: ReadTimeout"
+      "note": "Source page scanned successfully."
     },
     {
       "id": "mha-vacancies",
@@ -200,7 +200,7 @@
       "source_type": "aggregator",
       "status": "ok",
       "found": 29,
-      "new": 0,
+      "new": 8,
       "note": "Source page scanned successfully. Checked 10 article pages for candidate issuing-organisation links."
     },
     {
@@ -225,18 +225,18 @@
       "id": "agg-sarkarijobs-tamil-nadu",
       "name": "SarkariJobs — Tamil Nadu",
       "source_type": "aggregator",
-      "status": "warning",
-      "found": 0,
+      "status": "ok",
+      "found": 16,
       "new": 0,
-      "note": "robots.txt returned HTTP 406"
+      "note": "Source page scanned successfully. Checked 4 article pages for candidate issuing-organisation links. 6 article detail fetches had warnings."
     },
     {
       "id": "agg-freejobalert-home",
       "name": "FreeJobAlert — RSS Feed",
       "source_type": "aggregator",
       "status": "ok",
-      "found": 94,
-      "new": 3,
+      "found": 98,
+      "new": 35,
       "note": "Source page scanned successfully. Checked 10 article pages for candidate issuing-organisation links."
     },
     {
@@ -298,8 +298,8 @@
       "name": "TamilanGuide — Public Telegram Jobs Alert",
       "source_type": "aggregator",
       "status": "ok",
-      "found": 28,
-      "new": 8,
+      "found": 25,
+      "new": 10,
       "note": "Source page scanned successfully. Checked 0 article pages for candidate issuing-organisation links."
     },
     {
@@ -576,10 +576,10 @@
       "id": "tn-district-virudhunagar",
       "name": "Virudhunagar District — Recruitment",
       "source_type": "official",
-      "status": "warning",
-      "found": 0,
+      "status": "ok",
+      "found": 4,
       "new": 0,
-      "note": "robots.txt check failed: SSLError"
+      "note": "Source page scanned successfully."
     },
     {
       "id": "tn-state-archaeology-recruitment",
@@ -722,7 +722,7 @@
       "source_type": "official",
       "status": "ok",
       "found": 183,
-      "new": 1,
+      "new": 0,
       "note": "Source page scanned successfully."
     },
     {
@@ -837,10 +837,10 @@
       "id": "bank-of-baroda-opportunities",
       "name": "Bank of Baroda — Current Opportunities",
       "source_type": "official",
-      "status": "ok",
+      "status": "warning",
       "found": 0,
       "new": 0,
-      "note": "Source page scanned successfully."
+      "note": "robots.txt check failed: ConnectTimeout"
     },
     {
       "id": "uco-bank-job-opportunities",
@@ -861,7 +861,7 @@
       "note": "Source page scanned successfully."
     }
   ],
-  "notice_count": 1517,
+  "notice_count": 1561,
   "notices": [
     {
       "id": "uco-bank-job-opportunities-08552ca745f411da",
@@ -879,7 +879,7 @@
       "source_published_date": null,
       "source_opening_date": null,
       "source_last_date": null,
-      "detected_at": "2026-12-31T22:47:34Z",
+      "detected_at": "2027-01-01T08:48:10Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -899,7 +899,7 @@
       "source_published_date": null,
       "source_opening_date": null,
       "source_last_date": null,
-      "detected_at": "2026-12-31T22:47:34Z",
+      "detected_at": "2027-01-01T08:48:10Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -919,7 +919,7 @@
       "source_published_date": null,
       "source_opening_date": null,
       "source_last_date": null,
-      "detected_at": "2026-12-31T22:47:34Z",
+      "detected_at": "2027-01-01T08:48:10Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -939,7 +939,7 @@
       "source_published_date": null,
       "source_opening_date": null,
       "source_last_date": null,
-      "detected_at": "2026-12-31T22:47:34Z",
+      "detected_at": "2027-01-01T08:48:10Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -959,7 +959,7 @@
       "source_published_date": null,
       "source_opening_date": null,
       "source_last_date": null,
-      "detected_at": "2026-12-31T22:47:34Z",
+      "detected_at": "2027-01-01T08:48:10Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -979,7 +979,7 @@
       "source_published_date": null,
       "source_opening_date": null,
       "source_last_date": null,
-      "detected_at": "2026-12-31T22:47:34Z",
+      "detected_at": "2027-01-01T08:48:10Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
     },
@@ -10549,14 +10549,15 @@
       "official_url": "https://www.nitt.edu/home/other/jobs/faculty_recruitment_2026/",
       "source_article_url": null,
       "source_page": "https://www.nitt.edu/home/other/jobs/",
-      "source_context": "Faculty Recruitment 2026 Live Faculty Recruitment 2026 PUBLISHED DATE 31.12.2026 START DATE 31.12.2026 DUE DATE Rolling Advertisement LATEST UPDATE Active Advertisement VIEW ALL DOCUMENTS",
-      "notice_date": "2026-12-31",
-      "source_published_date": "2026-12-31",
-      "source_opening_date": "2026-12-31",
+      "source_context": "Faculty Recruitment 2026 Live Faculty Recruitment 2026 PUBLISHED DATE 01.01.2027 START DATE 01.01.2027 DUE DATE Rolling Advertisement LATEST UPDATE Active Advertisement VIEW ALL DOCUMENTS",
+      "notice_date": "2027-01-01",
+      "source_published_date": "2027-01-01",
+      "source_opening_date": "2027-01-01",
       "source_last_date": null,
       "detected_at": "2026-12-31T08:40:10Z",
       "verification_status": "unverified",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "last_changed_at": "2027-01-01T08:48:10Z"
     },
     {
       "id": "nitt-job-opportunities-a16c9f817ad08108",
@@ -19760,6 +19761,142 @@
       "discovery_status": "recent"
     },
     {
+      "id": "agg-tamilanguide-telegram-1ac56cbd68568891",
+      "title": "மத்திய ரிசர்வ் காவல் படையில் வேலை!",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-tamilanguide-telegram",
+      "source_name": "TamilanGuide — Public Telegram Jobs Alert",
+      "source_type": "aggregator",
+      "region": "All India",
+      "official_url": null,
+      "source_article_url": "https://tamilanguide.in/crpf-recruitment-2027/",
+      "source_page": "https://t.me/s/ta453",
+      "source_context": "Aggregator-listed vacancies: 502 | Aggregator-listed qualification: 10th, 12th, GNM, Diploma in Paramedical Course, Diploma in Engg, B.Sc | Aggregator-listed last date: 30.01.2027",
+      "notice_date": null,
+      "source_last_date": "2027-01-30",
+      "aggregator_vacancy_count": "502",
+      "aggregator_qualification": "10th, 12th, GNM, Diploma in Paramedical Course, Diploma in Engg, B.Sc",
+      "candidate_issuing_links": [],
+      "article_published_at": "2027-01-01T07:54:00+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-tamilanguide-telegram-3396e3b85ae3d3c9",
+      "title": "டாடா அடிப்படை ஆராய்ச்சி நிறுவனத்தில் வேலை",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-tamilanguide-telegram",
+      "source_name": "TamilanGuide — Public Telegram Jobs Alert",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://tamilanguide.in/tifr-recruitment-2027/",
+      "source_page": "https://t.me/s/ta453",
+      "source_context": "Aggregator-listed vacancies: 25 | Aggregator-listed qualification: 10th, ITI, Diploma, Any Degree, B.E//B.Tech, M.Sc, MCA M.E/M.Tech, Ph.D | Aggregator-listed last date: 01.01.2027",
+      "notice_date": null,
+      "source_last_date": "2027-01-01",
+      "aggregator_vacancy_count": "25",
+      "aggregator_qualification": "10th, ITI, Diploma, Any Degree, B.E//B.Tech, M.Sc, MCA M.E/M.Tech, Ph.D",
+      "candidate_issuing_links": [],
+      "article_published_at": "2027-01-01T02:37:32+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-jagran-government-jobs-8192d9709454ee82",
+      "title": "WB Police Recruitment 2027: Notification Out for 11,056 Constable & Lady Constable Posts; Check Vacancy & Other Details",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-jagran-government-jobs",
+      "source_name": "Jagran Josh — Government Jobs",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.jagranjosh.com/articles/wb-police-recruitment-2027-notification-out-for-11056-constable-and-lady-constable-posts-check-vacancy-other-details-1800021406-1",
+      "source_page": "https://www.jagranjosh.com/government-jobs",
+      "source_context": "WB Police Recruitment 2027: Notification Out for 11,056 Constable & Lady Constable Posts; Check Vacancy & Other Details Sarkari Naukri 2 hours ago",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "candidate_issuing_links": [
+        {
+          "label": "Click Here",
+          "url": "https://prb.wb.gov.in/uploads/recruitment/179871430076641.pdf",
+          "host": "prb.wb.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "article_published_at": "2027-01-01T10:31:51+05:30",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
+      "detail_fetch_status": "checked",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-tamilanguide-telegram-84d4108657170bc5",
+      "title": "Union Public Service Commission (UPSC) Recruitment 2027",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-tamilanguide-telegram",
+      "source_name": "TamilanGuide — Public Telegram Jobs Alert",
+      "source_type": "aggregator",
+      "region": "All India",
+      "official_url": null,
+      "source_article_url": "https://tamilanguide.in/upsc-recruitment-2027/",
+      "source_page": "https://t.me/s/ta453",
+      "source_context": "Aggregator-listed vacancies: 08 | Aggregator-listed qualification: Degree in Law | Aggregator-listed last date: 01.01.2027",
+      "notice_date": null,
+      "source_last_date": "2027-01-01",
+      "aggregator_vacancy_count": "08",
+      "aggregator_qualification": "Degree in Law",
+      "candidate_issuing_links": [],
+      "article_published_at": "2027-01-01T02:37:32+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-freejobalert-home-525c3f20a18a60fc",
+      "title": "TMC Adhoc Consultant Recruitment 2027 – Walkin",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/tmc-adhoc-consultant-infectious-diseases-recruitment-2027-3095767",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T07:00:39+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-freejobalert-home-f198aae6efe39f39",
+      "title": "SIDBI Recruitment 2027 – Apply Online for 3 Assistant Communication Officer, Market Risk Manager and More Posts",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/sidbi-recruitment-2027-assistant-communication-officer-3095801",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T14:00:23+05:30",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "candidate_issuing_links": [],
+      "detail_checked_at": "2027-01-01T08:48:10Z",
+      "detail_fetch_status": "checked",
+      "discovery_status": "recent"
+    },
+    {
       "id": "agg-tamilanguide-telegram-ee33ea849c2e1ff6",
       "title": "Rrb Annual Planner 2027",
       "notice_type": "Examination notice",
@@ -19777,6 +19914,559 @@
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-31T14:12:56+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-jagran-government-jobs-b998e0f7080e1a5c",
+      "title": "RRB Exam Calendar 2027 (OUT): Check NTPC, Group D, ALP &, Technician Exam Dates Here",
+      "notice_type": "Examination notice",
+      "source_id": "agg-jagran-government-jobs",
+      "source_name": "Jagran Josh — Government Jobs",
+      "source_type": "aggregator",
+      "region": "All India",
+      "official_url": null,
+      "source_article_url": "https://www.jagranjosh.com/articles/railway-rrb-exam-calendar-2027-out-check-ntpc-group-d-alp-technician-exam-dates-here-1800021411-1",
+      "source_page": "https://www.jagranjosh.com/government-jobs",
+      "source_context": "RRB Exam Calendar 2027 (OUT): Check NTPC, Group D, ALP &, Technician Exam Dates Here",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "candidate_issuing_links": [],
+      "article_published_at": "2027-01-01T12:26:08+05:30",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
+      "detail_fetch_status": "checked",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-freejobalert-home-a1108d3d919f8edd",
+      "title": "RCF Recruitment 2027 – Apply Offline for 36 Honorary Doctor, Panel Doctor and More Posts",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/rcf-recruitment-2027-honorary-doctor-panel-doctor-3095773",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T07:10:52+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-freejobalert-home-006c1c3b00f80251",
+      "title": "RBI Liaison Officer Recruitment 2027 – Apply Online",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/rbi-liaison-officer-recruitment-2027-3095753",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T06:00:55+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-freejobalert-home-38262928ec1a55c1",
+      "title": "PJTAU Young Professional I Recruitment 2027 – Walkin",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/pjtau-young-professional-i-recruitment-2027-3095763",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T06:40:24+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-jagran-government-jobs-152f97245458d189",
+      "title": "MP Assistant Professor Recruitment 2027: Notification Out for 889 Posts; Check Subject-Wise Vacancy & Other Details",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-jagran-government-jobs",
+      "source_name": "Jagran Josh — Government Jobs",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.jagranjosh.com/articles/mppsc-assistant-professor-recruitment-2027-notification-out-for-889-posts-check-subject-wise-vacancy-and-other-details-1800021414-1",
+      "source_page": "https://www.jagranjosh.com/government-jobs",
+      "source_context": "MP Assistant Professor Recruitment 2027: Notification Out for 889 Posts; Check Subject-Wise Vacancy & Other Details",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "candidate_issuing_links": [
+        {
+          "label": "Check Here",
+          "url": "https://mppsc.mp.gov.in/Advertisement",
+          "host": "mppsc.mp.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "article_published_at": "2027-01-01T13:16:14+05:30",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
+      "detail_fetch_status": "checked",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-freejobalert-home-b3ccd07c43bd421e",
+      "title": "Jalandhar District Court Recruitment 2027 – Apply Offline for 23 Process Server, Peon Posts",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/jalandhar-district-court-recruitment-2027-process-server-3095789",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T13:20:37+05:30",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "candidate_issuing_links": [
+        {
+          "label": "Official Website",
+          "url": "https://jalandhar.dcourts.gov.in/notice-category/recruitments/",
+          "host": "jalandhar.dcourts.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "Official Notification PDF",
+          "url": "https://cdnbbsr.s3waas.gov.in/s3ec03d54ce9de9df77c579775a7b6b1a4/uploads/2027/01/2027010142.pdf",
+          "host": "cdnbbsr.s3waas.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "detail_checked_at": "2027-01-01T08:48:10Z",
+      "detail_fetch_status": "checked",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-freejobalert-home-dfc852086b167abd",
+      "title": "IIT Kharagpur Junior Research Fellow Recruitment 2027 – Apply Online",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/iit-kharagpur-junior-research-fellow-jrf-research-recruitment-2027-3095739",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T02:40:35+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-freejobalert-home-4d430d0488487db9",
+      "title": "IIT Delhi Consultant Recruitment 2027 – Apply Online",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Other state",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/iit-delhi-consultant-type-iii-recruitment-2027-3095793",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T13:50:21+05:30",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "candidate_issuing_links": [
+        {
+          "label": "IIT Delhi Official Notification PDF",
+          "url": "https://home.iitd.ac.in/jobs-iitd/uploads/Advt.%20No.%20Rectt.01.2027(W).pdf",
+          "host": "home.iitd.ac.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "IIT Delhi Official Website",
+          "url": "https://www.iitd.ac.in",
+          "host": "iitd.ac.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "detail_checked_at": "2027-01-01T08:48:10Z",
+      "detail_fetch_status": "checked",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-freejobalert-home-9dc4948dfc40c622",
+      "title": "IISER Kolkata Project Assistant Recruitment 2027 – Walkin",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/iiser-kolkata-project-assistant-recruitment-2027-3095787",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T13:20:22+05:30",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "candidate_issuing_links": [
+        {
+          "label": "IISER Kolkata Project Assistant Official Notification PDF",
+          "url": "https://www.iiserkol.ac.in/web/assets/advertisements/1798783780_adv_pbhadury_pa_jan_2027.pdf",
+          "host": "iiserkol.ac.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "IISER Kolkata Official Website",
+          "url": "https://www.iiserkol.ac.in",
+          "host": "iiserkol.ac.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "detail_checked_at": "2027-01-01T08:48:10Z",
+      "detail_fetch_status": "checked",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-freejobalert-home-12835a7affe27d5c",
+      "title": "ICMR-NIRWoH Scientist D Recruitment 2027 – Apply Online",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/icmr-nirwoh-recruitment-2027-scientist-d-3095779",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T07:30:29+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-freejobalert-home-66c52f80ae9ef56e",
+      "title": "ICMR-NIRWoH Project Technical Support III Recruitment 2027 – Apply Online",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/icmr-nirwoh-project-technical-support-iii-recruitment-2027-3095785",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T13:10:53+05:30",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "candidate_issuing_links": [
+        {
+          "label": "Official Notification PDF (Requisition No. 19)",
+          "url": "https://nirwoh.icmr.gov.in/wp-content/uploads/2027/01/Final-Requisition-19-Dr-RG.pdf",
+          "host": "nirwoh.icmr.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "detail_checked_at": "2027-01-01T08:48:10Z",
+      "detail_fetch_status": "checked",
+      "discovery_status": "recent",
+      "listing_count": 3,
+      "duplicate_listings": [
+        {
+          "source_id": "agg-freejobalert-home",
+          "source_name": "FreeJobAlert — RSS Feed",
+          "title": "ICMR-NIRWOH Project Technical Support-III Recruitment 2026 – Apply Online for 2 Posts",
+          "source_article_url": "https://www.freejobalert.com/articles/icmr-nirwoh-project-technical-support-iii-recruitment-2026-3095679",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": "2026-12-31T12:51:09+00:00",
+          "candidate_issuing_links": []
+        },
+        {
+          "source_id": "agg-freejobalert-home",
+          "source_name": "FreeJobAlert — RSS Feed",
+          "title": "ICMR-NIRWoH Project Technical Support- III Recruitment 2026 – Apply Online",
+          "source_article_url": "https://www.freejobalert.com/articles/icmr-nirwoh-project-technical-support-iii-recruitment-2026-3095657",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": "2026-12-31T12:30:26+00:00",
+          "candidate_issuing_links": []
+        }
+      ]
+    },
+    {
+      "id": "agg-freejobalert-home-85510b008b96d82b",
+      "title": "IBPS Recruitment 2027 – Apply Online for 2 Professor, Deputy Manager Posts",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "All India",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/ibps-recruitment-2027-professor-3095735",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T01:50:26+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-freejobalert-home-a46e813226e18bbc",
+      "title": "IBPS Recruitment 2027 – Apply Online for 2 Executive Secretary and Chief Hindi Officer Posts",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "All India",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/ibps-recruitment-2027-executive-secretary-to-director-3095737",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T01:50:33+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-jagran-government-jobs-c63c24b4e1d0057f",
+      "title": "IAF Agniveervayu Recruitment 2027 Notification OUT: Apply Online for Intake 01/2028, Check Eligibility, Exam Date and Other Details Here",
+      "notice_type": "Exam-stage update",
+      "source_id": "agg-jagran-government-jobs",
+      "source_name": "Jagran Josh — Government Jobs",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.jagranjosh.com/articles/iaf-agniveervayu-recruitment-2027-notification-out-apply-online-for-intake-012028-check-eligibility-exam-date-and-other-details-here-1800021413-1",
+      "source_page": "https://www.jagranjosh.com/government-jobs",
+      "source_context": "IAF Agniveervayu Recruitment 2027 Notification OUT: Apply Online for Intake 01/2028, Check Eligibility, Exam Date and Other Details Here",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "candidate_issuing_links": [],
+      "article_published_at": "2027-01-01T13:00:25+05:30",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
+      "detail_fetch_status": "checked",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-jagran-government-jobs-16b0f9edb5af5a67",
+      "title": "Haryana Police SI Recruitment 2027 Notification OUT: Apply Online for 374 Posts, Check Eligibility Criteria and Apply Online Link Here",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-jagran-government-jobs",
+      "source_name": "Jagran Josh — Government Jobs",
+      "source_type": "aggregator",
+      "region": "Other state",
+      "official_url": null,
+      "source_article_url": "https://www.jagranjosh.com/articles/haryana-police-si-recruitment-2027-notification-out-apply-online-for-374-posts-check-eligibility-criteria-and-apply-online-link-here-1800021408-1",
+      "source_page": "https://www.jagranjosh.com/government-jobs",
+      "source_context": "Haryana Police SI Recruitment 2027 Notification OUT: Apply Online for 374 Posts, Check Eligibility Criteria and Apply Online Link Here 2 hours ago",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "candidate_issuing_links": [
+        {
+          "label": "Download Here",
+          "url": "https://hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-cdfb09910054/advertisements",
+          "host": "hssc.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "article_published_at": "2027-01-01T11:11:46+05:30",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
+      "detail_fetch_status": "checked",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-jagran-government-jobs-71f6f4e46acc3308",
+      "title": "HSSC Recruitment 2027: हरियाणा में 11317 पदों पर बंपर भर्ती, ग्रुप-C और TGT सहित सब-इंस्पेक्टर, नहर पटवारी, कंडक्टर बनने का मौका",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-jagran-government-jobs",
+      "source_name": "Jagran Josh — Government Jobs",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.jagranjosh.com/articles/hssc-recruitment-2027-notification-release-at-hssc-gov-in-check-eligibility-age-limit-1800021404-2",
+      "source_page": "https://www.jagranjosh.com/government-jobs",
+      "source_context": "HSSC Recruitment 2027: हरियाणा में 11317 पदों पर बंपर भर्ती, ग्रुप-C और TGT सहित सब-इंस्पेक्टर, नहर पटवारी, कंडक्टर बनने का मौका 4 hours ago",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "candidate_issuing_links": [],
+      "article_published_at": "2027-01-01T09:26:28+05:30",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
+      "detail_fetch_status": "checked",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-jagran-government-jobs-8fde309ea4320b4e",
+      "title": "HSSC Recruitment 2027: 11,317 Vacancies Announced Across 9 Notifications, Check Posts and Details",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-jagran-government-jobs",
+      "source_name": "Jagran Josh — Government Jobs",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.jagranjosh.com/articles/hssc-recruitment-2027-11317-vacancies-announced-across-9-notifications-check-posts-and-details-1800021405-1",
+      "source_page": "https://www.jagranjosh.com/government-jobs",
+      "source_context": "HSSC Recruitment 2027: 11,317 Vacancies Announced Across 9 Notifications, Check Posts and Details Sarkari Naukri 3 hours ago",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "candidate_issuing_links": [],
+      "article_published_at": "2027-01-01T10:26:32+05:30",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
+      "detail_fetch_status": "checked",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-freejobalert-home-a91c15d5bef85223",
+      "title": "Goa Ayush Recruitment 2027 – Walkin for 74 Accountant, Medical Superintendent and More Posts",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Other state",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/goa-ayush-recruitment-2027-accountant-medical-superintendent-3095755",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T06:01:12+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-freejobalert-home-57c5a97f1dded7d0",
+      "title": "DHS Goa Recruitment 2027 – Walkin for 68 Multi Purpose Health Worker / ANM, Multi Purpose Health Worker and More Posts",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Other state",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/dhs-goa-recruitment-2027-multi-purpose-health-worker-anm-3095749",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T05:50:25+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-jagran-government-jobs-334582897bda1aa4",
+      "title": "CEED, UCEED 2027 Admit Card Released, Get Direct Link to Download PDF",
+      "notice_type": "Exam-stage update",
+      "source_id": "agg-jagran-government-jobs",
+      "source_name": "Jagran Josh — Government Jobs",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.jagranjosh.com/news/ceed-uceed-2027-admit-card-released-get-direct-link-to-download-pdf-189798",
+      "source_page": "https://www.jagranjosh.com/government-jobs",
+      "source_context": "CEED, UCEED 2027 Admit Card Released, Get Direct Link to Download PDF",
+      "notice_date": null,
+      "source_published_date": null,
+      "source_opening_date": null,
+      "source_last_date": null,
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-freejobalert-home-2e000e55c673568f",
+      "title": "AMU Assistant Professor Recruitment 2027 – Apply Online",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/amu-assistant-professor-temporary-recruitment-2027-3095761",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T06:30:54+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-freejobalert-home-84da527498295433",
+      "title": "AIIMS Raipur Field Worker Recruitment 2027 – Apply Online",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/aiims-raipur-field-worker-recruitment-2027-3095775",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T07:11:14+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "recent"
+    },
+    {
+      "id": "agg-freejobalert-home-74072f42dd9dd1fa",
+      "title": "RRB Group D Recruitment 2027 - 35,600 Level 1 Vacancies, Check Application Dates",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "All India",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/rrb-group-d-recruitment-2027-3094452",
+      "source_page": "https://t.me/s/ta453",
+      "source_context": "",
+      "notice_date": null,
+      "source_last_date": null,
+      "aggregator_vacancy_count": null,
+      "aggregator_qualification": null,
+      "candidate_issuing_links": [],
+      "article_published_at": "2026-12-31T03:50:26+00:00",
       "detected_at": "2026-12-31T22:47:34Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
@@ -19794,7 +20484,7 @@
       "source_page": "https://www.freejobalert.com/feed/",
       "source_context": "",
       "notice_date": "2026-12-31",
-      "article_published_at": "2027-01-01T03:20:26+05:30",
+      "article_published_at": "2026-12-31T21:50:26+00:00",
       "detected_at": "2026-12-31T22:47:34Z",
       "verification_status": "unverified",
       "candidate_issuing_links": [
@@ -19813,7 +20503,8 @@
       ],
       "detail_checked_at": "2026-12-31T22:47:34Z",
       "detail_fetch_status": "checked",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "last_changed_at": "2027-01-01T08:48:10Z"
     },
     {
       "id": "agg-freejobalert-home-dea9b06433a0efcf",
@@ -19828,7 +20519,7 @@
       "source_page": "https://www.freejobalert.com/feed/",
       "source_context": "",
       "notice_date": "2026-12-31",
-      "article_published_at": "2027-01-01T02:30:28+05:30",
+      "article_published_at": "2026-12-31T21:00:28+00:00",
       "detected_at": "2026-12-31T22:47:34Z",
       "verification_status": "unverified",
       "candidate_issuing_links": [
@@ -19847,7 +20538,8 @@
       ],
       "detail_checked_at": "2026-12-31T22:47:34Z",
       "detail_fetch_status": "checked",
-      "discovery_status": "recent"
+      "discovery_status": "recent",
+      "last_changed_at": "2027-01-01T08:48:10Z"
     },
     {
       "id": "agg-adda-latest-government-jobs-83e9afe6b08da9b5",
@@ -19928,52 +20620,6 @@
       "detected_at": "2026-12-31T17:27:28Z",
       "verification_status": "unverified",
       "discovery_status": "recent"
-    },
-    {
-      "id": "agg-tamilanguide-telegram-6fa50893a394ccdf",
-      "title": "Today Govt Jobs 2026 (28.12.2026)",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-tamilanguide-telegram",
-      "source_name": "TamilanGuide — Public Telegram Jobs Alert",
-      "source_type": "aggregator",
-      "region": "All India",
-      "official_url": null,
-      "source_article_url": "https://tamilanguide.in/rrb-group-d-recruitment-2027/",
-      "source_page": "https://t.me/s/ta453",
-      "source_context": "Aggregator-listed vacancies: 35600 | Aggregator-listed qualification: 10th, ITI | Aggregator-listed last date: 03.02.2027",
-      "notice_date": null,
-      "source_last_date": "2027-02-03",
-      "aggregator_vacancy_count": "35600",
-      "aggregator_qualification": "10th, ITI",
-      "candidate_issuing_links": [],
-      "article_published_at": "2026-12-28T16:03:34+00:00",
-      "detected_at": "2026-12-31T22:47:34Z",
-      "verification_status": "unverified",
-      "discovery_status": "archive",
-      "archive_reason": "Recruitment year 2026",
-      "listing_count": 2,
-      "duplicate_listings": [
-        {
-          "source_id": "agg-freejobalert-home",
-          "source_name": "FreeJobAlert — RSS Feed",
-          "title": "RRB Group D Recruitment 2027 - 35,600 Level 1 Vacancies, Check Application Dates",
-          "source_article_url": "https://www.freejobalert.com/articles/rrb-group-d-recruitment-2027-3094452",
-          "vacancy_count": null,
-          "qualification": null,
-          "last_date": null,
-          "article_published_at": "2026-12-31T03:50:26+00:00",
-          "candidate_issuing_links": []
-        }
-      ],
-      "reported_vacancy_counts": [
-        "35600"
-      ],
-      "reported_qualifications": [
-        "10th, ITI"
-      ],
-      "reported_last_dates": [
-        "2027-02-03"
-      ]
     },
     {
       "id": "agg-freejobalert-home-236995df5cd2e184",
@@ -20278,9 +20924,31 @@
       "source_last_date": null,
       "detected_at": "2026-12-31T17:27:28Z",
       "verification_status": "unverified",
-      "detail_fetch_status": "warning",
-      "detail_fetch_note": "406 Client Error: Not Acceptable for url: https://tn.sarkarijobs.com/2026/12/31/dhs-sivaganga-yoga-naturopathy-consultant-recruitment-2027/",
-      "discovery_status": "recent"
+      "detail_fetch_status": "checked",
+      "discovery_status": "recent",
+      "candidate_issuing_links": [
+        {
+          "label": "Official Application Form PDF",
+          "url": "https://cdn.s3waas.gov.in/s31a5b1e4daae265b790965a275b53ae50/uploads/2026/12/17978402134903.pdf",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "Download Notification",
+          "url": "https://cdn.s3waas.gov.in/s31a5b1e4daae265b790965a275b53ae50/uploads/2026/12/17978401885216.pdf",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "Official Recruitment Page",
+          "url": "https://sivaganga.nic.in/notice_category/recruitment/",
+          "host": "sivaganga.nic.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "article_published_at": "2026-12-31T17:03:59+05:30",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
+      "last_changed_at": "2027-01-01T08:48:10Z"
     },
     {
       "id": "agg-sarkarijobs-tamil-nadu-e7fd27f2e3c0d808",
@@ -20322,9 +20990,31 @@
       "source_last_date": null,
       "detected_at": "2026-12-31T17:27:28Z",
       "verification_status": "unverified",
-      "detail_fetch_status": "warning",
-      "detail_fetch_note": "406 Client Error: Not Acceptable for url: https://tn.sarkarijobs.com/2026/12/31/dhs-sivaganga-therapeutic-assistant-female-recruitment-2027/",
-      "discovery_status": "recent"
+      "detail_fetch_status": "checked",
+      "discovery_status": "recent",
+      "candidate_issuing_links": [
+        {
+          "label": "Official Application Form PDF",
+          "url": "https://cdn.s3waas.gov.in/s31a5b1e4daae265b790965a275b53ae50/uploads/2026/12/17978402134903.pdf",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "Download Notification",
+          "url": "https://cdn.s3waas.gov.in/s31a5b1e4daae265b790965a275b53ae50/uploads/2026/12/17978401885216.pdf",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "Official Recruitment Page",
+          "url": "https://sivaganga.nic.in/notice_category/recruitment/",
+          "host": "sivaganga.nic.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "article_published_at": "2026-12-31T17:04:25+05:30",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
+      "last_changed_at": "2027-01-01T08:48:10Z"
     },
     {
       "id": "agg-sarkarijobs-tamil-nadu-d3c8d60b4520b755",
@@ -20415,33 +21105,57 @@
       "discovery_status": "recent"
     },
     {
-      "id": "agg-sarkarijobs-tamil-nadu-d5913ff91f1ff395",
-      "title": "DHS Mayiladuthurai Recruitment 2027 for 4 Therapeutic Assistant Posts (₹15,000 per Month)",
+      "id": "agg-sarkarijobs-tamil-nadu-4f29f0f752379f72",
+      "title": "DHS Mayiladuthurai Recruitment 2027 for 1 Therapeutic Assistant Post (₹17,000 per Month)",
       "notice_type": "Recruitment notice",
       "source_id": "agg-sarkarijobs-tamil-nadu",
       "source_name": "SarkariJobs — Tamil Nadu",
       "source_type": "aggregator",
       "region": "Tamil Nadu",
       "official_url": null,
-      "source_article_url": "https://tn.sarkarijobs.com/2026/12/31/dhs-mayiladuthurai-therapeutic-assistant-15000-recruitment-2027/",
+      "source_article_url": "https://tn.sarkarijobs.com/2026/12/31/dhs-mayiladuthurai-therapeutic-assistant-17000-recruitment-2027/",
       "source_page": "https://tn.sarkarijobs.com/",
-      "source_context": "DHS Mayiladuthurai Recruitment 2027 for 4 Therapeutic Assistant Posts (₹15,000 per Month)",
+      "source_context": "DHS Mayiladuthurai Recruitment 2027 for 1 Therapeutic Assistant Post (₹17,000 per Month)",
       "notice_date": null,
       "source_published_date": null,
       "source_opening_date": null,
       "source_last_date": null,
       "detected_at": "2026-12-31T17:27:28Z",
       "verification_status": "unverified",
-      "detail_fetch_status": "warning",
-      "detail_fetch_note": "406 Client Error: Not Acceptable for url: https://tn.sarkarijobs.com/2026/12/31/dhs-mayiladuthurai-therapeutic-assistant-15000-recruitment-2027/",
+      "detail_fetch_status": "checked",
       "discovery_status": "recent",
+      "aggregator_vacancy_count": null,
+      "aggregator_qualification": null,
+      "article_published_at": "2026-12-31T17:03:33+05:30",
+      "candidate_issuing_links": [
+        {
+          "label": "Official Application Form PDF",
+          "url": "https://cdn.s3waas.gov.in/s33871bd64012152bfb53fdf04b401193f/uploads/2026/12/17984387271018.pdf",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "Download Notification",
+          "url": "https://cdn.s3waas.gov.in/s33871bd64012152bfb53fdf04b401193f/uploads/2026/12/17984386869841.pdf",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "Official Recruitment Page",
+          "url": "https://mayiladuthurai.nic.in/notice/vacant-post-in-the-district-health-society/",
+          "host": "mayiladuthurai.nic.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "detail_checked_at": "2027-01-01T08:48:10Z",
+      "last_changed_at": "2027-01-01T08:48:10Z",
       "listing_count": 2,
       "duplicate_listings": [
         {
           "source_id": "agg-sarkarijobs-tamil-nadu",
           "source_name": "SarkariJobs — Tamil Nadu",
-          "title": "DHS Mayiladuthurai Recruitment 2027 for 1 Therapeutic Assistant Post (₹17,000 per Month)",
-          "source_article_url": "https://tn.sarkarijobs.com/2026/12/31/dhs-mayiladuthurai-therapeutic-assistant-17000-recruitment-2027/",
+          "title": "DHS Mayiladuthurai Recruitment 2027 for 4 Therapeutic Assistant Posts (₹15,000 per Month)",
+          "source_article_url": "https://tn.sarkarijobs.com/2026/12/31/dhs-mayiladuthurai-therapeutic-assistant-15000-recruitment-2027/",
           "vacancy_count": null,
           "qualification": null,
           "last_date": null,
@@ -20683,10 +21397,10 @@
         }
       ],
       "article_published_at": "2026-12-15T18:23:14+05:30",
-      "detail_checked_at": "2026-12-31T17:27:28Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-31T17:27:28Z"
+      "last_changed_at": "2027-01-01T08:48:10Z"
     },
     {
       "id": "agg-sarkarijobs-tamil-nadu-0c72f2d2152a4e17",
@@ -20986,10 +21700,10 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-31T22:47:34Z"
+      "last_changed_at": "2027-01-01T08:48:10Z"
     },
     {
       "id": "agg-jobrojgar-latest-c9e7a8b5d651fbeb",
@@ -21011,10 +21725,10 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-31T22:47:34Z"
+      "last_changed_at": "2027-01-01T08:48:10Z"
     },
     {
       "id": "agg-jagran-government-jobs-a8f0fc18a6f1911c",
@@ -21036,10 +21750,10 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-31T22:47:34Z"
+      "last_changed_at": "2027-01-01T08:48:10Z"
     },
     {
       "id": "agg-sarkarijobs-all-india-f7f47093db207eb5",
@@ -21656,10 +22370,10 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-31T22:47:34Z"
+      "last_changed_at": "2027-01-01T08:48:10Z"
     },
     {
       "id": "agg-sarkarijobs-all-india-b6e9b0912cc7e118",
@@ -21726,10 +22440,10 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-31T22:47:34Z"
+      "last_changed_at": "2027-01-01T08:48:10Z"
     },
     {
       "id": "agg-jobrojgar-latest-6cea0da9a82d99d0",
@@ -21899,10 +22613,10 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "recent",
-      "last_changed_at": "2026-12-31T22:47:34Z"
+      "last_changed_at": "2027-01-01T08:48:10Z"
     },
     {
       "id": "agg-tamilanguide-telegram-ce08da0fc46f66fb",
@@ -25186,7 +25900,7 @@
       "aggregator_qualification": "Any Degree, B.E/B.Tech, B.Sc, BAMS, LLB, M.E/M.Tech, M.Sc, MBA/PGDM, MBBS/M.D./M.S./B.D.S/M.D.S, ICAI/ ICWAI",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-31T13:30:47+00:00",
-      "detected_at": "2026-12-31T22:47:34Z",
+      "detected_at": "2027-01-01T08:48:10Z",
       "verification_status": "unverified",
       "discovery_status": "archive",
       "archive_reason": "Recruitment year 2026"
@@ -25209,7 +25923,7 @@
       "aggregator_qualification": "12th, ITI, Diploma, B.Sc, Any Degree, GNM/BSc. (Nursing)",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T16:21:58+00:00",
-      "detected_at": "2026-12-31T22:47:34Z",
+      "detected_at": "2027-01-01T08:48:10Z",
       "verification_status": "unverified",
       "discovery_status": "archive",
       "archive_reason": "Recruitment year 2026"
@@ -25232,7 +25946,112 @@
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-30T05:17:06+00:00",
-      "detected_at": "2026-12-31T22:47:34Z",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "archive",
+      "archive_reason": "Recruitment year 2026"
+    },
+    {
+      "id": "agg-freejobalert-home-f8123d300553363e",
+      "title": "TMC-ACTREC Project Co-ordinator Recruitment 2026 – Walkin",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/tmc-actrec-project-co-ordinator-recruitment-2026-3095781",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T07:30:43+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "archive",
+      "archive_reason": "Recruitment year 2026"
+    },
+    {
+      "id": "agg-freejobalert-home-979f604c09f05460",
+      "title": "TISS School Facilitator Recruitment 2026 – Apply Online",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/tiss-school-facilitator-part-time-recruitment-2026-3095783",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T07:30:56+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "archive",
+      "archive_reason": "Recruitment year 2026"
+    },
+    {
+      "id": "agg-freejobalert-home-8bf3956449ddf370",
+      "title": "TISS Recruitment 2026 – Apply Online for 3 Research Officer, Research Associate Posts",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/tiss-recruitment-2026-research-officer-research-associate-3095795",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T13:50:41+05:30",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "candidate_issuing_links": [
+        {
+          "label": "TISS Official Notification PDF",
+          "url": "https://tiss.ac.in/uploads/files/Revised_Project_Advertisement_DSP-Dharashiv30.12.2026.pdf",
+          "host": "tiss.ac.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "detail_checked_at": "2027-01-01T08:48:10Z",
+      "detail_fetch_status": "checked",
+      "discovery_status": "archive",
+      "archive_reason": "Recruitment year 2026"
+    },
+    {
+      "id": "agg-freejobalert-home-a7b1f48d59b8702c",
+      "title": "TISS Field Work Supervisor Recruitment 2026 – Apply Online",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/tiss-field-work-supervisor-part-time-recruitment-2026-3095765",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T07:00:29+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "archive",
+      "archive_reason": "Recruitment year 2026"
+    },
+    {
+      "id": "agg-freejobalert-home-d3c3ca9169341b59",
+      "title": "SMPA Senior Deputy Manager Recruitment 2026 – Apply Online",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/smpa-senior-deputy-manager-recruitment-2026-3095741",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T05:00:32+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
       "verification_status": "unverified",
       "discovery_status": "archive",
       "archive_reason": "Recruitment year 2026"
@@ -25255,7 +26074,7 @@
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-30T11:33:33+00:00",
-      "detected_at": "2026-12-31T22:47:34Z",
+      "detected_at": "2027-01-01T08:48:10Z",
       "verification_status": "unverified",
       "discovery_status": "archive",
       "archive_reason": "Recruitment year 2026"
@@ -25278,7 +26097,7 @@
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-29T13:58:25+00:00",
-      "detected_at": "2026-12-31T22:47:34Z",
+      "detected_at": "2027-01-01T08:48:10Z",
       "verification_status": "unverified",
       "discovery_status": "archive",
       "archive_reason": "Recruitment year 2026"
@@ -25301,7 +26120,332 @@
       "aggregator_qualification": null,
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-30T11:33:51+00:00",
-      "detected_at": "2026-12-31T22:47:34Z",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "archive",
+      "archive_reason": "Recruitment year 2026"
+    },
+    {
+      "id": "agg-freejobalert-home-a967363dd9090625",
+      "title": "Regional Mental Hospital Ratnagiri Recruitment 2026 – Apply Offline for 3 DEO & Other Posts",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/regional-mental-hospital-ratnagiri-recruitment-2026-deo-3095759",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T06:30:38+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "archive",
+      "archive_reason": "Recruitment year 2026",
+      "listing_count": 2,
+      "duplicate_listings": [
+        {
+          "source_id": "agg-freejobalert-home",
+          "source_name": "FreeJobAlert — RSS Feed",
+          "title": "Regional Mental Hospital Ratnagiri Recruitment 2026 – Apply Offline for 3 DEO, Medical Coordinator and More Posts",
+          "source_article_url": "https://www.freejobalert.com/articles/regional-mental-hospital-ratnagiri-recruitment-2026-deo-3095695",
+          "vacancy_count": null,
+          "qualification": null,
+          "last_date": null,
+          "article_published_at": "2026-12-31T14:10:28+00:00",
+          "candidate_issuing_links": []
+        }
+      ]
+    },
+    {
+      "id": "agg-freejobalert-home-7b35c2b3ecc11dd5",
+      "title": "PJTAU Teaching Associate (Entomology) Recruitment 2026 – Walkin",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/pjtau-teaching-associate-entomology-recruitment-2026-3095791",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T13:20:44+05:30",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "candidate_issuing_links": [
+        {
+          "label": "Download PJTAU notification PDF",
+          "url": "https://pjtau.edu.in/wp-content/uploads/2027/01/New-Doc-01-01-2027-11.46.pdf",
+          "host": "pjtau.edu.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "Visit PJTAU official website",
+          "url": "https://pjtau.edu.in/",
+          "host": "pjtau.edu.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "detail_checked_at": "2027-01-01T08:48:10Z",
+      "detail_fetch_status": "checked",
+      "discovery_status": "archive",
+      "archive_reason": "Recruitment year 2026"
+    },
+    {
+      "id": "agg-freejobalert-home-dc5ed4639911b24c",
+      "title": "NABCONS GIS Expert Recruitment 2026 – Apply Online",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/nabcons-gis-expert-recruitment-2026-3095777",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T07:11:36+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "archive",
+      "archive_reason": "Recruitment year 2026"
+    },
+    {
+      "id": "agg-freejobalert-home-ecacd52fcd4ff709",
+      "title": "KVASU Recruitment 2026 – Walkin for 2 Laboratory Assistant, Clinical Assistant Posts",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/kvasu-recruitment-2026-laboratory-assistant-clinical-assistant-3095799",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T13:51:09+05:30",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "candidate_issuing_links": [
+        {
+          "label": "Official Website",
+          "url": "https://www.kvasu.ac.in",
+          "host": "kvasu.ac.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "Official Notification PDF",
+          "url": "https://www.kvasu.ac.in/files/1798788259_Notification-Lab+Asst+and+Clinical+Asst.pdf",
+          "host": "kvasu.ac.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "detail_checked_at": "2027-01-01T08:48:10Z",
+      "detail_fetch_status": "checked",
+      "discovery_status": "archive",
+      "archive_reason": "Recruitment year 2026"
+    },
+    {
+      "id": "agg-freejobalert-home-00f5c67fd3f27722",
+      "title": "KAU Recruitment 2026 – Apply Online for 14 Assistant Professor Posts",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/kau-recruitment-2026-assistant-professor-3095743",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T05:00:47+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "archive",
+      "archive_reason": "Recruitment year 2026"
+    },
+    {
+      "id": "agg-freejobalert-home-24dca0b33b6b72f9",
+      "title": "JIPMER Project Technical Support III (Obstetrics and Gynecology) Recruitment 2026 – Apply Online",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/jipmer-project-technical-support-iii-recruitment-2026-3095771",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T07:10:45+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "archive",
+      "archive_reason": "Recruitment year 2026"
+    },
+    {
+      "id": "agg-freejobalert-home-7e460ff0fb8213e5",
+      "title": "J&K Health & Medical Education Department Principal Recruitment 2026 – Apply Offline",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/j-k-health-medical-education-department-principal-recruitment-2026-3095769",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T07:10:38+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "archive",
+      "archive_reason": "Recruitment year 2026"
+    },
+    {
+      "id": "agg-freejobalert-home-82ded7c7dd0fe4b3",
+      "title": "ICAR-IARI Assam Young Professional I Recruitment 2026 – Walkin",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Other state",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/icar-iari-assam-young-professional-i-recruitment-2026-3095751",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T06:00:42+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "archive",
+      "archive_reason": "Recruitment year 2026"
+    },
+    {
+      "id": "agg-freejobalert-home-162086259b4a8cac",
+      "title": "GMSH-16 House Surgeon Recruitment 2026 – Apply Offline for 37 Posts",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/gmsh-16-house-surgeon-recruitment-2026-3095797",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T13:51:02+05:30",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "candidate_issuing_links": [
+        {
+          "label": "Download GMSH-16 notification PDF",
+          "url": "https://nrhmchd.gov.in/cadmin/uploads/filemanagers/1798787328.pdf",
+          "host": "nrhmchd.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "Visit GMSH-16 official website",
+          "url": "https://www.nrhmchd.gov.in",
+          "host": "nrhmchd.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "detail_checked_at": "2027-01-01T08:48:10Z",
+      "detail_fetch_status": "checked",
+      "discovery_status": "archive",
+      "archive_reason": "Recruitment year 2026"
+    },
+    {
+      "id": "agg-freejobalert-home-00bb1eb224365eaa",
+      "title": "ESIC MCH Asramam Recruitment 2026 – Walkin for 95 Professor, Assistant Professor and More Posts",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "All India",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/esic-mch-asramam-recruitment-2026-professor-assistant-professor-3095757",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T06:10:39+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "archive",
+      "archive_reason": "Recruitment year 2026"
+    },
+    {
+      "id": "agg-freejobalert-home-03e5f03e1d3e5483",
+      "title": "District Minor Forest Produce Cooperative Union, West Bhanupratappur Recruitment 2026 – Apply Offline for 9 Manager Posts",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/district-minor-forest-produce-cooperative-union-west-recruitment-2026-3095803",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T14:00:34+05:30",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "candidate_issuing_links": [
+        {
+          "label": "Download District Minor Forest Produce Cooperative Union, West Bhanupratappur notification PDF",
+          "url": "https://cdn.s3waas.gov.in/s35c04925674920eb58467fb52ce4ef728/uploads/2027/01/17987862703872.pdf",
+          "host": "cdn.s3waas.gov.in",
+          "verification_status": "unverified"
+        },
+        {
+          "label": "Visit District Minor Forest Produce Cooperative Union, West Bhanupratappur official website",
+          "url": "https://kanker.gov.in",
+          "host": "kanker.gov.in",
+          "verification_status": "unverified"
+        }
+      ],
+      "detail_checked_at": "2027-01-01T08:48:10Z",
+      "detail_fetch_status": "checked",
+      "discovery_status": "archive",
+      "archive_reason": "Recruitment year 2026"
+    },
+    {
+      "id": "agg-freejobalert-home-9ff87926d5b11d76",
+      "title": "Dehradun Forest Division Recruitment 2026 – Apply Offline for 3 Junior Project Fellow, Junior Research Fellow Posts",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/dehradun-forest-division-recruitment-2026-junior-research-fellow-3095747",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T05:30:36+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
+      "verification_status": "unverified",
+      "discovery_status": "archive",
+      "archive_reason": "Recruitment year 2026"
+    },
+    {
+      "id": "agg-freejobalert-home-d38011bd8d5c2b0a",
+      "title": "CSIR-NIDSA Recruitment 2026 – Walkin for 7 Project Assistant, Project Associate and More Posts",
+      "notice_type": "Recruitment notice",
+      "source_id": "agg-freejobalert-home",
+      "source_name": "FreeJobAlert — RSS Feed",
+      "source_type": "aggregator",
+      "region": "Not specified",
+      "official_url": null,
+      "source_article_url": "https://www.freejobalert.com/articles/csir-nidsa-recruitment-2026-project-assistant-project-associate-3095745",
+      "source_page": "https://www.freejobalert.com/feed/",
+      "source_context": "",
+      "notice_date": "2027-01-01",
+      "article_published_at": "2027-01-01T05:10:32+00:00",
+      "detected_at": "2027-01-01T08:48:10Z",
       "verification_status": "unverified",
       "discovery_status": "archive",
       "archive_reason": "Recruitment year 2026"
@@ -25319,7 +26463,7 @@
       "source_page": "https://www.freejobalert.com/feed/",
       "source_context": "",
       "notice_date": "2026-12-31",
-      "article_published_at": "2027-01-01T04:00:31+05:30",
+      "article_published_at": "2026-12-31T22:30:31+00:00",
       "detected_at": "2026-12-31T22:47:34Z",
       "verification_status": "unverified",
       "candidate_issuing_links": [
@@ -25345,7 +26489,8 @@
       "detail_checked_at": "2026-12-31T22:47:34Z",
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
-      "archive_reason": "Recruitment year 2026"
+      "archive_reason": "Recruitment year 2026",
+      "last_changed_at": "2027-01-01T08:48:10Z"
     },
     {
       "id": "agg-freejobalert-home-b2e1874b8edbc043",
@@ -25379,7 +26524,7 @@
       "source_page": "https://www.freejobalert.com/feed/",
       "source_context": "",
       "notice_date": "2026-12-31",
-      "article_published_at": "2026-12-31T20:50:26+05:30",
+      "article_published_at": "2026-12-31T15:20:26+00:00",
       "detected_at": "2026-12-31T17:27:28Z",
       "verification_status": "unverified",
       "candidate_issuing_links": [
@@ -25400,7 +26545,7 @@
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
       "archive_reason": "Recruitment year 2026",
-      "last_changed_at": "2026-12-31T22:47:34Z"
+      "last_changed_at": "2027-01-01T08:48:10Z"
     },
     {
       "id": "agg-sarkariresult-rss-bc58b88112edc0f0",
@@ -25540,7 +26685,7 @@
       "source_page": "https://www.freejobalert.com/feed/",
       "source_context": "",
       "notice_date": "2026-12-31",
-      "article_published_at": "2026-12-31T20:20:38+05:30",
+      "article_published_at": "2026-12-31T14:50:38+00:00",
       "detected_at": "2026-12-31T17:27:28Z",
       "verification_status": "unverified",
       "candidate_issuing_links": [
@@ -25561,7 +26706,7 @@
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
       "archive_reason": "Recruitment year 2026",
-      "last_changed_at": "2026-12-31T22:47:34Z"
+      "last_changed_at": "2027-01-01T08:48:10Z"
     },
     {
       "id": "agg-freejobalert-home-1cad28b7088b6cbd",
@@ -25680,25 +26825,6 @@
       "source_context": "",
       "notice_date": "2026-12-31",
       "article_published_at": "2026-12-31T10:34:12+00:00",
-      "detected_at": "2026-12-31T17:27:28Z",
-      "verification_status": "unverified",
-      "discovery_status": "archive",
-      "archive_reason": "Recruitment year 2026"
-    },
-    {
-      "id": "agg-freejobalert-home-3aacc5dbba290605",
-      "title": "Regional Mental Hospital Ratnagiri Recruitment 2026 – Apply Offline for 3 DEO, Medical Coordinator and More Posts",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-freejobalert-home",
-      "source_name": "FreeJobAlert — RSS Feed",
-      "source_type": "aggregator",
-      "region": "Not specified",
-      "official_url": null,
-      "source_article_url": "https://www.freejobalert.com/articles/regional-mental-hospital-ratnagiri-recruitment-2026-deo-3095695",
-      "source_page": "https://www.freejobalert.com/feed/",
-      "source_context": "",
-      "notice_date": "2026-12-31",
-      "article_published_at": "2026-12-31T14:10:28+00:00",
       "detected_at": "2026-12-31T17:27:28Z",
       "verification_status": "unverified",
       "discovery_status": "archive",
@@ -26047,7 +27173,7 @@
       "source_page": "https://www.freejobalert.com/feed/",
       "source_context": "",
       "notice_date": "2026-12-31",
-      "article_published_at": "2026-12-31T21:00:43+05:30",
+      "article_published_at": "2026-12-31T15:30:43+00:00",
       "detected_at": "2026-12-31T17:27:28Z",
       "verification_status": "unverified",
       "candidate_issuing_links": [
@@ -26068,7 +27194,7 @@
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
       "archive_reason": "Recruitment year 2026",
-      "last_changed_at": "2026-12-31T22:47:34Z"
+      "last_changed_at": "2027-01-01T08:48:10Z"
     },
     {
       "id": "agg-adda-latest-government-jobs-5ac66d8d6465216c",
@@ -26167,7 +27293,7 @@
       "source_page": "https://www.freejobalert.com/feed/",
       "source_context": "",
       "notice_date": "2026-12-31",
-      "article_published_at": "2026-12-31T20:40:47+05:30",
+      "article_published_at": "2026-12-31T15:10:47+00:00",
       "detected_at": "2026-12-31T17:27:28Z",
       "verification_status": "unverified",
       "candidate_issuing_links": [],
@@ -26175,7 +27301,7 @@
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
       "archive_reason": "Recruitment year 2026",
-      "last_changed_at": "2026-12-31T22:47:34Z"
+      "last_changed_at": "2027-01-01T08:48:10Z"
     },
     {
       "id": "agg-freejobalert-home-34c05fb49c8eadf8",
@@ -26763,39 +27889,6 @@
       "verification_status": "unverified",
       "discovery_status": "archive",
       "archive_reason": "Recruitment year 2026"
-    },
-    {
-      "id": "agg-freejobalert-home-b73c2543f20a2383",
-      "title": "ICMR-NIRWOH Project Technical Support-III Recruitment 2026 – Apply Online for 2 Posts",
-      "notice_type": "Recruitment notice",
-      "source_id": "agg-freejobalert-home",
-      "source_name": "FreeJobAlert — RSS Feed",
-      "source_type": "aggregator",
-      "region": "Not specified",
-      "official_url": null,
-      "source_article_url": "https://www.freejobalert.com/articles/icmr-nirwoh-project-technical-support-iii-recruitment-2026-3095679",
-      "source_page": "https://www.freejobalert.com/feed/",
-      "source_context": "",
-      "notice_date": "2026-12-31",
-      "article_published_at": "2026-12-31T12:51:09+00:00",
-      "detected_at": "2026-12-31T17:27:28Z",
-      "verification_status": "unverified",
-      "discovery_status": "archive",
-      "archive_reason": "Recruitment year 2026",
-      "listing_count": 2,
-      "duplicate_listings": [
-        {
-          "source_id": "agg-freejobalert-home",
-          "source_name": "FreeJobAlert — RSS Feed",
-          "title": "ICMR-NIRWoH Project Technical Support- III Recruitment 2026 – Apply Online",
-          "source_article_url": "https://www.freejobalert.com/articles/icmr-nirwoh-project-technical-support-iii-recruitment-2026-3095657",
-          "vacancy_count": null,
-          "qualification": null,
-          "last_date": null,
-          "article_published_at": "2026-12-31T12:30:26+00:00",
-          "candidate_issuing_links": []
-        }
-      ]
     },
     {
       "id": "agg-freejobalert-home-4d8df1dda2317293",
@@ -27437,7 +28530,7 @@
       "source_page": "https://www.freejobalert.com/feed/",
       "source_context": "",
       "notice_date": "2026-12-31",
-      "article_published_at": "2026-12-31T20:30:39+05:30",
+      "article_published_at": "2026-12-31T15:00:39+00:00",
       "detected_at": "2026-12-31T17:27:28Z",
       "verification_status": "unverified",
       "candidate_issuing_links": [
@@ -27458,7 +28551,7 @@
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
       "archive_reason": "Recruitment year 2026",
-      "last_changed_at": "2026-12-31T22:47:34Z"
+      "last_changed_at": "2027-01-01T08:48:10Z"
     },
     {
       "id": "agg-freejobalert-home-13fb5b18eb23bbbe",
@@ -27473,7 +28566,7 @@
       "source_page": "https://www.freejobalert.com/feed/",
       "source_context": "",
       "notice_date": "2026-12-31",
-      "article_published_at": "2026-12-31T20:40:40+05:30",
+      "article_published_at": "2026-12-31T15:10:40+00:00",
       "detected_at": "2026-12-31T17:27:28Z",
       "verification_status": "unverified",
       "candidate_issuing_links": [
@@ -27494,7 +28587,7 @@
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
       "archive_reason": "Recruitment year 2026",
-      "last_changed_at": "2026-12-31T22:47:34Z"
+      "last_changed_at": "2027-01-01T08:48:10Z"
     },
     {
       "id": "agg-jagran-government-jobs-9fe4db6f39b43f71",
@@ -27726,7 +28819,7 @@
       "source_page": "https://www.freejobalert.com/feed/",
       "source_context": "",
       "notice_date": "2026-12-31",
-      "article_published_at": "2026-12-31T22:00:18+05:30",
+      "article_published_at": "2026-12-31T16:30:18+00:00",
       "detected_at": "2026-12-31T17:27:28Z",
       "verification_status": "unverified",
       "candidate_issuing_links": [
@@ -27747,7 +28840,7 @@
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
       "archive_reason": "Recruitment year 2026",
-      "last_changed_at": "2026-12-31T22:47:34Z"
+      "last_changed_at": "2027-01-01T08:48:10Z"
     },
     {
       "id": "agg-freejobalert-home-4cf8db7d5cccc1c0",
@@ -29224,10 +30317,10 @@
         }
       ],
       "article_published_at": "2026-07-22T04:48:05.309Z",
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
-      "last_changed_at": "2026-12-31T22:47:34Z",
+      "last_changed_at": "2027-01-01T08:48:10Z",
       "archive_reason": "Recruitment year 2026",
       "listing_count": 2,
       "duplicate_listings": [
@@ -29399,10 +30492,10 @@
         }
       ],
       "article_published_at": "2026-10-08T05:55:19.231Z",
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
-      "last_changed_at": "2026-12-31T22:47:34Z",
+      "last_changed_at": "2027-01-01T08:48:10Z",
       "archive_reason": "Recruitment year 2026",
       "listing_count": 2,
       "duplicate_listings": [
@@ -29712,10 +30805,10 @@
         }
       ],
       "article_published_at": "2026-09-24T05:22:56.355Z",
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
-      "last_changed_at": "2026-12-31T22:47:34Z",
+      "last_changed_at": "2027-01-01T08:48:10Z",
       "archive_reason": "Recruitment year 2026",
       "listing_count": 2,
       "duplicate_listings": [
@@ -30105,10 +31198,10 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": "2026-12-22T09:29:12+05:30",
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
-      "last_changed_at": "2026-12-31T22:47:34Z",
+      "last_changed_at": "2027-01-01T08:48:10Z",
       "archive_reason": "Recruitment year 2026"
     },
     {
@@ -30213,10 +31306,10 @@
         }
       ],
       "article_published_at": "2026-10-05T05:07:35.693Z",
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
-      "last_changed_at": "2026-12-31T22:47:34Z",
+      "last_changed_at": "2027-01-01T08:48:10Z",
       "archive_reason": "Recruitment year 2026",
       "listing_count": 2,
       "duplicate_listings": [
@@ -30632,10 +31725,10 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
-      "last_changed_at": "2026-12-31T22:47:34Z",
+      "last_changed_at": "2027-01-01T08:48:10Z",
       "archive_reason": "Recruitment year 2026"
     },
     {
@@ -30658,10 +31751,10 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
-      "last_changed_at": "2026-12-31T22:47:34Z",
+      "last_changed_at": "2027-01-01T08:48:10Z",
       "archive_reason": "Recruitment year 2026"
     },
     {
@@ -30859,10 +31952,10 @@
         }
       ],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
-      "last_changed_at": "2026-12-31T22:47:34Z",
+      "last_changed_at": "2027-01-01T08:48:10Z",
       "archive_reason": "Recruitment year 2026"
     },
     {
@@ -31018,10 +32111,10 @@
         }
       ],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
-      "last_changed_at": "2026-12-31T22:47:34Z",
+      "last_changed_at": "2027-01-01T08:48:10Z",
       "archive_reason": "Recruitment year 2026"
     },
     {
@@ -31135,10 +32228,10 @@
         }
       ],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
-      "last_changed_at": "2026-12-31T22:47:34Z",
+      "last_changed_at": "2027-01-01T08:48:10Z",
       "archive_reason": "Recruitment year 2026"
     },
     {
@@ -31350,10 +32443,10 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": null,
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
-      "last_changed_at": "2026-12-31T22:47:34Z",
+      "last_changed_at": "2027-01-01T08:48:10Z",
       "archive_reason": "Recruitment year 2026"
     },
     {
@@ -31932,10 +33025,10 @@
         }
       ],
       "article_published_at": "2026-10-07T06:21:24.875Z",
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
-      "last_changed_at": "2026-12-31T22:47:34Z",
+      "last_changed_at": "2027-01-01T08:48:10Z",
       "archive_reason": "Recruitment year 2026",
       "listing_count": 2,
       "duplicate_listings": [
@@ -32004,10 +33097,10 @@
         }
       ],
       "article_published_at": "2026-08-12T05:16:10.092Z",
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
-      "last_changed_at": "2026-12-31T22:47:34Z",
+      "last_changed_at": "2027-01-01T08:48:10Z",
       "archive_reason": "Recruitment year 2026"
     },
     {
@@ -32086,10 +33179,10 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": "2026-09-25T12:18:49.654Z",
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
-      "last_changed_at": "2026-12-31T22:47:34Z",
+      "last_changed_at": "2027-01-01T08:48:10Z",
       "archive_reason": "Recruitment year 2026",
       "listing_count": 2,
       "duplicate_listings": [
@@ -32200,10 +33293,10 @@
         }
       ],
       "article_published_at": "2026-09-25T08:55:27.826Z",
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
-      "last_changed_at": "2026-12-31T22:47:34Z",
+      "last_changed_at": "2027-01-01T08:48:10Z",
       "archive_reason": "Recruitment year 2026",
       "listing_count": 2,
       "duplicate_listings": [
@@ -32340,10 +33433,10 @@
         }
       ],
       "article_published_at": "2026-05-22T04:43:33.023Z",
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
-      "last_changed_at": "2026-12-31T22:47:34Z",
+      "last_changed_at": "2027-01-01T08:48:10Z",
       "archive_reason": "Recruitment year 2026",
       "listing_count": 2,
       "duplicate_listings": [
@@ -32532,10 +33625,10 @@
         }
       ],
       "article_published_at": "2026-04-06T11:07:52.148Z",
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
-      "last_changed_at": "2026-12-31T22:47:34Z",
+      "last_changed_at": "2027-01-01T08:48:10Z",
       "archive_reason": "Recruitment year 2026",
       "listing_count": 2,
       "duplicate_listings": [
@@ -32598,10 +33691,10 @@
         }
       ],
       "article_published_at": "2026-09-22T05:20:54.069Z",
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
-      "last_changed_at": "2026-12-31T22:47:34Z",
+      "last_changed_at": "2027-01-01T08:48:10Z",
       "archive_reason": "Recruitment year 2026",
       "listing_count": 2,
       "duplicate_listings": [
@@ -32686,10 +33779,10 @@
         }
       ],
       "article_published_at": "2026-10-05T04:52:19.805Z",
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
-      "last_changed_at": "2026-12-31T22:47:34Z",
+      "last_changed_at": "2027-01-01T08:48:10Z",
       "archive_reason": "Recruitment year 2026",
       "listing_count": 2,
       "duplicate_listings": [
@@ -32844,10 +33937,10 @@
       "verification_status": "unverified",
       "candidate_issuing_links": [],
       "article_published_at": "2026-09-25T09:10:28.035Z",
-      "detail_checked_at": "2026-12-31T22:47:34Z",
+      "detail_checked_at": "2027-01-01T08:48:10Z",
       "detail_fetch_status": "checked",
       "discovery_status": "archive",
-      "last_changed_at": "2026-12-31T22:47:34Z",
+      "last_changed_at": "2027-01-01T08:48:10Z",
       "archive_reason": "Recruitment year 2026",
       "listing_count": 2,
       "duplicate_listings": [
